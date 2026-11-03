@@ -2,62 +2,206 @@
 \label{chap:introduccion}
 
 \section{Contextualización}
-\textit{[Describir el entorno donde se identifica la necesidad del proyecto, indicando el sector, área de aplicación y situación actual. Incluir información relevante de la entidad receptora o del contexto donde se implementará la solución.]}
 
+Toda red de campus universitaria descansa sobre una promesa que rara vez se pone a prueba: cuando un enlace o un equipo falle, el tráfico encontrará otro camino en un tiempo que los usuarios apenas percibirán. Sobre esa promesa se sostienen la plataforma académica, los sistemas administrativos, los laboratorios y el acceso de estudiantes, docentes, investigadores y personal administrativo a los servicios de la institución.
+
+Para cumplirla, las instituciones de educación superior estructuran habitualmente su red conforme al modelo jerárquico de tres capas, núcleo, distribución y acceso, que separa funciones, acota el alcance de las fallas y permite un crecimiento ordenado \cite{oppenheimer2011topdown}. Sobre esa estructura se superponen mecanismos normalizados de redundancia. La segmentación en redes de área local virtuales conforme a IEEE 802.1Q delimita los dominios de difusión \cite{ieee8021q2022}. La agregación de enlaces conforme a IEEE 802.1AX suma capacidad y tolera la pérdida de un miembro \cite{ieee8021ax2020}. El árbol de expansión de convergencia rápida impide los bucles sin renunciar a los enlaces redundantes \cite{ieee8021d2004}. El enrutamiento interior, por ejemplo OSPF, encamina el tráfico entre segmentos \cite{rfc2328}. Por último, un protocolo de redundancia de primer salto, como VRRP o HSRP, mantiene disponible la puerta de enlace de los equipos de usuario aunque falle el dispositivo que la aloja \cite{rfc5798,rfc2281}.
+
+Ahora bien, la eficacia de estos mecanismos no se deduce de su presencia en la configuración. Depende de sus temporizadores, de la manera en que cada protocolo detecta la pérdida de un vecino y del orden en que unos reaccionan respecto de otros. Y solo se manifiesta cuando la falla ocurre. En una red en producción, provocarla deliberadamente comprometería la continuidad de los servicios académicos y administrativos; esperar a que ocurra por sí sola deja la medición en manos del azar. La institución conoce, en suma, el diseño de su red, pero no puede verificar su comportamiento ante la falla sin poner en riesgo precisamente aquello que ese diseño protege.
+
+De ahí el interés de trasladar el ensayo a un modelo. El modelado de redes admite dos técnicas de naturaleza distinta. La emulación ejecuta los sistemas operativos reales de los equipos sobre máquinas virtuales, de modo que las máquinas de estado y los temporizadores de los protocolos operan como en el equipamiento físico, a costa de un consumo elevado de recursos de cómputo. La simulación reproduce ese comportamiento mediante modelos internos simplificados, más accesibles y rápidos de montar, pero de menor fidelidad \cite{chou2016comparison}. GNS3 constituye una herramienta de referencia en emulación \cite{gns3docs}, y Cisco Packet Tracer, el simulador que Cisco Networking Academy pone a disposición de sus estudiantes para la formación en redes \cite{packettracer}.
+
+En este contexto, la carrera de Ingeniería en Tecnologías de la Información plantea como trabajo de fin de grado el modelado de una arquitectura jerárquica de campus mediante ambas técnicas y la evaluación comparada de su convergencia y de su comportamiento ante la congestión. El planteamiento impone una condición de diseño: el trabajo no accede al plano de gestión de la infraestructura institucional, no lee sus configuraciones ni interviene sobre sus equipos. La única entrada procedente de la red real son los valores de \textit{goodput} y de retardo medidos desde el extremo cliente, y la ejecución tiene lugar en los laboratorios de la carrera.
+
+Cabe preguntarse, en consecuencia, hasta qué punto un modelo construido sin tocar la red institucional puede informar sobre la resiliencia de una arquitectura como la suya, y en qué medida la técnica elegida para construirlo, emulación o simulación, condiciona lo que ese modelo es capaz de revelar. A esa doble pregunta responde el presente trabajo.
 
 \section{Estado del Arte}
-\textit{[Presentar la revisión de soluciones, tecnologías, metodologías o proyectos similares relacionados con el tema del proyecto. Analizar mínimo cinco (5) trabajos provenientes de fuentes académicas, técnicas o industriales, citados según normas IEEE. Incluir comparación, ventajas, limitaciones y relación con el proyecto propuesto.]}
 
-Ejemplo de redacción con citas IEEE: para fundamentar una propuesta tecnológica se puede citar el estado del arte en inteligencia artificial y aprendizaje profundo en \cite{vaswani2017attention,goodfellow2016deep}. Del mismo modo, para enfoques de ingeniería de software y proceso de desarrollo pueden emplearse fuentes como \cite{sommerville2016software,boehm1988spiral}.
+La literatura sobre la convergencia de las redes y sobre las herramientas para estudiarla puede leerse como un debate en tres tiempos. En un primer momento, la medición directa sobre equipos reales establece el patrón de referencia, pero exige un acceso que no siempre existe. En un segundo momento, la investigación sobre simulación y emulación muestra que los sustitutos del equipamiento real no son neutrales: la técnica condiciona el resultado. Finalmente, los estudios aplicados con GNS3 y Packet Tracer abordan mecanismos aislados con una sola herramienta, o comparan herramientas sin medir. La confrontación de los tres momentos revela el vacío que este trabajo se propone ocupar.
 
-\section{Planteamiento del Problema}
-\textit{[Definir de forma clara y precisa el problema o brecha tecnológica identificada. Describir las causas que lo originan y los efectos que genera en el contexto analizado. No incluir la solución en esta sección.]}
+\subsection{La medición directa: el patrón de referencia y su precio}
 
-\section{Justificación}
-\textit{[Redactar un texto argumentativo que exponga la importancia del proyecto, su impacto técnico y operativo, la utilidad de la solución, los beneficiarios directos e indirectos y la factibilidad técnica y operativa de su implementación.]}
+Shaikh y Greenberg \cite{shaikh2001blackbox} plantearon una pregunta que sigue vigente: cómo conocer los retardos internos de una implementación de OSPF cuando no se tiene acceso a su código. Su respuesta fueron métodos de caja negra, basados únicamente en observaciones externas, para estimar el tiempo de procesamiento de los anuncios de estado de enlace, del cálculo de la ruta más corta, de la actualización de la tabla de reenvío y de la inundación. Los aplicaron a routers comerciales de Cisco y los validaron frente a mediciones de caja blanca sobre una implementación de código abierto. Su aporte decisivo es metodológico: la convergencia puede descomponerse en etapas medibles aun sin acceso al interior del equipo.
 
-\section{Objetivos}
-\subsection{Objetivo General}
-\textit{[Redactar el propósito principal del proyecto, alineado con la solución propuesta e incluyendo explícitamente su implementación.]}
-\subsection{Objetivos Específicos}
-\textit{[Enumerar acciones concretas, medibles y verificables que permitan alcanzar el objetivo general. Los objetivos deben cubrir análisis, diseño, implementación y validación.]}
+Francois et al. \cite{francois2005subsecond} llevaron ese razonamiento más lejos. Midieron el tiempo de cada operación del protocolo de estado de enlace en routers desplegados, construyeron a partir de esas mediciones un modelo de simulación y concluyeron que la convergencia por debajo del segundo es alcanzable en grandes redes de proveedores sin comprometer la estabilidad. El IETF, por su parte, normalizó la terminología y las precauciones para comparar mediciones de convergencia de OSPF \cite{rfc4062,rfc4063}.
 
-\section{Alcance del Proyecto}
-\textit{[Delimitar los límites del proyecto, especificando claramente los componentes, módulos o funcionalidades que se incluyen, así como aquellos que se excluyen.]}
+La ventaja de esta línea es evidente: lo que se mide es el comportamiento real. Su precio también lo es. Exige disponer del equipamiento y, si se trata de una red en operación, de un acceso y una autorización que el contexto de este trabajo excluye por diseño. Además, estos estudios se concentran en el enrutamiento de capa 3 en redes de proveedores, y dejan fuera la interacción entre el árbol de expansión, la agregación de enlaces y la redundancia de primer salto que caracteriza a una red de campus. Cuando la red real no puede tocarse, el investigador recurre a modelos. Pero los modelos traen consigo su propia pregunta: la de su fidelidad.
 
-\section{Fundamentación Teórica}
-\textit{[Desarrollar los fundamentos teóricos, conceptos, modelos y tecnologías que sustentan el proyecto. Debe estar relacionado directamente con la solución propuesta y su implementación, aplicable a software, hardware o infraestructura.]}
+\subsection{Simulación y emulación: la cuestión de la fidelidad}
 
-\subsection{Ejemplo de Figura 1}
-Como ejemplo de referencia dentro del texto: en la Figura~\ref{fig:ejemplo_1} se presenta un recurso visual demostrativo que guía el formato esperado para los gráficos del documento.
+Chertov et al. \cite{chertov2008fidelity} formularon esa pregunta de manera explícita. Compararon simulación y emulación en experimentos de denegación de servicio dirigidos contra TCP y encontraron diferencias drásticas entre los resultados de ambas técnicas. Mostraron además que, con la configuración por defecto, resultaba difícil obtener mediciones significativas en los bancos de pruebas de emulación DETER, Emulab y WAIL, y que los routers por software exigían comprender y ajustar los controladores de red subyacentes. La lección excede el caso estudiado: la elección de la técnica no es un detalle instrumental, sino una variable que determina el resultado, en particular cuando interviene el control de congestión de TCP.
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.80\textwidth]{Capítulos/fig/fig_ejemplo_1.png}
-  \caption{Ejemplo de figura para guiar el formato de gráficos en el documento.}
-  \label{fig:ejemplo_1}
-\end{figure}
-\elaboradopor{Estudiante}
-\fuente{Elaboración propia}
+Handigol et al. \cite{handigol2012reproducible} defendieron la emulación basada en contenedores, que ejecuta código real de aplicaciones y del núcleo sobre elementos de red emulados por software, como una vía que combina las virtudes de los simuladores y de los bancos de pruebas físicos. Reconocieron, sin embargo, que su fidelidad de desempeño no estaba demostrada, y por ello la sometieron a prueba reproduciendo resultados de investigaciones publicadas. En la misma dirección, Beshay et al. \cite{beshay2015fidelity} advirtieron que las funciones de Linux que permiten emular redes completas en una sola máquina no fueron diseñadas con ese propósito, y que una configuración descuidada produce resultados erróneos. Esta advertencia concierne directamente a un trabajo que emula una red de campus en una sola computadora de laboratorio.
 
-\subsection{Ejemplo de Tabla 1}
-Como ejemplo de referencia cruzada en párrafo: la Tabla~\ref{tab:ejemplo_1} resume indicadores base que luego pueden compararse con los resultados de implementación.
+Golightly et al. \cite{golightly2023gns3seed}, por último, compararon dos plataformas de emulación, GNS3 y SEED Internet Emulator, frente a routers Cisco físicos, midiendo ancho de banda, rendimiento, latencia y variación del retardo, e identificaron las ventajas, desafíos y limitaciones de cada una. De este segundo momento se desprende una conclusión matizada. La emulación no es fiel de forma automática: su fidelidad debe verificarse y sus condiciones, declararse. Con todo, ninguno de estos trabajos examina la convergencia de capa 2 y de capa 3 de una red de campus jerárquica. Sus objetos son la denegación de servicio, los experimentos de investigación en redes o la ciberseguridad.
+
+\subsection{GNS3 y Packet Tracer en los estudios aplicados}
+
+Del lado de las herramientas que este trabajo emplea, Chou et al. \cite{chou2016comparison} compararon Packet Tracer y GNS3 desde la perspectiva de su capacidad y de su complejidad. Packet Tracer, diseñado por Cisco Networking Academy, implementa un subconjunto limitado de las funciones de los equipos reales y se orienta a la formación de nivel CCNA. GNS3, basado en Dynamips, Dynagen y QEMU, permite construir redes realistas. Los autores resumen la diferencia en una fórmula: los simuladores imitan las funciones básicas de los dispositivos, mientras que los emuladores se comportan como la red real. Su comparación, no obstante, es cualitativa: no mide un mismo escenario en ambas herramientas.
+
+Abd et al. \cite{abd2024stp} evaluaron STP, RSTP, PVST y MST en GNS3 con imágenes de conmutador vIOS-L2 y generación de tráfico con iperf, mediante siete métricas aplicadas a topologías pequeñas y grandes. Concluyeron que RSTP converge con rapidez y conviene a redes sencillas, mientras que PVST mostró la mejor escalabilidad. Su estudio se limita a la capa 2, emplea una sola herramienta y depende de imágenes de un fabricante. Julia et al. \cite{julia2020fhrp}, por su parte, evaluaron mediante simulación los protocolos de redundancia de primer salto VRRP, HSRP y GLBP combinados con BGP y EIGRP, midiendo rendimiento, variación del retardo, pérdida de paquetes y tiempo de interrupción, y encontraron que GLBP ofrecía mejores parámetros de calidad de servicio. Su análisis se centra en el primer salto, sin relacionarlo con la convergencia del árbol de expansión ni con la de un protocolo de enrutamiento de estado de enlace en una arquitectura jerárquica, y sin contrastar técnicas de modelado.
+
+Este tercer momento muestra, así, un patrón. Los estudios aplicados aíslan un mecanismo y lo estudian con una sola herramienta; cuando comparan herramientas, lo hacen sin medir.
+
+\subsection{Síntesis comparativa y posicionamiento del trabajo}
+
+La Tabla~\ref{tab:estado_arte} contrasta los trabajos revisados según cinco criterios: la técnica y la herramienta empleadas, los mecanismos cuya convergencia se mide, el tratamiento de la congestión, el contraste entre técnicas de modelado y el uso de valores medidos para construir o parametrizar el modelo. La última fila sitúa el presente trabajo frente a ellos.
 
 \begin{table}[htbp]
   \centering
-  \caption{Ejemplo de tabla para registrar métricas iniciales del diagnóstico.}
-  \label{tab:ejemplo_1}
-  \begin{tabular}{|l|c|c|}
+  \caption{Comparación de los trabajos relacionados y del trabajo propuesto.}
+  \label{tab:estado_arte}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.15}
+  % \R: celda alineada a la izquierda; las filas terminan en \tabularnewline
+  \newcommand{\R}{\raggedright\hspace{0pt}}
+  \begin{tabular}{|p{2.2cm}|p{3.2cm}|p{1.9cm}|p{1.5cm}|p{2.1cm}|p{1.5cm}|}
     \hline
-    Indicador & Valor actual & Meta \\
+    \R\textbf{Trabajo} & \R\textbf{Técnica y herramienta} & \R\textbf{Conver\-gencia medida} & \R\textbf{Conges\-tión} & \R\textbf{Contraste entre técnicas} & \R\textbf{Modelo con datos medidos} \tabularnewline
     \hline
-    Tiempo de respuesta (ms) & 850 & 400 \\
+    \R Shaikh y Greenberg \cite{shaikh2001blackbox} (2001) & \R Medición de caja negra en routers Cisco; validación de caja blanca en código abierto & \R L3 (OSPF) & \R No & \R No & \R No aplica (sin modelo) \tabularnewline
     \hline
-    Disponibilidad (\%) & 96.2 & 99.0 \\
+    \R Francois et al. \cite{francois2005subsecond} (2005) & \R Medición en routers desplegados y simulación construida a partir de ella & \R L3 (IGP de estado de enlace) & \R No & \R Parcial: la medición alimenta la simulación & \R Sí \tabularnewline
     \hline
-    Incidencias mensuales & 14 & 6 \\
+    \R Chertov et al. \cite{chertov2008fidelity} (2008) & \R Simulación frente a emulación (DETER, Emulab, WAIL) y routers Cisco & \R No & \R Sí (TCP) & \R Sí & \R No \tabularnewline
+    \hline
+    \R Handigol et al. \cite{handigol2012reproducible} (2012) & \R Emulación basada en contenedores & \R No & \R Sí (TCP) & \R Sí: emulación frente a resultados publicados & \R No \tabularnewline
+    \hline
+    \R Chou et al. \cite{chou2016comparison} (2016) & \R Packet Tracer frente a GNS3 & \R No & \R No & \R Sí, cualitativo y sin medición & \R No \tabularnewline
+    \hline
+    \R Julia et al. \cite{julia2020fhrp} (2020) & \R Simulación & \R FHRP (tiempo de interrupción) & \R No & \R No & \R No \tabularnewline
+    \hline
+    \R Golightly et al. \cite{golightly2023gns3seed} (2023) & \R GNS3 y SEED frente a routers Cisco físicos & \R No & \R No & \R Sí: emulación frente a equipo físico & \R No \tabularnewline
+    \hline
+    \R Abd et al. \cite{abd2024stp} (2024) & \R GNS3 con imágenes vIOS-L2 & \R L2 (STP, RSTP, PVST, MST) & \R No & \R No & \R No \tabularnewline
+    \hline
+    \R\textbf{Este trabajo} & \R\textbf{Emulación en GNS3 (VyOS, FRRouting, Open vSwitch) frente a simulación en Packet Tracer} & \R\textbf{L2, L3 y FHRP} & \R\textbf{Sí (TCP)} & \R\textbf{Sí, sobre un catálogo idéntico de escenarios} & \R\textbf{Sí (\textit{goodput} y retardo)} \tabularnewline
     \hline
   \end{tabular}
+  }
 \end{table}
-\elaboradopor{Estudiante}
-\fuente{Datos de levantamiento inicial}
+\elaboradopor{Carlos Ulcuango}
+\fuente{Elaboración propia a partir de los trabajos citados}
+
+La lectura de la tabla por columnas confirma el diagnóstico de los tres momentos. La medición directa aporta fidelidad, pero se ocupa de la capa 3 en redes de proveedores y requiere un acceso que aquí no existe. Los estudios de fidelidad demuestran que la técnica condiciona el resultado, pero no se ocupan de la convergencia de una red de campus. Los estudios aplicados con GNS3 y Packet Tracer miden un solo mecanismo con una sola herramienta, o comparan herramientas sin medir. Ningún trabajo revisado mide, sobre un catálogo idéntico de escenarios, la convergencia de capa 2, de capa 3 y del primer salto, junto con el comportamiento ante la congestión, en una arquitectura de campus jerárquica modelada a la vez por emulación y por simulación y parametrizada con valores medidos en una red real.
+
+Es en ese espacio donde se sitúa el presente trabajo. No pretende sustituir la medición directa, que el contexto excluye, ni proclamar la superioridad de una técnica sobre otra. Se propone, más modestamente y con mayor utilidad práctica, establecer en qué ensayos basta la simulación y en cuáles la emulación resulta indispensable, con las causas de cada divergencia y los límites de validez declarados.
+
+\section{Planteamiento del Problema}
+
+La institución de educación superior dispone de una red de campus cuyo diseño responde al modelo jerárquico y a sus mecanismos de redundancia, pero carece de evidencia verificable sobre el comportamiento de esa arquitectura ante la falla y la congestión. Desconoce cuánto tarda en converger la capa 2 cuando cae un enlace troncal o un nodo de distribución, cuánto tarda el protocolo de enrutamiento interior en instalar una ruta alternativa, por dónde circula el tráfico mientras tanto y qué efecto tiene el descarte en un enlace saturado sobre el control de congestión del transporte.
+
+Esta carencia obedece a varias causas que se refuerzan entre sí. La primera es operativa: la falla no puede inducirse sobre la red en producción sin interrumpir los servicios que esta soporta. La segunda es de acceso: el trabajo no dispone del plano de gestión de la infraestructura ni de sus configuraciones, por lo que la red concreta de la institución no puede reproducirse. La tercera es técnica: el tiempo de convergencia no se deduce de la configuración, porque resulta de la interacción entre los temporizadores y las máquinas de estado del árbol de expansión, de la agregación de enlaces, del enrutamiento interior y de la redundancia de primer salto. La cuarta es metodológica: las técnicas disponibles para modelar la red difieren en fidelidad, y, como muestra el estado del arte, no existe evidencia sistemática sobre cuándo la simulación es suficiente y cuándo la emulación es indispensable para este tipo de ensayo.
+
+Los efectos se aprecian en dos planos. En el plano de la operación, los cambios de diseño y de configuración solo pueden validarse después de aplicarlos sobre la red real, que es precisamente el lugar donde un error resulta más costoso. En el plano formativo, las prácticas de laboratorio del área de redes descansan sobre un simulador cuyos límites en el tratamiento de los temporizadores y de la congestión no están caracterizados, y la carrera carece de modelos documentados y reutilizables de una arquitectura de campus representativa.
+
+El problema puede formularse, en consecuencia, en los siguientes términos: ¿cómo se comporta una arquitectura jerárquica de campus ante la congestión y ante la falla de enlaces y nodos, en términos de convergencia de capa 2 y de capa 3, y en qué medida la técnica de modelado empleada, emulación o simulación, condiciona los resultados que permite obtener?
+
+\section{Justificación}
+
+La primera razón que justifica este trabajo es de orden técnico. El modelo permite medir magnitudes que la observación de una red en producción no puede ofrecer: el tiempo de convergencia de capa 2 tras la caída de un enlace troncal, el tiempo que necesita el protocolo de enrutamiento interior para recalcular sus rutas tras la pérdida de un nodo de distribución, y el efecto del descarte en un enlace saturado sobre el control de congestión de TCP. Estas magnitudes determinan la resiliencia efectiva de una arquitectura, y solo son accesibles induciendo la falla en un entorno aislado.
+
+Podría objetarse que un modelo que no reproduce la red real carece de valor para la institución. La objeción confunde dos propósitos. El trabajo no afirma que sus resultados describan la red institucional; afirma que describen una arquitectura de referencia construida conforme a los mismos modelos de diseño y estándares, y parametrizada con valores medidos en esa red. Sus conclusiones valen, por tanto, como evidencia sobre el comportamiento de un diseño, no sobre el de unos equipos concretos, y esa distinción se declara de forma explícita. Podría objetarse también que Packet Tracer, ya disponible en los laboratorios, bastaría para el propósito. Es justamente esa suposición la que el trabajo somete a prueba: el contraste sistemático con la emulación indicará en qué ensayos la suposición se sostiene y en cuáles no.
+
+La segunda razón es de gestión y de docencia. Los dos modelos quedan disponibles como instrumentos permanentes. Sirven para validar diseños y cambios de configuración antes de aplicarlos sobre la infraestructura real, y como recurso de laboratorio sobre una arquitectura de campus representativa. El análisis comparado orienta, además, la elección de la herramienta según la fidelidad que exija cada ensayo.
+
+La tercera razón es académica. El trabajo concentra las competencias del área de redes en un alcance ejecutable por un estudiante en diez semanas: diseñar una arquitectura jerárquica, configurar la conmutación y el enrutamiento, dominar dos entornos de modelado, diseñar y ejecutar un catálogo de escenarios y analizar de forma comparada resultados obtenidos por métodos distintos.
+
+Los beneficiarios directos son la institución y el personal técnico responsable de la operación y la planificación de su red, que recibe evidencia técnica obtenida sin intervención sobre los equipos en operación. Los beneficiarios indirectos son la comunidad universitaria, que utiliza los servicios soportados por la red, y los estudiantes del área de redes, que disponen de modelos reutilizables para sus prácticas.
+
+El trabajo es factible en lo técnico y en lo operativo. Las herramientas son gratuitas o de código abierto: GNS3, Cisco Packet Tracer, los sistemas operativos de red VyOS, FRRouting y Open vSwitch, y las utilidades de generación de tráfico, captura y análisis. El uso de sistemas operativos de red de código abierto evita, además, la dependencia de imágenes de fabricante sujetas a licencia, que sí aparece en estudios previos \cite{abd2024stp}. La ejecución tiene lugar en los laboratorios de la carrera y no requiere autorización de acceso a la infraestructura institucional, de modo que la viabilidad del proyecto no queda supeditada a terceros. Por último, el trabajo se alinea con los Objetivos de Desarrollo Sostenible 9, Industria, innovación e infraestructura, y 4, Educación de calidad, al aportar evidencia sobre la resiliencia de la infraestructura de red y recursos de laboratorio reutilizables.
+
+\section{Objetivos}
+
+\subsection{Objetivo General}
+
+Modelar una arquitectura jerárquica de campus conmutada y enrutada mediante emulación en GNS3 y simulación en Cisco Packet Tracer, parametrizada con valores de \textit{goodput} y retardo medidos desde el extremo cliente de la red de una Institución de Educación Superior, y evaluar de forma comparada su convergencia de capa 2 y de capa 3 y su comportamiento ante congestión, sin requerir acceso al plano de gestión de la infraestructura institucional.
+
+\subsection{Objetivos Específicos}
+
+\begin{enumerate}
+  \item Definir la arquitectura jerárquica de referencia a modelar, estableciendo las capas de núcleo, distribución y acceso, la delimitación de dominios de difusión mediante IEEE 802.1Q, el esquema de direccionamiento, la agregación de enlaces, la variante de árbol de expansión, el protocolo de enrutamiento interior y el mecanismo de redundancia de primer salto, a partir de modelos de diseño documentados.
+  \item Construir el modelo emulado en GNS3, ejecutando sistemas operativos de red sobre máquinas virtuales, y el modelo simulado equivalente en Cisco Packet Tracer, verificar su correspondencia funcional mediante pruebas de alcanzabilidad y de estado de los protocolos, y parametrizarlos con los valores de \textit{goodput} y de retardo medidos desde el extremo cliente de la red institucional, documentando los supuestos adoptados en la traslación de las magnitudes.
+  \item Diseñar y ejecutar un catálogo idéntico de escenarios de congestión y de falla sobre ambos modelos, registrando los tiempos de convergencia de capa 2 y de capa 3, las rutas alternativas instaladas en la tabla de reenvío y el comportamiento del tráfico ante el descarte.
+  \item Comparar los resultados obtenidos por ambas técnicas, estableciendo sus coincidencias, divergencias y límites de aplicabilidad, y elaborar la matriz de hallazgos con las recomendaciones de diseño derivadas.
+\end{enumerate}
+
+\section{Alcance del Proyecto}
+
+El trabajo comprende el ciclo completo del modelado y de la evaluación comparada, desde la definición de la arquitectura de referencia hasta la entrega de los modelos y del informe. Todas las actividades se ejecutan en un entorno aislado, en las computadoras de los laboratorios de la carrera, sin conexión entre los modelos y la red institucional. El alcance incluye:
+
+\begin{itemize}
+  \item La definición y documentación de la arquitectura jerárquica de referencia: capas, dominios de difusión, plan de identificadores de VLAN, esquema de direccionamiento y selección justificada de los protocolos de conmutación, enrutamiento y redundancia de primer salto.
+  \item La construcción del modelo emulado en GNS3, con conmutación IEEE 802.1Q, enlaces troncales, agregación conforme a IEEE 802.1AX, árbol de expansión de convergencia rápida, enrutamiento interior y redundancia de primer salto.
+  \item La construcción del modelo simulado equivalente en Cisco Packet Tracer y la verificación de su correspondencia funcional con el modelo emulado.
+  \item La parametrización de ambos modelos con los valores de \textit{goodput} y de retardo medidos desde el extremo cliente, con registro de los supuestos de traslación.
+  \item El catálogo de escenarios de la propuesta: saturación de enlace troncal, caída de enlace de distribución, pérdida de nodo de distribución y alteración de la topología redundante con desplazamiento del puente raíz, ejecutado sobre ambos modelos con tráfico sintético controlado.
+  \item La medición de los tiempos de convergencia de capa 2 y de capa 3, desglosados en detección, recálculo e instalación de la ruta alternativa, así como de la conmutación del primer salto, de la distribución del tráfico y del efecto del descarte sobre TCP.
+  \item El análisis comparado de emulación y simulación, la matriz de hallazgos clasificada por criticidad y las recomendaciones de diseño.
+  \item La entrega de los dos modelos documentados y reutilizables, con su manual de operación y el procedimiento de reproducción de los escenarios.
+\end{itemize}
+
+Quedan expresamente fuera del alcance:
+
+\begin{itemize}
+  \item La reproducción de las configuraciones reales de la red institucional, el acceso a su plano de gestión y la consulta de sus contadores mediante protocolos de administración.
+  \item Cualquier intervención sobre la red institucional, incluida la aplicación de las recomendaciones formuladas.
+  \item El modelado de la capa física y del acceso inalámbrico, de los servicios y aplicaciones soportados sobre la red, de los cortafuegos perimetrales, de la traducción de direcciones y de los servicios del proveedor de acceso a internet.
+  \item Las disciplinas avanzadas de gestión de colas y las políticas de calidad de servicio por clase, cuya fidelidad no es equiparable entre ambos entornos.
+  \item Las pruebas de intrusión y el análisis de vulnerabilidades.
+  \item La reproducción del volumen real de tráfico institucional, sustituido por tráfico sintético controlado con fines comparativos.
+  \item El uso de imágenes de sistema operativo de red sujetas a licencias del fabricante que no estén disponibles de forma lícita para la carrera.
+\end{itemize}
+
+Los resultados se refieren a la arquitectura de referencia. Su correspondencia con la red institucional se limita a los parámetros de \textit{goodput} y de retardo efectivamente medidos desde el extremo cliente, y así se declara en el informe.
+
+\section{Fundamentación Teórica}
+
+\subsection{Diseño jerárquico de redes de campus}
+
+El modelo jerárquico organiza la red de campus en tres capas con funciones diferenciadas \cite{oppenheimer2011topdown}. La capa de acceso conecta los equipos de usuario y los asigna a sus dominios de difusión. La capa de distribución agrega los conmutadores de acceso, constituye la frontera entre la conmutación de capa 2 y el enrutamiento de capa 3, y aloja la puerta de enlace de los segmentos. La capa de núcleo interconecta los bloques de distribución y transporta el tráfico entre ellos con la mayor rapidez posible. La separación de funciones acota el alcance de cada falla a su bloque y permite que la red crezca de forma modular. La redundancia, por su parte, duplica los enlaces entre capas y los nodos de distribución y de núcleo, de modo que exista un camino alternativo ante la pérdida de cualquiera de ellos. El ciclo de vida de red PPDIOO, que la propuesta adopta como marco del trabajo en sus fases de planificación y diseño, se desarrolla en el Capítulo~\ref{chap:metodologia}.
+
+\subsection{Segmentación y agregación de enlaces}
+
+La norma IEEE 802.1Q define las redes de área local virtuales y el etiquetado de tramas que permite transportar varias de ellas por un mismo enlace troncal entre conmutadores \cite{ieee8021q2022}. Cada VLAN constituye un dominio de difusión independiente, y el tráfico entre VLAN solo puede cursarse a través de un elemento de capa 3. La norma IEEE 802.1AX, por su parte, permite agrupar varios enlaces físicos en un único enlace lógico mediante el protocolo de control de agregación LACP \cite{ieee8021ax2020}. El grupo suma la capacidad de sus miembros y tolera la pérdida de uno de ellos: el tráfico se redistribuye entre los restantes sin que la topología lógica cambie, por lo que el árbol de expansión no necesita recalcularse.
+
+\subsection{Árbol de expansión de convergencia rápida}
+
+Los enlaces redundantes de capa 2 crean bucles en los que las tramas circularían indefinidamente. El protocolo de árbol de expansión los evita bloqueando los puertos necesarios para que la topología activa sea un árbol con raíz en un puente elegido por prioridad. La versión de convergencia rápida, RSTP, incorporada a IEEE 802.1D-2004, asigna a cada puerto un rol (raíz, designado, alternativo o de respaldo) y sustituye las esperas por temporizador de la versión original por un intercambio explícito de propuesta y acuerdo entre puentes vecinos \cite{ieee8021d2004}. Cuando un puerto raíz pierde la portadora, un puerto alternativo puede asumir su función de inmediato. Cuando la falla no interrumpe la portadora, en cambio, la pérdida solo se detecta al dejar de recibir las unidades de datos del protocolo durante tres intervalos de saludo. La diferencia entre ambos modos de detección es una de las magnitudes que este trabajo mide.
+
+\subsection{Enrutamiento interior y convergencia de capa 3}
+
+OSPF es un protocolo de enrutamiento de estado de enlace \cite{rfc2328}. Cada router describe sus enlaces en anuncios que se inundan por el área, de modo que todos construyen la misma base de datos topológica y calculan sobre ella, mediante el algoritmo de la ruta más corta, su tabla de rutas. Los routers vecinos se descubren y se supervisan mediante paquetes de saludo. La especificación propone, como valores de ejemplo para una red de área local, un intervalo de saludo de 10 segundos y un intervalo de vecino inactivo de 40 segundos, tras el cual el vecino se considera perdido.
+
+Los estudios de medición de la convergencia \cite{shaikh2001blackbox,francois2005subsecond} y las recomendaciones del IETF \cite{rfc4062,rfc4063} permiten descomponer el tiempo de convergencia de capa 3 en etapas sucesivas, como expresa la Ecuación~\ref{eq:convergencia_l3}:
+
+\begin{equation}
+\label{eq:convergencia_l3}
+T_{L3} = T_{det} + T_{anu} + T_{inu} + T_{spf} + T_{fib}
+\addeqtolist{Descomposición del tiempo de convergencia de capa 3}
+\end{equation}
+
+donde $T_{det}$ es el tiempo de detección de la falla, $T_{anu}$ el de generación del nuevo anuncio, $T_{inu}$ el de su inundación, $T_{spf}$ el del cálculo de la ruta más corta y $T_{fib}$ el de instalación de la ruta alternativa en la tabla de reenvío. La descomposición muestra que el término dominante depende del modo de detección: cuando la falla interrumpe la portadora, $T_{det}$ es casi inmediato; cuando no la interrumpe, puede alcanzar el intervalo de vecino inactivo completo y ocultar el resto de las etapas.
+
+\subsection{Redundancia de primer salto}
+
+Los equipos de usuario suelen configurarse con una única puerta de enlace. Si el router que la aloja falla, pierden la conectividad fuera de su segmento aunque exista otro router disponible. Los protocolos de redundancia de primer salto resuelven el problema presentando una puerta de enlace virtual compartida por varios routers. En VRRP, uno de ellos actúa como maestro y anuncia periódicamente su estado; los demás permanecen como respaldo \cite{rfc5798}. Un respaldo asume el papel de maestro cuando deja de recibir anuncios durante el intervalo definido en la Ecuación~\ref{eq:master_down}:
+
+\begin{equation}
+\label{eq:master_down}
+T_{md} = 3\,T_{adv} + \frac{(256 - P)\,T_{adv}}{256}
+\addeqtolist{Intervalo de caída del maestro en VRRP}
+\end{equation}
+
+donde $T_{adv}$ es el intervalo de anuncio y $P$ la prioridad del respaldo. HSRP, el protocolo equivalente de Cisco, emplea por defecto un intervalo de saludo de 3 segundos y un tiempo de espera de 10 segundos \cite{rfc2281}. Ambos protocolos interactúan con el árbol de expansión. Si el puente raíz y el maestro de la puerta de enlace residen en nodos de distribución distintos, el tráfico de los usuarios atraviesa el enlace entre ambos nodos para alcanzar su puerta de enlace, y recorre así un camino más largo del necesario. Esa desalineación es una de las alteraciones de la topología redundante que el trabajo ensaya.
+
+\subsection{Congestión y control de congestión de TCP}
+
+TCP regula su tasa de envío mediante una ventana de congestión que crece mientras los segmentos se confirman y se reduce cuando detecta una pérdida, que interpreta como señal de congestión \cite{jacobson1988congestion}. En un enlace saturado con una cola de salida simple, los paquetes se acumulan en la cola hasta llenarla, y los siguientes se descartan. Mientras la cola crece, el retardo de ida y vuelta aumenta; cuando se produce el descarte, las fuentes TCP reducen su ventana y su caudal efectivo. Una cola sobredimensionada prolonga ese aumento del retardo sin mejorar el rendimiento, fenómeno conocido como \textit{bufferbloat} \cite{gettys2012bufferbloat}. El escenario de saturación de enlace troncal observa precisamente esta secuencia: crecimiento del retardo, descarte y reacción del control de congestión.
+
+\subsection{Emulación, simulación y herramientas del trabajo}
+
+La emulación ejecuta el software real de los equipos sobre hardware virtualizado, mientras que la simulación reproduce su comportamiento mediante modelos internos simplificados \cite{chou2016comparison}. La fidelidad de un modelo, es decir, el grado en que sus resultados coinciden con los que produciría la red real, no está garantizada por ninguna de las dos técnicas. Depende de lo que el modelo implementa y de las condiciones en que se ejecuta, y debe verificarse en cada experimento \cite{chertov2008fidelity,handigol2012reproducible,beshay2015fidelity}.
+
+GNS3 es un entorno gráfico de emulación que ejecuta imágenes de sistemas operativos de red, máquinas virtuales y contenedores, y los interconecta en una topología \cite{gns3docs}. Cisco Packet Tracer es el simulador de redes de Cisco Networking Academy, orientado a la formación \cite{packettracer}. Para que el modelo emulado no dependa de imágenes sujetas a licencia, el trabajo emplea sistemas operativos de red de código abierto. VyOS es un sistema operativo de red basado en Linux \cite{vyosdocs} que utiliza FRRouting, una suite de protocolos de enrutamiento de código abierto \cite{frrdocs}. Open vSwitch es un conmutador virtual multicapa que implementa, entre otras funciones, el etiquetado IEEE 802.1Q, la agregación de enlaces con LACP y el árbol de expansión de convergencia rápida \cite{ovsdocs}.
