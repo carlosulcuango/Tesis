@@ -141,7 +141,7 @@ Si la versión instalada de Packet Tracer no admite máscaras /31 en enlaces enr
 | Agregación | IEEE 802.1AX (LACP) | OVS `bond_mode=balance-tcp`, `lacp=active`, `lacp-time=fast` | `channel-group N mode active` | LACP en ambos; PAgP descartado por ser propietario |
 | Árbol de expansión | IEEE 802.1w | OVS RSTP (instancia única) | `spanning-tree mode rapid-pvst` | Ver divergencia DV‑01 |
 | IGP | OSPFv2, área única 0 | VyOS (FRRouting) | IOS (routers / 3560) | Común a ambos entornos y abierto; EIGRP descartado (no está en VyOS) |
-| FHRP | RFC 5798 (VRRPv3) | VyOS VRRP | **HSRPv2** | Packet Tracer no implementa VRRP (verificar en la versión instalada). Ver DV‑02 |
+| FHRP | RFC 9568 (VRRPv3) | VyOS VRRP | **HSRPv2** | Packet Tracer no implementa VRRP (verificar en la versión instalada). Ver DV‑02 |
 | Detección rápida | BFD (RFC 5880) | Solo extensión opcional | No soportado | Excluido de la comparación |
 
 **Temporizadores de línea base (idénticos en ambos entornos cuando la plataforma lo permite):**
@@ -691,9 +691,12 @@ Desarrollo/
 - IEEE 802.1AX (agregación de enlaces).
 - IEEE 802.3.
 - RFC 2328 (OSPFv2).
-- RFC 5798 (VRRPv3).
-- RFC 5880 (BFD, solo como referencia).
-- Bibliografía de diseño jerárquico de campus (`⟨TBD⟩` en semana 1).
+- RFC 9568 (VRRPv3; sustituye a RFC 5798 desde 2024 y denomina «activo» al antiguo «maestro»).
+- RFC 5880 y RFC 5881 (BFD, solo como referencia).
+- RFC 6412 y RFC 6413 (terminología y metodología de medición de la convergencia del plano de datos; fundamentan T_out, §10.1).
+- RFC 2991 y RFC 2992 (ECMP y selección del siguiente salto por dispersión).
+- RFC 2647 (definición de *goodput*).
+- Diseño jerárquico de campus: P. Oppenheimer, *Top-Down Network Design*, 3.ª ed., Cisco Press, 2011.
 
 ## 19. Cambios respecto de v0.2
 
@@ -714,3 +717,4 @@ Desarrollo/
 | §9.2, §9.4 | Escenarios clasificados en obligatorios (los cuatro de la propuesta, más E0: 115 ejecuciones) y opcionales (E1b, E2a, E3r, E4b: 70 ejecuciones) | Ajustar el alcance a la propuesta |
 | §5.4, §10.2, R‑09 | Se retiran el SSD externo y la sincronización NTP | No los pide la propuesta |
 | §2, §9.2 | Cuatro objetivos específicos: construcción y parametrización se agrupan en OE2; los antiguos OE4 y OE5 pasan a OE3 y OE4 | Coherencia con el Capítulo I del informe |
+| §4.4, §18 | Referencias normativas completadas (RFC 9568, 5881, 6412, 6413, 2991, 2992, 2647) y bibliografía de diseño de campus | Revisión del tutor del 6/11/2026 (A4, M1) |

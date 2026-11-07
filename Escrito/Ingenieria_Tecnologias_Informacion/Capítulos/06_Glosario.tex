@@ -2,9 +2,28 @@
 \chapter*{GLOSARIO}
 \addcontentsline{toc}{chapter}{GLOSARIO}
 
-\noindent\textit{[Defina los términos técnicos relevantes utilizados en el documento.]}
-
+\begingroup
+\emergencystretch=1em % evita líneas desbordadas en las definiciones
 \begin{description}
-  \item[Término o sigla 1] \textit{[Definición técnica breve y clara.]}
-  \item[Término o sigla 2] \textit{[Definición técnica breve y clara.]}
+  \item[BFD] \textit{Bidirectional Forwarding Detection}. Protocolo que detecta con baja latencia las fallas en el camino entre dos motores de reenvío, con independencia del protocolo de enrutamiento.
+  \item[Convergencia] Proceso por el que la red, tras un cambio de topología, vuelve a un estado estable en el que todos los equipos reenvían el tráfico por los caminos válidos.
+  \item[ECMP] \textit{Equal-Cost Multipath}. Reparto del tráfico entre varios caminos de igual coste hacia un mismo destino.
+  \item[Emulación] Ejecución del software real de los equipos de red sobre hardware virtualizado.
+  \item[F-P / F-S] Falla con pérdida de portadora / falla silenciosa, sin pérdida de portadora, que solo se detecta por la expiración de temporizadores.
+  \item[FHRP] \textit{First Hop Redundancy Protocol}. Familia de protocolos, como VRRP y HSRP, que mantienen disponible la puerta de enlace de un segmento ante la falla del router que la aloja.
+  \item[FIB] \textit{Forwarding Information Base}. Tabla de reenvío que utiliza efectivamente el plano de datos.
+  \item[\textit{Goodput}] Número de bits por unidad de tiempo entregados al destino correcto, descontados los bits perdidos o retransmitidos.
+  \item[HSRP] \textit{Hot Standby Router Protocol}. Protocolo de redundancia de primer salto de Cisco.
+  \item[LACP] \textit{Link Aggregation Control Protocol}. Protocolo de control de la agregación de enlaces definido en IEEE 802.1AX.
+  \item[Nodo lógico de distribución] En el modelo emulado, el par formado por Open vSwitch y VyOS que representa un conmutador multicapa de distribución.
+  \item[OSPF] \textit{Open Shortest Path First}. Protocolo de enrutamiento interior de estado de enlace.
+  \item[P0 / P1] Perfil de temporizadores por defecto / perfil de temporizadores ajustado.
+  \item[PPDIOO] Ciclo de vida de red en seis fases: preparar, planificar, diseñar, implementar, operar y optimizar.
+  \item[RSTP] \textit{Rapid Spanning Tree Protocol}. Árbol de expansión de convergencia rápida, incorporado a IEEE 802.1D-2004.
+  \item[Simulación] Reproducción del comportamiento de los equipos de red mediante modelos internos simplificados.
+  \item[SPF] \textit{Shortest Path First}. Algoritmo de cálculo de la ruta más corta que ejecutan los protocolos de estado de enlace.
+  \item[$T_{out}$] Duración del corte de servicio observado por una sonda periódica, obtenida como el número de sondas perdidas por el intervalo entre sondas.
+  \item[VLAN] Red de área local virtual definida conforme a IEEE 802.1Q; constituye un dominio de difusión independiente.
+  \item[VRRP] \textit{Virtual Router Redundancy Protocol}. Protocolo normalizado de redundancia de primer salto.
 \end{description}
+\endgroup
