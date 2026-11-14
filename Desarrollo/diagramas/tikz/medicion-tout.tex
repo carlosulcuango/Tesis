@@ -1,0 +1,34 @@
+\documentclass[tikz,border=2mm]{standalone}
+\input{comun}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,text=ink]
+  % ---------------- GNS3 ----------------
+  \node[anchor=west,font=\footnotesize\bfseries,text=cl2] at (0,3.55) {a) GNS3: sonda fping cada 10 ms (tiempo real, reloj de la GNS3 VM)};
+  \draw[-{Stealth[length=2mm]},ink2] (0,2.3) -- (13.4,2.3) node[below left,text=ink2] {tiempo};
+  % sondas respondidas, perdidas y respondidas por el camino nuevo
+  \foreach \i in {0,...,8}{\fill[cpo] (0.35+\i*0.4,2.3) circle (0.075);}
+  \foreach \i in {9,...,22}{\draw[cbad,line width=0.7pt] (0.35+\i*0.4-0.07,2.3-0.07) -- ++(0.14,0.14) (0.35+\i*0.4-0.07,2.3+0.07) -- ++(0.14,-0.14);}
+  \foreach \i in {23,...,31}{\fill[cpo] (0.35+\i*0.4,2.3) circle (0.075);}
+  \draw[ink2,dashed] (3.95,1.75) -- (3.95,2.95) node[above,font=\scriptsize\bfseries] {t\textsubscript{0}: falla};
+  \draw[ink2,dashed] (9.55,1.75) -- (9.55,2.95) node[above,font=\scriptsize\bfseries] {t\textsubscript{1}: primera respuesta};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt},ink] (3.7,1.7) -- (9.4,1.7) node[midway,below=5pt,align=center] {T\textsubscript{out} = sondas perdidas consecutivas $\times$ 10 ms};
+  \node[anchor=west,align=left,text=ink2] at (0,0.95) {Resolución $\pm$10 ms (RNF-03) · 10 repeticiones por combinación · evidencias: captura pcap y \texttt{fping.log}};
+  % ---------------- PT ----------------
+  \node[anchor=west,font=\footnotesize\bfseries,text=cl3] at (0,0.1) {b) Packet Tracer: modo simulación, columna \emph{Time (sec)} del \emph{Event List} (tiempo simulado)};
+  \begin{scope}[shift={(0,-0.35)}]
+    \fill[bgc,draw=rule] (0,0) rectangle (8.2,-2.6);
+    \fill[tl3,draw=rule] (0,0) rectangle (8.2,-0.45);
+    \node[anchor=west,font=\scriptsize\bfseries] at (0.1,-0.225) {Time (sec)};
+    \node[anchor=west,font=\scriptsize\bfseries] at (1.9,-0.225) {Evento registrado};
+    \foreach \y/\t/\e/\c in {-0.7/t\textsubscript{0}/Caída del enlace o del nodo/cbad, -1.2/\dots/{Mensajes STP, OSPF o HSRP de la reconvergencia}/ink2, -1.7/\dots/ICMP descartado por el camino anterior/ink2, -2.25/t\textsubscript{1}/Primer ICMP entregado por el camino nuevo/cpo}{
+      \node[anchor=west,text=\c,font=\scriptsize\bfseries] at (0.1,\y) {\t};
+      \node[anchor=west,text=ink] at (1.9,\y) {\e};}
+    \draw[decorate,decoration={brace,amplitude=4pt},ink] (8.35,-0.55) -- (8.35,-2.45) node[midway,right=6pt,align=left] {T\textsubscript{out} = t\textsubscript{1} $-$ t\textsubscript{0}\\[2pt]{\color{ink2}3 repeticiones por combinación:}\\{\color{ink2}la simulación por eventos es}\\{\color{ink2}previsiblemente determinista}};
+  \end{scope}
+  % ---------------- misma magnitud y comprobación ----------------
+  \node[draw=cl2,fill=tl2,rounded corners=3pt,anchor=north west,text width=12.95cm,align=left,inner sep=5pt] at (0,-3.25) {%
+    \textbf{Misma magnitud, dos instrumentos.} En ambos entornos T\textsubscript{out} es el intervalo sin respuesta del flujo ICMP host$\rightarrow$servidor entre la falla y la primera respuesta por el camino nuevo (SPEC §10.1). La diferencia de resolución entre instrumentos entra en la tolerancia D-08, que se fija tras E0.};
+  \node[draw=camb,fill=tamb,rounded corners=3pt,anchor=north west,text width=12.95cm,align=left,inner sep=5pt] at (0,-4.55) {%
+    \textbf{Comprobación cruzada (indicativa).} En Packet Tracer, además, se cuentan las pérdidas de un ping continuo en modo de tiempo real (DV-03). Su resolución depende del intervalo mínimo que admita la versión instalada, que se determina en V-03.};
+\end{tikzpicture}
+\end{document}

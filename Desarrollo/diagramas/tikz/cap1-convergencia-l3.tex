@@ -1,0 +1,28 @@
+\documentclass[tikz,border=2mm]{standalone}
+\input{comun}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,text=ink]
+  \def\seg#1#2#3#4#5{\fill[#3] (#1,#5-0.28) rectangle (#2,#5+0.28); \node[font=\scriptsize\bfseries,text=white] at ({(#1+#2)/2},#5) {#4};}
+  % a) con pérdida de portadora
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,1.35) {a) Falla con pérdida de portadora: la detección es casi inmediata};
+  \draw[ink2,dashed] (0.6,1.05) -- (0.6,-0.95);
+  \node[anchor=east,font=\tiny,text=ink2] at (0.55,0.6) {falla};
+  \seg{0.6}{1.1}{cbad}{}{0.6}
+  \seg{1.1}{2.6}{camb}{T\textsubscript{anu}}{0.6}
+  \seg{2.6}{4.1}{cl3}{T\textsubscript{inu}}{0.6}
+  \seg{4.1}{5.8}{cl2}{T\textsubscript{spf}}{0.6}
+  \seg{5.8}{7.4}{cpo}{T\textsubscript{fib}}{0.6}
+  \node[font=\tiny,text=cbad,anchor=south] at (0.85,0.9) {T\textsubscript{det}};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0.6,0.25) -- (7.4,0.25) node[midway,below=5pt] {T\textsubscript{L3}};
+  % b) silenciosa
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,-0.7) {b) Falla sin pérdida de portadora: la detección puede durar el intervalo de vecino inactivo completo};
+  \draw[ink2,dashed] (0.6,-1.0) -- (0.6,-2.0);
+  \seg{0.6}{7.6}{cbad}{T\textsubscript{det} (hasta el intervalo de vecino inactivo)}{-1.45}
+  \seg{7.6}{8.6}{camb}{}{-1.45}
+  \seg{8.6}{9.6}{cl3}{}{-1.45}
+  \seg{9.6}{10.7}{cl2}{}{-1.45}
+  \seg{10.7}{11.8}{cpo}{}{-1.45}
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0.6,-1.8) -- (11.8,-1.8) node[midway,below=5pt] {T\textsubscript{L3}};
+  \node[anchor=west,font=\tiny,text=ink2] at (0,-2.65) {Esquema sin escala. Etapas de la descomposición de T\textsubscript{L3}: detección, anuncio, inundación, cálculo SPF e instalación en la FIB.};
+\end{tikzpicture}
+\end{document}

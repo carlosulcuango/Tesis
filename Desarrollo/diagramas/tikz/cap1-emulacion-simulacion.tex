@@ -1,0 +1,17 @@
+\documentclass[tikz,border=2mm]{standalone}
+\input{comun}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,text=ink,
+  ly/.style 2 args={draw=#1,fill=#2,rounded corners=2pt,minimum width=5.9cm,minimum height=0.62cm,align=center}]
+  \node[anchor=west,font=\scriptsize\bfseries,text=cl2] at (0,3.3) {a) Emulación (GNS3)};
+  \node[ly={cl2}{tl2}] at (3.0,2.6) {Sistema operativo de red real (VyOS, FRRouting, Open vSwitch)};
+  \node[ly={cl2}{white}] at (3.0,1.85) {Máquina virtual o contenedor};
+  \node[ly={ink2}{bgc}] at (3.0,1.1) {Hipervisor y hardware del equipo anfitrión};
+  \node[anchor=north west,text width=5.9cm,align=left,font=\tiny,text=ink2] at (0.05,0.65) {Los temporizadores y las máquinas de estado son los del software ejecutado; su rendimiento depende del anfitrión. Mayor consumo de recursos.};
+  \node[anchor=west,font=\scriptsize\bfseries,text=cl3] at (7.3,3.3) {b) Simulación (Cisco Packet Tracer)};
+  \node[ly={cl3}{tl3}] at (10.3,2.6) {Modelo interno simplificado del comportamiento};
+  \node[ly={cl3}{white}] at (10.3,1.85) {Motor de simulación por eventos};
+  \node[ly={ink2}{bgc}] at (10.3,1.1) {Aplicación de escritorio};
+  \node[anchor=north west,text width=5.9cm,align=left,font=\tiny,text=ink2] at (7.35,0.65) {Reproduce un subconjunto de las funciones de los equipos; más accesible y rápida de montar, con menor fidelidad.};
+\end{tikzpicture}
+\end{document}

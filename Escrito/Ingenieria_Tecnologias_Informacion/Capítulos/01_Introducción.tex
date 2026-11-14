@@ -134,12 +134,14 @@ Modelar una arquitectura jerárquica de campus conmutada y enrutada mediante emu
 
 \subsection{Objetivos Específicos}
 
+\begingroup\setlength{\emergencystretch}{1.5em}% evita líneas que se salen del margen
 \begin{enumerate}
   \item Definir la arquitectura jerárquica de referencia a modelar, estableciendo las capas de núcleo, distribución y acceso, la delimitación de dominios de difusión mediante IEEE 802.1Q, el esquema de direccionamiento, la agregación de enlaces, la variante de árbol de expansión, el protocolo de enrutamiento interior y el mecanismo de redundancia de primer salto, a partir de modelos de diseño documentados.
   \item Construir el modelo emulado en GNS3, ejecutando sistemas operativos de red sobre máquinas virtuales, y el modelo simulado equivalente en Cisco Packet Tracer, verificar su correspondencia funcional mediante pruebas de alcanzabilidad y de estado de los protocolos, y parametrizarlos con los valores de \textit{goodput} y de retardo medidos desde el extremo cliente de la red institucional, documentando los supuestos adoptados en la traslación de las magnitudes.
   \item Diseñar y ejecutar un catálogo idéntico de escenarios de congestión y de falla sobre ambos modelos, registrando los tiempos de convergencia de capa 2 y de capa 3, las rutas alternativas instaladas en la tabla de reenvío y el comportamiento del tráfico ante el descarte.
   \item Comparar los resultados obtenidos por ambas técnicas, estableciendo sus coincidencias, divergencias y límites de aplicabilidad, y elaborar la matriz de hallazgos con las recomendaciones de diseño derivadas.
 \end{enumerate}
+\endgroup
 
 \section{Alcance del Proyecto}
 
@@ -174,7 +176,18 @@ Los resultados se refieren a la arquitectura de referencia. Su correspondencia c
 
 \subsection{Diseño jerárquico de redes de campus}
 
-El modelo jerárquico organiza la red de campus en tres capas con funciones diferenciadas \cite{oppenheimer2011topdown}. La capa de acceso conecta los equipos de usuario y los asigna a sus dominios de difusión. La capa de distribución agrega los conmutadores de acceso, constituye la frontera entre la conmutación de capa 2 y el enrutamiento de capa 3, y aloja la puerta de enlace de los segmentos. La capa de núcleo interconecta los bloques de distribución y transporta el tráfico entre ellos con la mayor rapidez posible. La separación de funciones acota el alcance de cada falla a su bloque y permite que la red crezca de forma modular. La redundancia, por su parte, duplica los enlaces entre capas y los nodos de distribución y de núcleo, de modo que exista un camino alternativo ante la pérdida de cualquiera de ellos. El ciclo de vida de red PPDIOO, que la propuesta adopta como marco del trabajo en sus fases de planificación y diseño, se desarrolla en el Capítulo~\ref{chap:metodologia}.
+El modelo jerárquico organiza la red de campus en tres capas con funciones diferenciadas \cite{oppenheimer2011topdown}. La capa de acceso conecta los equipos de usuario y los asigna a sus dominios de difusión. La capa de distribución agrega los conmutadores de acceso, constituye la frontera entre la conmutación de capa 2 y el enrutamiento de capa 3, y aloja la puerta de enlace de los segmentos. La capa de núcleo interconecta los bloques de distribución y transporta el tráfico entre ellos con la mayor rapidez posible. La separación de funciones acota el alcance de cada falla a su bloque y permite que la red crezca de forma modular. La redundancia, por su parte, duplica los enlaces entre capas y los nodos de distribución y de núcleo, de modo que exista un camino alternativo ante la pérdida de cualquiera de ellos. La Figura~\ref{fig:modelo_jerarquico} representa las tres capas y su redundancia. El ciclo de vida de red PPDIOO, que la propuesta adopta como marco del trabajo en sus fases de planificación y diseño, se desarrolla en el Capítulo~\ref{chap:metodologia}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Capítulos/fig/fig_cap1_modelo_jerarquico.pdf}
+  \caption{Modelo jerárquico de tres capas de una red de campus.}
+  \label{fig:modelo_jerarquico}
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia a partir de \cite{oppenheimer2011topdown}}
+\end{figure}
+
 
 \subsection{Segmentación y agregación de enlaces}
 
@@ -184,7 +197,18 @@ Para supervisar el grupo, LACP intercambia periódicamente unidades de datos de 
 
 \subsection{Árbol de expansión de convergencia rápida}
 
-Los enlaces redundantes de capa 2 crean bucles en los que las tramas circularían indefinidamente. El protocolo de árbol de expansión los evita bloqueando los puertos necesarios para que la topología activa sea un árbol con raíz en un puente elegido por prioridad. La versión de convergencia rápida, RSTP, incorporada a IEEE 802.1D-2004, asigna a cada puerto un rol (raíz, designado, alternativo o de respaldo) y sustituye las esperas por temporizador de la versión original por un intercambio explícito de propuesta y acuerdo entre puentes vecinos \cite{ieee8021d2004}. Cuando un puerto raíz pierde la portadora, un puerto alternativo puede asumir su función de inmediato. Cuando la falla no interrumpe la portadora, en cambio, la pérdida solo se detecta al dejar de recibir las unidades de datos del protocolo durante tres intervalos de saludo. La diferencia entre ambos modos de detección es una de las magnitudes que este trabajo mide.
+Los enlaces redundantes de capa 2 crean bucles en los que las tramas circularían indefinidamente. El protocolo de árbol de expansión los evita bloqueando los puertos necesarios para que la topología activa sea un árbol con raíz en un puente elegido por prioridad. La versión de convergencia rápida, RSTP, incorporada a IEEE 802.1D-2004, asigna a cada puerto un rol (raíz, designado, alternativo o de respaldo) y sustituye las esperas por temporizador de la versión original por un intercambio explícito de propuesta y acuerdo entre puentes vecinos \cite{ieee8021d2004}. Cuando un puerto raíz pierde la portadora, un puerto alternativo puede asumir su función de inmediato. Cuando la falla no interrumpe la portadora, en cambio, la pérdida solo se detecta al dejar de recibir las unidades de datos del protocolo durante tres intervalos de saludo. La diferencia entre ambos modos de detección es una de las magnitudes que este trabajo mide. La Figura~\ref{fig:rstp_roles} muestra los roles de los puertos antes y después de la pérdida de portadora de un puerto raíz.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Capítulos/fig/fig_cap1_rstp_roles.pdf}
+  \caption{Roles de los puertos de RSTP antes y después de la falla del puerto raíz de un puente.}
+  \label{fig:rstp_roles}
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia a partir de \cite{ieee8021d2004}}
+\end{figure}
+
 
 \subsection{Enrutamiento interior y convergencia de capa 3}
 
@@ -198,7 +222,18 @@ T_{L3} = T_{det} + T_{anu} + T_{inu} + T_{spf} + T_{fib}
 \addeqtolist{Descomposición del tiempo de convergencia de capa 3}
 \end{equation}
 
-donde $T_{det}$ es el tiempo de detección de la falla, $T_{anu}$ el de generación del nuevo anuncio, $T_{inu}$ el de su inundación, $T_{spf}$ el del cálculo de la ruta más corta y $T_{fib}$ el de instalación de la ruta alternativa en la tabla de reenvío. La descomposición muestra que el término dominante depende del modo de detección: cuando la falla interrumpe la portadora, $T_{det}$ es casi inmediato; cuando no la interrumpe, puede alcanzar el intervalo de vecino inactivo completo y ocultar el resto de las etapas.
+donde $T_{det}$ es el tiempo de detección de la falla, $T_{anu}$ el de generación del nuevo anuncio, $T_{inu}$ el de su inundación, $T_{spf}$ el del cálculo de la ruta más corta y $T_{fib}$ el de instalación de la ruta alternativa en la tabla de reenvío. La descomposición muestra que el término dominante depende del modo de detección: cuando la falla interrumpe la portadora, $T_{det}$ es casi inmediato; cuando no la interrumpe, puede alcanzar el intervalo de vecino inactivo completo y ocultar el resto de las etapas. La Figura~\ref{fig:convergencia_l3} compara ambos casos de forma esquemática.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Capítulos/fig/fig_cap1_convergencia_l3.pdf}
+  \caption{Etapas de la convergencia de capa 3 según el modo de detección de la falla.}
+  \label{fig:convergencia_l3}
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia a partir de \cite{rfc4062,rfc4063}}
+\end{figure}
+
 
 OSPF admite, además, el reparto del tráfico entre varios caminos de igual coste (ECMP) \cite{rfc2328}. Para no desordenar los paquetes de un mismo flujo, algo que TCP interpretaría como pérdida, el siguiente salto se elige habitualmente mediante una función de dispersión sobre campos de la cabecera, de modo que todos los paquetes de un flujo siguen el mismo camino \cite{rfc2991,rfc2992}. De ello se siguen dos consecuencias para el ensayo de fallas. La caída de uno de los caminos solo afecta a los flujos asignados a él. Y el camino de ida y el de vuelta de un mismo flujo pueden diferir, porque cada extremo hace su propia elección, de modo que una falla puede interrumpir solo uno de los dos sentidos.
 
@@ -216,7 +251,18 @@ T_{md} = 3\,T_{adv} + \frac{(256 - P)\,T_{adv}}{256}
 \addeqtolist{Intervalo de caída del maestro en VRRP}
 \end{equation}
 
-donde $T_{adv}$ es el intervalo de anuncio y $P$ la prioridad del respaldo. HSRP, el protocolo equivalente de Cisco, emplea por defecto un intervalo de saludo de 3 segundos y un tiempo de espera de 10 segundos \cite{rfc2281}. Ambos protocolos interactúan con el árbol de expansión. Si el puente raíz y el maestro de la puerta de enlace residen en nodos de distribución distintos, el tráfico de los usuarios atraviesa el enlace entre ambos nodos para alcanzar su puerta de enlace, y recorre así un camino más largo del necesario. Esa desalineación es una de las alteraciones de la topología redundante que el trabajo ensaya.
+donde $T_{adv}$ es el intervalo de anuncio y $P$ la prioridad del respaldo. HSRP, el protocolo equivalente de Cisco, emplea por defecto un intervalo de saludo de 3 segundos y un tiempo de espera de 10 segundos \cite{rfc2281}. Ambos protocolos interactúan con el árbol de expansión. Si el puente raíz y el maestro de la puerta de enlace residen en nodos de distribución distintos, el tráfico de los usuarios atraviesa el enlace entre ambos nodos para alcanzar su puerta de enlace, y recorre así un camino más largo del necesario. Esa desalineación es una de las alteraciones de la topología redundante que el trabajo ensaya. La Figura~\ref{fig:vrrp} ilustra la conmutación de la puerta de enlace virtual.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Capítulos/fig/fig_cap1_vrrp.pdf}
+  \caption{Conmutación de la puerta de enlace virtual en VRRP ante la falla del maestro.}
+  \label{fig:vrrp}
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia a partir de \cite{rfc9568}}
+\end{figure}
+
 
 \subsection{Medición de la convergencia en el plano de datos}
 
@@ -238,7 +284,18 @@ Conviene distinguir el caudal total que atraviesa un enlace del \textit{goodput}
 
 \subsection{Emulación, simulación y herramientas del trabajo}
 
-La emulación ejecuta el software real de los equipos sobre hardware virtualizado, mientras que la simulación reproduce su comportamiento mediante modelos internos simplificados \cite{chou2016comparison}. La fidelidad de un modelo, es decir, el grado en que sus resultados coinciden con los que produciría la red real, no está garantizada por ninguna de las dos técnicas. Depende de lo que el modelo implementa y de las condiciones en que se ejecuta, y debe verificarse en cada experimento \cite{chertov2008fidelity,handigol2012reproducible,beshay2015fidelity}.
+La emulación ejecuta el software real de los equipos sobre hardware virtualizado, mientras que la simulación reproduce su comportamiento mediante modelos internos simplificados \cite{chou2016comparison}. La fidelidad de un modelo, es decir, el grado en que sus resultados coinciden con los que produciría la red real, no está garantizada por ninguna de las dos técnicas. Depende de lo que el modelo implementa y de las condiciones en que se ejecuta, y debe verificarse en cada experimento \cite{chertov2008fidelity,handigol2012reproducible,beshay2015fidelity}. La Figura~\ref{fig:emulacion_simulacion} resume la diferencia entre ambas técnicas.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Capítulos/fig/fig_cap1_emulacion_simulacion.pdf}
+  \caption{Capas de ejecución de la emulación y de la simulación.}
+  \label{fig:emulacion_simulacion}
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia a partir de \cite{chou2016comparison,gns3docs,packettracer}}
+\end{figure}
+
 
 GNS3 es un entorno gráfico de emulación que ejecuta imágenes de sistemas operativos de red, máquinas virtuales y contenedores, y los interconecta en una topología \cite{gns3docs}. Cisco Packet Tracer es el simulador de redes de Cisco Networking Academy, orientado a la formación \cite{packettracer}. Para que el modelo emulado no dependa de imágenes sujetas a licencia, el trabajo emplea sistemas operativos de red de código abierto. VyOS es un sistema operativo de red basado en Linux \cite{vyosdocs} que utiliza FRRouting, una suite de protocolos de enrutamiento de código abierto \cite{frrdocs}. Open vSwitch es un conmutador virtual multicapa que implementa, entre otras funciones, el etiquetado IEEE 802.1Q, la agregación de enlaces con LACP y el árbol de expansión de convergencia rápida \cite{ovsdocs}.
 

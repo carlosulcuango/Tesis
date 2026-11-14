@@ -1,0 +1,24 @@
+\documentclass[tikz,border=2mm]{standalone}
+\input{comun}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,text=ink,
+  rt/.style={draw=#1,fill=white,rounded corners=2pt,minimum width=2.3cm,minimum height=0.85cm,align=center,line width=0.8pt},
+  hs/.style={draw=ink2,fill=white,rounded corners=2pt,minimum width=1.2cm,minimum height=0.5cm}]
+  \foreach \ox/\t in {0/a) Funcionamiento normal, 7.0/b) Falla del maestro}{\node[anchor=west,font=\scriptsize\bfseries] at (\ox,2.75) {\t};}
+  % a)
+  \node[rt=cpo] (M) at (1.15,1.8) {\textbf{Maestro}\\{\tiny prioridad mayor}};
+  \node[rt=ink2] (B) at (5.55,1.8) {\textbf{Respaldo}\\{\tiny prioridad menor}};
+  \node[draw=cfh,fill=tfh,rounded corners=2pt,dashed,minimum width=2.6cm,font=\scriptsize] (V) at (3.35,0.75) {puerta virtual .1};
+  \node[hs] (H) at (3.35,-0.35) {host};
+  \draw[cfh,-{Stealth[length=1.8mm]},line width=0.8pt] (M.east) -- node[above=1pt,font=\tiny,text=cfh,align=center] {anuncios\\cada T\textsubscript{adv}} (B.west);
+  \draw[ink2] (H)--(V); \draw[cpo,line width=0.8pt] (V)--(M);
+  % b)
+  \node[rt=cbad] (M2) at (8.15,1.8) {\textbf{Maestro}\\{\tiny fuera de servicio}};
+  \draw[cbad,line width=1pt,opacity=0.55] (M2.north west)--(M2.south east) (M2.north east)--(M2.south west);
+  \node[rt=cpo] (B2) at (12.55,1.8) {\textbf{Nuevo maestro}\\{\tiny tras T\textsubscript{md}}};
+  \node[draw=cfh,fill=tfh,rounded corners=2pt,dashed,minimum width=2.6cm,font=\scriptsize] (V2) at (10.35,0.75) {puerta virtual .1};
+  \node[hs] (H2) at (10.35,-0.35) {host};
+  \draw[ink2] (H2)--(V2); \draw[cpo,line width=0.8pt] (V2)--(B2);
+  \node[anchor=west,font=\tiny,text=ink2,text width=13.4cm,align=left] at (0,-1.05) {El host conserva la misma puerta de enlace. El respaldo la asume cuando deja de recibir anuncios durante el intervalo de caída del maestro T\textsubscript{md}.};
+\end{tikzpicture}
+\end{document}

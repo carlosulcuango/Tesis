@@ -1,0 +1,44 @@
+\documentclass[tikz,border=2mm]{standalone}
+\input{comun}
+\begin{document}
+\begin{tikzpicture}[x=0.96cm,y=0.6cm,font=\scriptsize,text=ink]
+  % rejilla de semanas (columna de actividades: 3,6 cm)
+  \def\xo{3.75}
+  \foreach \s in {1,...,10}{
+    \node[font=\scriptsize\bfseries,text=ink2] at (\xo+\s-0.5,0.55) {S\s};
+    \draw[rule] (\xo+\s-1,0.15) -- (\xo+\s-1,-10.6);}
+  \draw[rule] (\xo+10,0.15) -- (\xo+10,-10.6);
+  \node[anchor=west,font=\scriptsize\bfseries,text=ink2] at (0,0.55) {Semana};
+  % fases PPDIOO
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,-0.45) {Fase PPDIOO};
+  \fill[tl2,draw=cl2,rounded corners=2pt] (\xo+0.05,-0.2) rectangle (\xo+1.95,-0.75);
+  \node at (\xo+1,-0.475) {Planificar};
+  \fill[tl2,draw=cl2,rounded corners=2pt] (\xo+0.05,-0.9) rectangle (\xo+4.95,-1.45);
+  \node at (\xo+2.5,-1.175) {Diseñar (y construir los modelos)};
+  \fill[tpo,draw=cpo,rounded corners=2pt] (\xo+5.05,-0.9) rectangle (\xo+8.95,-1.45);
+  \node at (\xo+7,-1.175) {Validación experimental};
+  \draw[ink2] (0,-1.75) -- (\xo+10,-1.75);
+  % actividades
+  \def\act#1#2#3#4#5{% fila, desde, hasta, nombre, detalle
+    \node[anchor=west,align=left,text width=3.55cm] at (0,-#1) {\textbf{#4}\\[-1pt]{\color{ink2}\tiny #5}};
+    \fill[cl2!80,rounded corners=1.5pt] (\xo+#2-1+0.06,-#1+0.22) rectangle (\xo+#3-0.06,-#1-0.22);}
+  \act{2.45}{1}{2}{Planificación}{V-01 a V-04 y decisiones D-xx}
+  \act{3.7}{3}{4}{Modelo emulado}{GNS3 y verificar.py}
+  \act{4.95}{5}{5}{Modelo simulado}{PT y matriz de correspondencia}
+  \act{6.2}{6}{6}{Parametrización}{capacidad, conformado y E0}
+  \act{7.45}{7}{8}{Ejecución}{escenarios en GNS3 y en PT}
+  \act{8.7}{9}{9}{Análisis}{estadística y matriz de hallazgos}
+  \act{9.95}{10}{10}{Cierre}{informe final, manual, presentación}
+  % hitos
+  \foreach \s/\h/\f in {2/H1/2.45, 5/H2/4.95, 6/H3/6.2, 8/H4/7.45, 10/H5/9.95}{
+    \fill[cbad] (\xo+\s,-\f) ++(0,0.2) -- ++(0.14,-0.2) -- ++(-0.14,-0.2) -- ++(-0.14,0.2) -- cycle;
+    \node[font=\tiny\bfseries,text=cbad,anchor=west] at (\xo+\s+0.14,-\f+0.2) {\h};}
+  % leyenda de hitos
+  \node[anchor=north west,align=left,text width=13.2cm,font=\tiny,text=ink2] at (0,-10.8) {%
+    \tikz[baseline=-0.6ex]\fill[cbad] (0,0.08) -- (0.08,0) -- (0,-0.08) -- (-0.08,0) -- cycle; \textbf{H1} SPEC v1.0 congelado y arquitectura aprobada por el tutor \quad
+    \textbf{H2} correspondencia GNS3–PT firmada \quad
+    \textbf{H3} E0 reproduce RTT\textsubscript{50} y J con error $\leq$ 10 \% \quad
+    \textbf{H4} \texttt{resultados.csv} completo y datos crudos en el repositorio \quad
+    \textbf{H5} entrega};
+\end{tikzpicture}
+\end{document}

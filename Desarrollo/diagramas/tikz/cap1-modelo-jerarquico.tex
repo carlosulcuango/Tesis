@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2mm]{standalone}
+\input{comun}
+\pgfdeclarelayer{bandas}\pgfdeclarelayer{background}\pgfsetlayers{bandas,background,main}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,text=ink,
+  n/.style={draw=#1,fill=white,rounded corners=2pt,minimum width=1.25cm,minimum height=0.62cm,font=\scriptsize\bfseries,line width=0.8pt},
+  hs/.style={draw=ink2,fill=white,rounded corners=1pt,minimum width=0.5cm,minimum height=0.32cm,inner sep=0pt},
+  ln/.style={draw=#1,line width=0.8pt}]
+  % bandas
+  \foreach \y/\c/\t/\f in {3.2/tl3/Núcleo/{Interconecta los bloques y transporta el tráfico entre ellos con la mayor rapidez posible}, 1.6/tl2/Distribución/{Agrega el acceso; frontera entre la capa 2 y la capa 3; aloja la puerta de enlace}, 0/tpo/Acceso/{Conecta los equipos de usuario y los asigna a su dominio de difusión}}{
+    \begin{pgfonlayer}{bandas}\fill[\c,rounded corners=3pt] (0,\y-0.55) rectangle (13.6,\y+0.55);\end{pgfonlayer}
+    \node[anchor=west,font=\scriptsize\bfseries] at (0.15,\y+0.25) {\t};
+    \node[anchor=north west,text width=3.3cm,align=left,text=ink2,font=\tiny] at (0.15,\y+0.08) {\f};}
+  % nodos
+  \node[n=cl3] (C1) at (6.6,3.2) {N1}; \node[n=cl3] (C2) at (10.0,3.2) {N2};
+  \node[n=cl2] (D1) at (4.9,1.6) {D1}; \node[n=cl2] (D2) at (7.1,1.6) {D2};
+  \node[n=cl2] (D3) at (9.5,1.6) {D3}; \node[n=cl2] (D4) at (11.7,1.6) {D4};
+  \foreach \i/\x in {1/4.4,2/6.0,3/7.6,4/10.6}{\node[n=cpo] (A\i) at (\x,0) {A\i};}
+  \begin{scope}[on background layer]
+    \draw[ln=cl3] (C1)--(C2);
+    \foreach \d in {D1,D2,D3,D4}{\draw[ln=cl3] (C1)--(\d); \draw[ln=cl3] (C2)--(\d);}
+    \draw[ln=cl2] (D1)--(D2) (D3)--(D4);
+    \foreach \a in {A1,A2,A3}{\draw[ln=cl2] (\a)--(D1) (\a)--(D2);}
+    \draw[ln=cl2] (A4)--(D3) (A4)--(D4);
+  \end{scope}
+  % bloques
+  \draw[ink2,dashed,rounded corners=3pt] (3.75,-0.5) rectangle (8.25,2.05);
+  \draw[ink2,dashed,rounded corners=3pt] (8.85,-0.5) rectangle (12.45,2.05);
+  \node[anchor=north,font=\tiny\bfseries,text=ink2] at (6.0,-0.55) {Bloque de distribución 1};
+  \node[anchor=north,font=\tiny\bfseries,text=ink2] at (10.65,-0.55) {Bloque de distribución 2};
+  \node[anchor=west,text width=1.15cm,align=left,font=\tiny,text=ink2] at (12.5,0.8) {enlaces y nodos redundantes};
+\end{tikzpicture}
+\end{document}

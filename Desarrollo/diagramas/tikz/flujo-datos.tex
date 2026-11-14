@@ -1,0 +1,56 @@
+\documentclass[tikz,border=2mm]{standalone}
+\input{comun}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,text=ink,
+  b/.style={draw=#1,fill=white,rounded corners=3pt,anchor=north west,align=left,inner sep=4pt},
+  h/.style={font=\scriptsize\bfseries,text=#1,anchor=south west},
+  tg/.style={fill=#1,text=white,font=\tiny\bfseries,rounded corners=1pt,inner sep=1.3pt},
+  fl/.style={-{Stealth[length=2.2mm]},line width=0.9pt,draw=ink2}]
+  % 1. Generación
+  \node[h=ink] at (0,0.05) {1 · Se genera durante cada ejecución};
+  \node[b=rule,text width=6.25cm] (g) at (0,0) {%
+    \tikz\node[tg=cl3]{C3};~\textbf{fping} cada 10 ms \hfill \texttt{fping.log}\\[1.5pt]
+    \tikz\node[tg=camb]{C4};~\textbf{iperf3} \texttt{-J} (TCP y UDP) \hfill \texttt{iperf3-*.json}\\[1.5pt]
+    \tikz\node[tg=cl2]{C2–C4};~\textbf{capturas} uBridge y tcpdump \hfill \texttt{*.pcapng}\\[1.5pt]
+    \tikz\node[tg=cl3]{C3};~\textbf{logs de FRRouting} (ms) \hfill \texttt{frr.log}\\[1.5pt]
+    \tikz\node[tg=cl2]{C2–C3};~\textbf{show / ovs-appctl} antes y después \hfill \texttt{estado-*/}\\[1.5pt]
+    \tikz\node[tg=cfh]{meta};~\textbf{t\textsubscript{0}}, versiones, CPU, desfases \hfill \texttt{meta.json}\\[1.5pt]
+    \tikz\node[tg=ink2]{PT};~\textbf{Event List} (modo simulación) \hfill \texttt{eventos.csv}};
+  % 2. Recolección
+  \node[h=ink] at (7.0,0.05) {2 · Se recolecta};
+  \node[b=cl2,fill=tl2,text width=5.85cm] (r) at (7.0,0) {%
+    \textbf{GNS3, automático:} \texttt{run\_escenario.py}\\
+    1. restaura la red y ejecuta \texttt{verificar.py}\\
+    2. inicia capturas y sondas (API REST)\\
+    3. inicia el tráfico de fondo y espera 10 s\\
+    4. inyecta la falla y registra t\textsubscript{0}\\
+    5. espera 60 s y guarda el estado posterior\\
+    6. restaura y escribe \texttt{meta.json}\\[2pt]
+    \textbf{Packet Tracer, manual:} checklist del escenario; el Event List se transcribe con LibreOffice Calc};
+  % 3. Almacenamiento
+  \node[h=ink] at (0,-4.0) {3 · Se guarda (datos crudos)};
+  \node[b=camb,fill=tamb,text width=5.0cm] (a) at (0,-4.05) {%
+    Disco de la computadora del laboratorio, en el repositorio Git:\\[1pt]
+    \texttt{data/raw/<entorno>/<escenario>/}\\
+    \texttt{\ \ <perfil>-<método>/run-NN/}\\[2pt]
+    \textbf{Respaldo:} \texttt{git push} a un remoto privado al final de cada sesión (R-08)};
+  % 4. Procesamiento
+  \node[h=ink] at (5.55,-4.0) {4 · Se procesa};
+  \node[b=rule,text width=3.3cm] (p) at (5.55,-4.05) {%
+    \texttt{analysis/} (Python)\\[1pt]
+    \texttt{parse\_fping.py}\\
+    \texttt{parse\_tshark.py}\\
+    \texttt{parse\_frr\_log.py}\\
+    \texttt{parse\_pt\_events.py}\\
+    \texttt{consolidar.py}};
+  % 5. Resultado
+  \node[h=ink] at (9.4,-4.0) {5 · Resultado};
+  \node[b=cpo,fill=tpo,text width=3.45cm] (o) at (9.4,-4.05) {%
+    \texttt{data/processed/}\\\texttt{resultados.csv}\\[2pt]
+    \texttt{estadistica.py} y \texttt{graficos.py}: tablas y gráficos del informe (Capítulo III)};
+  \draw[fl] (g.east |- r.west) -- (r.west);
+  \draw[fl] (r.south) -- ++(0,-0.15) -| ($(a.north east)+(-0.5,0)$);
+  \draw[fl] (a.east |- p.west) -- (p.west);
+  \draw[fl] (p.east |- o.west) -- (o.west);
+\end{tikzpicture}
+\end{document}

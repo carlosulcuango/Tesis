@@ -1,10 +1,53 @@
 \chapter{Metodología}
 \label{chap:metodologia}
 
-\section{Diagnóstico de la Situación Actual}
-\textit{[Analizar el estado inicial del sistema, proceso o infraestructura antes de la implementación del proyecto. Describir cómo funciona actualmente y las principales limitaciones técnicas.]}
+% \Ri: celda de tabla alineada a la izquierda (las filas terminan en \tabularnewline)
+\newcommand{\Ri}{\raggedright\hspace{0pt}}
 
+Este capítulo describe cómo se construye y se evalúa el proyecto. Parte de la situación de partida del problema, delimita el área de estudio, presenta el ciclo de trabajo y el cronograma, define las técnicas e instrumentos con los que se obtienen los datos, enumera los requerimientos que deben cumplir los modelos y desarrolla el diseño de la solución y la justificación técnica de cada decisión. Todo el diseño procede de la especificación técnica del proyecto (en adelante, SPEC), versionada en el repositorio del trabajo junto con las configuraciones, los scripts y los datos.
+
+% =====================================================================
+\section{Diagnóstico de la Situación Actual}
+\label{sec:diagnostico}
+
+El trabajo no interviene sobre un sistema en operación ni dispone de datos de la red institucional. Por diseño, no accede al plano de gestión de la infraestructura, no lee sus configuraciones y no actúa sobre sus equipos. La única información procedente de la red real son los valores de \textit{goodput} y de retardo medidos desde el extremo cliente, que aporta el tema complementario de caracterización del desempeño extremo a extremo. La situación de partida, por tanto, no es la de un sistema que deba mejorarse, sino la de un problema de conocimiento.
+
+Ese problema tiene dos partes, descritas en el Capítulo~\ref{chap:introduccion}. La primera es la ausencia de evidencia instrumentada sobre cómo converge una arquitectura de campus jerárquica de referencia ante la falla de un enlace o de un nodo, cuánto tarda cada mecanismo en hacerlo y qué efecto tiene la congestión sobre el tráfico. La segunda es que no están caracterizados los límites de la simulación frente a la emulación para este tipo de ensayo: se desconoce en qué ensayos basta Cisco Packet Tracer, disponible en los laboratorios, y en cuáles hace falta un emulador como GNS3.
+
+La Tabla~\ref{tab:situacion_partida} resume las limitaciones de partida, su consecuencia y la respuesta que el método da a cada una.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Situación de partida y respuesta del método.}
+  \label{tab:situacion_partida}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{3.9cm}|p{4.2cm}|p{5.2cm}|}
+    \hline
+    \Ri\textbf{Limitación de partida} & \Ri\textbf{Consecuencia} & \Ri\textbf{Respuesta del método} \tabularnewline
+    \hline
+    \Ri La falla no puede inducirse en la red en producción sin interrumpir sus servicios. & \Ri No existen mediciones de convergencia de la arquitectura. & \Ri Construir dos modelos de la arquitectura en un entorno aislado, sin conexión con la red institucional. \tabularnewline
+    \hline
+    \Ri No hay acceso al plano de gestión ni a las configuraciones. & \Ri No puede reproducirse la red concreta de la institución. & \Ri Modelar una arquitectura de referencia, declarar su validez y parametrizarla con valores medidos desde el extremo cliente. \tabularnewline
+    \hline
+    \Ri Los límites del simulador no están caracterizados. & \Ri Se desconoce cuándo basta la simulación. & \Ri Ejecutar un catálogo idéntico de escenarios en ambos modelos y clasificar cada resultado. \tabularnewline
+    \hline
+    \Ri Los dos entornos difieren en técnica y en implementación de los protocolos. & \Ri Una divergencia puede no deberse a la técnica. & \Ri Atribuir cada divergencia a una causa y registrar las diferencias conocidas antes de medir. \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+La última fila tiene una consecuencia que debe declararse desde el inicio. El modelo emulado ejecuta VyOS, FRRouting y Open vSwitch, mientras que Packet Tracer simula el sistema operativo de los equipos de Cisco, y ninguno de los dos modelos se contrasta con equipamiento físico. Lo que el trabajo compara son dos modelos de una misma arquitectura. Cada divergencia entre ellos se atribuye a una de cuatro causas: (a) la naturaleza de la técnica, por ser un modelo simplificado frente a un sistema operativo de red real; (b) una limitación de implementación del entorno; (c) una diferencia de protocolo o de implementación; o (d) un error de método, que en ese caso se corrige y se repite. Los resultados se refieren a la arquitectura de referencia y no a la red institucional, cuya correspondencia con el modelo se limita a los parámetros de \textit{goodput} y de retardo.
+
+% =====================================================================
 \section{Área de Estudio}
+
+La Tabla~\ref{tab:area_estudio} delimita el área de estudio del trabajo.
 
 \begin{table}[htbp]
   \centering
@@ -21,55 +64,847 @@
     \hline
     \textbf{Campo:} & Tecnologías de la información y la comunicación (TIC) \\
     \hline
-    \textbf{Área:} & \textit{[Defina el área técnica específica del proyecto.]} \\
+    \textbf{Área:} & Redes de comunicación: conmutación y enrutamiento en redes de campus jerárquicas \\
     \hline
-    \textbf{Aspectos:} & \textit{[Describa los procesos, tecnologías o problemas que serán analizados.]} \\
+    \textbf{Aspectos:} & Convergencia de capa 2 (RSTP y LACP), de capa 3 (OSPFv2) y del primer salto (VRRPv3 y HSRPv2); efecto de la congestión sobre TCP; concordancia entre emulación y simulación \\
     \hline
-    \textbf{Objeto de estudio:} & \textit{[Indique la organización, sistema, proceso o infraestructura objeto del estudio.]} \\
+    \textbf{Objeto de estudio:} & Arquitectura de red de campus jerárquica de tres capas, de referencia para instituciones de educación superior, modelada por emulación en GNS3 y por simulación en Cisco Packet Tracer \\
     \hline
     \textbf{Periodo de estudio:} & \textit{[Indique las fechas o el intervalo de tiempo que comprende el estudio.]} \\
     \hline
   \end{tabular}
 \end{table}
 
+% =====================================================================
 \section{Metodología de Desarrollo o Implementación}
-\textit{[Describir y justificar la metodología empleada según la naturaleza del proyecto, indicando las fases y actividades a ejecutar. Por ejemplo, metodologías ágiles o tradicionales para software, o modelos de diseño, implementación o despliegue para hardware o infraestructura.]}
+\label{sec:metodologia_ppdioo}
 
+El trabajo sigue el ciclo de vida de red que Oppenheimer describe con las fases de planificar, diseñar, implementar, operar y optimizar \cite{oppenheimer2011topdown}. La propuesta del tema lo adopta en su variante PPDIOO, que antepone una fase de preparación, y lo aplica en sus fases de planificación y de diseño, con validación experimental del diseño sobre dos modelos. Las fases de implementar, operar y optimizar quedan fuera del alcance, porque el trabajo no interviene sobre la red real. Las recomendaciones de diseño que produce el trabajo constituyen la entrada para una futura fase de optimización. La Tabla~\ref{tab:fases_ppdioo} muestra cómo se aplica cada fase.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Aplicación del ciclo PPDIOO en el proyecto.}
+  \label{tab:fases_ppdioo}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{2.6cm}|p{6.15cm}|p{1.3cm}|p{3.0cm}|}
+    \hline
+    \Ri\textbf{Fase} & \Ri\textbf{Aplicación en el proyecto} & \Ri\textbf{Semanas} & \Ri\textbf{Entregables} \tabularnewline
+    \hline
+    \Ri Planificar & \Ri Requerimientos, verificaciones previas y registro de decisiones & \Ri 1--2 & \Ri SPEC congelado (hito H1) \tabularnewline
+    \hline
+    \Ri Diseñar & \Ri Arquitectura de referencia y su construcción en GNS3 y en Packet Tracer como validación del diseño & \Ri 1--5 & \Ri E1, E2, E3 y matriz de correspondencia \tabularnewline
+    \hline
+    \Ri Validación experimental & \Ri Parametrización, catálogo de escenarios y análisis comparado & \Ri 6--9 & \Ri E4, E5, E6 y E7 \tabularnewline
+    \hline
+    \Ri Implementar, operar y optimizar & \Ri Fuera del alcance: no se interviene la red real & \Ri --- & \Ri Recomendaciones de diseño como entrada \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia a partir de la propuesta del tema}
+\end{table}
+
+La ejecución se organiza en diez semanas, conforme a la duración prevista del trabajo. La Figura~\ref{fig:fases_cronograma} sitúa cada actividad en su semana y marca los cinco hitos de control. Cada hito tiene un criterio de salida verificable: el SPEC congelado como versión 1.0 y la arquitectura aprobada por el tutor (H1); la matriz de correspondencia entre los dos modelos firmada (H2); una ejecución de la línea base E0 que reproduce el RTT\textsubscript{50} y la variación del retardo con un error de hasta el 10~\% (H3); el archivo de resultados completo y los datos crudos en el repositorio (H4); y la entrega final (H5). La ruta crítica es la secuencia H1, construcción del modelo GNS3, automatización y ejecución. La construcción del modelo en Packet Tracer puede adelantarse en paralelo si la de GNS3 se bloquea.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Capítulos/fig/fig_fases_cronograma.pdf}
+  \caption{Fases del ciclo PPDIOO, actividades por semana e hitos del proyecto.}
+  \label{fig:fases_cronograma}
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{figure}
+
+La Tabla~\ref{tab:trazabilidad} relaciona cada objetivo específico del Capítulo~\ref{chap:introduccion} con sus entregables. El manual de operación y reproducción (E8) acompaña a los dos modelos.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Trazabilidad entre objetivos específicos y entregables.}
+  \label{tab:trazabilidad}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{1.0cm}|p{5.6cm}|p{6.7cm}|}
+    \hline
+    \Ri\textbf{Objetivo} & \Ri\textbf{Contenido} & \Ri\textbf{Entregables} \tabularnewline
+    \hline
+    \Ri OE1 & \Ri Definir la arquitectura de referencia & \Ri E3: documento de arquitectura \tabularnewline
+    \hline
+    \Ri OE2 & \Ri Construir ambos modelos, verificar su correspondencia y parametrizarlos & \Ri E1: proyecto GNS3 portable; E2: archivo de Packet Tracer; matriz de correspondencia; E4: documento de parametrización \tabularnewline
+    \hline
+    \Ri OE3 & \Ri Diseñar y ejecutar el catálogo de escenarios & \Ri E5: catálogo de escenarios con resultados \tabularnewline
+    \hline
+    \Ri OE4 & \Ri Comparar las técnicas y elaborar la matriz de hallazgos & \Ri E6: informe de análisis comparado; E7: matriz de hallazgos y recomendaciones \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+% =====================================================================
 \section{Técnicas e Instrumentos de Recolección de Información}
-\textit{[Describir las técnicas utilizadas para obtener información durante el diagnóstico y la validación del proyecto, tales como entrevistas, encuestas u observación directa.]}
+\label{sec:tecnicas}
 
+Como el trabajo no obtiene información de personas ni de la red institucional, no emplea entrevistas ni encuestas. La información procede del propio experimento y de la documentación técnica, mediante cuatro técnicas:
+
+\begin{itemize}
+  \item \textbf{Análisis documental} de la bibliografía de diseño jerárquico de campus y de los estándares de conmutación, enrutamiento y redundancia, del que resulta la arquitectura de referencia.
+  \item \textbf{Verificación experimental previa} de las capacidades de cada entorno, antes de congelar el diseño.
+  \item \textbf{Observación instrumentada} del tráfico y del estado de los protocolos mediante capturas, sondas periódicas, registros de los nodos y comandos de estado.
+  \item \textbf{Experimentación controlada}: ejecución repetida de cada escenario con los mismos parámetros en los dos modelos.
+\end{itemize}
+
+\subsection{Verificaciones previas}
+
+Antes de congelar el SPEC se ejecutan las cuatro verificaciones de la Tabla~\ref{tab:verificaciones}. Sus resultados cierran decisiones de diseño que dependen del comportamiento real de cada entorno, y se registran en el repositorio.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Verificaciones previas.}
+  \label{tab:verificaciones}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{0.9cm}|p{2.6cm}|p{7.15cm}|p{2.4cm}|}
+    \hline
+    \Ri\textbf{ID} & \Ri\textbf{Verificación} & \Ri\textbf{Método} & \Ri\textbf{Decide} \tabularnewline
+    \hline
+    \Ri V-01 & \Ri Propagación de la pérdida de portadora en GNS3 & \Ri Para cada tipo de nodo y cada forma de inyección de falla, observar con Wireshark y con el estado de interfaz en ambos extremos si el extremo remoto detecta la caída & \Ri D-13 y métodos de inyección \tabularnewline
+    \hline
+    \Ri V-02 & \Ri Anclaje temporal & \Ri Comprobar que el evento ancla de cada nodo aparece en el registro de FRRouting y en la captura, y medir su desfase & \Ri Método de medición en GNS3 \tabularnewline
+    \hline
+    \Ri V-03 & \Ri Soporte en Packet Tracer & \Ri Máscaras /31, \texttt{lacp rate fast}, temporizadores HSRP de 1~s y 3~s, presencia de VRRP y ECMP en OSPF. Además, resolución de la columna \textit{Time (sec)} del \textit{Event List} e intervalo mínimo del ping continuo & \Ri D-03, D-09, protocolos y comprobación cruzada de T\textsubscript{out} \tabularnewline
+    \hline
+    \Ri V-04 & \Ri Computadora del laboratorio & \Ri Requisitos de hardware y software, rendimiento de la GNS3 VM con el inventario completo y prueba de aislamiento de la red & \Ri D-06 y D-11 \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Instrumentos}
+
+La Tabla~\ref{tab:instrumentos} enumera los instrumentos de medición y registro, qué registra cada uno y en qué archivo queda la evidencia. Todos son gratuitos o de código abierto y forman parte de las tecnologías sugeridas en la propuesta.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Instrumentos de medición y registro.}
+  \label{tab:instrumentos}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{3.4cm}|p{4.85cm}|p{1.6cm}|p{3.2cm}|}
+    \hline
+    \Ri\textbf{Instrumento} & \Ri\textbf{Qué registra} & \Ri\textbf{Entorno} & \Ri\textbf{Evidencia} \tabularnewline
+    \hline
+    \Ri fping (\texttt{-l -p 10 -D}) & \Ri Sondas ICMP cada 10~ms con marca temporal; corte de servicio & \Ri GNS3 & \Ri \texttt{fping.log} \tabularnewline
+    \hline
+    \Ri iperf3 (\texttt{-J}) & \Ri Tráfico de fondo y de saturación; \textit{goodput}, retransmisiones, ventana y RTT por intervalo & \Ri GNS3 & \Ri \texttt{iperf3-*.json} \tabularnewline
+    \hline
+    \Ri Captura de enlaces (uBridge) y tcpdump & \Ri Tramas BPDU, OSPF, VRRP, LACPDU y de datos & \Ri GNS3 & \Ri \texttt{capturas/*.pcapng} \tabularnewline
+    \hline
+    \Ri Wireshark y tshark & \Ri Análisis con filtros guardados y exportación de campos a CSV & \Ri GNS3 & \Ri \texttt{analysis/filtros/} \tabularnewline
+    \hline
+    \Ri Registros de FRRouting & \Ri Detección, cálculo SPF e instalación en la FIB, con milisegundos & \Ri GNS3 & \Ri \texttt{frr.log} \tabularnewline
+    \hline
+    \Ri Comandos de estado de VyOS y Open vSwitch; mtr & \Ri Estados de puerto, vecinos, FIB, contadores y camino efectivo & \Ri GNS3 & \Ri \texttt{estado-pre/} y \texttt{estado-post/} \tabularnewline
+    \hline
+    \Ri \textit{Event List} en modo simulación & \Ri Eventos STP, OSPF, HSRP, ICMP y LACP con su tiempo simulado & \Ri PT & \Ri \texttt{eventos.csv} \tabularnewline
+    \hline
+    \Ri Comandos de estado de IOS & \Ri \texttt{show spanning-tree}, \texttt{show ip route} y \texttt{show standby} antes y después & \Ri PT & \Ri \texttt{estado-pre/} y \texttt{estado-post/} \tabularnewline
+    \hline
+    \Ri Ping continuo en tiempo real & \Ri Pérdidas de sondas, solo como valor indicativo & \Ri PT & \Ri Registro del escenario \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Métricas}
+
+La Tabla~\ref{tab:metricas} define de forma operativa cada métrica. El instante de la inyección de la falla se denota t\textsubscript{0}. En GNS3 se registra como la marca temporal en la que el script ejecuta la acción y se valida con la primera evidencia en la captura.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Definición operativa de las métricas.}
+  \label{tab:metricas}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{2.6cm}|p{9.4cm}|p{1.3cm}|}
+    \hline
+    \Ri\textbf{Métrica} & \Ri\textbf{Definición operativa} & \Ri\textbf{Unidad} \tabularnewline
+    \hline
+    \Ri T\textsubscript{out} (corte de servicio) & \Ri Sondas perdidas consecutivas por el intervalo de sonda, o tiempo de la primera respuesta tras la falla menos el de la última respuesta anterior & \Ri ms \tabularnewline
+    \hline
+    \Ri T\textsubscript{L2} & \Ri Primera trama de datos reenviada por el nuevo puerto raíz o designado, menos t\textsubscript{0} & \Ri ms \tabularnewline
+    \hline
+    \Ri T\textsubscript{det} & \Ri Evento de pérdida de vecino (portadora, intervalo de vecino caído o caída del maestro) menos t\textsubscript{0}, llevado al reloj de la GNS3 VM & \Ri ms \tabularnewline
+    \hline
+    \Ri T\textsubscript{spf} & \Ri Cálculo SPF completado menos detección, ambas marcas del registro del mismo nodo & \Ri ms \tabularnewline
+    \hline
+    \Ri T\textsubscript{fib} y T\textsubscript{L3} & \Ri T\textsubscript{det} más el intervalo entre la detección y la instalación de la ruta alternativa en la FIB; T\textsubscript{L3} se desglosa en T\textsubscript{det}, T\textsubscript{spf} y el resto & \Ri ms \tabularnewline
+    \hline
+    \Ri T\textsubscript{FHRP} & \Ri Primer anuncio del nuevo maestro con su ARP gratuito, menos t\textsubscript{0} & \Ri ms \tabularnewline
+    \hline
+    \Ri Ruta alternativa & \Ri Entrada de la FIB instalada (siguiente salto e interfaz) y camino observado con mtr & \Ri texto \tabularnewline
+    \hline
+    \Ri Distribución del tráfico & \Ri Bytes por enlace durante la falla, según los contadores de interfaz antes y después & \Ri \% \tabularnewline
+    \hline
+    \Ri \textit{Goodput}, retransmisiones, ventana y RTT de TCP & \Ri Salida de iperf3 por intervalos de 0,5 a 1~s & \Ri Mbit/s, n, bytes, µs \tabularnewline
+    \hline
+    \Ri RTT bajo carga y pérdida en cola & \Ri Sondas durante la saturación y contadores de descarte de la interfaz saturada & \Ri ms, paquetes \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+El corte de servicio aplica el método de medición de la convergencia del plano de datos derivado de la pérdida de paquetes enviados a tasa constante \cite{rfc6412,rfc6413}, presentado en el Capítulo~\ref{chap:introduccion} con la Ecuación~\ref{eq:tout}. Con una sonda cada 10~ms, la resolución de la medida es de $\pm 10$~ms.
+
+\subsection{Medición en GNS3}
+
+Todas las marcas temporales que fijan t\textsubscript{0} y T\textsubscript{out} proceden de un mismo reloj, el de la GNS3 VM: las capturas de los enlaces se toman desde el servidor GNS3 y la sonda fping se ejecuta en un único host de medición. Los registros de FRRouting se configuran con precisión de milisegundos y con la depuración de eventos OSPF y de la tabla de rutas limitada a la ventana de la falla. Esos registros usan el reloj de cada nodo, por lo que sus marcas solo se restan entre sí dentro del mismo nodo. Para llevarlas al reloj de la GNS3 VM se usa un evento ancla que aparece a la vez en el registro y en la captura, por ejemplo la actualización de estado de enlace que el nodo emite tras detectar la falla. El desfase de cada nodo en cada ejecución se guarda con los datos.
+
+\subsection{Medición en Packet Tracer}
+
+Packet Tracer no ejecuta un reloj real, y su modo de tiempo real no es fiable en milisegundos. Por eso la medición se hace en modo simulación, con filtros de eventos para STP, OSPF, HSRP, ICMP y LACP. El tiempo se toma de la columna \textit{Time (sec)} del \textit{Event List}: t\textsubscript{0} es el evento de caída y t\textsubscript{1}, el primer ICMP entregado por el camino nuevo. Antes y después de cada ejecución se registran los estados de puerto, la FIB y el estado del primer salto.
+
+\subsection{Equivalencia de los métodos de medición}
+\label{sec:equivalencia}
+
+La propuesta exige que los escenarios se ejecuten con parámetros idénticos y con un método de medición temporal equivalente en ambos entornos. Los instrumentos no pueden ser los mismos, porque Packet Tracer no ofrece un reloj real con resolución de milisegundos. Lo que se mantiene idéntico es la magnitud. La Figura~\ref{fig:medicion_tout} muestra cómo se obtiene en cada entorno.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Capítulos/fig/fig_medicion_tout.pdf}
+  \caption{Medición del corte de servicio T\textsubscript{out} en GNS3 y en Packet Tracer. Las filas del \textit{Event List} son esquemáticas.}
+  \label{fig:medicion_tout}
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{figure}
+
+La comparabilidad se apoya en cinco criterios:
+
+\begin{enumerate}
+  \item \textbf{Misma magnitud.} En los dos entornos, T\textsubscript{out} es el intervalo durante el cual el flujo ICMP del host al servidor no obtiene respuesta, desde la falla hasta la primera respuesta por el camino nuevo. En GNS3 se obtiene contando sondas perdidas; en Packet Tracer, restando los tiempos de dos eventos.
+  \item \textbf{Resolución declarada.} La de GNS3 es de $\pm 10$~ms. La de Packet Tracer es la que registra la columna \textit{Time (sec)}, que se documenta en la verificación V-03.
+  \item \textbf{Tolerancia justificada.} Dos resultados se consideran coincidentes si su diferencia no supera la tolerancia de la decisión D-08, propuesta como el mayor valor entre el 20~\% y 200~ms. El valor definitivo se fija tras la ejecución de E0, a partir de la resolución de cada instrumento y de la variabilidad observada.
+  \item \textbf{Repeticiones según la variabilidad.} Los tiempos de la emulación pueden variar entre ejecuciones según la carga de CPU del equipo anfitrión, como advierte la metodología del IETF \cite{rfc6413}, por lo que cada combinación se repite diez veces en GNS3 y se descartan las ejecuciones con la CPU de la GNS3 VM por encima del 85~\%. La simulación por eventos es previsiblemente determinista, por lo que bastan tres repeticiones en Packet Tracer. La varianza observada en Packet Tracer también se reporta.
+  \item \textbf{Casos no reproducibles como resultado.} Packet Tracer no puede inyectar una falla silenciosa. Esas combinaciones se registran como no reproducibles (NR), que es un resultado del análisis y no un defecto del método.
+\end{enumerate}
+
+Como comprobación cruzada, en los escenarios en que Packet Tracer lo permite se cuentan además las pérdidas de un ping continuo en modo de tiempo real. Ese valor solo se reporta como indicativo, y su resolución depende del intervalo mínimo de envío que admita la versión instalada, que se determina en la verificación V-03.
+
+\subsection{Registro y tratamiento de los datos}
+
+Cada ejecución produce un directorio propio dentro del repositorio, identificado por entorno, escenario, perfil de temporizadores, método de falla y número de repetición. Contiene los metadatos de la ejecución (versión del repositorio, fecha, computadora, versiones de las herramientas, t\textsubscript{0}, desfases de anclaje y uso de CPU), las sondas, la salida de iperf3, los registros de FRRouting, las capturas y el estado antes y después de la falla. En Packet Tracer se guarda el \textit{Event List} transcrito con LibreOffice Calc. Los datos de todas las ejecuciones se consolidan en un único archivo de resultados, con una fila por ejecución. La Figura~\ref{fig:flujo_datos} muestra el recorrido de los datos desde su generación hasta el resultado.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Capítulos/fig/fig_flujo_datos.pdf}
+  \caption{Generación, recolección, almacenamiento y procesamiento de los datos de cada ejecución.}
+  \label{fig:flujo_datos}
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{figure}
+
+Para cada combinación de entorno, escenario, perfil y método se calculan la media, la mediana, la desviación estándar, el mínimo, el máximo, el percentil 95 y el intervalo de confianza del 95~\%. Con Python, el intervalo se obtiene por remuestreo \textit{bootstrap} con 1000 remuestreos; con LibreOffice Calc, con la función de intervalo de confianza de la distribución t. En Packet Tracer, con tres valores, se reportan los valores individuales, la mediana y el rango, sin intervalo de confianza. Los valores atípicos se identifican con el criterio del rango intercuartílico, se reportan y no se eliminan sin una causa técnica documentada. Los gráficos previstos son el diagrama de caja de T\textsubscript{out} por escenario y entorno, las barras apiladas del desglose de la convergencia de capa 3 y las series temporales de \textit{goodput} y de ventana de TCP en los escenarios de saturación.
+
+Cada par formado por un escenario y una métrica se clasifica en una de las cuatro clases de la Tabla~\ref{tab:clases}, y toda clase distinta de la coincidente se acompaña de su causa (a), (b), (c) o (d), según la Sección~\ref{sec:diagnostico}. El análisis concluye con una tabla que indica, por tipo de ensayo, si basta la simulación, si basta solo cualitativamente o si se requiere emulación, y con la matriz de hallazgos, en la que cada hallazgo lleva su evidencia, su criticidad y una recomendación de diseño.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Clasificación de cada par escenario y métrica.}
+  \label{tab:clases}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{3.4cm}|p{9.9cm}|}
+    \hline
+    \Ri\textbf{Clase} & \Ri\textbf{Criterio} \tabularnewline
+    \hline
+    \Ri C: coincidente & \Ri Mismo comportamiento cualitativo (misma ruta alternativa, mismo puerto que asume el rol, mismo nuevo maestro) y diferencia dentro de la tolerancia D-08 \tabularnewline
+    \hline
+    \Ri DQ: divergencia cuantitativa & \Ri Mismo comportamiento cualitativo, con diferencia fuera de la tolerancia \tabularnewline
+    \hline
+    \Ri DC: divergencia cualitativa & \Ri Distinta ruta, rol o estado final, o distinta secuencia de eventos \tabularnewline
+    \hline
+    \Ri NR: no reproducible & \Ri El escenario o la métrica no puede ejecutarse u observarse en uno de los entornos \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+% =====================================================================
 \section{Requerimientos del Proyecto}
-\subsection{Requerimientos Funcionales}
-\textit{[Enumerar y describir los requerimientos funcionales que la solución debe cumplir.]}
-\subsection{Requerimientos No Funcionales}
-\textit{[Describir requerimientos relacionados con seguridad, rendimiento, disponibilidad, escalabilidad u otros aplicables.]}
 
+\subsection{Requerimientos Funcionales}
+
+En la Tabla~\ref{tab:rf} se recogen los requerimientos funcionales de los dos modelos y la forma de verificar cada uno. Un script de verificación comprueba en GNS3 los requerimientos RF-02 a RF-07 antes de cada ejecución y aborta la ejecución si alguno falla.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Requerimientos funcionales de los modelos.}
+  \label{tab:rf}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{1.1cm}|p{7.2cm}|p{5.0cm}|}
+    \hline
+    \Ri\textbf{ID} & \Ri\textbf{Requerimiento} & \Ri\textbf{Verificación} \tabularnewline
+    \hline
+    \Ri RF-01 & \Ri Ambos modelos implementan la topología, el plan de VLAN y el direccionamiento sin desviaciones no documentadas & \Ri Revisión de diagramas y configuraciones \tabularnewline
+    \hline
+    \Ri RF-02 & \Ri Todos los hosts alcanzan todos los servidores y las puertas de enlace de su VLAN & \Ri Matriz de ping completa, con 0~\% de pérdida \tabularnewline
+    \hline
+    \Ri RF-03 & \Ri El aislamiento entre VLAN es efectivo en capa 2 y el tráfico entre VLAN solo pasa por capa 3 & \Ri Captura con Wireshark y verificación de etiquetas \tabularnewline
+    \hline
+    \Ri RF-04 & \Ri RSTP converge con D1x como raíz y sin bucles & \Ri Estado del árbol en cada entorno \tabularnewline
+    \hline
+    \Ri RF-05 & \Ri Los agregados se negocian con LACP y todos sus miembros están activos & \Ri Estado de los agregados en cada entorno \tabularnewline
+    \hline
+    \Ri RF-06 & \Ri OSPF forma adyacencias completas en todos los enlaces punto a punto y la FIB contiene rutas ECMP entre núcleo y distribución & \Ri Vecinos OSPF y tabla de rutas \tabularnewline
+    \hline
+    \Ri RF-07 & \Ri El primer salto presenta a D1x como maestro y a D2x como respaldo en todas las VLAN & \Ri Estado de VRRP o de HSRP \tabularnewline
+    \hline
+    \Ri RF-08 & \Ri Los modelos arrancan a un estado operativo reproducible solo con los archivos del repositorio & \Ri Procedimiento de arranque en frío \tabularnewline
+    \hline
+    \Ri RF-09 & \Ri El modelo GNS3 se exporta como proyecto portable, con las imágenes referenciadas por su versión y su \textit{hash} & \Ri Importación en un equipo limpio \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Requerimientos No Funcionales}
+
+La Tabla~\ref{tab:rnf} recoge los requerimientos no funcionales.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Requerimientos no funcionales.}
+  \label{tab:rnf}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{1.3cm}|p{2.7cm}|p{9.3cm}|}
+    \hline
+    \Ri\textbf{ID} & \Ri\textbf{Atributo} & \Ri\textbf{Requerimiento} \tabularnewline
+    \hline
+    \Ri RNF-01 & \Ri Reproducibilidad & \Ri Configuraciones, scripts y datos crudos versionados en Git; cada ejecución queda identificada por la versión del repositorio con que se obtuvo \tabularnewline
+    \hline
+    \Ri RNF-02 & \Ri Herramientas & \Ri Solo herramientas gratuitas o de código abierto de la lista cerrada del proyecto; sin imágenes propietarias de fabricante en GNS3 \tabularnewline
+    \hline
+    \Ri RNF-03 & \Ri Resolución temporal & \Ri La medición de la convergencia en GNS3 tiene una resolución de 10~ms o mejor \tabularnewline
+    \hline
+    \Ri RNF-04 & \Ri Coherencia temporal & \Ri Nunca se restan marcas de relojes distintos; t\textsubscript{0} y T\textsubscript{out} se fijan con el reloj de la GNS3 VM y los registros de cada nodo se anclan a él \tabularnewline
+    \hline
+    \Ri RNF-05 & \Ri Documentación & \Ri Toda la documentación, en español y en el repositorio, exportable a PDF para el informe \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+% =====================================================================
 \section{Diseño de la Solución}
 \label{sec:diseno_solucion}
-\textit{[Describir el diseño técnico de la solución propuesta. Puede incluir arquitectura del sistema o infraestructura, diagramas lógicos y físicos, modelos de datos, componentes o configuraciones técnicas.]}
 
-\section{Justificación Técnica}
-\textit{[Argumentar técnicamente la selección de tecnologías, herramientas, plataformas, equipos o servicios utilizados en el proyecto.]}
+\subsection{Arquitectura de referencia}
 
-Ejemplo de cita metodológica: la justificación de decisiones técnicas puede apoyarse en literatura de diseño e implementación de sistemas como \cite{hevner2004design,humble2011devops}.
+La arquitectura sigue el modelo jerárquico de tres capas \cite{oppenheimer2011topdown} y concentra la fidelidad en el núcleo y en la distribución. La capa de acceso se representa con el mínimo de nodos que permite ejecutar los escenarios. La Figura~\ref{fig:topologia} muestra la topología.
 
-\subsection{Ejemplo de Imagen 1}
-Ejemplo de referencia en el cuerpo del texto: la Imagen~\ref{img:ejemplo_1} puede usarse para documentar evidencia técnica del entorno, componentes o interfaz.
-
-\begin{imagen}[htbp]
+\begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.80\textwidth]{Capítulos/img/img_ejemplo_1.png}
-  \caption{Ejemplo de imagen para documentación visual de infraestructura o evidencias.}
-  \label{img:ejemplo_1}
-\end{imagen}
-\elaboradopor{Estudiante}
-\fuente{Captura referencial del proyecto}
+  \includegraphics[width=\textwidth]{Capítulos/fig/fig_topologia_referencia.pdf}
+  \caption{Topología de la arquitectura de referencia.}
+  \label{fig:topologia}
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia en draw.io}
+\end{figure}
 
-\subsection{Ejemplo de Ecuación 1}
-Otro ejemplo de referencia: la Ecuación~\ref{eq:disponibilidad} muestra un cálculo típico para validación de disponibilidad del servicio.
+\begin{itemize}
+  \item \textbf{Núcleo.} Dos routers, C1 y C2, unidos entre sí y con cada nodo de distribución por enlaces de capa 3 punto a punto, en malla completa.
+  \item \textbf{Distribución.} Dos bloques, cada uno con un par de nodos unidos por un agregado de capa 2 de dos miembros negociado con LACP. Cada par es la frontera entre la capa 2 y la capa 3: aloja las interfaces de cada VLAN, el primer salto y OSPF.
+  \item \textbf{Acceso.} El bloque A tiene tres conmutadores de acceso (AA1 a AA3) y el bloque B, uno (AB1). Cada conmutador de acceso tiene doble enlace ascendente, uno a cada nodo de distribución de su bloque. AA1 sube a D1A con un agregado LACP de dos miembros, para poder ensayar la caída de un solo miembro.
+  \item \textbf{Equipos finales.} Hosts de usuario en el bloque A y servidores, destino del tráfico de prueba, en el bloque B.
+\end{itemize}
 
-\begin{equation}
-\label{eq:disponibilidad}
-Disponibilidad\,(\%) = \frac{T_{operativo}}{T_{total}} \times 100
-\end{equation}
-\addeqtolist{Cálculo de disponibilidad del servicio}
+En cada bloque, D1x es la raíz de RSTP y el maestro del primer salto de todas las VLAN, y D2x es la raíz secundaria y el respaldo. Alinear ambos roles en el mismo nodo es la línea base; el escenario E4a rompe esa alineación de forma deliberada.
+
+\subsection{Plan de VLAN y direccionamiento}
+
+La Tabla~\ref{tab:vlan} presenta el plan de VLAN conforme a IEEE 802.1Q \cite{ieee8021q2022}. La VLAN nativa de todos los troncales es la 999, que no tiene hosts, y las VLAN permitidas en cada troncal se enumeran de forma explícita. La VLAN 99 solo sirve para gestionar el modelo y no tiene relación con la red institucional.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Plan de VLAN.}
+  \label{tab:vlan}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{1.05cm}|p{3.0cm}|p{1.2cm}|p{2.6cm}|p{1.7cm}|p{1.2cm}|p{1.2cm}|}
+    \hline
+    \Ri\textbf{VLAN} & \Ri\textbf{Nombre} & \Ri\textbf{Bloque} & \Ri\textbf{Subred IPv4} & \Ri\textbf{Puerta virtual} & \Ri\textbf{D1} & \Ri\textbf{D2} \tabularnewline
+    \hline
+    \Ri 10 & \Ri Administrativos & \Ri A & \Ri 10.10.10.0/24 & \Ri .1 & \Ri .2 & \Ri .3 \tabularnewline
+    \hline
+    \Ri 20 & \Ri Docentes & \Ri A & \Ri 10.10.20.0/24 & \Ri .1 & \Ri .2 & \Ri .3 \tabularnewline
+    \hline
+    \Ri 30 & \Ri Estudiantes & \Ri A & \Ri 10.10.30.0/23 & \Ri .1 & \Ri .2 & \Ri .3 \tabularnewline
+    \hline
+    \Ri 40 & \Ri Laboratorios & \Ri A & \Ri 10.10.40.0/24 & \Ri .1 & \Ri .2 & \Ri .3 \tabularnewline
+    \hline
+    \Ri 100 & \Ri Servidores & \Ri B & \Ri 10.20.100.0/24 & \Ri .1 & \Ri .2 & \Ri .3 \tabularnewline
+    \hline
+    \Ri 99 & \Ri Gestión del modelo & \Ri A y B & \Ri 10.99.0.0/24 & \Ri --- & \Ri --- & \Ri --- \tabularnewline
+    \hline
+    \Ri 999 & \Ri Nativa no usada & \Ri Todos & \Ri --- & \Ri --- & \Ri --- & \Ri --- \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+La Tabla~\ref{tab:direccionamiento} presenta el direccionamiento de la infraestructura. Los enlaces punto a punto usan máscaras /31. Si la versión instalada de Packet Tracer no las admite, lo que se determina en la verificación V-03, ambos modelos pasan a /30 dentro del mismo rango para conservar la equivalencia (decisión D-09).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Direccionamiento de la infraestructura.}
+  \label{tab:direccionamiento}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{3.9cm}|p{2.9cm}|p{6.5cm}|}
+    \hline
+    \Ri\textbf{Elemento} & \Ri\textbf{Rango} & \Ri\textbf{Asignación} \tabularnewline
+    \hline
+    \Ri Interfaces de bucle invertido (identificador OSPF) & \Ri 10.0.0.0/24 & \Ri C1 .1, C2 .2, D1A .11, D2A .12, D1B .21, D2B .22 \tabularnewline
+    \hline
+    \Ri Enlaces punto a punto entre núcleo y distribución & \Ri 10.255.0.0/24 en /31 & \Ri En orden: C1-C2, C1-D1A, C1-D2A, C1-D1B, C1-D2B, C2-D1A y siguientes \tabularnewline
+    \hline
+    \Ri Gestión de los nodos del modelo & \Ri 10.99.0.0/24 & \Ri .11 a .99 \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Protocolos y temporizadores}
+
+La Tabla~\ref{tab:protocolos_capa} ordena los protocolos del modelo por capa y los equipos que los ejecutan. La Tabla~\ref{tab:protocolos} indica cómo se implementa cada función en cada entorno.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Protocolos del modelo por capa.}
+  \label{tab:protocolos_capa}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{1.9cm}|p{6.6cm}|p{4.8cm}|}
+    \hline
+    \Ri\textbf{Capa} & \Ri\textbf{Protocolos y mecanismos} & \Ri\textbf{Equipos} \tabularnewline
+    \hline
+    \Ri Aplicación & \Ri iperf3 como generador de tráfico; API REST de GNS3 y Telnet a las consolas, para la automatización & \Ri Hosts, servidores y computadora anfitriona \tabularnewline
+    \hline
+    \Ri Transporte & \Ri TCP para el tráfico de fondo; UDP para la saturación & \Ri Hosts y servidores \tabularnewline
+    \hline
+    \Ri Red & \Ri IPv4; OSPFv2 en área 0 con ECMP \cite{rfc2328,rfc2991}; VRRPv3 \cite{rfc9568} o HSRPv2 \cite{rfc2281}; ICMP para las sondas & \Ri Núcleo, parte de capa 3 de la distribución y hosts \tabularnewline
+    \hline
+    \Ri Enlace & \Ri Ethernet; 802.1Q \cite{ieee8021q2022}; RSTP \cite{ieee8021d2004}; LACP \cite{ieee8021ax2020}; ARP & \Ri Acceso y parte de capa 2 de la distribución \tabularnewline
+    \hline
+    \Ri Física & \Ri Enlaces virtuales de cada entorno a escala 1:100; aquí se inyectan las fallas & \Ri Todos los enlaces \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Selección de protocolos por entorno.}
+  \label{tab:protocolos}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{2.2cm}|p{2.6cm}|p{4.15cm}|p{4.1cm}|}
+    \hline
+    \Ri\textbf{Función} & \Ri\textbf{Estándar} & \Ri\textbf{GNS3} & \Ri\textbf{Packet Tracer} \tabularnewline
+    \hline
+    \Ri Segmentación & \Ri IEEE 802.1Q & \Ri Open vSwitch & \Ri Catalyst 2960, 3560 y 3650 \tabularnewline
+    \hline
+    \Ri Agregación & \Ri IEEE 802.1AX (LACP) & \Ri Open vSwitch: \texttt{balance-tcp}, LACP activo y rápido & \Ri \texttt{channel-group N mode active} \tabularnewline
+    \hline
+    \Ri Árbol de expansión & \Ri IEEE 802.1w (RSTP) & \Ri RSTP de Open vSwitch, una sola instancia & \Ri \texttt{spanning-tree mode rapid-pvst} \tabularnewline
+    \hline
+    \Ri Enrutamiento interior & \Ri OSPFv2, área única 0 & \Ri VyOS (FRRouting) & \Ri IOS de routers y conmutadores multicapa \tabularnewline
+    \hline
+    \Ri Primer salto & \Ri VRRPv3 & \Ri VRRP de VyOS & \Ri HSRPv2, porque Packet Tracer no implementa VRRP (a confirmar en V-03) \tabularnewline
+    \hline
+    \Ri Detección rápida & \Ri BFD \cite{rfc5880} & \Ri Solo como extensión opcional & \Ri No soportada; excluida de la comparación \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+Los temporizadores se definen en dos perfiles, idénticos en ambos entornos cuando la plataforma lo permite (Tabla~\ref{tab:perfiles}). El perfil P0 usa los valores por defecto y el P1, valores ajustados para una convergencia más rápida. Los valores de Packet Tracer se confirman en la verificación V-03; lo que la versión instalada no admita se registra como divergencia y no se aproxima.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Perfiles de temporizadores.}
+  \label{tab:perfiles}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{3.6cm}|p{4.6cm}|p{5.1cm}|}
+    \hline
+    \Ri\textbf{Parámetro} & \Ri\textbf{P0: por defecto} & \Ri\textbf{P1: ajustado} \tabularnewline
+    \hline
+    \Ri OSPF \textit{hello} / intervalo de vecino caído & \Ri 10~s / 40~s & \Ri 1~s / 4~s \tabularnewline
+    \hline
+    \Ri Retardo del cálculo SPF (FRRouting) & \Ri Por defecto & \Ri \texttt{timers throttle spf 0 50 1000}, si es aplicable \tabularnewline
+    \hline
+    \Ri Primer salto & \Ri VRRP: anuncio de 1~s (caída del maestro $\approx$ 3,6~s); HSRP: 3~s / 10~s & \Ri VRRP: anuncio de 1~s; HSRP: 1~s / 3~s \tabularnewline
+    \hline
+    \Ri Desplazamiento del maestro & \Ri Activado, sin retardo & \Ri Activado, sin retardo \tabularnewline
+    \hline
+    \Ri Tasa de LACP & \Ri Rápida (1~s) & \Ri Rápida (1~s) \tabularnewline
+    \hline
+    \Ri RSTP & \Ri Por defecto (\textit{hello} de 2~s) & \Ri Por defecto \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Plataforma de emulación}
+
+El modelo emulado se construye en GNS3 con la GNS3 VM sobre un hipervisor de escritorio gratuito (Figura~\ref{fig:plataforma}). El núcleo y la parte de capa 3 de la distribución ejecutan VyOS, cuyo motor de enrutamiento es FRRouting \cite{vyosdocs,frrdocs}. La conmutación, con 802.1Q, RSTP, LACP y los contadores por puerto, la realiza Open vSwitch \cite{ovsdocs}. Los hosts y los servidores son contenedores Docker livianos con las utilidades de medición, y VPCS sirve para pruebas rápidas de alcanzabilidad. Un nodo de distribución consta de dos nodos de GNS3, un conmutador Open vSwitch y un router VyOS, unidos por un troncal 802.1Q interno. En el escenario E3 ambos se detienen a la vez con el mismo script.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Capítulos/fig/fig_plataforma_emulacion.pdf}
+  \caption{Plataforma de emulación en la computadora del laboratorio.}
+  \label{fig:plataforma}
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia en draw.io}
+\end{figure}
+
+La Tabla~\ref{tab:inventario} detalla el inventario de nodos y su consumo estimado de memoria, que suma alrededor de 8~GB para la GNS3 VM.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Inventario de nodos del modelo emulado.}
+  \label{tab:inventario}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{4.0cm}|p{1.2cm}|p{5.15cm}|p{2.7cm}|}
+    \hline
+    \Ri\textbf{Rol} & \Ri\textbf{Cant.} & \Ri\textbf{Imagen} & \Ri\textbf{RAM aproximada} \tabularnewline
+    \hline
+    \Ri Núcleo (C1, C2) & \Ri 2 & \Ri VyOS, versión gratuita; versión exacta en D-07 & \Ri 2 $\times$ 1~GB \tabularnewline
+    \hline
+    \Ri Distribución, capa 3 & \Ri 4 & \Ri VyOS & \Ri 4 $\times$ 1~GB \tabularnewline
+    \hline
+    \Ri Distribución, capa 2 & \Ri 4 & \Ri Open vSwitch (contenedor Docker de GNS3) & \Ri 4 $\times$ 128~MB \tabularnewline
+    \hline
+    \Ri Acceso & \Ri 4 & \Ri Open vSwitch (contenedor Docker) & \Ri 4 $\times$ 128~MB \tabularnewline
+    \hline
+    \Ri Hosts de usuario & \Ri 4--8 & \Ri Docker Alpine con iperf3, fping, mtr y tcpdump & \Ri 8 $\times$ 64~MB \tabularnewline
+    \hline
+    \Ri Servidores & \Ri 2 & \Ri Docker Alpine con iperf3 en modo servidor & \Ri 2 $\times$ 64~MB \tabularnewline
+    \hline
+    \Ri VPCS & \Ri 2--4 & \Ri Integrado en GNS3 & \Ri Despreciable \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+Las mediciones se ejecutan en una computadora del laboratorio de la carrera, como prevé la propuesta en sus recursos institucionales. Esa computadora debe disponer de una CPU de cuatro núcleos o más con virtualización por hardware habilitada, al menos 16~GB de RAM con 10~GB o más asignados a la GNS3 VM, y 40~GB libres en disco de estado sólido. Si funciona con Windows, debe comprobarse que el hipervisor usa la virtualización por hardware de forma directa, porque un modo compatible más lento distorsionaría los tiempos medidos. La ejecución obedece a cuatro reglas:
+
+\begin{itemize}
+  \item \textbf{Aislamiento.} El proyecto GNS3 no contiene nodos que lo conecten con la tarjeta de red física. Si las tramas de los protocolos del modelo salieran a la red de la universidad, el trabajo intervendría sobre la infraestructura. Se comprueba capturando en la tarjeta física durante E0: no debe aparecer ninguna trama del modelo.
+  \item \textbf{Una sola computadora por campaña.} Todas las ejecuciones en GNS3 se hacen en la misma computadora, o en equipos idénticos con las mismas versiones, y su identificador se guarda con los datos.
+  \item \textbf{Tiempo de máquina.} Los escenarios obligatorios requieren del orden de 7 a 10 horas de ejecución automatizada, y de 10 a 15 horas con los opcionales, por lo que se acuerda con el laboratorio dejar la computadora ejecutando sin supervisión.
+  \item \textbf{Respaldo.} Los datos crudos se suben a un repositorio Git remoto privado al final de cada sesión, en previsión de software de congelamiento o de reinicios.
+\end{itemize}
+
+\subsection{Modelo simulado}
+
+El modelo en Packet Tracer \cite{packettracer} reproduce la misma topología, el mismo plan de VLAN y el mismo direccionamiento. La distribución se implementa con un único conmutador multicapa por nodo y el acceso, con conmutadores Catalyst. La velocidad de las interfaces se fija para reproducir la misma relación de sobresuscripción entre capas que en GNS3, y el ancho de banda de referencia de OSPF se iguala en ambos modelos para que los costes coincidan. Packet Tracer no permite inyectar retardo ni limitar el ancho de banda de forma arbitraria, y esa limitación se declara. La ejecución de los escenarios en Packet Tracer es manual y sigue una lista de comprobación por escenario.
+
+\subsection{Correspondencia funcional y divergencias conocidas}
+
+Antes de ejecutar escenarios se completa la matriz de correspondencia entre los dos modelos. Para cada ítem se registra si ambos modelos son equivalentes o si la diferencia es una divergencia documentada con su causa. Los ítems son la raíz de RSTP por VLAN, los puertos alternos y de respaldo de cada conmutador de acceso, los miembros activos de cada agregado, los vecinos OSPF y su estado, las entradas de la FIB hacia la red de servidores desde cada nodo de distribución, el maestro y el respaldo del primer salto por VLAN, la matriz de alcanzabilidad y el camino de un host a un servidor. El hito H2 exige que todos los ítems estén en una de esas dos situaciones. La Tabla~\ref{tab:divergencias} recoge las divergencias que se conocen antes de medir.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Divergencias estructurales conocidas antes de medir.}
+  \label{tab:divergencias}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{1.0cm}|p{5.7cm}|p{6.6cm}|}
+    \hline
+    \Ri\textbf{ID} & \Ri\textbf{Divergencia} & \Ri\textbf{Tratamiento} \tabularnewline
+    \hline
+    \Ri DV-01 & \Ri Open vSwitch ejecuta RSTP de una sola instancia; Packet Tracer, la variante por VLAN & \Ri Igual raíz y prioridades para todas las VLAN, de modo que el árbol sea idéntico; se registra como límite de equivalencia \tabularnewline
+    \hline
+    \Ri DV-02 & \Ri VRRPv3 en GNS3 frente a HSRPv2 en Packet Tracer & \Ri Temporizadores alineados (perfil P1); la comparación del primer salto es funcional, no de protocolo idéntico \tabularnewline
+    \hline
+    \Ri DV-03 & \Ri Packet Tracer no ejecuta un reloj real; su modo de tiempo real no es fiable en milisegundos & \Ri Medición en modo simulación por eventos (Sección~\ref{sec:equivalencia}) \tabularnewline
+    \hline
+    \Ri DV-04 & \Ri Packet Tracer no modela colas, búferes ni TCP de forma fiel & \Ri La saturación en Packet Tracer se limita a lo observable; la diferencia es un resultado \tabularnewline
+    \hline
+    \Ri DV-05 & \Ri Packet Tracer no permite inyectar retardo ni limitar el ancho de banda arbitrariamente & \Ri Su parametrización se limita a las velocidades de interfaz \tabularnewline
+    \hline
+    \Ri DV-06 & \Ri En GNS3 un nodo de distribución son dos nodos; en Packet Tracer, uno & \Ri El escenario E3 detiene ambos nodos de GNS3 a la vez con un único script \tabularnewline
+    \hline
+    \Ri DV-07 & \Ri En GNS3, detener un nodo o desactivar una interfaz puede no hacer caer la portadora en el extremo remoto; en Packet Tracer sí cae & \Ri Pendiente de V-01; si se confirma, la diferencia en E2 y E3 se atribuye a una limitación del entorno, causa (b) \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Parametrización}
+
+Los modelos se parametrizan con los valores medidos desde el extremo cliente que aporta el tema complementario: \textit{goodput} de bajada y de subida, RTT en los percentiles 50 y 95, variación del retardo y pérdida, junto con la ventana y las condiciones de medición. La fuente y la fecha de entrega de esos valores están pendientes de acuerdo con el tutor (decisión D-10). Si no estuvieran disponibles al inicio de la semana 6, se usaría un conjunto provisional declarado como tal, por ejemplo valores típicos de la literatura con su fuente, que se sustituiría al recibir los datos. En ese caso el modelo no estaría parametrizado con mediciones de la red institucional, y así se declararía.
+
+La traslación al modelo GNS3 sigue cinco reglas:
+
+\begin{enumerate}
+  \item \textbf{Escala de capacidad.} El plano de datos emulado no sostiene tasas de gigabit de forma estable, por lo que se aplica un factor de escala de 1:100, provisional hasta la prueba de capacidad de la semana 6 (D-06): el enlace entre acceso y distribución pasa de 1~Gbit/s a 10~Mbit/s y el enlace entre distribución y núcleo, de 10~Gbit/s a 100~Mbit/s. Así se preserva la relación de sobresuscripción entre capas, que es la magnitud relevante para la congestión. Las capacidades y tasas medidas se dividen por el mismo factor; las magnitudes temporales no se escalan.
+  \item \textbf{Uso del \textit{goodput}.} El \textit{goodput} medido desde el cliente refleja el cuello de botella de todo el camino, que puede ser el acceso inalámbrico o el proveedor de internet, y no la capacidad de los enlaces del campus. Por eso no se usa para dimensionar enlaces, sino como carga ofrecida por cada host en el tráfico de fondo y en E0 (D-12).
+  \item \textbf{Conformado de enlaces.} En los enlaces con extremo VyOS se usa su conformador de salida con cola FIFO de descarte por cola, fijada de forma explícita. En los enlaces entre conmutadores se usa una cola de salida de una sola clase en Open vSwitch, con la capacidad escalada como tasa máxima. No se usa vigilancia de tráfico a la entrada, porque descarta sin encolar y no reproduciría el crecimiento de la cola ni el aumento del RTT que mide la saturación.
+  \item \textbf{Retardo y pérdida.} Los filtros de enlace de GNS3 se aplican en el enlace del núcleo hacia el bloque B, de modo que el RTT entre un host y un servidor reproduzca los valores medidos. La pérdida solo se aplica en la validación de E0, no en los escenarios de convergencia.
+  \item \textbf{Verificación.} Tras parametrizar, una ejecución de E0 con iperf3 y fping debe reproducir el RTT\textsubscript{50} y la variación del retardo con un error de hasta el 10~\% y sostener la carga de cada host sin pérdida.
+\end{enumerate}
+
+\subsection{Catálogo de escenarios}
+
+El catálogo cubre los cuatro escenarios de la propuesta (saturación de enlace troncal, caída de enlace de distribución, pérdida de nodo de distribución y alteración de la topología redundante) más la línea base E0, necesaria para validar la parametrización. La caída de enlace de distribución se ensaya en sus dos lados: el troncal entre acceso y distribución (E2b, capa 2) y el enlace entre distribución y núcleo (E2c, capa 3). Los escenarios opcionales amplían el catálogo y solo se ejecutan si queda tiempo. La Tabla~\ref{tab:escenarios} describe la acción de cada escenario y la Tabla~\ref{tab:hipotesis}, su hipótesis.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Catálogo de escenarios.}
+  \label{tab:escenarios}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{0.9cm}|p{4.2cm}|p{1.7cm}|p{6.25cm}|}
+    \hline
+    \Ri\textbf{ID} & \Ri\textbf{Escenario} & \Ri\textbf{Carácter} & \Ri\textbf{Acción} \tabularnewline
+    \hline
+    \Ri E0 & \Ri Línea base & \Ri Obligatorio & \Ri Sin falla; medición de \textit{goodput}, RTT y estados \tabularnewline
+    \hline
+    \Ri E1a & \Ri Saturación del enlace ascendente de acceso & \Ri Obligatorio & \Ri Flujos UDP de AA2 hacia los servidores al 120~\% de la capacidad del enlace activo, más dos flujos TCP concurrentes \tabularnewline
+    \hline
+    \Ri E1b & \Ri Saturación del enlace entre distribución y núcleo & \Ri Opcional & \Ri Varios pares distintos de host y servidor que superan la capacidad de D1A hacia C1, con reparto ECMP por flujo \tabularnewline
+    \hline
+    \Ri E2a & \Ri Caída de un miembro del agregado AA1-D1A & \Ri Opcional & \Ri Desactivar un miembro \tabularnewline
+    \hline
+    \Ri E2b & \Ri Caída del enlace ascendente AA2-D1A & \Ri Obligatorio & \Ri Desactivar el enlace hacia la raíz \tabularnewline
+    \hline
+    \Ri E2c & \Ri Caída del enlace de capa 3 D1A-C1 & \Ri Obligatorio & \Ri Desactivar el enlace punto a punto \tabularnewline
+    \hline
+    \Ri E3 & \Ri Pérdida del nodo de distribución D1A & \Ri Obligatorio & \Ri Detener D1A, que es raíz y maestro del primer salto \tabularnewline
+    \hline
+    \Ri E3r & \Ri Recuperación de D1A & \Ri Opcional & \Ri Arrancar D1A tras E3 \tabularnewline
+    \hline
+    \Ri E4a & \Ri Desalineación entre raíz y primer salto & \Ri Obligatorio & \Ri Llevar la raíz a D2A por prioridad, con el maestro en D1A \tabularnewline
+    \hline
+    \Ri E4b & \Ri Raíz no deseada en la capa de acceso & \Ri Opcional & \Ri Prioridad 0 en AA3 \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Hipótesis de cada escenario.}
+  \label{tab:hipotesis}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{0.9cm}|p{12.4cm}|}
+    \hline
+    \Ri\textbf{ID} & \Ri\textbf{Hipótesis principal} \tabularnewline
+    \hline
+    \Ri E0 & \Ri Valida la parametrización y el estado estable \tabularnewline
+    \hline
+    \Ri E1a & \Ri Descarte en la cola de salida, aumento del RTT y reducción de la ventana y del \textit{goodput} de TCP \tabularnewline
+    \hline
+    \Ri E1b & \Ri ECMP reparte por flujo y el punto de concentración depende del cálculo de dispersión; en Packet Tracer el reparto depende de su implementación y se documenta \tabularnewline
+    \hline
+    \Ri E2a & \Ri Sin cambio en el árbol RSTP; el agregado redistribuye el tráfico y la pérdida es nula o inferior al segundo \tabularnewline
+    \hline
+    \Ri E2b & \Ri El puerto alterno pasa a ser puerto raíz; T\textsubscript{L2} inferior al segundo con detección por portadora \tabularnewline
+    \hline
+    \Ri E2c & \Ri OSPF retira la ruta y se mantiene el camino por C2; T\textsubscript{L3} dominado por la detección \tabularnewline
+    \hline
+    \Ri E3 & \Ri Nueva raíz en D2A, conmutación del primer salto y reconvergencia OSPF. El corte total es el mayor de T\textsubscript{L2}, T\textsubscript{FHRP} y T\textsubscript{L3} del camino de vuelta, porque C1 y C2 siguen enviando tráfico hacia D1A hasta detectar su caída \tabularnewline
+    \hline
+    \Ri E3r & \Ri D1A recupera el maestro y la raíz, con un posible segundo corte; la ventana empieza cuando D1A termina de arrancar \tabularnewline
+    \hline
+    \Ri E4a & \Ri Camino subóptimo: el tráfico de AA2 pasa por D2A y por el agregado entre D1A y D2A hasta llegar a D1A, lo que aumenta la carga de ese agregado \tabularnewline
+    \hline
+    \Ri E4b & \Ri El árbol se recalcula con la raíz en el acceso; caminos degradados, posible bloqueo de enlaces ascendentes y corte transitorio \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+Cada escenario de falla se ejecuta con los perfiles P0 y P1 y con dos métodos de inyección, siempre que el entorno lo permita. La falla con pérdida de portadora (F-P) se provoca desactivando la interfaz, bajando el puerto en Open vSwitch o deteniendo el nodo; en Packet Tracer, con \texttt{shutdown} o retirando el cable. La falla silenciosa (F-S) se provoca suspendiendo el enlace desde la API de GNS3; solo se detecta por temporizadores y no es reproducible en Packet Tracer. Qué forma de inyección baja realmente la portadora en cada tipo de nodo de GNS3 no se supone: se determina en la verificación V-01.
+
+El tráfico de prueba sigue tres perfiles. La sonda envía 100 paquetes por segundo con fping desde un host por VLAN hacia el servidor y hacia la puerta de enlace virtual. El tráfico de fondo es un flujo TCP de iperf3 por host al 30~\% de la capacidad escalada. La saturación combina un flujo UDP de iperf3 a 1,2 veces la capacidad con dos flujos TCP de 60~s. En Packet Tracer se usan el ping continuo y el generador de tráfico del simulador. La Tabla~\ref{tab:matriz_ejecucion} muestra el número de ejecuciones.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Matriz de ejecución.}
+  \label{tab:matriz_ejecucion}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{1.5cm}|p{1.8cm}|p{1.5cm}|p{1.6cm}|p{1.5cm}|p{2.2cm}|p{2.1cm}|}
+    \hline
+    \Ri\textbf{Escenario} & \Ri\textbf{Carácter} & \Ri\textbf{Perfiles} & \Ri\textbf{Métodos} & \Ri\textbf{Rep. GNS3} & \Ri\textbf{Rep. PT} & \Ri\textbf{Ejecuciones GNS3} \tabularnewline
+    \hline
+    \Ri E0 & \Ri Obligatorio & \Ri --- & \Ri --- & \Ri 5 & \Ri 3 & \Ri 5 \tabularnewline
+    \hline
+    \Ri E1a & \Ri Obligatorio & \Ri --- & \Ri --- & \Ri 5 & \Ri 3 & \Ri 5 \tabularnewline
+    \hline
+    \Ri E2b, E2c & \Ri Obligatorio & \Ri P0, P1 & \Ri F-P, F-S & \Ri 10 & \Ri 3 (solo F-P) & \Ri 80 \tabularnewline
+    \hline
+    \Ri E3 & \Ri Obligatorio & \Ri P0, P1 & \Ri F-P & \Ri 10 & \Ri 3 & \Ri 20 \tabularnewline
+    \hline
+    \Ri E4a & \Ri Obligatorio & \Ri P0 & \Ri F-P & \Ri 5 & \Ri 3 & \Ri 5 \tabularnewline
+    \hline
+    \multicolumn{6}{|l|}{\textbf{Subtotal obligatorio}} & \Ri\textbf{115} \tabularnewline
+    \hline
+    \Ri E1b & \Ri Opcional & \Ri --- & \Ri --- & \Ri 5 & \Ri 3 & \Ri 5 \tabularnewline
+    \hline
+    \Ri E2a & \Ri Opcional & \Ri P0, P1 & \Ri F-P, F-S & \Ri 10 & \Ri 3 (solo F-P) & \Ri 40 \tabularnewline
+    \hline
+    \Ri E3r & \Ri Opcional & \Ri P0, P1 & \Ri F-P & \Ri 10 & \Ri 3 & \Ri 20 \tabularnewline
+    \hline
+    \Ri E4b & \Ri Opcional & \Ri P0 & \Ri F-P & \Ri 5 & \Ri 3 & \Ri 5 \tabularnewline
+    \hline
+    \multicolumn{6}{|l|}{\textbf{Total con opcionales}} & \Ri\textbf{185} \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+Cada ejecución en GNS3 está automatizada para que este volumen sea viable en las semanas 7 y 8. Si el tiempo no alcanzara para los escenarios obligatorios, sus repeticiones se reducirían de 10 a 5. La automatización controla nodos, enlaces y capturas mediante la API REST de GNS3 y envía los comandos a los nodos por la consola Telnet que expone GNS3, ambas desde Python con su biblioteca estándar \cite{gns3docs}. Cada ejecución sigue la secuencia de la Figura~\ref{fig:flujo_datos}: restaurar el estado base y verificarlo, iniciar las capturas y la sonda, iniciar el tráfico de fondo, esperar 10~s, inyectar la falla y registrar t\textsubscript{0}, esperar 60~s, recoger el estado posterior, restaurar y esperar a que la verificación vuelva a ser correcta, con un mínimo de 60~s, y cerrar las capturas y los metadatos.
+
+% =====================================================================
+\section{Justificación Técnica}
+
+La Tabla~\ref{tab:decisiones} recoge las decisiones de diseño y su estado a la fecha de este documento. Las decisiones pendientes se cierran con las verificaciones previas y con la aprobación del tutor antes del hito H1.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Registro de decisiones de diseño.}
+  \label{tab:decisiones}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{1.0cm}|p{5.95cm}|p{2.6cm}|p{3.5cm}|}
+    \hline
+    \Ri\textbf{ID} & \Ri\textbf{Decisión} & \Ri\textbf{Estado} & \Ri\textbf{Alternativa} \tabularnewline
+    \hline
+    \Ri D-01 & \Ri Herramientas limitadas a las tecnologías sugeridas en la propuesta; en GNS3, VyOS, FRRouting, Open vSwitch, Docker y VPCS, sin imágenes de fabricante & \Ri Aprobada & \Ri --- \tabularnewline
+    \hline
+    \Ri D-02 & \Ri OSPFv2 en área única 0 & \Ri Propuesta & \Ri Multiárea; EIGRP, descartado \tabularnewline
+    \hline
+    \Ri D-03 & \Ri VRRPv3 en GNS3 y HSRPv2 en Packet Tracer, con temporizadores alineados & \Ri Propuesta & \Ri VRRP en Packet Tracer, si lo soporta \tabularnewline
+    \hline
+    \Ri D-04 & \Ri RSTP con la misma raíz para todas las VLAN & \Ri Propuesta & \Ri MSTP, fuera del alcance \tabularnewline
+    \hline
+    \Ri D-05 & \Ri Solo IPv4 en la línea base & \Ri Propuesta & \Ri Doble pila como extensión \tabularnewline
+    \hline
+    \Ri D-06 & \Ri Factor de escala de capacidad 1:100 & \Ri Provisional & \Ri 1:10, si el anfitrión lo soporta \tabularnewline
+    \hline
+    \Ri D-07 & \Ri Versiones exactas de todas las herramientas & \Ri Pendiente & \Ri --- \tabularnewline
+    \hline
+    \Ri D-08 & \Ri Tolerancia de la clase coincidente & \Ri Propuesta: máx(20~\%, 200~ms) & \Ri Otra, justificada con la resolución y la variabilidad de E0 \tabularnewline
+    \hline
+    \Ri D-09 & \Ri Máscara de los enlaces punto a punto & \Ri Pendiente de V-03 & \Ri /31 si Packet Tracer la admite; si no, /30 en ambos \tabularnewline
+    \hline
+    \Ri D-10 & \Ri Fuente y fecha de los valores de \textit{goodput} y retardo & \Ri Pendiente & \Ri Tema complementario o conjunto provisional de la literatura \tabularnewline
+    \hline
+    \Ri D-11 & \Ri Mediciones en computadoras del laboratorio de la carrera & \Ri Propuesta, tras V-04 & \Ri Computadora del estudiante, descartada para medir \tabularnewline
+    \hline
+    \Ri D-12 & \Ri \textit{Goodput} como carga ofrecida por host y no para dimensionar enlaces & \Ri Propuesta & \Ri --- \tabularnewline
+    \hline
+    \Ri D-13 & \Ri Clasificación F-P o F-S de cada forma de inyección en GNS3 & \Ri Pendiente de V-01 & \Ri --- \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+\textbf{Herramientas.} El trabajo usa solo herramientas gratuitas o de código abierto incluidas en la propuesta. En GNS3 se descartan las imágenes de sistema operativo de fabricante, porque su disponibilidad lícita no está garantizada y la propuesta excluye las imágenes sin licencia lícita. VyOS, FRRouting y Open vSwitch son software de red real de código abierto; el proyecto GNS3 referencia sus imágenes por versión y \textit{hash} (RF-09). GNS3 es la herramienta de referencia en emulación de red \cite{gns3docs} y Packet Tracer, el simulador que Cisco Networking Academy ofrece para la formación en redes \cite{packettracer}.
+
+\textbf{Enrutamiento interior.} Se elige OSPFv2 \cite{rfc2328} porque es un protocolo abierto y común a los dos entornos. EIGRP se descarta porque VyOS no lo implementa. Se usa un área única; la división en un área por bloque queda como alternativa (D-02). Con dos caminos de igual coste desde cada nodo de distribución hacia el núcleo, la tabla de reenvío reparte el tráfico por flujo mediante ECMP \cite{rfc2991,rfc2992}.
+
+\textbf{Primer salto.} El estándar de referencia es VRRPv3 \cite{rfc9568}, que GNS3 ejecuta mediante VyOS. Packet Tracer no implementa VRRP, lo que se comprueba con la versión instalada en V-03, por lo que en ese entorno se usa HSRPv2 \cite{rfc2281} con temporizadores alineados. La comparación del primer salto es, por tanto, funcional: mide cuánto tarda el respaldo en asumir la puerta de enlace, no el mismo protocolo en dos implementaciones.
+
+\textbf{Árbol de expansión y agregación.} Se usa RSTP \cite{ieee8021d2004} con la misma raíz y las mismas prioridades para todas las VLAN, de modo que el árbol de una sola instancia de Open vSwitch coincida con el de la variante por VLAN de Packet Tracer. La agregación se negocia con LACP \cite{ieee8021ax2020}, disponible en ambos entornos; PAgP se descarta por ser propietario. Se usa la tasa rápida de LACP en ambos entornos: si la falla de un miembro no interrumpe la portadora, se detecta a los 3~s en lugar de a los 90~s.
+
+\textbf{Alcance del protocolo IP y escala.} La línea base se limita a IPv4; IPv6, con OSPFv3, solo podría incorporarse como extensión si el calendario lo permite (D-05). El factor de escala de capacidad preserva la sobresuscripción entre capas, que es lo que determina dónde se produce la congestión, con tasas que el plano de datos emulado puede sostener de forma estable.
+
+\textbf{Plataforma de ejecución.} Para medir se usa una computadora del laboratorio que cumple los requisitos de la plataforma de emulación. La computadora del estudiante se reserva para preparar configuraciones, scripts y el modelo de Packet Tracer, porque no cumple esos requisitos y sus resultados no entrarían en el análisis.

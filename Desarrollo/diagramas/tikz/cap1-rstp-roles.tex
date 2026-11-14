@@ -1,0 +1,30 @@
+\documentclass[tikz,border=2mm]{standalone}
+\input{comun}
+\begin{document}
+\begin{tikzpicture}[font=\scriptsize,text=ink,
+  sw/.style={draw=#1,fill=white,rounded corners=2pt,minimum width=1.5cm,minimum height=0.65cm,font=\scriptsize\bfseries,line width=0.8pt},
+  pr/.style={circle,draw=ink,fill=#1,inner sep=0pt,minimum size=0.36cm,font=\tiny\bfseries,text=white}]
+  \foreach \ox/\k/\t in {0/a/a) Antes de la falla, 7.2/b/b) Tras la pérdida de portadora del puerto raíz de S2}{
+    \node[anchor=west,font=\scriptsize\bfseries] at (\ox,2.55) {\t};
+    \node[sw=cl2] (R\k) at (\ox+3.1,1.85) {Raíz};
+    \node[sw=cpo] (S\k) at (\ox+1.2,0) {S1};
+    \node[sw=cpo] (T\k) at (\ox+5.0,0) {S2};}
+  % a) antes
+  \draw[cl2,line width=0.9pt] (Ra)--(Sa); \draw[cl2,line width=0.9pt] (Ra)--(Ta);
+  \draw[cl2,line width=0.9pt,dash pattern=on 3pt off 2pt] (Sa)--(Ta);
+  \node[pr=cl2] at ($(Ra.south)!0.18!(Sa.north)$) {D}; \node[pr=cpo] at ($(Sa.north)!0.18!(Ra.south)$) {R};
+  \node[pr=cl2] at ($(Ra.south)!0.18!(Ta.north)$) {D}; \node[pr=cpo] at ($(Ta.north)!0.18!(Ra.south)$) {R};
+  \node[pr=cl2] at ($(Sa.east)!0.15!(Ta.west)$) {D}; \node[pr=cbad] at ($(Ta.west)!0.15!(Sa.east)$) {A};
+  % b) después
+  \draw[cl2,line width=0.9pt] (Rb)--(Sb);
+  \draw[cbad,line width=0.9pt] (Rb)--(Tb) node[midway,fill=white,inner sep=1pt,text=cbad,font=\scriptsize\bfseries] {$\times$};
+  \draw[cl2,line width=0.9pt] (Sb)--(Tb);
+  \node[pr=cl2] at ($(Rb.south)!0.18!(Sb.north)$) {D}; \node[pr=cpo] at ($(Sb.north)!0.18!(Rb.south)$) {R};
+  \node[pr=cl2] at ($(Sb.east)!0.15!(Tb.west)$) {D}; \node[pr=cpo] at ($(Tb.west)!0.15!(Sb.east)$) {R};
+  % leyenda
+  \node[anchor=west,align=left,font=\tiny,text=ink2] at (0,-0.95) {%
+    \tikz\node[pr=cpo]{R}; puerto raíz \quad \tikz\node[pr=cl2]{D}; puerto designado \quad \tikz\node[pr=cbad]{A}; puerto alternativo (bloqueado) \quad
+    \tikz\draw[cl2,line width=0.9pt,dash pattern=on 3pt off 2pt] (0,0)--(0.5,0); enlace bloqueado \quad
+    El puerto alternativo de S2 asume el rol de puerto raíz.};
+\end{tikzpicture}
+\end{document}
