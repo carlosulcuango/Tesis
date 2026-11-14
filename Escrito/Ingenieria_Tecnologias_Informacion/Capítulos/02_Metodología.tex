@@ -181,7 +181,7 @@ Antes de congelar el SPEC se ejecutan las cuatro verificaciones de la Tabla~\ref
     \hline
     \Ri V-03 & \Ri Soporte en Packet Tracer & \Ri Máscaras /31, \texttt{lacp rate fast}, temporizadores HSRP de 1~s y 3~s, presencia de VRRP y ECMP en OSPF. Además, resolución de la columna \textit{Time (sec)} del \textit{Event List} e intervalo mínimo del ping continuo & \Ri D-03, D-09, protocolos y comprobación cruzada de T\textsubscript{out} \tabularnewline
     \hline
-    \Ri V-04 & \Ri Computadora del laboratorio & \Ri Requisitos de hardware y software, rendimiento de la GNS3 VM con el inventario completo y prueba de aislamiento de la red & \Ri D-06 y D-11 \tabularnewline
+    \Ri V-04 & \Ri Computadora de ejecución & \Ri Requisitos de hardware y software, rendimiento del servidor GNS3 con el inventario completo y prueba de aislamiento de la red & \Ri D-06 y D-11 \tabularnewline
     \hline
   \end{tabular}
   }
@@ -249,7 +249,7 @@ La Tabla~\ref{tab:metricas} define de forma operativa cada métrica. El instante
     \hline
     \Ri T\textsubscript{L2} & \Ri Primera trama de datos reenviada por el nuevo puerto raíz o designado, menos t\textsubscript{0} & \Ri ms \tabularnewline
     \hline
-    \Ri T\textsubscript{det} & \Ri Evento de pérdida de vecino (portadora, intervalo de vecino caído o caída del maestro) menos t\textsubscript{0}, llevado al reloj de la GNS3 VM & \Ri ms \tabularnewline
+    \Ri T\textsubscript{det} & \Ri Evento de pérdida de vecino (portadora, intervalo de vecino caído o caída del maestro) menos t\textsubscript{0}, llevado al reloj de la computadora & \Ri ms \tabularnewline
     \hline
     \Ri T\textsubscript{spf} & \Ri Cálculo SPF completado menos detección, ambas marcas del registro del mismo nodo & \Ri ms \tabularnewline
     \hline
@@ -276,7 +276,7 @@ El corte de servicio aplica el método de medición de la convergencia del plano
 
 \subsection{Medición en GNS3}
 
-Todas las marcas temporales que fijan t\textsubscript{0} y T\textsubscript{out} proceden de un mismo reloj, el de la GNS3 VM: las capturas de los enlaces se toman desde el servidor GNS3 y la sonda fping se ejecuta en un único host de medición. Los registros de FRRouting se configuran con precisión de milisegundos y con la depuración de eventos OSPF y de la tabla de rutas limitada a la ventana de la falla. Esos registros usan el reloj de cada nodo, por lo que sus marcas solo se restan entre sí dentro del mismo nodo. Para llevarlas al reloj de la GNS3 VM se usa un evento ancla que aparece a la vez en el registro y en la captura, por ejemplo la actualización de estado de enlace que el nodo emite tras detectar la falla. El desfase de cada nodo en cada ejecución se guarda con los datos.
+Todas las marcas temporales que fijan t\textsubscript{0} y T\textsubscript{out} proceden de un mismo reloj, el de la computadora: en ella se ejecutan de forma nativa el servidor GNS3, que toma las capturas de los enlaces, y los contenedores, entre ellos el único host de medición, donde corre la sonda fping. Los registros de FRRouting se configuran con precisión de milisegundos y con la depuración de eventos OSPF y de la tabla de rutas limitada a la ventana de la falla. Esos registros usan el reloj de cada nodo, por lo que sus marcas solo se restan entre sí dentro del mismo nodo. Para llevarlas al reloj de la computadora se usa un evento ancla que aparece a la vez en el registro y en la captura, por ejemplo la actualización de estado de enlace que el nodo emite tras detectar la falla. El desfase de cada nodo en cada ejecución se guarda con los datos.
 
 \subsection{Medición en Packet Tracer}
 
@@ -303,7 +303,7 @@ La comparabilidad se apoya en cinco criterios:
   \item \textbf{Misma magnitud.} En los dos entornos, T\textsubscript{out} es el intervalo durante el cual el flujo ICMP del host al servidor no obtiene respuesta, desde la falla hasta la primera respuesta por el camino nuevo. En GNS3 se obtiene contando sondas perdidas; en Packet Tracer, restando los tiempos de dos eventos.
   \item \textbf{Resolución declarada.} La de GNS3 es de $\pm 10$~ms. La de Packet Tracer es la que registra la columna \textit{Time (sec)}, que se documenta en la verificación V-03.
   \item \textbf{Tolerancia justificada.} Dos resultados se consideran coincidentes si su diferencia no supera la tolerancia de la decisión D-08, propuesta como el mayor valor entre el 20~\% y 200~ms. El valor definitivo se fija tras la ejecución de E0, a partir de la resolución de cada instrumento y de la variabilidad observada.
-  \item \textbf{Repeticiones según la variabilidad.} Los tiempos de la emulación pueden variar entre ejecuciones según la carga de CPU del equipo anfitrión, como advierte la metodología del IETF \cite{rfc6413}, por lo que cada combinación se repite diez veces en GNS3 y se descartan las ejecuciones con la CPU de la GNS3 VM por encima del 85~\%. La simulación por eventos es previsiblemente determinista, por lo que bastan tres repeticiones en Packet Tracer. La varianza observada en Packet Tracer también se reporta.
+  \item \textbf{Repeticiones según la variabilidad.} Los tiempos de la emulación pueden variar entre ejecuciones según la carga de CPU del equipo anfitrión, como advierte la metodología del IETF \cite{rfc6413}, por lo que cada combinación se repite diez veces en GNS3 y se descartan las ejecuciones con la CPU de la computadora por encima del 85~\%. La simulación por eventos es previsiblemente determinista, por lo que bastan tres repeticiones en Packet Tracer. La varianza observada en Packet Tracer también se reporta.
   \item \textbf{Casos no reproducibles como resultado.} Packet Tracer no puede inyectar una falla silenciosa. Esas combinaciones se registran como no reproducibles (NR), que es un resultado del análisis y no un defecto del método.
 \end{enumerate}
 
@@ -417,7 +417,7 @@ La Tabla~\ref{tab:rnf} recoge los requerimientos no funcionales.
     \hline
     \Ri RNF-03 & \Ri Resolución temporal & \Ri La medición de la convergencia en GNS3 tiene una resolución de 10~ms o mejor \tabularnewline
     \hline
-    \Ri RNF-04 & \Ri Coherencia temporal & \Ri Nunca se restan marcas de relojes distintos; t\textsubscript{0} y T\textsubscript{out} se fijan con el reloj de la GNS3 VM y los registros de cada nodo se anclan a él \tabularnewline
+    \Ri RNF-04 & \Ri Coherencia temporal & \Ri Nunca se restan marcas de relojes distintos; t\textsubscript{0} y T\textsubscript{out} se fijan con el reloj de la computadora y los registros de cada nodo VyOS se anclan a él \tabularnewline
     \hline
     \Ri RNF-05 & \Ri Documentación & \Ri Toda la documentación, en español y en el repositorio, exportable a PDF para el informe \tabularnewline
     \hline
@@ -613,19 +613,19 @@ Los temporizadores se definen en dos perfiles, idénticos en ambos entornos cuan
 
 \subsection{Plataforma de emulación}
 
-El modelo emulado se construye en GNS3 con la GNS3 VM sobre un hipervisor de escritorio gratuito (Figura~\ref{fig:plataforma}). El núcleo y la parte de capa 3 de la distribución ejecutan VyOS, cuyo motor de enrutamiento es FRRouting \cite{vyosdocs,frrdocs}. La conmutación, con 802.1Q, RSTP, LACP y los contadores por puerto, la realiza Open vSwitch \cite{ovsdocs}. Los hosts y los servidores son contenedores Docker livianos con las utilidades de medición, y VPCS sirve para pruebas rápidas de alcanzabilidad. Un nodo de distribución consta de dos nodos de GNS3, un conmutador Open vSwitch y un router VyOS, unidos por un troncal 802.1Q interno. En el escenario E3 ambos se detienen a la vez con el mismo script.
+El modelo emulado se construye en GNS3 instalado de forma nativa en una computadora que funciona con Linux, por lo que no se necesitan la GNS3 VM ni un hipervisor de escritorio (Figura~\ref{fig:plataforma}). El servidor GNS3 arranca los nodos VyOS como máquinas virtuales con QEMU y la aceleración KVM del núcleo de Linux, y el resto de los nodos como contenedores Docker. El núcleo y la parte de capa 3 de la distribución ejecutan VyOS, cuyo motor de enrutamiento es FRRouting \cite{vyosdocs,frrdocs}. La conmutación, con 802.1Q, RSTP, LACP y los contadores por puerto, la realiza Open vSwitch \cite{ovsdocs}. Los hosts y los servidores son contenedores Docker livianos con las utilidades de medición, y VPCS sirve para pruebas rápidas de alcanzabilidad. Un nodo de distribución consta de dos nodos de GNS3, un conmutador Open vSwitch y un router VyOS, unidos por un troncal 802.1Q interno. En el escenario E3 ambos se detienen a la vez con el mismo script.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{Capítulos/fig/fig_plataforma_emulacion.pdf}
-  \caption{Plataforma de emulación en la computadora del laboratorio.}
+  \caption{Plataforma de emulación en la computadora.}
   \label{fig:plataforma}
   \raggedright
   \elaboradopor{Carlos Ulcuango}
   \fuente{Elaboración propia en draw.io}
 \end{figure}
 
-La Tabla~\ref{tab:inventario} detalla el inventario de nodos y su consumo estimado de memoria, que suma alrededor de 8~GB para la GNS3 VM.
+La Tabla~\ref{tab:inventario} detalla el inventario de nodos y su consumo estimado de memoria, que suma alrededor de 8~GB.
 
 \begin{table}[htbp]
   \centering
@@ -659,12 +659,12 @@ La Tabla~\ref{tab:inventario} detalla el inventario de nodos y su consumo estima
   \fuente{Elaboración propia}
 \end{table}
 
-Las mediciones se ejecutan en una computadora del laboratorio de la carrera, como prevé la propuesta en sus recursos institucionales. Esa computadora debe disponer de una CPU de cuatro núcleos o más con virtualización por hardware habilitada, al menos 16~GB de RAM con 10~GB o más asignados a la GNS3 VM, y 40~GB libres en disco de estado sólido. Si funciona con Windows, debe comprobarse que el hipervisor usa la virtualización por hardware de forma directa, porque un modo compatible más lento distorsionaría los tiempos medidos. La ejecución obedece a cuatro reglas:
+Las mediciones se ejecutan en una computadora. Esa computadora funciona con Linux y debe disponer de una CPU de cuatro núcleos o más con la virtualización por hardware habilitada en la BIOS, que KVM necesita para ejecutar los nodos VyOS, al menos 16~GB de RAM y 40~GB libres en disco de estado sólido. La ejecución obedece a cuatro reglas:
 
 \begin{itemize}
   \item \textbf{Aislamiento.} El proyecto GNS3 no contiene nodos que lo conecten con la tarjeta de red física. Si las tramas de los protocolos del modelo salieran a la red de la universidad, el trabajo intervendría sobre la infraestructura. Se comprueba capturando en la tarjeta física durante E0: no debe aparecer ninguna trama del modelo.
   \item \textbf{Una sola computadora por campaña.} Todas las ejecuciones en GNS3 se hacen en la misma computadora, o en equipos idénticos con las mismas versiones, y su identificador se guarda con los datos.
-  \item \textbf{Tiempo de máquina.} Los escenarios obligatorios requieren del orden de 7 a 10 horas de ejecución automatizada, y de 10 a 15 horas con los opcionales, por lo que se acuerda con el laboratorio dejar la computadora ejecutando sin supervisión.
+  \item \textbf{Tiempo de máquina.} Los escenarios obligatorios requieren del orden de 7 a 10 horas de ejecución automatizada, y de 10 a 15 horas con los opcionales, por lo que se deja la computadora ejecutando sin supervisión.
   \item \textbf{Respaldo.} Los datos crudos se suben a un repositorio Git remoto privado al final de cada sesión, en previsión de software de congelamiento o de reinicios.
 \end{itemize}
 
@@ -884,7 +884,7 @@ La Tabla~\ref{tab:decisiones} recoge las decisiones de diseño y su estado a la 
     \hline
     \Ri D-10 & \Ri Fuente y fecha de los valores de \textit{goodput} y retardo & \Ri Pendiente & \Ri Tema complementario o conjunto provisional de la literatura \tabularnewline
     \hline
-    \Ri D-11 & \Ri Mediciones en computadoras del laboratorio de la carrera & \Ri Propuesta, tras V-04 & \Ri Computadora del estudiante, descartada para medir \tabularnewline
+    \Ri D-11 & \Ri Mediciones en una única computadora que cumpla los requisitos & \Ri Propuesta, tras V-04 & \Ri Computadora del estudiante, descartada para medir \tabularnewline
     \hline
     \Ri D-12 & \Ri \textit{Goodput} como carga ofrecida por host y no para dimensionar enlaces & \Ri Propuesta & \Ri --- \tabularnewline
     \hline
@@ -907,4 +907,4 @@ La Tabla~\ref{tab:decisiones} recoge las decisiones de diseño y su estado a la 
 
 \textbf{Alcance del protocolo IP y escala.} La línea base se limita a IPv4; IPv6, con OSPFv3, solo podría incorporarse como extensión si el calendario lo permite (D-05). El factor de escala de capacidad preserva la sobresuscripción entre capas, que es lo que determina dónde se produce la congestión, con tasas que el plano de datos emulado puede sostener de forma estable.
 
-\textbf{Plataforma de ejecución.} Para medir se usa una computadora del laboratorio que cumple los requisitos de la plataforma de emulación. La computadora del estudiante se reserva para preparar configuraciones, scripts y el modelo de Packet Tracer, porque no cumple esos requisitos y sus resultados no entrarían en el análisis.
+\textbf{Plataforma de ejecución.} Para medir se usa una computadora que cumple los requisitos de la plataforma de emulación. La propuesta sugiere la GNS3 VM sobre un hipervisor de escritorio, que es la forma de ejecutar el servidor GNS3 en sistemas sin KVM ni Docker nativos; como la computadora funciona con Linux, el servidor se instala directamente y se evita una capa de virtualización. La computadora del estudiante se reserva para preparar configuraciones, scripts y el modelo de Packet Tracer, porque no cumple esos requisitos y sus resultados no entrarían en el análisis.
