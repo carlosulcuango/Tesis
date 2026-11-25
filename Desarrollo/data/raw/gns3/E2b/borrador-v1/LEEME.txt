@@ -1,0 +1,11 @@
+# Primera prueba de scripts/run_escenario.py (E2b, P0, F-P, n=2; 25/11/2026). NO VÁLIDA para medir: se conserva por los
+# defectos que reveló, ya corregidos en el borrador:
+#  1. T_out se calculaba como el mayor hueco entre respuestas en los 60 s de falla y recogía variaciones de retardo
+#     ajenas a la falla (p. ej. 23 ms a +18,9 s de t0). Ahora: sondas perdidas consecutivas (números de secuencia) × 10 ms.
+#  2. Un solo fping con dos destinos: ~50 sondas/s por destino (resolución de 20 ms), no 100 (§9.3). Ahora: un fping por destino.
+#  3. run-02 marcada «fase de recuperación no válida» por un falso positivo: el umbral absoluto de 200 tramas/s quedaba
+#     por debajo del propio tráfico de la sonda en el uplink (201 tramas/s en D1A-SW.eth5). Las capturas no muestran bucle
+#     (máx. de copias de una trama ≈ 98 y 192, periódicas: BPDU/ARP y LACPDU). Ahora: umbral sobre la base medida por puerto
+#     en los 10 s previos a la falla.
+#  4. «restauracion_a_verde_ms» incluía la duración del propio verificar.py (~68 s). Ahora se registran el inicio y la
+#     duración de cada verificación.

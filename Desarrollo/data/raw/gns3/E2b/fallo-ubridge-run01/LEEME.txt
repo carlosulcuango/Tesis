@@ -1,0 +1,20 @@
+# 25/11/2026: el uBridge del nodo D1A-SW murió durante la run-01 de la segunda prueba de run_escenario.py (E2b P0 F-P).
+# Núcleo (journalctl):
+nov 25 15:32:14 carlos-Pro kernel: traps: ubridge[1147750] general protection fault ip:7e3b41e8c0eb sp:7e3b37fe69d0 error:0 in libc.so.6[8c0eb,7e3b41e28000+198000]
+nov 25 15:32:17 carlos-Pro update-notifier-crash[1329487]: ubridge
+# Última línea del ubridge.log de D1A-SW (escribía 3 de las 4 capturas del escenario):
+Capturing to file '/home/carlos/GNS3/projects/1daff63f-1e91-4b04-a461-b4fb86ed4314/project-files/captures/E2b_P0_F-P_run-01_D1A-SW5-AA20.pcap'
+Capturing to file '/home/carlos/GNS3/projects/1daff63f-1e91-4b04-a461-b4fb86ed4314/project-files/captures/E2b_P0_F-P_run-01_D1A-SW1-D2A-SW1.pcap'
+Capturing to file '/home/carlos/GNS3/projects/1daff63f-1e91-4b04-a461-b4fb86ed4314/project-files/captures/E2b_P0_F-P_run-01_D1A-SW2-D2A-SW2.pcap'
+# gns3server quedó en bucle de reintentos ("Connection reset received while reading uBridge response") y sin responder a la API;
+# stop_capture agotó el tiempo y la ejecución terminó con excepción (run_escenario-prueba2.log).
+# Procesos uBridge vivos: 19 de 20.
+
+# Segundo fallo (tercera prueba, run-02): kernel 15:51:34 «ubridge[1347510] general protection fault … in libc.so.6».
+# La sonda y las capturas de esa ejecución empezaron a las 15:48:13 (fping-*.log); 15:51:34 es el paso 10 (parar las
+# capturas) tras 10 s + 60 s + 60 s + verificar.py (~68 s). La comprobación previa de uBridge vivos (20/20) pasó, así que
+# el proceso cayó durante stop_capture. El primer fallo (15:32:14) encaja con el mismo momento de su ejecución.
+# Resumen: 3 paradas de captura largas (~200 s, sonda de 2 x 100 sondas/s + respuestas): 2 fallos de uBridge 1.0.1.
+# Las capturas cortas y de poco tráfico de las pruebas anteriores (rafaga-*, bordes-rstp, portadora) no fallaron nunca.
+# Inferencia por coincidencia temporal; no aislado. Tras el fallo, gns3server queda en bucle y la API no responde:
+# hay que matar gns3server y los uBridge, parar los contenedores y volver a arrancar.

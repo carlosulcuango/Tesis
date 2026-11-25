@@ -1,0 +1,112 @@
+{
+ "escenario": "E2b",
+ "descripcion": "Caída de uplink de acceso AA2↔D1A (lado de capa 2)",
+ "perfil": "P0",
+ "metodo": "F-P",
+ "run": "run-01",
+ "inicio": "2026-11-25T15:16:10-0500",
+ "unidades": "ms",
+ "computadora": {
+  "hostname": "carlos-Pro",
+  "placa": "ASUSTeK COMPUTER INC. P8H61-M LX R2.0",
+  "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+  "nucleo": "7.0.0-44-generic"
+ },
+ "versiones": {
+  "gns3server": "2.2.61",
+  "docker": "Docker version 29.10.0, build fdd4b8e",
+  "imagenes": {
+   "quay.io/frrouting/frr:10.7.1": "sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+   "campus-ovs:1.0": "sha256:231600b07c497ac570454168bb58dbbfe8266a4bdafd4452ebb1686e652292d5",
+   "campus-host:1.0": "sha256:048fea983dcf41da04aff48ba03e1a2126c2cad47ef2e2ac1c9caaab6a734ea2"
+  }
+ },
+ "commit": "236910b3cb69b5a6e082689517e465afbe39d2d0",
+ "arbol_modificado": true,
+ "parametros": {
+  "enlace": "D1A-SW5-AA20",
+  "extremo_inyeccion": "AA2 eth0",
+  "sonda": "fping -l -p 10 -D desde H20 hacia 10.20.100.11 y 10.10.20.1",
+  "fondo": "sin tráfico de fondo: el 30 % de la capacidad escalada depende de D-06/D-10 (pendiente)",
+  "espera_pre_s": 10,
+  "espera_falla_s": 60,
+  "recuperacion_min_s": 60
+ },
+ "anclaje": {
+  "desfase_ms": null,
+  "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"
+ },
+ "t0_ms": 1795637849395,
+ "t0": "2026-11-25T15:17:29.395",
+ "inyeccion": {
+  "orden": "ovs-ofctl mod-port br0 eth0 down en AA2",
+  "duracion_orden_ms": 65
+ },
+ "t_restauracion_ms": 1795637910439,
+ "verificacion_recuperacion": {
+  "intentos": 1,
+  "pass": true,
+  "t_verde_ms": 1795638038453,
+  "restauracion_a_verde_ms": 128014
+ },
+ "capturas": [
+  "E2b_P0_F-P_run-01_D1A-SW1-D2A-SW1.pcap",
+  "E2b_P0_F-P_run-01_D1A-SW2-D2A-SW2.pcap",
+  "E2b_P0_F-P_run-01_D1A-SW5-AA20.pcap",
+  "E2b_P0_F-P_run-01_D2A-SW4-AA21.pcap"
+ ],
+ "cpu": {
+  "muestras": 200,
+  "media_%": 25.0,
+  "max_%": 60,
+  "supera_85_%": false
+ },
+ "t_out_preliminar": {
+  "10.20.100.11": {
+   "respuestas": 9773,
+   "falla": {
+    "ultima_antes_ms": 1795637868327,
+    "primera_despues_ms": 1795637868350,
+    "t_out_ms": 23,
+    "inicio_respecto_t0_ms": 18932
+   },
+   "recuperacion": {
+    "t_out_ms": 2044,
+    "inicio_respecto_restauracion_ms": 1177
+   }
+  },
+  "10.10.20.1": {
+   "respuestas": 9878,
+   "falla": {
+    "ultima_antes_ms": 1795637849440,
+    "primera_despues_ms": 1795637849482,
+    "t_out_ms": 42,
+    "inicio_respecto_t0_ms": 45
+   },
+   "recuperacion": {
+    "t_out_ms": 25,
+    "inicio_respecto_restauracion_ms": 50316
+   }
+  }
+ },
+ "fin": "2026-11-25T15:20:39-0500",
+ "restauracion": {
+  "metodo": "subir el puerto (F-P)",
+  "detalle": {
+   "orden": "ovs-ofctl mod-port br0 eth0 up en AA2"
+  },
+  "vigilancia": {
+   "umbral_bucle_tramas_s": 200,
+   "bucle_detectado": false,
+   "primer_exceso": null,
+   "pico": [
+    1795637962.3,
+    110.7,
+    "D1A-SW.eth5"
+   ],
+   "muestras": 62
+  }
+ },
+ "bucle_en_restauracion": false,
+ "fase_recuperacion_valida": true
+}

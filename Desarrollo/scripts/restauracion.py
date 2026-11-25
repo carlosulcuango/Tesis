@@ -72,10 +72,12 @@ def restaurar_con_portadora(lks, suspender, sh, bonds_de, es_switch):
 class Vigia(threading.Thread):
     """Opción (b): mide tramas/s por puerto durante la ventana de restauración."""
 
-    def __init__(self, leer_rx, periodo=0.5, umbral=UMBRAL_BUCLE):
+    def __init__(self, leer_rx, periodo=0.5, umbral=UMBRAL_BUCLE, base=None):
+        """base: {puerto: tramas/s normales} medidas antes (p. ej. con tráfico de sonda); el bucle se marca si
+        un puerto supera su base en más de «umbral». Sin base, el umbral es absoluto."""
         super().__init__(daemon=True)
-        self.leer_rx, self.periodo, self.umbral = leer_rx, periodo, umbral
-        self.alto, self.muestras, self.bucle = False, [], None
+        self.leer_rx, self.periodo, self.umbral, self.base = leer_rx, periodo, umbral, base or {}
+        self.alto, self.muestras, self.bucle, self.maximos = False, [], None, {}
 
     def run(self):
         x, tx = self.leer_rx(), time.time()
@@ -87,27 +89,33 @@ class Vigia(threading.Thread):
                 continue
             tasas = {k: (y[k] - x[k]) / (ty - tx) for k in y if k in x}
             if tasas:
-                k = max(tasas, key=tasas.get)
+                for k_, v_ in tasas.items():
+                    self.maximos[k_] = max(self.maximos.get(k_, 0.0), v_)
+                exceso = {k_: v_ - self.base.get(k_, 0.0) for k_, v_ in tasas.items()}
+                k = max(exceso, key=exceso.get)
                 self.muestras.append([round(ty, 2), round(tasas[k], 1), k])
-                if tasas[k] > self.umbral and self.bucle is None:
-                    self.bucle = {"t": round(ty, 2), "tramas_s": round(tasas[k], 1), "puerto": k}
+                if exceso[k] > self.umbral and self.bucle is None:
+                    self.bucle = {"t": round(ty, 2), "tramas_s": round(tasas[k], 1), "puerto": k,
+                                  "base_tramas_s": round(self.base.get(k, 0.0), 1)}
             x, tx = y, ty
 
     def parar(self):
         self.alto = True
         self.join(timeout=5)
         pico = max(self.muestras, key=lambda m: m[1]) if self.muestras else None
-        return {"umbral_bucle_tramas_s": self.umbral, "bucle_detectado": self.bucle is not None,
+        return {"umbral_bucle_tramas_s": self.umbral, "umbral_sobre_base": bool(self.base),
+                "bucle_detectado": self.bucle is not None,
                 "primer_exceso": self.bucle, "pico": pico, "muestras": len(self.muestras)}
 
 
-def marcar_meta(ruta_meta, vigilancia, restauracion=None):
+def marcar_meta(ruta_meta, vigilancia, restauracion=None,
+                metodo="evento de portadora (ip link down/up en ambos extremos)"):
     """Escribe/actualiza meta.json: con bucle detectado, la fase de recuperación queda marcada como no válida."""
     meta = {}
     if os.path.exists(ruta_meta):
         with open(ruta_meta) as f:
             meta = json.load(f)
-    meta["restauracion"] = {"metodo": "evento de portadora (ip link down/up en ambos extremos)",
+    meta["restauracion"] = {"metodo": metodo,
                             "detalle": restauracion, "vigilancia": vigilancia}
     meta["bucle_en_restauracion"] = vigilancia["bucle_detectado"]
     meta["fase_recuperacion_valida"] = not vigilancia["bucle_detectado"]

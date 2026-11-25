@@ -28,3 +28,6 @@ prism-uploads/
 # Caché de Python
 __pycache__/
 *.pyc
+
+# Excepción: los .log de los datos en bruto (fping, CPU, arranques) son evidencia y se versionan (RNF-01)
+!Desarrollo/data/raw/**/*.log

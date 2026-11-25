@@ -1,0 +1,39 @@
+{
+ "nota": "recalculado el 25/11/2026 con el criterio corregido (primer tramo de pérdidas tras el evento) a partir de fping-*.log; meta.json conserva el cálculo original (mayor tramo de la ventana)",
+ "10.20.100.11": {
+  "falla": {
+   "t_out_ms": 20,
+   "t_out_respuestas_ms": 30,
+   "t_out_inicio_respecto_ref_ms": 40,
+   "mayor_tramo_ms": 30,
+   "mayor_tramo_inicio_respecto_ref_ms": 16869,
+   "perdidas_totales": 16
+  },
+  "recuperacion": {
+   "t_out_ms": 20,
+   "t_out_respuestas_ms": 30,
+   "t_out_inicio_respecto_ref_ms": 10,
+   "mayor_tramo_ms": 1990,
+   "mayor_tramo_inicio_respecto_ref_ms": 955,
+   "perdidas_totales": 206
+  }
+ },
+ "10.10.20.1": {
+  "falla": {
+   "t_out_ms": 20,
+   "t_out_respuestas_ms": 32,
+   "t_out_inicio_respecto_ref_ms": 42,
+   "mayor_tramo_ms": 20,
+   "mayor_tramo_inicio_respecto_ref_ms": 42,
+   "perdidas_totales": 9
+  },
+  "recuperacion": {
+   "t_out_ms": 10,
+   "t_out_respuestas_ms": 20,
+   "t_out_inicio_respecto_ref_ms": 52,
+   "mayor_tramo_ms": 10,
+   "mayor_tramo_inicio_respecto_ref_ms": 52,
+   "perdidas_totales": 2
+  }
+ }
+}

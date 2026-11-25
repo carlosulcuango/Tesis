@@ -1,0 +1,175 @@
+  evidencia: 1-routers.json
+etapa 1: OSPF Full 18 /18
+  D1A-SW configurado, reiniciado y verificado (aislado)
+  D2A-SW configurado, reiniciado y verificado (aislado)
+  D1B-SW configurado, reiniciado y verificado (aislado)
+  D2B-SW configurado, reiniciado y verificado (aislado)
+  AA1 configurado, reiniciado y verificado (aislado)
+  AA2 configurado, reiniciado y verificado (aislado)
+  AA3 configurado, reiniciado y verificado (aislado)
+  AB1 configurado, reiniciado y verificado (aislado)
+  evidencia: 2-ovs-aislados.json
+  evidencia: 2-distribucion.json
+etapa 2: Po de distribución activos; pico 8.1
+etapa 3: AA1 conectado (evento de portadora); bucle detectado: False | pico de la ventana [1795639215.7, 7.6, 'D2A-SW.eth1']
+etapa 3: AA2 conectado (evento de portadora); bucle detectado: False | pico de la ventana [1795639233.13, 8.5, 'D2A-SW.eth1']
+etapa 3: AA3 conectado (evento de portadora); bucle detectado: False | pico de la ventana [1795639250.5, 10.2, 'AA1.eth0']
+etapa 3: AB1 conectado (evento de portadora); bucle detectado: False | pico de la ventana [1795639270.78, 7.1, 'D2A-SW.eth1']
+  evidencia: 3-acceso.json
+  evidencia: 4-hosts-y-final.json
+etapa 4: hosts en marcha
+  evidencia: 0-vigilante.json
+vigilante: pico 10.5 tramas/s; disparado: False
+RF-04 PASS
+RF-05 PASS
+RF-06 PASS
+RF-02 PASS
+RF-07 PASS
+RF-04 PASS
+RF-05 PASS
+RF-06 PASS
+RF-02 PASS
+RF-07 PASS
+E2b/P0-F-P/run-01: T_out falla (ms) {'10.20.100.11': 30, '10.10.20.1': 20} | recuperación {'10.20.100.11': 1990, '10.10.20.1': 10} | sondas/s {'10.20.100.11': 98.1, '10.10.20.1': 99.2} | verde True | CPU máx 61 % | fase recuperación válida True
+RF-04 PASS
+RF-05 PASS
+RF-06 PASS
+RF-02 PASS
+RF-07 PASS
+RF-04 PASS
+RF-05 PASS
+RF-06 PASS
+RF-02 PASS
+RF-07 PASS
+Traceback (most recent call last):
+  File "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py", line 315, in <module>
+    main()
+    ~~~~^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py", line 306, in main
+    meta = ejecucion(pid, nombre_esc, perfil, metodo, d, fondo)
+  File "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py", line 257, in ejecucion
+    a.g.post("/projects/%s/links/%s/stop_capture" % (pid, a.enlace(pid, *c)))
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/gns3api.py", line 53, in post
+    return self.request("POST", path, {} if body is None else body, timeout)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/gns3api.py", line 38, in request
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 1350, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 1325, in do_open
+    r = h.getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+run_escenario: 1
+Traceback (most recent call last):
+  File "/home/carlos/TESIS/Desarrollo/scripts/verificar.py", line 140, in <module>
+    sys.exit(0 if main(sys.argv[1] if len(sys.argv) > 1 else None) else 1)
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/verificar.py", line 125, in main
+    pid = proyecto()
+  File "/home/carlos/TESIS/Desarrollo/scripts/construir.py", line 27, in proyecto
+    for p in g.get("/projects"):
+             ~~~~~^^^^^^^^^^^^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/gns3api.py", line 50, in get
+    return self.request("GET", path)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/gns3api.py", line 38, in request
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 1350, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 1325, in do_open
+    r = h.getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+verificar: 1
+Traceback (most recent call last):
+  File "/home/carlos/TESIS/Desarrollo/scripts/construir.py", line 140, in <module>
+    main()
+    ~~~~^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/construir.py", line 127, in main
+    pid = proyecto()
+  File "/home/carlos/TESIS/Desarrollo/scripts/construir.py", line 27, in proyecto
+    for p in g.get("/projects"):
+             ~~~~~^^^^^^^^^^^^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/gns3api.py", line 50, in get
+    return self.request("GET", path)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/gns3api.py", line 38, in request
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 1350, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 1325, in do_open
+    r = h.getresponse()
+  File "/usr/lib/python3.14/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+TimeoutError: timed out
+ubridge al final: 19
