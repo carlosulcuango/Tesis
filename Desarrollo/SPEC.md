@@ -6,9 +6,9 @@
 | Período / sede | B26 · Quito |
 | Duración | 10 semanas |
 | Ejecutor | 1 estudiante · Tutor: 1 docente |
-| Estado del documento | Borrador v0.3 — se congela al cierre de la semana 2 (hito H1). Cambios respecto de v0.2 en §19 |
+| Estado del documento | Borrador v0.4 — candidata a v1.0. Incorpora los resultados de V‑01, V‑03 y V‑04. Se congela como v1.0 (hito H1) cuando el tutor apruebe las decisiones abiertas de §13. Cambios en §19 |
 | Fuente | Propuesta de TFG «Tema 2 — Emulación GNS3 y Simulación Packet Tracer» |
-| Plataforma de ejecución | Computadoras del laboratorio de la carrera (§5.4, D‑11) |
+| Plataforma de ejecución | Una computadora con Linux (Ubuntu 26.04, 8 GB de RAM); GNS3 instalado de forma nativa, con todos los nodos en contenedores Docker (§5.2, §5.4, D‑11, D‑14) |
 | Herramientas | **Exclusivamente** las de «Tecnologías sugeridas» de la propuesta (ver §5.1) |
 
 > **Convenciones.** «DEBE» indica un requisito obligatorio; «DEBERÍA», uno recomendado; «PUEDE», uno opcional. Los valores marcados con `⟨TBD⟩` se fijan durante la planificación (semanas 1–2) y se registran en §13 (Registro de decisiones).
@@ -48,7 +48,7 @@ Las fases de Implementar, Operar y Optimizar quedan fuera del alcance, porque el
 | OE3 | Diseñar y ejecutar un catálogo idéntico de escenarios | E5 Catálogo y resultados | §9, §10 |
 | OE4 | Comparar las técnicas y elaborar la matriz de hallazgos | E6 Informe comparado, E7 Matriz | §11 |
 
-Los objetivos coinciden con los cuatro objetivos específicos del Capítulo I del informe. Respecto de la propuesta, que enunciaba cinco, la construcción y la parametrización de los modelos se agrupan en OE2.
+Los objetivos coinciden con los cuatro objetivos específicos del Capítulo I del informe. Respecto de la propuesta, que enunciaba cinco, la construcción y la parametrización de los modelos se agrupan en OE2. El tutor aprobó este cambio (D‑16).
 
 ---
 
@@ -82,10 +82,10 @@ Las exclusiones de la propuesta se mantienen sin cambios:
 ### 4.1 Topología lógica
 
 ```
-                         ┌───────────┐   L3 /31   ┌───────────┐
+                         ┌───────────┐   L3 /30   ┌───────────┐
                          │    C1     │────────────│    C2     │      NÚCLEO
                          └─┬───────┬─┘            └─┬───────┬─┘   (OSPF área 0)
-              L3 /31 ┌─────┘       └──────┐  ┌──────┘       └─────┐
+              L3 /30 ┌─────┘       └──────┐  ┌──────┘       └─────┐
                      │           (malla completa C↔D)             │
               ┌──────┴────┐   L2 Po (LACP)  ┌───────────┐  ┌───────────┐  ┌───────────┐
  BLOQUE A     │   D1A     │═════════════════│   D2A     │  │   D1B     │══│   D2B     │  BLOQUE B
@@ -100,7 +100,7 @@ Las exclusiones de la propuesta se mantienen sin cambios:
               hosts        hosts   hosts                              SRV1..n
 ```
 
-- **Núcleo:** C1 y C2, routers L3 con enlaces punto a punto /31 entre sí y hacia cada nodo de distribución (malla completa C↔D).
+- **Núcleo:** C1 y C2, routers L3 con enlaces punto a punto /30 entre sí y hacia cada nodo de distribución (malla completa C↔D).
 - **Distribución:** dos bloques. Cada bloque tiene un par de nodos de distribución unidos entre sí por un Port‑Channel L2 (LACP, 2 miembros). Cada par es frontera L2/L3: aloja las SVI/VIF, el FHRP y el OSPF.
 - **Acceso:** bloque A con 3 switches de acceso (AA1–AA3) y bloque B con 1 (AB1). Cada switch de acceso tiene **doble uplink**, uno a cada nodo de distribución del bloque. **AA1 usa uplinks LACP de 2 miembros hacia D1A** para poder ensayar la caída de un miembro del bundle.
 - **Nodos finales:** hosts de usuario en el bloque A y servidores (destino iperf3) en el bloque B.
@@ -128,20 +128,28 @@ Reglas:
 | Elemento | Rango | Asignación |
 |---|---|---|
 | Loopbacks (router‑id OSPF) | 10.0.0.0/24 | C1 .1, C2 .2, D1A .11, D2A .12, D1B .21, D2B .22 |
-| Enlaces P2P núcleo/distribución | 10.255.0.0/24 en /31 | En orden: C1‑C2, C1‑D1A, C1‑D2A, C1‑D1B, C1‑D2B, C2‑D1A, … (tabla completa en `docs/arquitectura.md`) |
+| Enlaces P2P núcleo/distribución | 10.255.0.0/24 en /30 | El enlace n‑ésimo usa 10.255.0.4n/30; el primer equipo nombrado toma .1 y el segundo .2 (tabla siguiente) |
 | Gestión de nodos del modelo | 10.99.0.0/24 | .11–.99 |
 
-Si la versión instalada de Packet Tracer no admite máscaras /31 en enlaces enrutados (verificación V‑03), **ambos** modelos pasan a /30 dentro del mismo rango para conservar la equivalencia (D‑09).
+Packet Tracer 9.0.1 rechaza las máscaras /31 en enlaces enrutados («Bad mask /31», V‑03), así que **ambos** modelos usan /30 dentro del mismo rango para conservar la equivalencia (D‑09):
+
+| n | Enlace | Subred | Direcciones | n | Enlace | Subred | Direcciones |
+|---|---|---|---|---|---|---|---|
+| 0 | C1‑C2 | 10.255.0.0/30 | .1 / .2 | 5 | C2‑D1A | 10.255.0.20/30 | .21 / .22 |
+| 1 | C1‑D1A | 10.255.0.4/30 | .5 / .6 | 6 | C2‑D2A | 10.255.0.24/30 | .25 / .26 |
+| 2 | C1‑D2A | 10.255.0.8/30 | .9 / .10 | 7 | C2‑D1B | 10.255.0.28/30 | .29 / .30 |
+| 3 | C1‑D1B | 10.255.0.12/30 | .13 / .14 | 8 | C2‑D2B | 10.255.0.32/30 | .33 / .34 |
+| 4 | C1‑D2B | 10.255.0.16/30 | .17 / .18 | | | | |
 
 ### 4.4 Selección de protocolos
 
-| Función | Estándar | GNS3 (VyOS/FRRouting + Open vSwitch) | Packet Tracer | Justificación |
+| Función | Estándar | GNS3 (FRRouting + Open vSwitch, en Docker) | Packet Tracer (Catalyst 3650‑24PS y 2960‑24TT) | Justificación |
 |---|---|---|---|---|
-| Segmentación | IEEE 802.1Q | Open vSwitch (OVS) | Catalyst 2960/3560/3650 | Soporte nativo en ambos |
+| Segmentación | IEEE 802.1Q | Open vSwitch (OVS) | Catalyst 2960/3650 | Soporte nativo en ambos |
 | Agregación | IEEE 802.1AX (LACP) | OVS `bond_mode=balance-tcp`, `lacp=active`, `lacp-time=fast` | `channel-group N mode active` | LACP en ambos; PAgP descartado por ser propietario |
-| Árbol de expansión | IEEE 802.1w | OVS RSTP (instancia única) | `spanning-tree mode rapid-pvst` | Ver divergencia DV‑01 |
-| IGP | OSPFv2, área única 0 | VyOS (FRRouting) | IOS (routers / 3560) | Común a ambos entornos y abierto; EIGRP descartado (no está en VyOS) |
-| FHRP | RFC 9568 (VRRPv3) | VyOS VRRP | **HSRPv2** | Packet Tracer no implementa VRRP (verificar en la versión instalada). Ver DV‑02 |
+| Árbol de expansión | IEEE 802.1w | OVS RSTP (instancia única). Pendiente: en la versión usada los *bonds* no participan en RSTP (D‑15) | `spanning-tree mode rapid-pvst` | Ver divergencia DV‑01 |
+| IGP | OSPFv2, área única 0 | FRRouting (`ospfd`) | IOS (3650) | Común a ambos entornos y abierto; EIGRP descartado por ser de origen propietario y no estar disponible de forma equivalente en ambos entornos |
+| FHRP | RFC 9568 (VRRPv3) | VRRPv3; implementación pendiente (D‑03) | **HSRPv2** | Packet Tracer 9.0.1 no implementa VRRP (V‑03). Ver DV‑02 |
 | Detección rápida | BFD (RFC 5880) | Solo extensión opcional | No soportado | Excluido de la comparación |
 
 **Temporizadores de línea base (idénticos en ambos entornos cuando la plataforma lo permite):**
@@ -152,10 +160,10 @@ Si la versión instalada de Packet Tracer no admite máscaras /31 en enlaces enr
 | OSPF SPF throttle (FRR) | por defecto | `timers throttle spf 0 50 1000` (si es aplicable) |
 | VRRP advert / HSRP hello‑hold | 1 s / (≈3,6 s master‑down) · HSRP 3 s / 10 s | VRRP 1 s · HSRP 1 s / 3 s |
 | Preempt FHRP | activado, retardo 0 s | activado, retardo 0 s |
-| LACP rate | fast (1 s) | fast (1 s) |
+| LACP rate | GNS3: fast (1 s) · PT: no configurable; se observan LACPDU cada 1 s | igual que P0 |
 | RSTP | por defecto (hello 2 s) | por defecto |
 
-Los valores de Packet Tracer de esta tabla (`lacp rate fast`, temporizadores HSRP de 1 s / 3 s, *hello/dead* OSPF) se confirman en la verificación V‑03. Lo que la versión instalada no admita se registra como divergencia en §7.1, no se aproxima.
+Resultado de V‑03 en Packet Tracer 9.0.1: los temporizadores OSPF 1 s / 4 s y HSRP 1 s / 3 s se aceptan y quedan en vigor. `lacp rate fast` no existe, pero el *Event List* muestra LACPDU cada 1 s (DV‑08). Los temporizadores HSRP no se guardan en el `.pkt`: el procedimiento de P1 en PT DEBE volver a aplicarlos tras abrir el archivo y verificarlos con `show standby` (DV‑09). Lo que la versión instalada no admita se registra como divergencia en §7.1, no se aproxima.
 
 **Alineación de roles (línea base):** D1x es **raíz RSTP** (prioridad 4096) y **maestro FHRP** (prioridad 110) de todas las VLAN de su bloque. D2x es raíz secundaria (8192) y respaldo FHRP (100). El escenario E4 rompe deliberadamente esta alineación.
 
@@ -169,11 +177,11 @@ El proyecto usa **solo** las herramientas enumeradas en la propuesta. Para incor
 
 | Herramienta (según propuesta) | Uso en el proyecto |
 |---|---|
-| **GNS3 + GNS3 VM** | Emulación. También se usan sus funciones integradas: captura de enlaces, filtros de enlace (retardo, *jitter*, pérdida), suspensión de enlaces y API REST |
+| **GNS3** (interfaz y servidor instalados de forma nativa en Linux) | Emulación. Todos los nodos se ejecutan como contenedores Docker (D‑14). También se usan sus funciones integradas: captura de enlaces, filtros de enlace (retardo, *jitter*, pérdida), suspensión de enlaces y API REST |
 | **Cisco Packet Tracer** (cuenta en Cisco Networking Academy) | Simulación, incluidos el modo simulación (*Event List*) y el *Traffic Generator* |
-| **Oracle VirtualBox o VMware Workstation Pro** | Hipervisor de la GNS3 VM |
-| **VyOS** (con FRRouting integrado) | Núcleo y función L3 de la distribución: OSPF, VRRP, conformado de tráfico (`shaper` con `queue-type drop-tail`, §8.2) |
-| **FRRouting** | Motor de enrutamiento de VyOS. Sus logs con marca temporal en milisegundos sirven para medir intervalos **dentro de cada nodo** (T_spf, instalación en la FIB), anclados a t₀ según §10.2 |
+| **Oracle VirtualBox o VMware Workstation Pro** | **No se usa.** La propuesta los sugiere para la GNS3 VM, que solo hace falta en sistemas sin KVM ni Docker nativos. La computadora de ejecución funciona con Linux, por lo que el servidor GNS3 se instala directamente (D‑11) |
+| **VyOS** | **No se usa** (D‑14). Cada nodo VyOS es una máquina virtual de ≈ 1 GB de RAM, y los seis necesarios no caben en los 8 GB de la computadora de ejecución. Se sustituye por FRRouting, que es el motor de enrutamiento que VyOS integra |
+| **FRRouting** | Núcleo y función L3 de la distribución, en contenedor Docker (imagen oficial, versión en D‑07): OSPF y VRRP. Sus logs con marca temporal en milisegundos sirven para medir intervalos **dentro de cada nodo** (T_spf, instalación en la FIB) según §10.2. El conformado de tráfico de estos nodos se hace con `tc` de Linux (§8.2) |
 | **Open vSwitch** | Conmutación: 802.1Q, RSTP, LACP, contadores por puerto, cola de salida `linux-htb` de una sola clase (§8.2) |
 | **VPCS** | Pruebas rápidas de alcanzabilidad |
 | **Contenedores Docker livianos** con utilidades de red | Hosts y servidores con iperf3, fping, mtr y tcpdump |
@@ -190,61 +198,81 @@ El proyecto usa **solo** las herramientas enumeradas en la propuesta. Para incor
 
 | Capa | Nodo | Implementación |
 |---|---|---|
-| Núcleo | C1, C2 | VyOS |
-| Distribución | D1A, D2A, D1B, D2B | **Nodo lógico** = Open vSwitch (L2: RSTP, LACP, troncales) + VyOS (L3: VIF 802.1Q, VRRP, OSPF), unidos por un troncal 802.1Q interno |
-| Acceso | AA1–AA3, AB1 | Open vSwitch |
-| Hosts y servidores | — | Contenedores Docker + VPCS |
+| Núcleo | C1, C2 | FRRouting (Docker) |
+| Distribución | D1A, D2A, D1B, D2B | **Nodo lógico** = Open vSwitch (L2: RSTP, LACP, troncales) + FRRouting (L3: subinterfaces 802.1Q, VRRP, OSPF), unidos por un troncal 802.1Q interno |
+| Acceso | AA1–AA3, AB1 | Open vSwitch (Docker) |
+| Hosts y servidores | — | Contenedores Docker (Alpine) + VPCS |
 
 Un «nodo de distribución» consta de dos nodos GNS3 (`D1A‑SW` + `D1A‑R`). En el escenario E3 se detienen ambos simultáneamente con el mismo script.
 
+El servidor GNS3 se ejecuta de forma nativa en la computadora con Linux, sin GNS3 VM ni hipervisor de escritorio, y arranca todos los nodos como contenedores Docker. Los contenedores comparten el núcleo y el reloj de la computadora. La línea base no usa QEMU/KVM.
+
+Las imágenes, con versión, origen, *digest* y licencia, se registran en `gns3/imagenes.md` (D‑07). La imagen de hosts y servidores es propia y se construye sobre Alpine con el `Dockerfile` versionado en `gns3/docker/campus-host/`.
+
 ### 5.3 Inventario
 
-| Rol | Cant. | Imagen | RAM aprox. |
-|---|---|---|---|
-| Núcleo C1, C2 | 2 | VyOS (rolling/Stream gratuita, versión exacta `⟨TBD⟩`) | 2 × 1 GB |
-| Distribución L3 (Dx‑R) | 4 | VyOS | 4 × 1 GB |
-| Distribución L2 (Dx‑SW) | 4 | Open vSwitch (appliance Docker de GNS3) | 4 × 128 MB |
-| Acceso | 4 | Open vSwitch (Docker) | 4 × 128 MB |
-| Hosts de usuario | 4–8 | Docker Alpine + iperf3, fping, mtr, tcpdump | 8 × 64 MB |
-| Servidores | 2 | Docker Alpine + iperf3 (servidor) | 2 × 64 MB |
-| VPCS | 2–4 | integrado | despreciable |
-| **Total estimado** | | | **≈ 8 GB para la GNS3 VM** |
+| Rol | Cant. | Imagen |
+|---|---|---|
+| Núcleo C1, C2 | 2 | FRRouting (Docker) |
+| Distribución L3 (Dx‑R) | 4 | FRRouting (Docker) |
+| Distribución L2 (Dx‑SW) | 4 | Open vSwitch (imagen Docker de GNS3) |
+| Acceso | 4 | Open vSwitch (Docker) |
+| Hosts de usuario | 4 | Imagen propia sobre Alpine con iperf3, fping, mtr y tcpdump |
+| Servidores | 2 | Imagen propia sobre Alpine (iperf3 en modo servidor) |
+| VPCS | 0–2 | integrado (solo pruebas rápidas) |
+| **Total** | **20** | **Medido en V‑04: ≈ 278 MiB los 20 contenedores, ≈ 89 MiB uBridge y ≈ 76 MiB el servidor GNS3**, sin tráfico |
+
+La cifra medida corresponde al modelo en reposo. Con tráfico iperf3 se vuelve a medir en la prueba de capacidad de la semana 6 (D‑06).
 
 ### 5.4 Equipos de ejecución
-Las mediciones de los escenarios (E0–E4) se ejecutan en **computadoras del laboratorio de la carrera**, como prevé la propuesta en «Recursos institucionales» (D‑11). La computadora del estudiante se usa para preparar configuraciones, scripts y el modelo PT. Sus resultados no entran en el análisis, porque no cumple los requisitos de esta sección.
+Las mediciones de los escenarios (E0–E4), en GNS3 y en Packet Tracer, se ejecutan en **una única computadora con Linux** (D‑11). La computadora del estudiante se usa para preparar configuraciones, scripts y documentación. Sus resultados no entran en el análisis.
 
-**Requisitos de la computadora del laboratorio** (se comprueban en V‑04):
-- **CPU** de 4 núcleos o más con VT‑x/AMD‑V **habilitado en la BIOS** (se recomiendan 8 hilos).
-- **RAM** mínima de 16 GB (se recomiendan 32 GB). Al menos 10 GB asignados a la GNS3 VM.
-- **Disco** con al menos 40 GB libres en SSD.
-- **Permisos** de administrador para instalar el software, o instalación previa por parte del área de TI.
-- **En Windows:** Hyper‑V, la seguridad basada en virtualización (VBS) o WSL2 pueden obligar al hipervisor a un modo compatible más lento. Se DEBE verificar que VirtualBox o VMware usan VT‑x directamente; si no, los tiempos medidos quedan distorsionados.
-- **Software de congelamiento** (tipo Deep Freeze): si existe, lo instalado y los datos se pierden al reiniciar. Se DEBE pedir al laboratorio una excepción para la computadora asignada y hacer *push* a Git al final de cada sesión.
+**Computadora de ejecución identificada** (V‑04):
+
+| Característica | Valor |
+|---|---|
+| Propietario | Universidad Tecnológica Indoamérica (computadora de la universidad asignada al estudiante) |
+| Modelo | `⟨TBD⟩` |
+| Sistema operativo | Ubuntu 26.04.1 LTS, núcleo 7.0.0‑44 |
+| CPU | Intel Core i5‑3330, 3,0 GHz (hasta 3,2 GHz), 4 núcleos / 4 hilos, VT‑x habilitado |
+| RAM | 8 GB (6,9 GiB disponibles para el sistema) + 4 GiB de *swap* |
+| Disco | 219 GB en la partición raíz, con 194 GB libres al instalar |
+| Acceso | Presencial y remoto por escritorio remoto |
+| Disponibilidad en las semanas 6–8 | Confirmada por el estudiante (25/11/2026) |
+
+**Requisitos de la computadora de ejecución** (se comprueban en V‑04):
+- **Sistema operativo** Linux, con Docker disponible para el servidor GNS3 nativo.
+- **CPU** de 4 núcleos o más. La virtualización por hardware no es necesaria con nodos en contenedores (D‑14).
+- **RAM** mínima de 8 GB. El modelo en reposo ocupa menos de 0,5 GB (§5.3), y el resto queda para el sistema, el tráfico de prueba y las capturas.
+- **Disco** con al menos 40 GB libres.
+- **Permisos** de administrador para instalar el software.
+- **Persistencia:** lo instalado y los datos DEBEN conservarse al apagar. En la computadora identificada se observó que lo instalado se conservó tras apagados completos (23 y 24/11/2026).
 - **Internet** para iniciar sesión en Packet Tracer (Cisco Networking Academy) y para el *push* a Git.
 - **Software** (versiones exactas fijadas en D‑07):
-  - GNS3 y GNS3 VM de la misma versión.
-  - VirtualBox o VMware Workstation Pro.
+  - GNS3 (interfaz y servidor) y Docker.
   - Cisco Packet Tracer.
   - Wireshark (con tshark).
   - Python 3 con pandas y matplotlib, o LibreOffice Calc.
   - Git.
   - draw.io.
 
-**Reglas de ejecución en el laboratorio:**
-- **Aislamiento.** El proyecto GNS3 NO DEBE contener nodos *Cloud* o *NAT* puenteados a la tarjeta de red física de la computadora. Si las BPDU, los mensajes OSPF, VRRP o las LACPDU del modelo salieran a la red de la universidad, sería una intervención sobre la infraestructura y violaría §1.2. Se comprueba capturando en la tarjeta física durante E0: no DEBE aparecer ninguna trama del modelo.
-- **Una sola computadora por campaña.** Toda la matriz GNS3 de §9.4 se ejecuta en la misma computadora (o en equipos idénticos con las mismas versiones), y su identificador se registra en `meta.json`. Mezclar equipos añade una variación que no se debe a la técnica. Packet Tracer, al medirse por eventos (§10.3), puede ejecutarse en cualquier computadora.
-- **Tiempo de máquina.** Los escenarios obligatorios requieren del orden de 7–10 h de ejecución automatizada (10–15 h con los opcionales, §9.4). Se acuerda con el laboratorio dejar la computadora ejecutando sin supervisión (R‑09).
+**Reglas de ejecución:**
+- **Aislamiento.** El proyecto GNS3 NO DEBE contener nodos *Cloud* o *NAT* puenteados a la tarjeta de red física de la computadora. Si las BPDU, los mensajes OSPF, VRRP o las LACPDU del modelo salieran a la red de la universidad, sería una intervención sobre la infraestructura y violaría §1.2. Se comprueba capturando en la tarjeta física: no DEBE aparecer ninguna trama del modelo. En V‑04 (90 s de captura) no apareció ninguna de las MAC del modelo. La captura solo se conserva como *hash* SHA‑256 y conteos, porque contiene tráfico ajeno. En E0 se repite con un filtro que guarda únicamente las tramas con MAC del modelo.
+- **Una sola computadora por campaña.** Toda la matriz de §9.4 se ejecuta en la misma computadora, y su identificador se registra en `meta.json`. Mezclar equipos añade una variación que no se debe a la técnica.
+- **Separación de campañas.** Packet Tracer NO DEBE estar abierto mientras se mide en GNS3, y el servidor GNS3 DEBE estar detenido mientras se mide en Packet Tracer. Ambos compiten por la misma CPU y memoria (R‑04).
+- **Escritorio remoto.** La sesión remota se cierra mientras corre una campaña GNS3, porque su codificación de vídeo consume CPU (R‑04).
+- **Tiempo de máquina.** Los escenarios obligatorios requieren del orden de 7–10 h de ejecución automatizada (10–15 h con los opcionales, §9.4). Se deja la computadora ejecutando sin supervisión (R‑09).
 - **Respaldo.** *Push* a Git de `data/raw` al final de cada sesión (R‑08).
 
 ### 5.5 Verificaciones previas (semana 1)
 Estas pruebas se hacen antes de congelar el SPEC, porque sus resultados cambian decisiones de §13:
 
-| ID | Verificación | Método | Decide |
-|---|---|---|---|
-| V‑01 | Propagación de la pérdida de portadora en GNS3 | Para cada tipo de nodo (VyOS en QEMU, OVS y hosts en Docker) y cada forma de inyección (desactivar interfaz, puerto *down* en OVS, suspender enlace, detener nodo), observar con Wireshark y con el estado de interfaz **en ambos extremos** si el extremo remoto detecta la caída | D‑13, §9.2 |
-| V‑02 | Anclaje temporal | Comprobar que el evento ancla de cada nodo (§10.2) aparece en el log de FRRouting y en la captura, y medir su desfase | §10.2 |
-| V‑03 | Soporte en Packet Tracer | Máscaras /31, `lacp rate fast`, temporizadores HSRP 1 s / 3 s, ausencia o presencia de VRRP, ECMP en OSPF | D‑03, D‑09, §4.4 |
-| V‑04 | Computadora del laboratorio | Requisitos de §5.4, rendimiento de la GNS3 VM con el inventario de §5.3 y prueba de aislamiento | D‑11, D‑06 |
+| ID | Verificación | Método | Decide | Resultado (evidencia en `data/raw/`) |
+|---|---|---|---|---|
+| V‑01 | Propagación de la pérdida de portadora en GNS3 | Para cada tipo de nodo (FRRouting, OVS y hosts en Docker) y cada forma de inyección (desactivar interfaz, puerto *down* en OVS, suspender enlace, detener nodo), observar con Wireshark y con el estado de interfaz **en ambos extremos** si el extremo remoto detecta la caída | D‑13, §9.2 | **Parcial.** 7 enlaces × 4 formas de inyección (25 combinaciones): en ninguna el extremo remoto pierde la portadora (confirma DV‑07). Falta repetir la observación con capturas y tras resolver D‑15 |
+| V‑02 | Anclaje temporal | Comprobar que el evento ancla de cada nodo (§10.2) aparece en el log de FRRouting y en la captura, y medir su desfase | §10.2 | **Pendiente.** Con contenedores, los logs y las capturas usan el mismo reloj (§10.2); V‑02 se reduce a confirmarlo |
+| V‑03 | Soporte en Packet Tracer | Máscaras /31, `lacp rate fast`, temporizadores HSRP 1 s / 3 s, ausencia o presencia de VRRP, ECMP en OSPF. Además, resolución de la columna *Time (sec)* del *Event List* e intervalo mínimo de la sonda | D‑03, D‑09, §4.4, §10.3 | **Hecha (PT 9.0.1).** /31 rechazado; sin VRRP; sin `lacp rate fast` (LACPDU observadas cada 1 s); LACP activo, HSRPv2 y ECMP en OSPF funcionan; HSRP 1/3 y OSPF 1/4 aceptados. Tiempo interno con resolución de 1 ms. `ping` sin opción de intervalo: una sonda por segundo. Falta el intervalo mínimo del PDU complejo periódico |
+| V‑04 | Computadora de ejecución | Requisitos de §5.4, rendimiento del servidor GNS3 con el inventario de §5.3 y prueba de aislamiento | D‑11, D‑06 | **Parcial.** Computadora identificada (§5.4); 20 contenedores ≈ 278 MiB; CPU en reposo 10,8 % de media (máx. 17 %); aislamiento correcto. Falta la CPU con tráfico iperf3 |
 
 ---
 
@@ -260,7 +288,7 @@ Estas pruebas se hacen antes de congelar el SPEC, porque sus resultados cambian 
 | RF‑06 | OSPF DEBE formar adyacencias FULL en todos los enlaces P2P y la FIB DEBE contener rutas ECMP núcleo‑distribución | `show ip ospf neighbor`, `show ip route` |
 | RF‑07 | El FHRP DEBE presentar a D1x como maestro y a D2x como respaldo en todas las VLAN | `show vrrp` / `show standby brief` |
 | RF‑08 | Los modelos DEBEN arrancar a un estado operativo reproducible solo con los archivos del repositorio | Procedimiento de arranque en frío (§12) |
-| RF‑09 | El modelo GNS3 DEBE exportarse como proyecto portable (`.gns3project`). Las imágenes VyOS, OVS y Docker se referencian mediante sus appliances `.gns3a`, con versión y hash registrados | Importación en un equipo limpio |
+| RF‑09 | El modelo GNS3 DEBE exportarse como proyecto portable (`.gns3project`). Las imágenes Docker (FRRouting, OVS y hosts) se referencian mediante sus appliances `.gns3a`, con versión y *digest* registrados | Importación en un equipo limpio |
 
 ### 6.1 Requisitos no funcionales
 
@@ -269,7 +297,7 @@ Estas pruebas se hacen antes de congelar el SPEC, porque sus resultados cambian 
 | RNF‑01 | **Reproducibilidad.** Configuraciones, scripts y datos crudos versionados en Git. Cada ejecución queda identificada por su commit. |
 | RNF‑02 | **Herramientas.** Solo se usan las de §5.1, todas gratuitas o de código abierto. No se usan imágenes propietarias de fabricante en GNS3. |
 | RNF‑03 | **Resolución temporal.** La medición de convergencia en GNS3 DEBE tener una resolución ≤ 10 ms. |
-| RNF‑04 | **Coherencia temporal.** Nunca se restan marcas de relojes distintos. Las capturas pcap (uBridge) y `fping` en los contenedores usan el reloj de la GNS3 VM, y con ellas se fijan t₀ y T_out. Los logs de FRRouting usan el reloj de cada VM VyOS: solo sirven para intervalos dentro del mismo nodo y se anclan a t₀ como indica §10.2. |
+| RNF‑04 | **Coherencia temporal.** Nunca se restan marcas de relojes distintos. Las capturas pcap (uBridge), `fping` y los logs de FRRouting se ejecutan en la computadora de ejecución o en contenedores que comparten su reloj, y con ellas se fijan t₀ y T_out. V‑02 confirma que las marcas de los logs son directamente comparables con las de las capturas; si no lo fueran, se aplica el anclaje de §10.2. |
 | RNF‑05 | **Documentación.** Todo en español, en Markdown dentro del repositorio, exportable a PDF para el informe. |
 
 ---
@@ -300,8 +328,10 @@ Antes de ejecutar escenarios se DEBE completar y firmar con el tutor la **matriz
 | DV‑03 | PT no ejecuta un reloj real: el modo realtime no es fiable en milisegundos | Medición en modo simulación por eventos (§10.3) |
 | DV‑04 | PT no modela colas, buffers ni TCP de forma fiel | E1 en PT se limita a lo observable; la diferencia es un resultado (§11) |
 | DV‑05 | PT no permite inyectar retardo ni limitar ancho de banda arbitrarios | La parametrización en PT se limita a velocidades de interfaz (§8.3) |
-| DV‑06 | En GNS3 el nodo de distribución son 2 nodos (OVS + VyOS); en PT es un único switch multicapa | El escenario E3 los detiene de forma atómica (script único) |
-| DV‑07 | En GNS3, detener un nodo o desactivar una interfaz puede no hacer caer la portadora en el extremo remoto; en PT sí cae (pendiente de V‑01) | Si V‑01 lo confirma, los vecinos de un nodo detenido en GNS3 solo detectan la falla por temporizadores. La diferencia resultante en E2/E3 se atribuye a la causa (b), limitación del entorno, y no a la naturaleza de la técnica |
+| DV‑06 | En GNS3 el nodo de distribución son 2 nodos (OVS + FRRouting); en PT es un único switch multicapa | El escenario E3 los detiene de forma atómica (script único). En PT, E3 se inyecta apagando el equipo |
+| DV‑07 | En GNS3, ninguna forma de inyección hace caer la portadora en el extremo remoto (V‑01); en PT se espera que apagar un equipo o hacer `shutdown` sí la haga caer en el vecino (se verifica al preparar E2/E3 en PT) | Los vecinos de la falla en GNS3 solo la detectan por temporizadores. La diferencia resultante en E2/E3 se atribuye a la causa (b), limitación del entorno, y no a la naturaleza de la técnica |
+| DV‑08 | PT no permite configurar la tasa de LACP (`lacp rate fast` no existe); en GNS3 se usa `lacp-time=fast` | Se observan LACPDU cada 1 s en ambos entornos (V‑03). Se registra como límite de equivalencia, no como divergencia de periodo. El tiempo de detección de un miembro silencioso solo importa en F‑S, que en PT es NR |
+| DV‑09 | PT no guarda los temporizadores HSRP en el `.pkt` (vuelven a 3 s / 10 s al abrir el archivo) | El procedimiento de P1 en PT reaplica `standby … timers 1 3` y lo verifica con `show standby` antes de cada ejecución |
 
 ---
 
@@ -329,7 +359,7 @@ Quién aporta estos valores y en qué fecha se acuerda con el tutor en la semana
    - Toda magnitud de **capacidad o tasa** medida se traslada al modelo dividida por k: G_mod = G / k. Las magnitudes **temporales** (RTT, J) no se escalan.
 2. **Supuesto de traslación (D‑12).** El goodput medido desde el extremo cliente refleja el cuello de botella de todo el camino (que puede ser el acceso inalámbrico o el proveedor de internet), no la capacidad de los enlaces del campus. Por eso G **no** se usa para dimensionar enlaces, que salen de las capacidades nominales escaladas, sino como **carga ofrecida por host** (G_mod) en el tráfico de fondo T‑fondo y en E0. Este supuesto DEBE declararse en `docs/parametrizacion.md` y en el informe.
 3. **Conformado de enlaces.**
-   - En los enlaces con extremo VyOS se usa el *shaper* de VyOS (`qos policy shaper`) en la salida, con `queue-type drop-tail` fijado de forma explícita para no depender de la cola por defecto de la versión.
+   - En los enlaces con extremo FRRouting se usa `tc` de Linux en la salida de la interfaz del contenedor: HTB de una sola clase con cola FIFO de descarte por cola (*drop‑tail*) fijada de forma explícita, para no depender de la cola por defecto del sistema. El comando exacto se fija en la semana 6.
    - En los enlaces entre switches se usa una cola de salida `linux-htb` de **una sola clase** en Open vSwitch (`max-rate` = capacidad escalada), y **no** `ingress_policing`. El *policing* descarta sin encolar, así que no reproduciría el crecimiento de la cola ni el aumento del RTT que mide E1.
    - Una cola FIFO de una sola clase no es una disciplina avanzada de gestión de colas, por lo que se respeta la exclusión §3.2.
    - El mecanismo de cada enlace se documenta con su ráfaga o búfer.
@@ -373,7 +403,7 @@ La propuesta pide los tiempos de convergencia de capa 2 ante la pérdida de un e
 |---|---|---|---|---|---|
 | **E0** | Línea base | — (validación de OE2) | Obligatorio | Sin falla. Medición de goodput, RTT y estados | Valida la parametrización y el estado estable |
 | **E1a** | Saturación de uplink de acceso | Saturación de enlace troncal | Obligatorio | Flujos UDP de AA2 hacia SRV al 120 % de la capacidad del uplink activo + 2 flujos TCP concurrentes | Descarte en la cola de salida, aumento del RTT y reducción de cwnd/goodput TCP |
-| **E1b** | Saturación de enlace distribución‑núcleo | — (amplía E1a al enlace distribución‑núcleo) | Opcional | Agregado de varios **pares host→servidor distintos** que supera la capacidad de D1A→C1. ECMP con hash de capa 4 en VyOS (`set system ip multipath layer4-hashing`). Se observa el reparto ECMP | ECMP reparte por flujo; el punto de concentración depende del hash. En PT el reparto depende de su implementación y se documenta |
+| **E1b** | Saturación de enlace distribución‑núcleo | — (amplía E1a al enlace distribución‑núcleo) | Opcional | Agregado de varios **pares host→servidor distintos** que supera la capacidad de D1A→C1. ECMP con hash de capa 4 en los nodos FRRouting (`net.ipv4.fib_multipath_hash_policy=1` del núcleo Linux). Se observa el reparto ECMP | ECMP reparte por flujo; el punto de concentración depende del hash. En PT el reparto depende de su implementación y se documenta |
 | **E2a** | Caída de un miembro del bundle LACP (AA1↔D1A) | — (amplía a la agregación de enlaces) | Opcional | Desactivar un miembro | Sin cambio en la topología RSTP; rehash del bundle; pérdida ≈ 0 o sub‑segundo |
 | **E2b** | Caída de uplink de acceso (AA2↔D1A) | Caída de enlace de distribución (lado de capa 2) | Obligatorio | Desactivar el uplink hacia la raíz | El puerto alternate pasa a root (RSTP); T_L2 sub‑segundo con detección por portadora |
 | **E2c** | Caída de enlace L3 de distribución (D1A↔C1) | Caída de enlace de distribución (lado de capa 3) | Obligatorio | Desactivar el P2P | OSPF retira la ruta y se mantiene el camino por C2; T_L3 dominado por la detección |
@@ -382,14 +412,14 @@ La propuesta pide los tiempos de convergencia de capa 2 ante la pérdida de un e
 | **E4a** | Desalineación raíz/FHRP | Alteración de la topología redundante con desplazamiento del puente raíz | Obligatorio | La raíz pasa a D2A (prioridad) y el maestro FHRP permanece en D1A | Camino subóptimo: tráfico de AA2 → D2A → enlace D1A‑D2A → D1A; aumenta la carga del inter‑switch |
 | **E4b** | Raíz no deseada en la capa de acceso | — (variante de E4a con la raíz en el acceso) | Opcional | AA3 con prioridad 0 | El árbol se recalcula con raíz en el acceso; caminos degradados y posible bloqueo de uplinks; se mide el corte transitorio |
 
-**Dos métodos de inyección de falla (por cada E2/E3).** En GNS3 la clasificación de cada forma de inyección **no se supone**: se determina en V‑01 (§5.5) observando si el extremo remoto detecta la pérdida de portadora, y se registra en D‑13. La tabla muestra los candidatos:
+**Dos métodos de inyección de falla (por cada E2/E3).** En GNS3 la clasificación de cada forma de inyección **no se supone**: se determinó en V‑01 (§5.5) y se registra en D‑13. Ninguna forma baja la portadora en el extremo remoto, así que en GNS3 «F‑P» significa pérdida de portadora **solo en el extremo donde se inyecta**:
 
-| Método | GNS3 (candidatos, a confirmar en V‑01) | PT | Qué se observa |
+| Método | GNS3 (según V‑01) | PT | Qué se observa |
 |---|---|---|---|
-| **F‑P (con pérdida de portadora)** | VyOS: `set interfaces ethernet ethX disable`. OVS: `ovs-ofctl mod-port <br> <puerto> down`. O detener el nodo desde la API de GNS3 | `shutdown` o eliminar el cable | Detección inmediata por portadora en el extremo que la pierde |
-| **F‑S (silenciosa)** | *Suspend link* de GNS3 (API REST) | No reproducible → se registra como «NR» | Detección solo por temporizadores (hello/dead, RSTP hello×3, FHRP) |
+| **F‑P (con pérdida de portadora local)** | FRRouting y hosts: `ip link set <if> down` en el extremo de la falla. OVS: `ovs-ofctl mod-port <br> <puerto> down`. E3: detener los nodos desde la API de GNS3 | `shutdown`, eliminar el cable o, en E3, apagar el equipo | Detección inmediata en el extremo que pierde la portadora; el vecino solo la detecta por temporizadores (DV‑07) |
+| **F‑S (silenciosa)** | *Suspend link* de GNS3 (API REST) | No reproducible → se registra como «NR» | Detección solo por temporizadores en ambos extremos (hello/dead, RSTP hello×3, FHRP) |
 
-Si V‑01 muestra que una forma de inyección baja la portadora solo en el extremo local, el escenario se describe como lo que realmente es (falla con portadora local y silenciosa para el vecino), y la diferencia con PT se trata según DV‑07.
+En PT, `shutdown` en la SVI del activo HSRP no produjo una conmutación limpia en un ensayo de V‑03 (el antiguo activo siguió como activo). Por eso E3 en PT se inyecta apagando el equipo, y el comportamiento con `shutdown` de la SVI se registra como hallazgo de PT.
 
 Cada escenario de falla se ejecuta en **P0 y P1** (perfiles de temporizadores) × **F‑P y F‑S**, siempre que el entorno lo permita.
 
@@ -397,7 +427,7 @@ Cada escenario de falla se ejecuta en **P0 y P1** (perfiles de temporizadores) �
 
 | ID | Uso | GNS3 | PT |
 |---|---|---|---|
-| T‑sonda | Medición de corte | `fping -l -p 10 -D` (100 pps) desde 1 host por VLAN hacia SRV1 y hacia el gateway virtual | Ping continuo / PDU complejo con intervalo mínimo |
+| T‑sonda | Medición de corte | `fping -l -p 10 -D` (100 pps) desde 1 host por VLAN hacia SRV1 y hacia el gateway virtual | PDU complejo periódico con el intervalo mínimo que admita PT (V‑03). `ping -t` envía una sonda por segundo y no sirve para medir en milisegundos |
 | T‑fondo | Carga moderada | iperf3 TCP, 1 flujo por host, 30 % de la capacidad escalada | Traffic Generator, PDUs periódicos |
 | T‑sat | Saturación (E1) | iperf3 UDP `-b` = 1,2 × capacidad + 2 × iperf3 TCP `-t 60` | Traffic Generator a la tasa máxima permitida |
 
@@ -429,22 +459,22 @@ Cada ejecución DEBE estar automatizada (§12.2) para que el volumen sea viable 
 |---|---|---|
 | **T_out** (corte de servicio) | (nº de sondas perdidas consecutivas) × intervalo de sonda, o t(primera respuesta tras la falla) − t(última respuesta antes de la falla) | ms |
 | **T_L2** | t(primera trama de datos reenviada por el nuevo puerto root/designated) − t₀ | ms |
-| **T_det** | t(evento de pérdida de vecino: portadora, dead‑interval, master‑down) − t₀, con t(evento) llevado al reloj de la GNS3 VM mediante el anclaje de §10.2 | ms |
+| **T_det** | t(evento de pérdida de vecino: portadora, dead‑interval, master‑down) − t₀, con t(evento) llevado al reloj de la computadora mediante el anclaje de §10.2 | ms |
 | **T_spf** | t(cálculo SPF completado) − t(detección), ambas marcas del log de FRRouting **del mismo nodo** | ms |
 | **T_fib** | T_det + [t(ruta alternativa instalada, log de *zebra* con `debug zebra rib`) − t(detección)], con el intervalo tomado del log del mismo nodo | ms |
 | **T_L3** | T_fib (desglosado en T_det + T_spf + resto) | ms |
 | **T_FHRP** | t(primer advertisement/hello del nuevo maestro + GARP) − t₀ | ms |
 | Ruta alternativa | Entrada FIB instalada (`show ip route`: siguiente salto e interfaz) + `mtr --report` | texto |
-| Distribución de tráfico | Bytes por enlace durante la falla: contadores `show interfaces` (VyOS) y `ovs-ofctl dump-ports` (OVS), antes y después | % |
+| Distribución de tráfico | Bytes por enlace durante la falla: contadores de interfaz `ip -s link` (FRRouting) y `ovs-ofctl dump-ports` (OVS), antes y después | % |
 | Goodput TCP | iperf3 `-J` (intervalos de 0,5–1 s) | Mbit/s |
 | Retransmisiones / cwnd / RTT TCP | iperf3 `-J`: `retransmits`, `snd_cwnd` y `rtt` por intervalo | n / bytes / µs |
 | RTT bajo carga | fping durante T‑sat | ms |
-| Pérdida en cola | Contadores de descarte de la interfaz saturada (`show interfaces` en VyOS, `ovs-ofctl dump-ports` en OVS) | paquetes |
+| Pérdida en cola | Contadores de descarte de la interfaz saturada (`tc -s qdisc` en FRRouting, `ovs-ofctl dump-ports` en OVS) | paquetes |
 
 t₀ = instante de la inyección. En GNS3 se registra como la marca temporal en la que el script ejecuta la acción y se valida con la primera evidencia en la captura (por ejemplo, la última trama atravesando el enlace).
 
 ### 10.2 Medición en GNS3
-- **Fuente de verdad temporal:** capturas pcap en los enlaces relevantes, tomadas desde el servidor GNS3 (uBridge), más `fping -D` en un único host de medición. Todas las marcas provienen del mismo reloj de la GNS3 VM (RNF‑04).
+- **Fuente de verdad temporal:** capturas pcap en los enlaces relevantes, tomadas desde el servidor GNS3 (uBridge), más `fping -D` en un único host de medición. Todas las marcas provienen del mismo reloj, el de la computadora (RNF‑04).
 - **Evidencias de protocolo:**
   - BPDU RSTP (flags proposal/agreement, TC).
   - OSPF Hello/LSU/LSAck.
@@ -452,20 +482,23 @@ t₀ = instante de la inyección. En GNS3 se registra como la marca temporal en 
   - LACPDU.
   - Filtros Wireshark guardados en `analysis/filtros/`. tshark exporta los campos relevantes (marca temporal, tipo, flags) a CSV para procesarlos con pandas.
 - **Logs:** FRRouting con `log timestamp precision 3`, `debug ospf event` y `debug zebra rib` acotados a la ventana de la falla, para obtener T_det, T_spf y T_fib.
-- **Anclaje temporal (RNF‑04).** Las marcas de un log solo se restan entre sí dentro del mismo nodo. Para llevarlas al reloj de la GNS3 VM se usa un **evento ancla** que aparece a la vez en el log y en la captura; por ejemplo, el LSU que el nodo emite tras detectar la falla. El desfase de ese nodo en esa ejecución es t_ancla(captura) − t_ancla(log), y se registra en `meta.json`.
+- **Anclaje temporal (RNF‑04).** Los contenedores FRRouting comparten el reloj de la computadora, así que sus logs y las capturas usan la misma base de tiempo. V‑02 lo confirma con un **evento ancla** que aparece a la vez en el log y en la captura; por ejemplo, el LSU que el nodo emite tras detectar la falla. Si el desfase t_ancla(captura) − t_ancla(log) no es despreciable frente a la resolución de 10 ms, se registra por ejecución en `meta.json` y se aplica.
 - **Resolución:** sonda de 10 ms ⇒ error de ±10 ms en T_out.
 
 ### 10.3 Medición en Packet Tracer
 - Se usa el **modo simulación** con filtros de eventos (STP, OSPF, HSRP, ICMP, LACP). El tiempo se toma de la columna *Time (sec)* del *Event List*: t₀ es el evento de caída y t₁ el primer ICMP entregado por el camino nuevo.
-- **Complementariamente**, en modo realtime se usa el ping continuo para contar las pérdidas. Este valor se reporta **solo como indicativo** (DV‑03).
+- **Complementariamente**, en modo realtime se usa el ping continuo para contar las pérdidas. Este valor se reporta **solo como indicativo** (DV‑03), y su resolución depende del intervalo mínimo de envío que admita la versión instalada, que se determina en V‑03.
 - Se registran los estados de puerto (`show spanning-tree`), la FIB (`show ip route`) y el FHRP (`show standby`) antes y después de cada ejecución.
+- **Resolución (V‑03).** El reloj interno del *Event List* avanza en milisegundos enteros: la menor diferencia observada entre eventos es 1 ms.
+- **Sonda.** `ping -t` no admite intervalo: envía una sonda por segundo, y una sonda sin respuesta tarda unos 6 s en darse por perdida. Por eso no sirve para medir T_out en milisegundos. Se usa como sonda el PDU complejo periódico con el menor intervalo que admita PT. Si ese intervalo es de 1 s o más, en PT se miden T_L2, T_FHRP y T_L3 con los eventos de protocolo del *Event List* (BPDU, *hello* HSRP, LSU OSPF), y T_out con ICMP queda como dato indicativo con su resolución declarada (D‑08).
 - **Repeticiones:** n = 3. Se espera alta determinación; la varianza observada se reporta.
+- **Equivalencia con GNS3** (exigida por la propuesta). Los instrumentos difieren, pero la magnitud es la misma: T_out es el intervalo sin respuesta del flujo ICMP host→servidor desde la falla hasta la primera respuesta por el camino nuevo (§10.1). Se declara la resolución de cada instrumento (±10 ms en GNS3; en PT, 1 ms en el reloj del *Event List* más el intervalo de la sonda), la tolerancia D‑08 se fija tras E0 a partir de esa resolución y de la variabilidad observada, la diferencia de repeticiones (10 frente a 3) responde a la variabilidad de cada técnica, y las combinaciones NR se registran como resultado.
 
 ### 10.4 Registro de datos
 Cada ejecución produce un directorio `data/raw/<entorno>/<escenario>/<perfil>-<metodo>/run-NN/` con:
 
 ```
-meta.json         # commit, fecha, computadora, versión de herramientas, t0, desfases de anclaje, parámetros, CPU de la GNS3 VM
+meta.json         # commit, fecha, computadora, versión de herramientas, t0, desfases de anclaje, parámetros, CPU de la computadora
 fping.log         # sondas con marca temporal
 iperf3-*.json     # si aplica
 frr.log           # logs de FRRouting de los nodos afectados
@@ -551,7 +584,7 @@ Desarrollo/
 │   └── appliances/               # .gns3a usados (sin imágenes)
 ├── packet-tracer/campus-referencia.pkt
 ├── configs/
-│   ├── vyos/<nodo>.conf
+│   ├── frr/<nodo>/frr.conf
 │   ├── ovs/<nodo>.sh             # ovs-vsctl idempotente
 │   ├── hosts/<nodo>.sh
 │   └── pt/<nodo>.txt             # running-config exportada de PT
@@ -575,7 +608,7 @@ Desarrollo/
   - `links/{id}` con `suspend: true/false`;
   - `links/{id}/start_capture` y `stop_capture`;
   - `nodes/{id}/start` y `stop`.
-- **Configuración de nodos:** las configuraciones de VyOS y OVS quedan guardadas en el propio proyecto GNS3. Además se versionan como texto en `configs/`, para documentarlas y poder reaplicarlas desde la consola.
+- **Configuración de nodos:** las configuraciones de FRRouting, OVS y hosts se generan con `scripts/modelo.py` a partir del plan de §4, se versionan como texto en `configs/` y se copian a los contenedores. Un nodo Docker se reinicia con *stop* + *start* desde la API, porque en GNS3 2.2.61 *reload* lo deja sin interfaces.
 - **Comandos dentro de los nodos:** se envían por la consola telnet que expone GNS3, usando un socket de la biblioteca estándar de Python.
 - **Flujo de `run_escenario.py <Exx> <perfil> <método> <n>`:**
   1. Restaurar el estado base.
@@ -592,7 +625,7 @@ Desarrollo/
 
 ### 12.3 Manual de operación (E8) — contenido mínimo
 1. Requisitos e instalación de herramientas y versiones.
-2. Obtención de las imágenes VyOS, del appliance Open vSwitch y de los contenedores Docker.
+2. Obtención de las imágenes Docker de FRRouting y Open vSwitch y construcción de la imagen de hosts.
 3. Importación del proyecto GNS3 y del `.pkt`.
 4. Arranque en frío y verificación.
 5. Ejecución de un escenario de principio a fin.
@@ -606,30 +639,32 @@ Desarrollo/
 
 | ID | Decisión | Estado | Alternativas | Fecha límite |
 |---|---|---|---|---|
-| D‑01 | Herramientas limitadas a las «Tecnologías sugeridas» de la propuesta. En GNS3: VyOS/FRRouting + Open vSwitch + Docker/VPCS; sin imágenes de fabricante | **Aprobada** | — | — |
-| D‑02 | IGP: OSPFv2 en área única 0 | Propuesta | Multiárea (área por bloque); EIGRP (descartado) | Semana 1 |
-| D‑03 | FHRP: VRRPv3 en GNS3 (VyOS) y HSRPv2 en PT, con temporizadores alineados | Propuesta | VRRP en PT, si la versión instalada lo soporta | Semana 2 |
-| D‑04 | STP: RSTP; la raíz es la misma para todas las VLAN | Propuesta | MSTP (802.1s), fuera del alcance | Semana 2 |
-| D‑05 | Solo IPv4 en la línea base | Propuesta | Dual stack (extensión) | Semana 2 |
-| D‑06 | Factor de escala de capacidad k = 1:100 | Provisional | 1:10 si el anfitrión lo soporta | Semana 6 (prueba de capacidad) |
-| D‑07 | Versiones exactas de GNS3, GNS3 VM, PT, VyOS, OVS, hipervisor, Wireshark y Python/pandas/matplotlib | Pendiente | — | Semana 1 |
-| D‑08 | Tolerancia de la clase «Coincidente» (§11.1) | Propuesta: máx(20 %, 200 ms) | Otra tolerancia justificada por la resolución de medida y la variabilidad de E0 | Semana 2 |
-| D‑09 | Máscara de los enlaces P2P | Pendiente de V‑03 | /31 si PT lo admite; /30 en ambos modelos si no | Semana 1 |
-| D‑10 | Fuente y fecha de entrega de los valores de goodput y retardo (§8.1) | Pendiente (acordar con el tutor) | Tema complementario; conjunto provisional de la literatura | Semana 1 |
-| D‑11 | Ejecución de las mediciones en computadoras del laboratorio de la carrera | Propuesta | Computadora del estudiante (descartada para medir: no cumple §5.4) | Semana 1 (tras V‑04) |
-| D‑12 | Uso de G como carga ofrecida por host (G/k) y no para dimensionar enlaces | Propuesta | — | Semana 2 |
-| D‑13 | Clasificación F‑P / F‑S de cada forma de inyección en GNS3 | Pendiente de V‑01 | — | Semana 1 |
-
+| D‑01 | Herramientas limitadas a las «Tecnologías sugeridas» de la propuesta. En GNS3: FRRouting + Open vSwitch + Docker/VPCS; sin imágenes de fabricante | **Aprobada**; actualizada por D‑14 (VyOS deja de usarse) | — | — |
+| D‑02 | IGP: OSPFv2 en área única 0 | Propuesta; implementada en ambos modelos (18 adyacencias FULL y ECMP en GNS3 y en PT) | Multiárea (área por bloque); EIGRP (descartado) | Aprobación en H1 |
+| D‑03 | FHRP: HSRPv2 en PT y VRRPv3 en GNS3, con temporizadores alineados | **PT: confirmada por V‑03** (PT 9.0.1 no implementa VRRP; HSRPv2 con 1 s / 3 s funciona). **GNS3: pendiente** de elegir la implementación de VRRPv3 (`vrrpd` de FRRouting, que requiere interfaces *macvlan*, o `keepalived`) y probarla | — | Antes de H1 |
+| D‑04 | STP: RSTP; la raíz es la misma para todas las VLAN | Propuesta; depende de D‑15 | MSTP (802.1s), fuera del alcance | Antes de H1 |
+| D‑05 | Solo IPv4 en la línea base | Propuesta | Dual stack (extensión) | Aprobación en H1 |
+| D‑06 | Factor de escala de capacidad k = 1:100 | Provisional | 1:10 si la computadora lo soporta | Semana 6 (prueba de capacidad) |
+| D‑07 | Versiones exactas | **Parcial.** GNS3 2.2.61; Docker 29.10.0; FRRouting 10.7.1 (imagen oficial); Open vSwitch (imagen Docker de GNS3, versión 2.17); imagen propia de hosts sobre Alpine 3.24.4; Cisco Packet Tracer 9.0.1. Origen, *digest* y licencia en `gns3/imagenes.md`. Faltan Wireshark/tshark y Python/pandas/matplotlib | — | Antes de H1 |
+| D‑08 | Tolerancia de la clase «Coincidente» (§11.1) | Propuesta: máx(20 %, 200 ms) | Otra tolerancia justificada por la resolución de medida (±10 ms en GNS3; 1 ms más el intervalo de sonda en PT) y la variabilidad de E0 | Tras E0 |
+| D‑09 | Máscara de los enlaces P2P: **/30 en ambos modelos** | **Cerrada por V‑03** (24/11/2026): PT 9.0.1 rechaza /31. Aplicada en GNS3 y verificada (18 adyacencias FULL, ECMP) | — | — |
+| D‑10 | Fuente y fecha de entrega de los valores de goodput y retardo (§8.1) | Pendiente (acordar con el tutor y con el estudiante del tema complementario) | Tema complementario; conjunto provisional de la literatura | Antes de la semana 6 |
+| D‑11 | Ejecución de todas las mediciones (GNS3 y PT) en la única computadora identificada en §5.4, con GNS3 nativo | Propuesta, tras V‑04 parcial. Propietario y disponibilidad confirmados (§5.4); falta el modelo del equipo y medir la CPU con tráfico | Computadora del estudiante (solo para preparar); GNS3 VM sobre VirtualBox o VMware (innecesaria en Linux) | Antes de H1 |
+| D‑12 | Uso de G como carga ofrecida por host (G/k) y no para dimensionar enlaces | Propuesta | — | Aprobación en H1 |
+| D‑13 | Clasificación de las formas de inyección en GNS3: ninguna baja la portadora en el extremo remoto (V‑01). F‑P = interfaz *down* o nodo detenido (portadora perdida solo en el extremo local); F‑S = *suspend link* | Propuesta tras V‑01; falta la confirmación con capturas | — | Antes de H1 |
+| D‑14 | **Plataforma GNS3 con todos los nodos en contenedores Docker:** FRRouting sustituye a VyOS en el núcleo y en la función L3 de la distribución | **Propuesta; requiere aprobación del tutor** (§5.1). Motivo: la computadora de ejecución tiene 8 GB de RAM y los seis nodos VyOS necesitarían ≈ 6 GB; los 20 contenedores ocupan ≈ 278 MiB (V‑04). FRRouting es el motor de enrutamiento que VyOS integra, así que OSPF se ejecuta con el mismo software que en VyOS (VyOS implementa VRRP con `keepalived`; ver D‑03) | VyOS en QEMU/KVM (no cabe en 8 GB); otra computadora de 16 GB (no disponible) | Antes de H1 |
+| D‑15 | Implementación L2 en GNS3 compatible con LACP y RSTP a la vez | **Pendiente.** En la versión de Open vSwitch usada, los *bonds* LACP no participan en RSTP, y eso provocó una tormenta de difusión al cerrar bucles entre distribución y acceso. Hasta resolverlo, el modelo GNS3 no se arranca completo | Otra versión o configuración de Open vSwitch; *bridge* de Linux con *bonding* 802.3ad y RSTP mediante `mstpd`. Se elige tras probarla con dos switches | Antes de H1 |
+| D‑16 | Cuatro objetivos específicos (la construcción y la parametrización de los modelos se agrupan en OE2; §2) | **Aprobada por el tutor** (`⟨TBD: fecha⟩`) | Los cinco objetivos de la propuesta | — |
 ---
 
 ## 14. Cronograma e hitos
 
 | Sem. | Fase | Actividades | Hito / criterio de salida |
 |---|---|---|---|
-| 1–2 | Planificación | Revisión bibliográfica, verificaciones V‑01…V‑04 (§5.5), acuerdo de uso del laboratorio, cierre de D‑01…D‑13, preparación del entorno, verificación de licencias, diagramas, `arquitectura.md` | **H1:** SPEC v1.0 congelado + arquitectura aprobada por el tutor |
+| 1–2 | Planificación | Revisión bibliográfica, verificaciones V‑01…V‑04 (§5.5), acuerdo de uso de la computadora de ejecución, cierre de D‑01…D‑13, preparación del entorno, verificación de licencias, diagramas, `arquitectura.md` | **H1:** SPEC v1.0 congelado + arquitectura aprobada por el tutor |
 | 3–4 | Modelo emulado | Topología GNS3, configs, `verificar.py` | `verificar.py` en verde (RF‑01…RF‑09) |
 | 5 | Modelo simulado | Topología PT y matriz de correspondencia | **H2:** correspondencia firmada |
-| 6 | Parametrización | Prueba de capacidad (D‑06), conformado (VyOS/OVS) y filtros de enlace GNS3, E0 en ambos entornos | **H3:** E0 reproduce RTT₅₀ y J con error ≤ 10 % y sostiene G_mod (GNS3) |
+| 6 | Parametrización | Prueba de capacidad (D‑06), conformado (`tc` en FRRouting y colas de OVS) y filtros de enlace GNS3, E0 en ambos entornos | **H3:** E0 reproduce RTT₅₀ y J con error ≤ 10 % y sostiene G_mod (GNS3) |
 | 7–8 | Ejecución | Automatización de `run_escenario.py`, ejecución de la matriz §9.4 (GNS3) y del checklist PT | **H4:** `resultados.csv` completo y datos crudos en el repositorio |
 | 9 | Análisis | Estadística, clasificación C/DQ/DC/NR, matriz de hallazgos | Borrador del informe comparado |
 | 10 | Cierre | Informe final, manual, empaquetado y presentación | **H5:** entrega |
@@ -658,16 +693,17 @@ Desarrollo/
 
 | ID | Riesgo | Prob. | Impacto | Mitigación |
 |---|---|---|---|---|
-| R‑01 | Recursos del anfitrión insuficientes para todos los nodos | Media | Alto | Ejecución en el laboratorio (D‑11); contenedores ligeros (OVS y hosts en Docker); reducir el bloque B a un solo par |
-| R‑02 | Cambios de comportamiento entre versiones *rolling* de VyOS u OVS | Media | Medio | Fijar la versión y el hash de la imagen en D‑07 y no actualizar durante el proyecto |
+| R‑01 | Recursos de la computadora insuficientes para todos los nodos | Baja | Alto | Todos los nodos en contenedores (D‑14): ≈ 278 MiB en reposo (V‑04); medir RAM y CPU con tráfico en la semana 6; si no alcanza, reducir el bloque B a un solo par |
+| R‑02 | Cambios de comportamiento entre versiones de las imágenes de FRRouting u OVS | Media | Medio | Imágenes fijadas por *digest* en D‑07 y sin actualizar durante el proyecto |
 | R‑03 | Valores de goodput/retardo del tema complementario no disponibles a tiempo | Media | Medio | Conjunto provisional declarado y sustitución posterior |
-| R‑04 | Inestabilidad temporal de la emulación (CPU saturada) que distorsiona las mediciones | Media | Alto | Escalado k, monitorizar la CPU de la GNS3 VM durante cada ejecución (registrar en `meta.json`), descartar ejecuciones con CPU > 85 % |
+| R‑04 | Inestabilidad temporal de la emulación (CPU saturada) que distorsiona las mediciones | Media | Alto | Escalado k, monitorizar la CPU de la computadora durante cada ejecución (registrar en `meta.json`), descartar ejecuciones con CPU > 85 % |
 | R‑05 | Packet Tracer no soporta algún protocolo o comportamiento | Alta | Bajo | Previsto: se registra como NR y es un resultado del análisis |
 | R‑06 | El volumen de ejecuciones excede las semanas 7–8 | Media | Medio | Automatización y orden de recorte definido en §9.4 |
 | R‑07 | Comportamiento RSTP/LACP de OVS distinto del de un switch físico | Media | Medio | Verificar el intercambio de BPDU y LACPDU con Wireshark frente a la norma; documentarlo como límite de la emulación |
 | R‑08 | Pérdida de trabajo o configuraciones | Baja | Alto | Git con push diario a un remoto privado |
-| R‑09 | Laboratorio con disponibilidad limitada, software de congelamiento o VT‑x deshabilitado | Media | Alto | V‑04 en la semana 1; acuerdo de uso con el laboratorio; *push* al final de cada sesión; ejecución sin supervisión si se permite |
-| R‑10 | Diferencias de hardware entre computadoras del laboratorio que alteran los tiempos | Media | Medio | Una sola computadora por campaña; identificador en `meta.json` |
+| R‑09 | Computadora de ejecución con disponibilidad limitada | Media | Alto | Acceso presencial y remoto; acuerdo de uso para las semanas 6–8 (D‑11); *push* al final de cada sesión; ejecución sin supervisión |
+| R‑12 | La implementación L2 de GNS3 no combina LACP y RSTP (D‑15) y aparecen bucles | Alta (ya observado) | Alto | No arrancar el modelo completo hasta cerrar D‑15; probar cada alternativa con dos switches; arrancar primero los routers y comprobar que no hay bucles antes de encender el acceso |
+| R‑10 | Diferencias de hardware entre computadoras, si se usa más de una, que alteran los tiempos | Media | Medio | Una sola computadora por campaña; identificador en `meta.json` |
 | R‑11 | Tramas del modelo filtradas a la red del laboratorio | Baja | Alto | Sin nodos *Cloud*/*NAT* puenteados; prueba de aislamiento en V‑04 (§5.4) |
 
 ---
@@ -682,7 +718,7 @@ Desarrollo/
 | T_out | Duración del corte de servicio observado por la sonda |
 | F‑P / F‑S | Falla con pérdida de portadora / falla silenciosa (sin pérdida de portadora) |
 | P0 / P1 | Perfil de temporizadores por defecto / ajustado |
-| Nodo lógico de distribución | En GNS3, el par Open vSwitch + VyOS que representa un switch multicapa |
+| Nodo lógico de distribución | En GNS3, el par Open vSwitch + FRRouting que representa un switch multicapa |
 | FIB | Tabla de reenvío efectivamente usada por el plano de datos |
 
 ## 18. Referencias normativas
@@ -698,7 +734,9 @@ Desarrollo/
 - RFC 2647 (definición de *goodput*).
 - Diseño jerárquico de campus: P. Oppenheimer, *Top-Down Network Design*, 3.ª ed., Cisco Press, 2011.
 
-## 19. Cambios respecto de v0.2
+## 19. Historial de cambios
+
+### 19.1 Cambios de v0.3 respecto de v0.2
 
 | Sección | Cambio | Motivo |
 |---|---|---|
@@ -718,3 +756,20 @@ Desarrollo/
 | §5.4, §10.2, R‑09 | Se retiran el SSD externo y la sincronización NTP | No los pide la propuesta |
 | §2, §9.2 | Cuatro objetivos específicos: construcción y parametrización se agrupan en OE2; los antiguos OE4 y OE5 pasan a OE3 y OE4 | Coherencia con el Capítulo I del informe |
 | §4.4, §18 | Referencias normativas completadas (RFC 9568, 5881, 6412, 6413, 2991, 2992, 2647) y bibliografía de diseño de campus | Revisión del tutor del 6/11/2026 (A4, M1) |
+| Cabecera, §5.1, §5.2, §5.3, §5.4, §5.5, RNF‑04, §10, D‑07, D‑11, R‑01, R‑04, R‑09, R‑10, §14 | Ejecución en una computadora con Linux, con GNS3 nativo: sin GNS3 VM ni hipervisor de escritorio; los nodos VyOS se ejecutan con QEMU/KVM; el reloj de referencia es el de la computadora | La computadora de ejecución funciona con Linux (14/11/2026); coherencia con el Capítulo II
+| V‑03, §10.3 | Resolución del *Event List* e intervalo mínimo del ping continuo; justificación de la equivalencia de los métodos de medición | Revisión del tutor del 6/11/2026 (A2)
+
+### 19.2 Cambios de v0.4 respecto de v0.3
+
+| Sección | Cambio | Motivo |
+|---|---|---|
+| Cabecera, §5.1, §5.2, §5.3, §8.2, §10, §12, §13 (D‑01, D‑14), §16, §17 | FRRouting en contenedores Docker sustituye a VyOS en QEMU/KVM; conformado con `tc`; hash ECMP del núcleo Linux | La computadora de ejecución tiene 8 GB de RAM (D‑14); revisión del tutor del 17/11/2026 (A2) |
+| §5.4, D‑11 | Computadora de ejecución identificada; requisitos ajustados a contenedores (8 GB, sin VT‑x obligatorio); se retira la regla del software de congelamiento; Packet Tracer en la misma computadora, en campañas separadas | Revisión del tutor del 17/11/2026 (C2) |
+| §4.1, §4.3, D‑09 | /30 en ambos modelos, con la tabla de asignación | V‑03: PT 9.0.1 rechaza /31 |
+| §4.4, §7.1 (DV‑07, DV‑08, DV‑09), D‑03 | Resultados de V‑03 en PT: sin VRRP, sin `lacp rate fast` (LACPDU cada 1 s), temporizadores HSRP no persistentes | V‑03 |
+| §5.5 | Columna de resultados de V‑01 a V‑04 | Revisión del tutor del 17/11/2026 (C1) |
+| §9.2, D‑13 | Clasificación de las formas de inyección según V‑01; E3 en PT se inyecta apagando el equipo | V‑01 y ensayo de `shutdown` de la SVI en V‑03 |
+| §9.3, §10.3, D‑08 | La sonda de PT es el PDU complejo periódico; resolución del *Event List* de 1 ms | V‑03: `ping -t` envía una sonda por segundo |
+| RNF‑04, §10.2, V‑02 | Logs de FRRouting y capturas en el mismo reloj; el anclaje pasa a ser una comprobación | Los contenedores comparten el reloj de la computadora |
+| §13 (D‑15), §16 (R‑12) | Nueva decisión pendiente sobre la implementación L2 en GNS3 | Tormenta de difusión: los *bonds* de OVS no participan en RSTP |
+| §2, §13 (D‑16) | Se registra la aprobación de los cuatro objetivos específicos | Revisión del tutor del 17/11/2026 (A1) |

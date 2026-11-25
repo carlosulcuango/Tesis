@@ -4,7 +4,7 @@
 % \Ri: celda de tabla alineada a la izquierda (las filas terminan en \tabularnewline)
 \newcommand{\Ri}{\raggedright\hspace{0pt}}
 
-Este capítulo describe cómo se construye y se evalúa el proyecto. Parte de la situación de partida del problema, delimita el área de estudio, presenta el ciclo de trabajo y el cronograma, define las técnicas e instrumentos con los que se obtienen los datos, enumera los requerimientos que deben cumplir los modelos y desarrolla el diseño de la solución y la justificación técnica de cada decisión. Todo el diseño procede de la especificación técnica del proyecto (en adelante, SPEC), versionada en el repositorio del trabajo junto con las configuraciones, los scripts y los datos.
+Este capítulo describe cómo se construye y se evalúa el proyecto. Parte de la situación de partida del problema, delimita el área de estudio, presenta el ciclo de trabajo y el cronograma, define las técnicas e instrumentos con los que se obtienen los datos, enumera los requerimientos que deben cumplir los modelos y desarrolla el diseño de la solución y la justificación técnica de cada decisión. Todo el diseño procede de la especificación técnica del proyecto (en adelante, SPEC), versionada en el repositorio del trabajo. En ese mismo repositorio se versionan las configuraciones, los scripts y los datos a medida que se producen.
 
 % =====================================================================
 \section{Diagnóstico de la Situación Actual}
@@ -42,7 +42,7 @@ La Tabla~\ref{tab:situacion_partida} resume las limitaciones de partida, su cons
   \fuente{Elaboración propia}
 \end{table}
 
-La última fila tiene una consecuencia que debe declararse desde el inicio. El modelo emulado ejecuta VyOS, FRRouting y Open vSwitch, mientras que Packet Tracer simula el sistema operativo de los equipos de Cisco, y ninguno de los dos modelos se contrasta con equipamiento físico. Lo que el trabajo compara son dos modelos de una misma arquitectura. Cada divergencia entre ellos se atribuye a una de cuatro causas: (a) la naturaleza de la técnica, por ser un modelo simplificado frente a un sistema operativo de red real; (b) una limitación de implementación del entorno; (c) una diferencia de protocolo o de implementación; o (d) un error de método, que en ese caso se corrige y se repite. Los resultados se refieren a la arquitectura de referencia y no a la red institucional, cuya correspondencia con el modelo se limita a los parámetros de \textit{goodput} y de retardo.
+La última fila tiene una consecuencia que debe declararse desde el inicio. El modelo emulado ejecuta FRRouting y Open vSwitch, mientras que Packet Tracer simula el sistema operativo de los equipos de Cisco, y ninguno de los dos modelos se contrasta con equipamiento físico. Lo que el trabajo compara son dos modelos de una misma arquitectura. Cada divergencia entre ellos se atribuye a una de cuatro causas: (a) la naturaleza de la técnica, por ser un modelo simplificado frente a un sistema operativo de red real; (b) una limitación de implementación del entorno; (c) una diferencia de protocolo o de implementación; o (d) un error de método, que en ese caso se corrige y se repite. Los resultados se refieren a la arquitectura de referencia y no a la red institucional, cuya correspondencia con el modelo se limita a los parámetros de \textit{goodput} y de retardo.
 
 % =====================================================================
 \section{Área de Estudio}
@@ -171,17 +171,51 @@ Antes de congelar el SPEC se ejecutan las cuatro verificaciones de la Tabla~\ref
   {\footnotesize
   \setlength{\tabcolsep}{3pt}
   \renewcommand{\arraystretch}{1.1}
-  \begin{tabular}{|p{0.9cm}|p{2.6cm}|p{7.15cm}|p{2.4cm}|}
+  \begin{tabular}{|p{0.9cm}|p{2.1cm}|p{4.3cm}|p{1.8cm}|p{3.8cm}|}
     \hline
-    \Ri\textbf{ID} & \Ri\textbf{Verificación} & \Ri\textbf{Método} & \Ri\textbf{Decide} \tabularnewline
+    \Ri\textbf{ID} & \Ri\textbf{Verificación} & \Ri\textbf{Método} & \Ri\textbf{Decide} & \Ri\textbf{Resultado} \tabularnewline
     \hline
-    \Ri V-01 & \Ri Propagación de la pérdida de portadora en GNS3 & \Ri Para cada tipo de nodo y cada forma de inyección de falla, observar con Wireshark y con el estado de interfaz en ambos extremos si el extremo remoto detecta la caída & \Ri D-13 y métodos de inyección \tabularnewline
+    \Ri V-01 & \Ri Propagación de la pérdida de portadora en GNS3 & \Ri Para cada tipo de nodo y cada forma de inyección de falla, observar con Wireshark y con el estado de interfaz en ambos extremos si el extremo remoto detecta la caída & \Ri D-13 y métodos de inyección & \Ri Parcial: en 25 combinaciones de enlace y forma de inyección, el extremo remoto nunca pierde la portadora. Falta repetirla con capturas \tabularnewline
     \hline
-    \Ri V-02 & \Ri Anclaje temporal & \Ri Comprobar que el evento ancla de cada nodo aparece en el registro de FRRouting y en la captura, y medir su desfase & \Ri Método de medición en GNS3 \tabularnewline
+    \Ri V-02 & \Ri Anclaje temporal & \Ri Comprobar que el evento ancla de cada nodo aparece en el registro de FRRouting y en la captura, y medir su desfase & \Ri Método de medición en GNS3 & \Ri Pendiente \tabularnewline
     \hline
-    \Ri V-03 & \Ri Soporte en Packet Tracer & \Ri Máscaras /31, \texttt{lacp rate fast}, temporizadores HSRP de 1~s y 3~s, presencia de VRRP y ECMP en OSPF. Además, resolución de la columna \textit{Time (sec)} del \textit{Event List} e intervalo mínimo del ping continuo & \Ri D-03, D-09, protocolos y comprobación cruzada de T\textsubscript{out} \tabularnewline
+    \Ri V-03 & \Ri Soporte en Packet Tracer & \Ri Máscaras /31, \texttt{lacp rate fast}, temporizadores HSRP de 1~s y 3~s, presencia de VRRP y ECMP en OSPF. Además, resolución de la columna \textit{Time (sec)} del \textit{Event List} e intervalo mínimo de la sonda & \Ri D-03, D-09, protocolos y sonda de Packet Tracer & \Ri Hecha en Packet Tracer 9.0.1; resultados en la Tabla~\ref{tab:resultado_v03}. Falta el intervalo mínimo de la sonda periódica \tabularnewline
     \hline
-    \Ri V-04 & \Ri Computadora de ejecución & \Ri Requisitos de hardware y software, rendimiento del servidor GNS3 con el inventario completo y prueba de aislamiento de la red & \Ri D-06 y D-11 \tabularnewline
+    \Ri V-04 & \Ri Computadora de ejecución & \Ri Requisitos de hardware y software, rendimiento del servidor GNS3 con el inventario completo y prueba de aislamiento de la red & \Ri D-06 y D-11 & \Ri Parcial: computadora identificada; 20 contenedores en $\approx$ 278~MiB; aislamiento correcto. Falta medir la CPU con tráfico \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+La Tabla~\ref{tab:resultado_v03} resume los resultados de la verificación V-03 en Packet Tracer 9.0.1. La evidencia de cada prueba, con la salida literal de la consola, se versiona en el repositorio.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resultados de la verificación V-03 en Packet Tracer 9.0.1.}
+  \label{tab:resultado_v03}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{4.4cm}|p{5.2cm}|p{3.7cm}|}
+    \hline
+    \Ri\textbf{Prueba} & \Ri\textbf{Resultado} & \Ri\textbf{Consecuencia} \tabularnewline
+    \hline
+    \Ri Máscara /31 en un enlace enrutado & \Ri Rechazada («Bad mask /31») & \Ri /30 en ambos modelos (D-09) \tabularnewline
+    \hline
+    \Ri VRRP & \Ri No existe en el conmutador 3650 & \Ri HSRPv2 en Packet Tracer (D-03, DV-02) \tabularnewline
+    \hline
+    \Ri \texttt{lacp rate fast} & \Ri No existe; los mensajes LACP se envían cada 1~s & \Ri DV-08 \tabularnewline
+    \hline
+    \Ri LACP activo, HSRPv2 y ECMP en OSPF & \Ri Funcionan & \Ri --- \tabularnewline
+    \hline
+    \Ri Temporizadores del perfil P1 (OSPF 1~s / 4~s, HSRP 1~s / 3~s) & \Ri Aceptados y en vigor; los de HSRP no se guardan en el archivo & \Ri DV-09 \tabularnewline
+    \hline
+    \Ri Resolución del \textit{Event List} & \Ri Milisegundos enteros (1~ms) & \Ri Resolución de Packet Tracer \tabularnewline
+    \hline
+    \Ri Intervalo del ping continuo & \Ri Sin opción de intervalo: una sonda por segundo & \Ri Sonda con PDU complejo periódico \tabularnewline
     \hline
   \end{tabular}
   }
@@ -215,7 +249,7 @@ La Tabla~\ref{tab:instrumentos} enumera los instrumentos de medición y registro
     \hline
     \Ri Registros de FRRouting & \Ri Detección, cálculo SPF e instalación en la FIB, con milisegundos & \Ri GNS3 & \Ri \texttt{frr.log} \tabularnewline
     \hline
-    \Ri Comandos de estado de VyOS y Open vSwitch; mtr & \Ri Estados de puerto, vecinos, FIB, contadores y camino efectivo & \Ri GNS3 & \Ri \texttt{estado-pre/} y \texttt{estado-post/} \tabularnewline
+    \Ri Comandos de estado de FRRouting y Open vSwitch; mtr & \Ri Estados de puerto, vecinos, FIB, contadores y camino efectivo & \Ri GNS3 & \Ri \texttt{estado-pre/} y \texttt{estado-post/} \tabularnewline
     \hline
     \Ri \textit{Event List} en modo simulación & \Ri Eventos STP, OSPF, HSRP, ICMP y LACP con su tiempo simulado & \Ri PT & \Ri \texttt{eventos.csv} \tabularnewline
     \hline
@@ -276,7 +310,7 @@ El corte de servicio aplica el método de medición de la convergencia del plano
 
 \subsection{Medición en GNS3}
 
-Todas las marcas temporales que fijan t\textsubscript{0} y T\textsubscript{out} proceden de un mismo reloj, el de la computadora: en ella se ejecutan de forma nativa el servidor GNS3, que toma las capturas de los enlaces, y los contenedores, entre ellos el único host de medición, donde corre la sonda fping. Los registros de FRRouting se configuran con precisión de milisegundos y con la depuración de eventos OSPF y de la tabla de rutas limitada a la ventana de la falla. Esos registros usan el reloj de cada nodo, por lo que sus marcas solo se restan entre sí dentro del mismo nodo. Para llevarlas al reloj de la computadora se usa un evento ancla que aparece a la vez en el registro y en la captura, por ejemplo la actualización de estado de enlace que el nodo emite tras detectar la falla. El desfase de cada nodo en cada ejecución se guarda con los datos.
+Todas las marcas temporales que fijan t\textsubscript{0} y T\textsubscript{out} proceden de un mismo reloj, el de la computadora: en ella se ejecutan de forma nativa el servidor GNS3, que toma las capturas de los enlaces, y los contenedores, entre ellos el único host de medición, donde corre la sonda fping. Los registros de FRRouting se configuran con precisión de milisegundos y con la depuración de eventos OSPF y de la tabla de rutas limitada a la ventana de la falla. Como los nodos FRRouting son contenedores, sus registros usan el mismo reloj de la computadora y sus marcas son comparables con las de las capturas. La verificación V-02 lo confirma con un evento ancla que aparece a la vez en el registro y en la captura, por ejemplo la actualización de estado de enlace que el nodo emite tras detectar la falla; si apareciera un desfase mayor que la resolución de 10~ms, se guardaría con los datos de cada ejecución y se aplicaría.
 
 \subsection{Medición en Packet Tracer}
 
@@ -301,13 +335,13 @@ La comparabilidad se apoya en cinco criterios:
 
 \begin{enumerate}
   \item \textbf{Misma magnitud.} En los dos entornos, T\textsubscript{out} es el intervalo durante el cual el flujo ICMP del host al servidor no obtiene respuesta, desde la falla hasta la primera respuesta por el camino nuevo. En GNS3 se obtiene contando sondas perdidas; en Packet Tracer, restando los tiempos de dos eventos.
-  \item \textbf{Resolución declarada.} La de GNS3 es de $\pm 10$~ms. La de Packet Tracer es la que registra la columna \textit{Time (sec)}, que se documenta en la verificación V-03.
+  \item \textbf{Resolución declarada.} La de GNS3 es de $\pm 10$~ms. En Packet Tracer, el reloj del \textit{Event List} avanza en milisegundos enteros (V-03), y a esa resolución se suma el intervalo de la sonda.
   \item \textbf{Tolerancia justificada.} Dos resultados se consideran coincidentes si su diferencia no supera la tolerancia de la decisión D-08, propuesta como el mayor valor entre el 20~\% y 200~ms. El valor definitivo se fija tras la ejecución de E0, a partir de la resolución de cada instrumento y de la variabilidad observada.
   \item \textbf{Repeticiones según la variabilidad.} Los tiempos de la emulación pueden variar entre ejecuciones según la carga de CPU del equipo anfitrión, como advierte la metodología del IETF \cite{rfc6413}, por lo que cada combinación se repite diez veces en GNS3 y se descartan las ejecuciones con la CPU de la computadora por encima del 85~\%. La simulación por eventos es previsiblemente determinista, por lo que bastan tres repeticiones en Packet Tracer. La varianza observada en Packet Tracer también se reporta.
   \item \textbf{Casos no reproducibles como resultado.} Packet Tracer no puede inyectar una falla silenciosa. Esas combinaciones se registran como no reproducibles (NR), que es un resultado del análisis y no un defecto del método.
 \end{enumerate}
 
-Como comprobación cruzada, en los escenarios en que Packet Tracer lo permite se cuentan además las pérdidas de un ping continuo en modo de tiempo real. Ese valor solo se reporta como indicativo, y su resolución depende del intervalo mínimo de envío que admita la versión instalada, que se determina en la verificación V-03.
+La sonda de Packet Tracer no puede ser el ping continuo: no admite intervalo, envía una sonda por segundo y tarda unos 6~s en dar por perdida una sonda sin respuesta (V-03). Por eso se usa como sonda un PDU complejo periódico con el menor intervalo que admita el simulador. Si ese intervalo fuera de 1~s o más, en Packet Tracer se medirían los tiempos de capa 2, de primer salto y de capa 3 con los eventos de protocolo del \textit{Event List}, y T\textsubscript{out} con ICMP quedaría como dato indicativo con su resolución declarada.
 
 \subsection{Registro y tratamiento de los datos}
 
@@ -417,7 +451,7 @@ La Tabla~\ref{tab:rnf} recoge los requerimientos no funcionales.
     \hline
     \Ri RNF-03 & \Ri Resolución temporal & \Ri La medición de la convergencia en GNS3 tiene una resolución de 10~ms o mejor \tabularnewline
     \hline
-    \Ri RNF-04 & \Ri Coherencia temporal & \Ri Nunca se restan marcas de relojes distintos; t\textsubscript{0} y T\textsubscript{out} se fijan con el reloj de la computadora y los registros de cada nodo VyOS se anclan a él \tabularnewline
+    \Ri RNF-04 & \Ri Coherencia temporal & \Ri Nunca se restan marcas de relojes distintos; t\textsubscript{0} y T\textsubscript{out} se fijan con el reloj de la computadora, que los contenedores comparten, de modo que los registros de FRRouting son comparables con las capturas \tabularnewline
     \hline
     \Ri RNF-05 & \Ri Documentación & \Ri Toda la documentación, en español y en el repositorio, exportable a PDF para el informe \tabularnewline
     \hline
@@ -491,7 +525,7 @@ La Tabla~\ref{tab:vlan} presenta el plan de VLAN conforme a IEEE 802.1Q \cite{ie
   \fuente{Elaboración propia}
 \end{table}
 
-La Tabla~\ref{tab:direccionamiento} presenta el direccionamiento de la infraestructura. Los enlaces punto a punto usan máscaras /31. Si la versión instalada de Packet Tracer no las admite, lo que se determina en la verificación V-03, ambos modelos pasan a /30 dentro del mismo rango para conservar la equivalencia (decisión D-09).
+La Tabla~\ref{tab:direccionamiento} presenta el direccionamiento de la infraestructura. Los enlaces punto a punto usan máscaras /30 en ambos modelos. Se prefería /31, que ahorra direcciones, pero Packet Tracer 9.0.1 la rechaza (V-03), y para conservar la equivalencia se usa /30 también en GNS3 (decisión D-09). El enlace n-ésimo, en el orden de la tabla, usa la subred 10.255.0.4n/30: el primer equipo nombrado toma la dirección .1 de la subred y el segundo, la .2.
 
 \begin{table}[htbp]
   \centering
@@ -506,7 +540,7 @@ La Tabla~\ref{tab:direccionamiento} presenta el direccionamiento de la infraestr
     \hline
     \Ri Interfaces de bucle invertido (identificador OSPF) & \Ri 10.0.0.0/24 & \Ri C1 .1, C2 .2, D1A .11, D2A .12, D1B .21, D2B .22 \tabularnewline
     \hline
-    \Ri Enlaces punto a punto entre núcleo y distribución & \Ri 10.255.0.0/24 en /31 & \Ri En orden: C1-C2, C1-D1A, C1-D2A, C1-D1B, C1-D2B, C2-D1A y siguientes \tabularnewline
+    \Ri Enlaces punto a punto entre núcleo y distribución & \Ri 10.255.0.0/24 en /30 & \Ri En orden: C1-C2, C1-D1A, C1-D2A, C1-D1B, C1-D2B, C2-D1A, C2-D2A, C2-D1B y C2-D2B \tabularnewline
     \hline
     \Ri Gestión de los nodos del modelo & \Ri 10.99.0.0/24 & \Ri .11 a .99 \tabularnewline
     \hline
@@ -560,15 +594,15 @@ La Tabla~\ref{tab:protocolos_capa} ordena los protocolos del modelo por capa y l
     \hline
     \Ri\textbf{Función} & \Ri\textbf{Estándar} & \Ri\textbf{GNS3} & \Ri\textbf{Packet Tracer} \tabularnewline
     \hline
-    \Ri Segmentación & \Ri IEEE 802.1Q & \Ri Open vSwitch & \Ri Catalyst 2960, 3560 y 3650 \tabularnewline
+    \Ri Segmentación & \Ri IEEE 802.1Q & \Ri Open vSwitch & \Ri Catalyst 2960 y 3650 \tabularnewline
     \hline
     \Ri Agregación & \Ri IEEE 802.1AX (LACP) & \Ri Open vSwitch: \texttt{balance-tcp}, LACP activo y rápido & \Ri \texttt{channel-group N mode active} \tabularnewline
     \hline
-    \Ri Árbol de expansión & \Ri IEEE 802.1w (RSTP) & \Ri RSTP de Open vSwitch, una sola instancia & \Ri \texttt{spanning-tree mode rapid-pvst} \tabularnewline
+    \Ri Árbol de expansión & \Ri IEEE 802.1w (RSTP) & \Ri RSTP de Open vSwitch, una sola instancia (D-15) & \Ri \texttt{spanning-tree mode rapid-pvst} \tabularnewline
     \hline
-    \Ri Enrutamiento interior & \Ri OSPFv2, área única 0 & \Ri VyOS (FRRouting) & \Ri IOS de routers y conmutadores multicapa \tabularnewline
+    \Ri Enrutamiento interior & \Ri OSPFv2, área única 0 & \Ri FRRouting & \Ri IOS de los conmutadores multicapa 3650 \tabularnewline
     \hline
-    \Ri Primer salto & \Ri VRRPv3 & \Ri VRRP de VyOS & \Ri HSRPv2, porque Packet Tracer no implementa VRRP (a confirmar en V-03) \tabularnewline
+    \Ri Primer salto & \Ri VRRPv3 & \Ri VRRPv3; implementación pendiente (D-03) & \Ri HSRPv2, porque Packet Tracer 9.0.1 no implementa VRRP (V-03) \tabularnewline
     \hline
     \Ri Detección rápida & \Ri BFD \cite{rfc5880} & \Ri Solo como extensión opcional & \Ri No soportada; excluida de la comparación \tabularnewline
     \hline
@@ -579,7 +613,7 @@ La Tabla~\ref{tab:protocolos_capa} ordena los protocolos del modelo por capa y l
   \fuente{Elaboración propia}
 \end{table}
 
-Los temporizadores se definen en dos perfiles, idénticos en ambos entornos cuando la plataforma lo permite (Tabla~\ref{tab:perfiles}). El perfil P0 usa los valores por defecto y el P1, valores ajustados para una convergencia más rápida. Los valores de Packet Tracer se confirman en la verificación V-03; lo que la versión instalada no admita se registra como divergencia y no se aproxima.
+Los temporizadores se definen en dos perfiles, idénticos en ambos entornos cuando la plataforma lo permite (Tabla~\ref{tab:perfiles}). El perfil P0 usa los valores por defecto y el P1, valores ajustados para una convergencia más rápida. Packet Tracer acepta los temporizadores de OSPF y de HSRP del perfil P1, pero no permite configurar la tasa de LACP, aunque sí envía sus mensajes cada segundo, y no guarda los temporizadores HSRP en el archivo del modelo (V-03; DV-08 y DV-09). Lo que la versión instalada no admite se registra como divergencia y no se aproxima.
 
 \begin{table}[htbp]
   \centering
@@ -600,7 +634,7 @@ Los temporizadores se definen en dos perfiles, idénticos en ambos entornos cuan
     \hline
     \Ri Desplazamiento del maestro & \Ri Activado, sin retardo & \Ri Activado, sin retardo \tabularnewline
     \hline
-    \Ri Tasa de LACP & \Ri Rápida (1~s) & \Ri Rápida (1~s) \tabularnewline
+    \Ri Tasa de LACP & \Ri GNS3: rápida (1~s); Packet Tracer: no configurable, mensajes cada 1~s & \Ri Igual que P0 \tabularnewline
     \hline
     \Ri RSTP & \Ri Por defecto (\textit{hello} de 2~s) & \Ri Por defecto \tabularnewline
     \hline
@@ -613,7 +647,7 @@ Los temporizadores se definen en dos perfiles, idénticos en ambos entornos cuan
 
 \subsection{Plataforma de emulación}
 
-El modelo emulado se construye en GNS3 instalado de forma nativa en una computadora que funciona con Linux, por lo que no se necesitan la GNS3 VM ni un hipervisor de escritorio (Figura~\ref{fig:plataforma}). El servidor GNS3 arranca los nodos VyOS como máquinas virtuales con QEMU y la aceleración KVM del núcleo de Linux, y el resto de los nodos como contenedores Docker. El núcleo y la parte de capa 3 de la distribución ejecutan VyOS, cuyo motor de enrutamiento es FRRouting \cite{vyosdocs,frrdocs}. La conmutación, con 802.1Q, RSTP, LACP y los contadores por puerto, la realiza Open vSwitch \cite{ovsdocs}. Los hosts y los servidores son contenedores Docker livianos con las utilidades de medición, y VPCS sirve para pruebas rápidas de alcanzabilidad. Un nodo de distribución consta de dos nodos de GNS3, un conmutador Open vSwitch y un router VyOS, unidos por un troncal 802.1Q interno. En el escenario E3 ambos se detienen a la vez con el mismo script.
+El modelo emulado se construye en GNS3 instalado de forma nativa en una computadora que funciona con Linux, por lo que no se necesitan la GNS3 VM ni un hipervisor de escritorio (Figura~\ref{fig:plataforma}). El servidor GNS3 arranca todos los nodos como contenedores Docker, que comparten el núcleo y el reloj de la computadora. El núcleo y la parte de capa 3 de la distribución ejecutan FRRouting \cite{frrdocs}, el mismo motor de enrutamiento que integra VyOS \cite{vyosdocs}; VyOS no se usa porque cada nodo es una máquina virtual de alrededor de 1~GB y los seis necesarios no caben en la memoria de la computadora (D-14). La conmutación, con 802.1Q, RSTP, LACP y los contadores por puerto, la realiza Open vSwitch \cite{ovsdocs}. Los hosts y los servidores son contenedores Docker livianos con las utilidades de medición, y VPCS sirve para pruebas rápidas de alcanzabilidad. Un nodo de distribución consta de dos nodos de GNS3, un conmutador Open vSwitch y un router FRRouting, unidos por un troncal 802.1Q interno. En el escenario E3 ambos se detienen a la vez con el mismo script.
 
 \begin{figure}[htbp]
   \centering
@@ -625,7 +659,7 @@ El modelo emulado se construye en GNS3 instalado de forma nativa en una computad
   \fuente{Elaboración propia en draw.io}
 \end{figure}
 
-La Tabla~\ref{tab:inventario} detalla el inventario de nodos y su consumo estimado de memoria, que suma alrededor de 8~GB.
+La Tabla~\ref{tab:inventario} detalla el inventario de nodos. En la verificación V-04, los 20 contenedores ocuparon en reposo alrededor de 278~MiB, más unos 89~MiB del proceso que conecta los enlaces y 76~MiB del servidor GNS3; el consumo con tráfico se mide en la prueba de capacidad de la semana 6.
 
 \begin{table}[htbp]
   \centering
@@ -634,23 +668,23 @@ La Tabla~\ref{tab:inventario} detalla el inventario de nodos y su consumo estima
   {\footnotesize
   \setlength{\tabcolsep}{3pt}
   \renewcommand{\arraystretch}{1.1}
-  \begin{tabular}{|p{4.0cm}|p{1.2cm}|p{5.15cm}|p{2.7cm}|}
+  \begin{tabular}{|p{4.0cm}|p{1.2cm}|p{8.0cm}|}
     \hline
-    \Ri\textbf{Rol} & \Ri\textbf{Cant.} & \Ri\textbf{Imagen} & \Ri\textbf{RAM aproximada} \tabularnewline
+    \Ri\textbf{Rol} & \Ri\textbf{Cant.} & \Ri\textbf{Imagen} \tabularnewline
     \hline
-    \Ri Núcleo (C1, C2) & \Ri 2 & \Ri VyOS, versión gratuita; versión exacta en D-07 & \Ri 2 $\times$ 1~GB \tabularnewline
+    \Ri Núcleo (C1, C2) & \Ri 2 & \Ri FRRouting, imagen Docker oficial; versión exacta en D-07 \tabularnewline
     \hline
-    \Ri Distribución, capa 3 & \Ri 4 & \Ri VyOS & \Ri 4 $\times$ 1~GB \tabularnewline
+    \Ri Distribución, capa 3 & \Ri 4 & \Ri FRRouting (Docker) \tabularnewline
     \hline
-    \Ri Distribución, capa 2 & \Ri 4 & \Ri Open vSwitch (contenedor Docker de GNS3) & \Ri 4 $\times$ 128~MB \tabularnewline
+    \Ri Distribución, capa 2 & \Ri 4 & \Ri Open vSwitch (contenedor Docker de GNS3) \tabularnewline
     \hline
-    \Ri Acceso & \Ri 4 & \Ri Open vSwitch (contenedor Docker) & \Ri 4 $\times$ 128~MB \tabularnewline
+    \Ri Acceso & \Ri 4 & \Ri Open vSwitch (contenedor Docker) \tabularnewline
     \hline
-    \Ri Hosts de usuario & \Ri 4--8 & \Ri Docker Alpine con iperf3, fping, mtr y tcpdump & \Ri 8 $\times$ 64~MB \tabularnewline
+    \Ri Hosts de usuario & \Ri 4 & \Ri Imagen propia sobre Alpine con iperf3, fping, mtr y tcpdump \tabularnewline
     \hline
-    \Ri Servidores & \Ri 2 & \Ri Docker Alpine con iperf3 en modo servidor & \Ri 2 $\times$ 64~MB \tabularnewline
+    \Ri Servidores & \Ri 2 & \Ri Imagen propia sobre Alpine con iperf3 en modo servidor \tabularnewline
     \hline
-    \Ri VPCS & \Ri 2--4 & \Ri Integrado en GNS3 & \Ri Despreciable \tabularnewline
+    \Ri VPCS & \Ri 0--2 & \Ri Integrado en GNS3, solo para pruebas rápidas \tabularnewline
     \hline
   \end{tabular}
   }
@@ -659,18 +693,53 @@ La Tabla~\ref{tab:inventario} detalla el inventario de nodos y su consumo estima
   \fuente{Elaboración propia}
 \end{table}
 
-Las mediciones se ejecutan en una computadora. Esa computadora funciona con Linux y debe disponer de una CPU de cuatro núcleos o más con la virtualización por hardware habilitada en la BIOS, que KVM necesita para ejecutar los nodos VyOS, al menos 16~GB de RAM y 40~GB libres en disco de estado sólido. La ejecución obedece a cuatro reglas:
+Todas las mediciones, en GNS3 y en Packet Tracer, se ejecutan en una única computadora de la Universidad Tecnológica Indoamérica asignada al estudiante (D-11), disponible durante las semanas de ejecución (Tabla~\ref{tab:computadora}). Con los nodos en contenedores, los requisitos son Linux con Docker, una CPU de cuatro núcleos o más, al menos 8~GB de RAM y 40~GB libres en disco; la virtualización por hardware no es necesaria.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Computadora de ejecución.}
+  \label{tab:computadora}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{3.6cm}|p{9.7cm}|}
+    \hline
+    \Ri\textbf{Característica} & \Ri\textbf{Valor} \tabularnewline
+    \hline
+    \Ri Propietario & \Ri Universidad Tecnológica Indoamérica; asignada al estudiante \tabularnewline
+    \hline
+    \Ri Modelo & \Ri [Por completar] \tabularnewline
+    \hline
+    \Ri Sistema operativo & \Ri Ubuntu 26.04.1 LTS \tabularnewline
+    \hline
+    \Ri CPU & \Ri Intel Core i5-3330, 3,0~GHz, 4 núcleos y 4 hilos \tabularnewline
+    \hline
+    \Ri RAM & \Ri 8~GB, de los que 6,9~GiB quedan disponibles para el sistema \tabularnewline
+    \hline
+    \Ri Disco & \Ri 219~GB en la partición raíz, con 194~GB libres al instalar \tabularnewline
+    \hline
+    \Ri Acceso & \Ri Presencial y remoto, mediante escritorio remoto \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+La ejecución obedece a cinco reglas:
 
 \begin{itemize}
-  \item \textbf{Aislamiento.} El proyecto GNS3 no contiene nodos que lo conecten con la tarjeta de red física. Si las tramas de los protocolos del modelo salieran a la red de la universidad, el trabajo intervendría sobre la infraestructura. Se comprueba capturando en la tarjeta física durante E0: no debe aparecer ninguna trama del modelo.
-  \item \textbf{Una sola computadora por campaña.} Todas las ejecuciones en GNS3 se hacen en la misma computadora, o en equipos idénticos con las mismas versiones, y su identificador se guarda con los datos.
+  \item \textbf{Aislamiento.} El proyecto GNS3 no contiene nodos que lo conecten con la tarjeta de red física. Si las tramas de los protocolos del modelo salieran a la red de la universidad, el trabajo intervendría sobre la infraestructura. Se comprueba capturando en la tarjeta física: en V-04 no apareció ninguna trama del modelo, y la prueba se repite en E0.
+  \item \textbf{Una sola computadora.} Todas las ejecuciones se hacen en la misma computadora, y su identificador se guarda con los datos.
+  \item \textbf{Campañas separadas.} Mientras se mide en GNS3, Packet Tracer permanece cerrado, y el servidor GNS3 se detiene mientras se mide en Packet Tracer, porque ambos compiten por la misma CPU y memoria. La sesión de escritorio remoto también se cierra durante una campaña en GNS3.
   \item \textbf{Tiempo de máquina.} Los escenarios obligatorios requieren del orden de 7 a 10 horas de ejecución automatizada, y de 10 a 15 horas con los opcionales, por lo que se deja la computadora ejecutando sin supervisión.
-  \item \textbf{Respaldo.} Los datos crudos se suben a un repositorio Git remoto privado al final de cada sesión, en previsión de software de congelamiento o de reinicios.
+  \item \textbf{Respaldo.} Los datos crudos se suben a un repositorio Git remoto privado al final de cada sesión, en previsión de fallos o de reinicios.
 \end{itemize}
 
 \subsection{Modelo simulado}
 
-El modelo en Packet Tracer \cite{packettracer} reproduce la misma topología, el mismo plan de VLAN y el mismo direccionamiento. La distribución se implementa con un único conmutador multicapa por nodo y el acceso, con conmutadores Catalyst. La velocidad de las interfaces se fija para reproducir la misma relación de sobresuscripción entre capas que en GNS3, y el ancho de banda de referencia de OSPF se iguala en ambos modelos para que los costes coincidan. Packet Tracer no permite inyectar retardo ni limitar el ancho de banda de forma arbitraria, y esa limitación se declara. La ejecución de los escenarios en Packet Tracer es manual y sigue una lista de comprobación por escenario.
+El modelo en Packet Tracer \cite{packettracer} reproduce la misma topología, el mismo plan de VLAN y el mismo direccionamiento. La distribución y el núcleo se implementan con conmutadores multicapa Catalyst 3650 y el acceso, con conmutadores Catalyst 2960. La velocidad de las interfaces se fija para reproducir la misma relación de sobresuscripción entre capas que en GNS3, y el ancho de banda de referencia de OSPF se iguala en ambos modelos para que los costes coincidan. Packet Tracer no permite inyectar retardo ni limitar el ancho de banda de forma arbitraria, y esa limitación se declara. La ejecución de los escenarios en Packet Tracer es manual y sigue una lista de comprobación por escenario.
 
 \subsection{Correspondencia funcional y divergencias conocidas}
 
@@ -697,9 +766,13 @@ Antes de ejecutar escenarios se completa la matriz de correspondencia entre los 
     \hline
     \Ri DV-05 & \Ri Packet Tracer no permite inyectar retardo ni limitar el ancho de banda arbitrariamente & \Ri Su parametrización se limita a las velocidades de interfaz \tabularnewline
     \hline
-    \Ri DV-06 & \Ri En GNS3 un nodo de distribución son dos nodos; en Packet Tracer, uno & \Ri El escenario E3 detiene ambos nodos de GNS3 a la vez con un único script \tabularnewline
+    \Ri DV-06 & \Ri En GNS3 un nodo de distribución son dos nodos; en Packet Tracer, uno & \Ri El escenario E3 detiene ambos nodos de GNS3 a la vez con un único script; en Packet Tracer se apaga el equipo \tabularnewline
     \hline
-    \Ri DV-07 & \Ri En GNS3, detener un nodo o desactivar una interfaz puede no hacer caer la portadora en el extremo remoto; en Packet Tracer sí cae & \Ri Pendiente de V-01; si se confirma, la diferencia en E2 y E3 se atribuye a una limitación del entorno, causa (b) \tabularnewline
+    \Ri DV-07 & \Ri En GNS3 ninguna forma de inyección hace caer la portadora en el extremo remoto (V-01); en Packet Tracer se espera que sí caiga, lo que se verifica al preparar E2 y E3 & \Ri Los vecinos de la falla en GNS3 la detectan solo por temporizadores; la diferencia en E2 y E3 se atribuye a una limitación del entorno, causa (b) \tabularnewline
+    \hline
+    \Ri DV-08 & \Ri Packet Tracer no permite configurar la tasa de LACP & \Ri En ambos entornos se observan mensajes LACP cada segundo (V-03); se registra como límite de equivalencia \tabularnewline
+    \hline
+    \Ri DV-09 & \Ri Packet Tracer no guarda los temporizadores HSRP en el archivo del modelo & \Ri En el perfil P1 se vuelven a aplicar y se verifican antes de cada ejecución \tabularnewline
     \hline
   \end{tabular}
   }
@@ -717,7 +790,7 @@ La traslación al modelo GNS3 sigue cinco reglas:
 \begin{enumerate}
   \item \textbf{Escala de capacidad.} El plano de datos emulado no sostiene tasas de gigabit de forma estable, por lo que se aplica un factor de escala de 1:100, provisional hasta la prueba de capacidad de la semana 6 (D-06): el enlace entre acceso y distribución pasa de 1~Gbit/s a 10~Mbit/s y el enlace entre distribución y núcleo, de 10~Gbit/s a 100~Mbit/s. Así se preserva la relación de sobresuscripción entre capas, que es la magnitud relevante para la congestión. Las capacidades y tasas medidas se dividen por el mismo factor; las magnitudes temporales no se escalan.
   \item \textbf{Uso del \textit{goodput}.} El \textit{goodput} medido desde el cliente refleja el cuello de botella de todo el camino, que puede ser el acceso inalámbrico o el proveedor de internet, y no la capacidad de los enlaces del campus. Por eso no se usa para dimensionar enlaces, sino como carga ofrecida por cada host en el tráfico de fondo y en E0 (D-12).
-  \item \textbf{Conformado de enlaces.} En los enlaces con extremo VyOS se usa su conformador de salida con cola FIFO de descarte por cola, fijada de forma explícita. En los enlaces entre conmutadores se usa una cola de salida de una sola clase en Open vSwitch, con la capacidad escalada como tasa máxima. No se usa vigilancia de tráfico a la entrada, porque descarta sin encolar y no reproduciría el crecimiento de la cola ni el aumento del RTT que mide la saturación.
+  \item \textbf{Conformado de enlaces.} En los enlaces con extremo FRRouting se usa el conformador de tráfico de Linux (\texttt{tc}) en la salida, con una sola clase y cola FIFO de descarte por cola fijada de forma explícita. En los enlaces entre conmutadores se usa una cola de salida de una sola clase en Open vSwitch, con la capacidad escalada como tasa máxima. No se usa vigilancia de tráfico a la entrada, porque descarta sin encolar y no reproduciría el crecimiento de la cola ni el aumento del RTT que mide la saturación.
   \item \textbf{Retardo y pérdida.} Los filtros de enlace de GNS3 se aplican en el enlace del núcleo hacia el bloque B, de modo que el RTT entre un host y un servidor reproduzca los valores medidos. La pérdida solo se aplica en la validación de E0, no en los escenarios de convergencia.
   \item \textbf{Verificación.} Tras parametrizar, una ejecución de E0 con iperf3 y fping debe reproducir el RTT\textsubscript{50} y la variación del retardo con un error de hasta el 10~\% y sostener la carga de cada host sin pérdida.
 \end{enumerate}
@@ -802,9 +875,9 @@ El catálogo cubre los cuatro escenarios de la propuesta (saturación de enlace 
   \fuente{Elaboración propia}
 \end{table}
 
-Cada escenario de falla se ejecuta con los perfiles P0 y P1 y con dos métodos de inyección, siempre que el entorno lo permita. La falla con pérdida de portadora (F-P) se provoca desactivando la interfaz, bajando el puerto en Open vSwitch o deteniendo el nodo; en Packet Tracer, con \texttt{shutdown} o retirando el cable. La falla silenciosa (F-S) se provoca suspendiendo el enlace desde la API de GNS3; solo se detecta por temporizadores y no es reproducible en Packet Tracer. Qué forma de inyección baja realmente la portadora en cada tipo de nodo de GNS3 no se supone: se determina en la verificación V-01.
+Cada escenario de falla se ejecuta con los perfiles P0 y P1 y con dos métodos de inyección, siempre que el entorno lo permita. La falla con pérdida de portadora (F-P) se provoca desactivando la interfaz, bajando el puerto en Open vSwitch o deteniendo el nodo; en Packet Tracer, con \texttt{shutdown}, retirando el cable o, en E3, apagando el equipo. Según la verificación V-01, en GNS3 la portadora solo se pierde en el extremo donde se inyecta la falla, y el vecino la detecta por temporizadores (DV-07). La falla silenciosa (F-S) se provoca suspendiendo el enlace desde la API de GNS3; solo se detecta por temporizadores y no es reproducible en Packet Tracer. En un ensayo de V-03, desactivar la interfaz de VLAN del equipo activo HSRP no produjo en Packet Tracer una conmutación limpia, por lo que esa forma de inyección no se usa en E3 y su comportamiento se registra como hallazgo.
 
-El tráfico de prueba sigue tres perfiles. La sonda envía 100 paquetes por segundo con fping desde un host por VLAN hacia el servidor y hacia la puerta de enlace virtual. El tráfico de fondo es un flujo TCP de iperf3 por host al 30~\% de la capacidad escalada. La saturación combina un flujo UDP de iperf3 a 1,2 veces la capacidad con dos flujos TCP de 60~s. En Packet Tracer se usan el ping continuo y el generador de tráfico del simulador. La Tabla~\ref{tab:matriz_ejecucion} muestra el número de ejecuciones.
+El tráfico de prueba sigue tres perfiles. La sonda envía 100 paquetes por segundo con fping desde un host por VLAN hacia el servidor y hacia la puerta de enlace virtual. El tráfico de fondo es un flujo TCP de iperf3 por host al 30~\% de la capacidad escalada. La saturación combina un flujo UDP de iperf3 a 1,2 veces la capacidad con dos flujos TCP de 60~s. En Packet Tracer se usan el PDU complejo periódico como sonda y el generador de tráfico del simulador. La Tabla~\ref{tab:matriz_ejecucion} muestra el número de ejecuciones.
 
 \begin{table}[htbp]
   \centering
@@ -864,31 +937,37 @@ La Tabla~\ref{tab:decisiones} recoge las decisiones de diseño y su estado a la 
     \hline
     \Ri\textbf{ID} & \Ri\textbf{Decisión} & \Ri\textbf{Estado} & \Ri\textbf{Alternativa} \tabularnewline
     \hline
-    \Ri D-01 & \Ri Herramientas limitadas a las tecnologías sugeridas en la propuesta; en GNS3, VyOS, FRRouting, Open vSwitch, Docker y VPCS, sin imágenes de fabricante & \Ri Aprobada & \Ri --- \tabularnewline
+    \Ri D-01 & \Ri Herramientas limitadas a las tecnologías sugeridas en la propuesta; en GNS3, FRRouting, Open vSwitch, Docker y VPCS, sin imágenes de fabricante & \Ri Aprobada; actualizada por D-14 & \Ri --- \tabularnewline
     \hline
-    \Ri D-02 & \Ri OSPFv2 en área única 0 & \Ri Propuesta & \Ri Multiárea; EIGRP, descartado \tabularnewline
+    \Ri D-02 & \Ri OSPFv2 en área única 0 & \Ri Propuesta; implementada en ambos modelos & \Ri Multiárea; EIGRP, descartado \tabularnewline
     \hline
-    \Ri D-03 & \Ri VRRPv3 en GNS3 y HSRPv2 en Packet Tracer, con temporizadores alineados & \Ri Propuesta & \Ri VRRP en Packet Tracer, si lo soporta \tabularnewline
+    \Ri D-03 & \Ri VRRPv3 en GNS3 y HSRPv2 en Packet Tracer, con temporizadores alineados & \Ri Packet Tracer: confirmada (V-03). GNS3: implementación pendiente & \Ri \texttt{vrrpd} de FRRouting o \texttt{keepalived} \tabularnewline
     \hline
-    \Ri D-04 & \Ri RSTP con la misma raíz para todas las VLAN & \Ri Propuesta & \Ri MSTP, fuera del alcance \tabularnewline
+    \Ri D-04 & \Ri RSTP con la misma raíz para todas las VLAN & \Ri Propuesta; depende de D-15 & \Ri MSTP, fuera del alcance \tabularnewline
     \hline
     \Ri D-05 & \Ri Solo IPv4 en la línea base & \Ri Propuesta & \Ri Doble pila como extensión \tabularnewline
     \hline
-    \Ri D-06 & \Ri Factor de escala de capacidad 1:100 & \Ri Provisional & \Ri 1:10, si el anfitrión lo soporta \tabularnewline
+    \Ri D-06 & \Ri Factor de escala de capacidad 1:100 & \Ri Provisional & \Ri 1:10, si la computadora lo soporta \tabularnewline
     \hline
-    \Ri D-07 & \Ri Versiones exactas de todas las herramientas & \Ri Pendiente & \Ri --- \tabularnewline
+    \Ri D-07 & \Ri Versiones exactas de todas las herramientas & \Ri Parcial: GNS3 2.2.61, Docker 29.10.0, FRRouting 10.7.1, Packet Tracer 9.0.1 & \Ri --- \tabularnewline
     \hline
     \Ri D-08 & \Ri Tolerancia de la clase coincidente & \Ri Propuesta: máx(20~\%, 200~ms) & \Ri Otra, justificada con la resolución y la variabilidad de E0 \tabularnewline
     \hline
-    \Ri D-09 & \Ri Máscara de los enlaces punto a punto & \Ri Pendiente de V-03 & \Ri /31 si Packet Tracer la admite; si no, /30 en ambos \tabularnewline
+    \Ri D-09 & \Ri Máscara /30 en los enlaces punto a punto de ambos modelos & \Ri Cerrada por V-03 & \Ri /31, rechazada por Packet Tracer \tabularnewline
     \hline
     \Ri D-10 & \Ri Fuente y fecha de los valores de \textit{goodput} y retardo & \Ri Pendiente & \Ri Tema complementario o conjunto provisional de la literatura \tabularnewline
     \hline
-    \Ri D-11 & \Ri Mediciones en una única computadora que cumpla los requisitos & \Ri Propuesta, tras V-04 & \Ri Computadora del estudiante, descartada para medir \tabularnewline
+    \Ri D-11 & \Ri Todas las mediciones en la computadora de la Tabla~\ref{tab:computadora} & \Ri Propuesta, tras V-04 parcial & \Ri Computadora del estudiante, solo para preparar \tabularnewline
     \hline
     \Ri D-12 & \Ri \textit{Goodput} como carga ofrecida por host y no para dimensionar enlaces & \Ri Propuesta & \Ri --- \tabularnewline
     \hline
-    \Ri D-13 & \Ri Clasificación F-P o F-S de cada forma de inyección en GNS3 & \Ri Pendiente de V-01 & \Ri --- \tabularnewline
+    \Ri D-13 & \Ri Clasificación F-P o F-S de cada forma de inyección en GNS3 & \Ri Propuesta tras V-01 & \Ri --- \tabularnewline
+    \hline
+    \Ri D-14 & \Ri Todos los nodos de GNS3 en contenedores Docker, con FRRouting en lugar de VyOS & \Ri Propuesta; requiere aprobación del tutor & \Ri VyOS en QEMU/KVM, que no cabe en 8~GB \tabularnewline
+    \hline
+    \Ri D-15 & \Ri Implementación de capa 2 en GNS3 que combine LACP y RSTP & \Ri Pendiente & \Ri Otra configuración de Open vSwitch o puente de Linux con RSTP \tabularnewline
+    \hline
+    \Ri D-16 & \Ri Cuatro objetivos específicos & \Ri Aprobada por el tutor & \Ri Los cinco de la propuesta \tabularnewline
     \hline
   \end{tabular}
   }
@@ -897,14 +976,14 @@ La Tabla~\ref{tab:decisiones} recoge las decisiones de diseño y su estado a la 
   \fuente{Elaboración propia}
 \end{table}
 
-\textbf{Herramientas.} El trabajo usa solo herramientas gratuitas o de código abierto incluidas en la propuesta. En GNS3 se descartan las imágenes de sistema operativo de fabricante, porque su disponibilidad lícita no está garantizada y la propuesta excluye las imágenes sin licencia lícita. VyOS, FRRouting y Open vSwitch son software de red real de código abierto; el proyecto GNS3 referencia sus imágenes por versión y \textit{hash} (RF-09). GNS3 es la herramienta de referencia en emulación de red \cite{gns3docs} y Packet Tracer, el simulador que Cisco Networking Academy ofrece para la formación en redes \cite{packettracer}.
+\textbf{Herramientas.} El trabajo usa solo herramientas gratuitas o de código abierto incluidas en la propuesta. En GNS3 se descartan las imágenes de sistema operativo de fabricante, porque su disponibilidad lícita no está garantizada y la propuesta excluye las imágenes sin licencia lícita. FRRouting y Open vSwitch son software de red real de código abierto; el proyecto GNS3 referencia sus imágenes Docker por versión y \textit{digest} (RF-09). GNS3 es la herramienta de referencia en emulación de red \cite{gns3docs} y Packet Tracer, el simulador que Cisco Networking Academy ofrece para la formación en redes \cite{packettracer}.
 
-\textbf{Enrutamiento interior.} Se elige OSPFv2 \cite{rfc2328} porque es un protocolo abierto y común a los dos entornos. EIGRP se descarta porque VyOS no lo implementa. Se usa un área única; la división en un área por bloque queda como alternativa (D-02). Con dos caminos de igual coste desde cada nodo de distribución hacia el núcleo, la tabla de reenvío reparte el tráfico por flujo mediante ECMP \cite{rfc2991,rfc2992}.
+\textbf{Enrutamiento interior.} Se elige OSPFv2 \cite{rfc2328} porque es un protocolo abierto y común a los dos entornos. EIGRP se descarta porque es de origen propietario y no está disponible de forma equivalente en los dos entornos. Se usa un área única; la división en un área por bloque queda como alternativa (D-02). Con dos caminos de igual coste desde cada nodo de distribución hacia el núcleo, la tabla de reenvío reparte el tráfico por flujo mediante ECMP \cite{rfc2991,rfc2992}.
 
-\textbf{Primer salto.} El estándar de referencia es VRRPv3 \cite{rfc9568}, que GNS3 ejecuta mediante VyOS. Packet Tracer no implementa VRRP, lo que se comprueba con la versión instalada en V-03, por lo que en ese entorno se usa HSRPv2 \cite{rfc2281} con temporizadores alineados. La comparación del primer salto es, por tanto, funcional: mide cuánto tarda el respaldo en asumir la puerta de enlace, no el mismo protocolo en dos implementaciones.
+\textbf{Primer salto.} El estándar de referencia es VRRPv3 \cite{rfc9568}, que en GNS3 se ejecutará en los nodos FRRouting; la implementación concreta queda pendiente (D-03). Packet Tracer 9.0.1 no implementa VRRP (V-03), por lo que en ese entorno se usa HSRPv2 \cite{rfc2281} con temporizadores alineados. La comparación del primer salto es, por tanto, funcional: mide cuánto tarda el respaldo en asumir la puerta de enlace, no el mismo protocolo en dos implementaciones.
 
-\textbf{Árbol de expansión y agregación.} Se usa RSTP \cite{ieee8021d2004} con la misma raíz y las mismas prioridades para todas las VLAN, de modo que el árbol de una sola instancia de Open vSwitch coincida con el de la variante por VLAN de Packet Tracer. La agregación se negocia con LACP \cite{ieee8021ax2020}, disponible en ambos entornos; PAgP se descarta por ser propietario. Se usa la tasa rápida de LACP en ambos entornos: si la falla de un miembro no interrumpe la portadora, se detecta a los 3~s en lugar de a los 90~s.
+\textbf{Árbol de expansión y agregación.} Se usa RSTP \cite{ieee8021d2004} con la misma raíz y las mismas prioridades para todas las VLAN, de modo que el árbol de una sola instancia de Open vSwitch coincida con el de la variante por VLAN de Packet Tracer. La agregación se negocia con LACP \cite{ieee8021ax2020}, disponible en ambos entornos; PAgP se descarta por ser propietario. En GNS3 se usa la tasa rápida de LACP: si la falla de un miembro no interrumpe la portadora, se detecta a los 3~s en lugar de a los 90~s. Packet Tracer no permite elegir la tasa, pero envía los mensajes LACP cada segundo (DV-08). En la versión de Open vSwitch usada, los agregados LACP no participan en RSTP, y eso provocó un bucle al cerrar la topología; la implementación de capa 2 que combine ambos protocolos queda pendiente (D-15).
 
 \textbf{Alcance del protocolo IP y escala.} La línea base se limita a IPv4; IPv6, con OSPFv3, solo podría incorporarse como extensión si el calendario lo permite (D-05). El factor de escala de capacidad preserva la sobresuscripción entre capas, que es lo que determina dónde se produce la congestión, con tasas que el plano de datos emulado puede sostener de forma estable.
 
-\textbf{Plataforma de ejecución.} Para medir se usa una computadora que cumple los requisitos de la plataforma de emulación. La propuesta sugiere la GNS3 VM sobre un hipervisor de escritorio, que es la forma de ejecutar el servidor GNS3 en sistemas sin KVM ni Docker nativos; como la computadora funciona con Linux, el servidor se instala directamente y se evita una capa de virtualización. La computadora del estudiante se reserva para preparar configuraciones, scripts y el modelo de Packet Tracer, porque no cumple esos requisitos y sus resultados no entrarían en el análisis.
+\textbf{Plataforma de ejecución.} Para medir se usa una computadora de la universidad que cumple los requisitos de la plataforma de emulación. La propuesta sugiere la GNS3 VM sobre un hipervisor de escritorio, que es la forma de ejecutar el servidor GNS3 en sistemas sin KVM ni Docker nativos; como la computadora funciona con Linux, el servidor se instala directamente y se evita una capa de virtualización. La computadora tiene 8~GB de RAM, insuficientes para los seis nodos VyOS, que necesitarían alrededor de 6~GB; por eso todos los nodos se ejecutan como contenedores Docker y FRRouting sustituye a VyOS (D-14). FRRouting es el motor de enrutamiento que VyOS integra, de modo que OSPF se ejecuta con el mismo software, y la propuesta lo incluye entre las alternativas de código abierto. Este cambio de plataforma requiere la aprobación del tutor. La computadora del estudiante se reserva para preparar configuraciones, scripts y documentación, y sus resultados no entran en el análisis.
