@@ -1,0 +1,27 @@
+OSPF Full: 18 /18
+
+switch  raíz/rp      puertos RSTP (rol estado coste)
+D1A-SW  RAÍZ         eth0 Designated Forwarding 4 | eth6 Designated Forwarding 4 | po2 Designated Forwarding 3 | po1 Designated Forwarding 3 | eth5 Designated Forwarding 4
+D2A-SW  po1          eth4 Designated Forwarding 4 | po1 Root Forwarding 3 | eth3 Designated Forwarding 4 | eth0 Designated Forwarding 4 | eth5 Designated Forwarding 4
+D1B-SW  RAÍZ         po1 Designated Forwarding 3 | eth0 Designated Forwarding 4 | eth3 Designated Forwarding 4
+D2B-SW  po1          po1 Root Forwarding 3 | eth0 Designated Forwarding 4 | eth3 Designated Forwarding 4
+AA1     po1          eth2 Alternate Discarding 4 | po1 Root Forwarding 3 | eth4 Designated Forwarding 2000 | eth3 Designated Forwarding 2000
+AA2     eth0         eth0 Root Forwarding 4 | eth2 Designated Forwarding 2000 | eth1 Alternate Discarding 4
+AA3     eth0         eth0 Root Forwarding 4 | eth1 Alternate Discarding 4 | eth2 Designated Forwarding 2000
+AB1     eth0         eth2 Designated Forwarding 2000 | eth0 Root Forwarding 4 | eth1 Alternate Discarding 4 | eth3 Designated Forwarding 2000
+
+bonds del núcleo (/proc/net/bonding):
+  D1A-SW po1: modo=802.3ad rate=fast | miembros=[('eth1', 'up'), ('eth2', 'up')] | agregador activo=1 con 2 puertos, socio=02:42:a9:08:78:01
+  D1A-SW po2: modo=802.3ad rate=fast | miembros=[('eth3', 'up'), ('eth4', 'up')] | agregador activo=1 con 2 puertos, socio=02:42:c0:d8:25:00
+  D2A-SW po1: modo=802.3ad rate=fast | miembros=[('eth1', 'up'), ('eth2', 'up')] | agregador activo=1 con 2 puertos, socio=02:42:44:df:73:01
+  D1B-SW po1: modo=802.3ad rate=fast | miembros=[('eth1', 'up'), ('eth2', 'up')] | agregador activo=1 con 2 puertos, socio=02:42:b8:54:e3:01
+  D2B-SW po1: modo=802.3ad rate=fast | miembros=[('eth1', 'up'), ('eth2', 'up')] | agregador activo=1 con 2 puertos, socio=02:42:27:7c:c2:01
+  AA1 po1: modo=802.3ad rate=fast | miembros=[('eth0', 'up'), ('eth1', 'up')] | agregador activo=1 con 2 puertos, socio=02:42:44:df:73:03
+
+pings host -> SVI .2 (D1) / .3 (D2):
+  H10   {'2': '2/2', '3': '2/2'}
+  H20   {'2': '2/2', '3': '2/2'}
+  H30   {'2': '2/2', '3': '2/2'}
+  H40   {'2': '2/2', '3': '2/2'}
+  SRV1  {'2': '2/2', '3': '2/2'}
+  SRV2  {'2': '2/2', '3': '2/2'}

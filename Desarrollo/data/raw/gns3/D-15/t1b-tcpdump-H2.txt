@@ -1,0 +1,6 @@
+# D-15 · T1b — captura en H2 (eth0) mientras H1 hace «fping -c 2 -p 1000 192.168.15.98» (IP inexistente).
+# Bucle activo (bond0 ∥ eth3). Comando: timeout 8 docker exec GNS3.H2.<proyecto> tcpdump -nn -e -c 4 -i eth0 arp
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+14:09:07.235410 02:42:9e:7e:df:00 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.15.98 tell 192.168.15.1, length 28
+# RESULTADO: la difusión llega UNA vez a H2 en los 8 s de captura; ninguna copia en bucle.

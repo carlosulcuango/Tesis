@@ -1,0 +1,12 @@
+# D-15 · Primer intento de arranque por etapas del campus (25/11/2026 ~09:30) — FALLIDO, se conserva como evidencia.
+# Causa 1 (carrera): configs/ovs/<nodo>.sh se aplicó en cuanto aparecieron las eth*, antes de que ovsdb-server
+#   estuviera listo («database connection failed»). Con «set -e» el script se detuvo y en conf.db quedaron los bonds
+#   NATIVOS de OVS po1/po2 (fuera de RSTP) junto con los bonds del núcleo del mismo nombre. RSTP no veía los po
+#   (ver 2-distribucion.json y 3-acceso.json: los po no aparecen en rstp/show y no hay costes).
+# Causa 2: el hilo del vigilante murió al leer un contador incompleto de un contenedor que estaba arrancando
+#   (ValueError) y no protegió las etapas 2-4; por eso 0-vigilante.json da pico 0.0.
+# Al terminar: loadavg 18,48. Medición manual de rx en 2 s: máx. tramas/s por puerto
+#   D1A-SW 4707 · D2A-SW 7206 · AA1 6607,5 · AA2 7305,5 · AA3 10857  -> tormenta.
+# Corte manual: suspensión de los 13 enlaces entre switches y parada de los 8 OVS (46,9 s). Loadavg 9,45 a los 3 s.
+# Corrección: el script espera a OVS, comprueba el código de salida y verifica (sin bonds de OVS, po en RSTP,
+#   costes); configura cada OVS aislado (enlaces entre switches suspendidos) y el vigilante ya no puede morir en silencio.
