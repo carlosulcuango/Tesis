@@ -81,19 +81,27 @@ def arranque(nodo):
 
 
 def ovs(nodo):
+    """D-15: bonds 802.3ad del núcleo (persisten en /etc/openvswitch/bonds.conf) + br0 con RSTP."""
     sw = m.SWITCHES[nodo]
     trunks = ",".join(str(v) for v in m.TRONCAL[sw["bloque"]])
     troncal = "vlan_mode=native-untagged tag=%d trunks=%s" % (m.VLAN_NATIVA, trunks)
-    s = ["#!/bin/sh", "# Generado por scripts/generar_configs.py. Idempotente: rehace br0 entero.",
+    s = ["#!/bin/sh", "# Generado por scripts/generar_configs.py (D-15). Idempotente: rehace br0 entero.",
+         "# Requiere la imagen campus-ovs (iproute2 + /usr/local/sbin/campus-bonds.sh).",
          "set -e", "B=br0",
-         "for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B \"$p\"; done",
-         "ovs-vsctl set bridge $B rstp_enable=true other_config:rstp-priority=%d"
-         % m.RSTP_PRIORIDAD.get(nodo, 32768)]
-    for nombre, miembros in sorted(sw["bonds"].items()):
-        s.append("ovs-vsctl add-bond $B %s %s lacp=active bond_mode=balance-tcp other_config:lacp-time=fast %s"
-                 % (nombre, " ".join("eth%d" % i for i in miembros), troncal))
+         "cat > /etc/openvswitch/bonds.conf <<'EOF'",
+         "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor."]
+    s += ["%s %s" % (n, " ".join("eth%d" % i for i in mi)) for n, mi in sorted(sw["bonds"].items())]
+    s += ["EOF",
+          "/usr/local/sbin/campus-bonds.sh",
+          "for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B \"$p\"; done",
+          "ovs-vsctl set bridge $B rstp_enable=true other_config:rstp-priority=%d"
+          % m.RSTP_PRIORIDAD.get(nodo, 32768)]
+    for nombre in sorted(sw["bonds"]):
+        s.append("ovs-vsctl add-port $B %s %s -- set port %s other_config:rstp-path-cost=%d"
+                 % (nombre, troncal, nombre, m.COSTE_RSTP["bond"]))
     for i in sw["troncales"]:
-        s.append("ovs-vsctl add-port $B eth%d %s" % (i, troncal))
+        s.append("ovs-vsctl add-port $B eth%d %s -- set port eth%d other_config:rstp-path-cost=%d"
+                 % (i, troncal, i, m.COSTE_RSTP["troncal"]))
     for i, v in sorted(sw["acceso"].items()):
         s.append("ovs-vsctl add-port $B eth%d tag=%d -- set port eth%d other_config:rstp-port-admin-edge=true"
                  % (i, v, i))

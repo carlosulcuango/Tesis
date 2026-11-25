@@ -82,6 +82,13 @@ def aplicar():
     pid = proyecto()
     ns = nodos(pid)
     for nombre in m.SWITCHES:
+        # D-15: esperar a que ovsdb-server responda; si no, el script falla a medias (carrera del 25/11/2026).
+        # Para arrancar el campus usar scripts/arranque_por_etapas.py, que además vigila tramas/s.
+        for _ in range(60):
+            if subprocess.run(["docker", "exec", contenedor(pid, nombre), "ovs-vsctl", "--timeout=2", "show"],
+                              capture_output=True).returncode == 0:
+                break
+            time.sleep(1)
         with open(os.path.join(CONFIGS, "ovs", nombre + ".sh")) as f:
             dexec(contenedor(pid, nombre), "sh -s", f.read())
         print("ovs", nombre)

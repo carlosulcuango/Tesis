@@ -1,9 +1,15 @@
 #!/bin/sh
-# Generado por scripts/generar_configs.py. Idempotente: rehace br0 entero.
+# Generado por scripts/generar_configs.py (D-15). Idempotente: rehace br0 entero.
+# Requiere la imagen campus-ovs (iproute2 + /usr/local/sbin/campus-bonds.sh).
 set -e
 B=br0
+cat > /etc/openvswitch/bonds.conf <<'EOF'
+# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.
+po1 eth1 eth2
+EOF
+/usr/local/sbin/campus-bonds.sh
 for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B "$p"; done
 ovs-vsctl set bridge $B rstp_enable=true other_config:rstp-priority=8192
-ovs-vsctl add-bond $B po1 eth1 eth2 lacp=active bond_mode=balance-tcp other_config:lacp-time=fast vlan_mode=native-untagged tag=999 trunks=100,99,999
-ovs-vsctl add-port $B eth0 vlan_mode=native-untagged tag=999 trunks=100,99,999
-ovs-vsctl add-port $B eth3 vlan_mode=native-untagged tag=999 trunks=100,99,999
+ovs-vsctl add-port $B po1 vlan_mode=native-untagged tag=999 trunks=100,99,999 -- set port po1 other_config:rstp-path-cost=3
+ovs-vsctl add-port $B eth0 vlan_mode=native-untagged tag=999 trunks=100,99,999 -- set port eth0 other_config:rstp-path-cost=4
+ovs-vsctl add-port $B eth3 vlan_mode=native-untagged tag=999 trunks=100,99,999 -- set port eth3 other_config:rstp-path-cost=4

@@ -1,0 +1,272 @@
+"""Arranque del campus por etapas con vigilante de tramas/s (D-15, 25/11/2026).
+
+Etapa 1: routers FRR. Etapa 2: distribución (Dx-SW). Etapa 3: acceso, de uno en uno, con sus
+enlaces suspendidos hasta aplicar la configuración nueva. Etapa 4: hosts. Después de configurar,
+cada OVS se reinicia (stop + start) para comprobar que los bonds se recrean solos.
+Vigilante: si un puerto de cualquier OVS supera UMBRAL tramas/s, suspende todos los enlaces
+entre switches, detiene los OVS y aborta.
+
+Uso (desde Desarrollo/):  python3 scripts/arranque_por_etapas.py data/raw/gns3/D-15/campus
+"""
+import json
+import os
+import subprocess
+import sys
+import threading
+import time
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+import modelo as m  # noqa: E402
+from construir import proyecto, nodos, g, contenedor, CONFIGS  # noqa: E402
+
+UMBRAL = 2000
+OVS = list(m.SWITCHES)
+DIST = [n for n in OVS if n.endswith("-SW")]
+ACCESO = [n for n in OVS if not n.endswith("-SW")]
+L2_SW = [(a, ia, b, ib) for a, ia, b, ib in m.L2 if a in OVS and b in OVS]
+
+
+class Vigilante(threading.Thread):
+    def __init__(self, pid, log):
+        super().__init__(daemon=True)
+        self.pid, self.log, self.alto, self.disparado = pid, log, False, False
+        self.max = 0.0
+
+    def rx(self):
+        out = {}
+        for n in OVS:
+            r = subprocess.run(["docker", "exec", contenedor(self.pid, n), "sh", "-c",
+                                "for i in /sys/class/net/eth*; do echo $(basename $i) $(cat $i/statistics/rx_packets); done"],
+                               capture_output=True, text=True)
+            if r.returncode == 0:
+                for line in r.stdout.split("\n"):
+                    partes = line.split()
+                    if len(partes) == 2 and partes[1].isdigit():   # ignora lecturas incompletas al arrancar
+                        out[n + "." + partes[0]] = int(partes[1])
+        return out
+
+    def run(self):
+        a, ta = self.rx(), time.time()
+        while not self.alto:
+            time.sleep(1)
+            try:
+                b, tb = self.rx(), time.time()
+            except Exception as e:                       # nunca morir en silencio
+                self.log["vigilante"].append([time.strftime("%H:%M:%S"), "error", str(e)[:80], None])
+                continue
+            tasas = {k: (b[k] - a[k]) / (tb - ta) for k in b if k in a}
+            pico = max(tasas.values()) if tasas else 0.0
+            self.max = max(self.max, pico)
+            self.log["vigilante"].append([time.strftime("%H:%M:%S"), round(pico, 1),
+                                          max(tasas, key=tasas.get) if tasas else None,
+                                          open("/proc/loadavg").read().split()[0]])
+            if pico > UMBRAL:
+                self.disparado = True
+                cortar(self.pid)
+                return
+            a, ta = b, tb
+
+
+def enlace(pid, a, ia, b, ib):
+    ns = nodos(pid)
+    obj = {(ns[a]["node_id"], ia), (ns[b]["node_id"], ib)}
+    for l in g.get("/projects/%s/links" % pid):
+        if {(e["node_id"], e["adapter_number"]) for e in l["nodes"]} == obj:
+            return l["link_id"]
+    raise KeyError((a, ia, b, ib))
+
+
+def suspender(pid, lk, si):
+    g.put("/projects/%s/links/%s" % (pid, enlace(pid, *lk)), {"suspend": si})
+
+
+def cortar(pid):
+    for lk in L2_SW:
+        try:
+            suspender(pid, lk, True)
+        except Exception:
+            pass
+    ns = nodos(pid)
+    for n in OVS:
+        try:
+            g.post("/projects/%s/nodes/%s/stop" % (pid, ns[n]["node_id"]), timeout=120)
+        except Exception:
+            pass
+
+
+def sh(pid, n, cmd, entrada=None):
+    r = subprocess.run(["docker", "exec", "-i", contenedor(pid, n), "sh", "-c", cmd], input=entrada,
+                       capture_output=True, text=True)
+    return (r.stdout + r.stderr).strip()
+
+
+def nodo(pid, n, accion):
+    g.post("/projects/%s/nodes/%s/%s" % (pid, nodos(pid)[n]["node_id"], accion), timeout=300)
+
+
+def esperar_eth(pid, n):
+    for _ in range(60):
+        if "eth" in sh(pid, n, "ls /sys/class/net"):
+            return
+        time.sleep(1)
+
+
+def esperar_ovs(pid, n):
+    for _ in range(60):
+        r = subprocess.run(["docker", "exec", contenedor(pid, n), "ovs-vsctl", "--timeout=2", "show"],
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            return
+        time.sleep(1)
+    raise SystemExit("%s: OVS no responde" % n)
+
+
+def aplicar_ovs(pid, n):
+    """Aplica configs/ovs/<n>.sh con OVS ya listo y aborta si el script falla."""
+    esperar_ovs(pid, n)
+    with open(os.path.join(CONFIGS, "ovs", n + ".sh")) as f:
+        r = subprocess.run(["docker", "exec", "-i", contenedor(pid, n), "sh", "-s"], input=f.read(),
+                           capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit("%s: el script OVS falló (%d): %s" % (n, r.returncode, (r.stdout + r.stderr)[-300:]))
+
+
+def verificar_cfg(pid, n):
+    """Sin bonds de OVS; cada bond del modelo es puerto RSTP con coste 3; troncales con coste 4."""
+    esperar_ovs(pid, n)
+    sw = m.SWITCHES[n]
+    rstp = sh(pid, n, "ovs-appctl rstp/show br0")
+    errores = []
+    if sh(pid, n, "ovs-appctl bond/show").strip():
+        errores.append("quedan bonds de OVS")
+    for b in sw["bonds"]:
+        if not any(l.split()[:1] == [b] for l in rstp.splitlines()):
+            errores.append("%s no está en RSTP" % b)
+        if "802.3ad" not in sh(pid, n, "cat /proc/net/bonding/%s" % b):
+            errores.append("%s no es un bond 802.3ad del núcleo" % b)
+        if sh(pid, n, "ovs-vsctl get port %s other_config:rstp-path-cost" % b) != '"%d"' % m.COSTE_RSTP["bond"]:
+            errores.append("%s sin coste %d" % (b, m.COSTE_RSTP["bond"]))
+    for i in sw["troncales"]:
+        if sh(pid, n, "ovs-vsctl get port eth%d other_config:rstp-path-cost" % i) != '"%d"' % m.COSTE_RSTP["troncal"]:
+            errores.append("eth%d sin coste %d" % (i, m.COSTE_RSTP["troncal"]))
+    if errores:
+        cortar(pid)
+        raise SystemExit("%s: verificación fallida: %s" % (n, "; ".join(errores)))
+
+
+def estado_sw(pid, n):
+    bonds = sorted(m.SWITCHES[n]["bonds"])
+    return {"rstp": sh(pid, n, "ovs-appctl rstp/show br0"),
+            "puertos": sh(pid, n, "ovs-vsctl list-ports br0"),
+            "costes": sh(pid, n, "for p in $(ovs-vsctl list-ports br0); do echo $p $(ovs-vsctl get port $p other_config:rstp-path-cost 2>/dev/null); done"),
+            "bonds": {b: sh(pid, n, "cat /proc/net/bonding/%s" % b) for b in bonds},
+            "bonds_conf": sh(pid, n, "cat /etc/openvswitch/bonds.conf 2>/dev/null"),
+            "campus_bonds_log": sh(pid, n, "tail -5 /var/log/campus-bonds.log 2>/dev/null")}
+
+
+def ospf_full(pid):
+    return sum(sh(pid, r, "vtysh -c 'show ip ospf neighbor'").count("Full") for r in m.LOOPBACK)
+
+
+def guardar(salida, nombre, obj):
+    with open(os.path.join(salida, nombre), "w") as f:
+        json.dump(obj, f, indent=1, ensure_ascii=False)
+    print("  evidencia:", nombre, flush=True)
+
+
+def comprobar(vig):
+    if vig.disparado:
+        raise SystemExit("VIGILANTE: tormenta detectada, enlaces suspendidos y OVS detenidos")
+    if not vig.is_alive():
+        cortar(vig.pid)
+        raise SystemExit("VIGILANTE caído: se cortó la red por precaución")
+
+
+def main(salida):
+    os.makedirs(salida, exist_ok=True)
+    pid = proyecto()
+    log = {"inicio": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "umbral_tramas_s": UMBRAL, "vigilante": []}
+    vig = Vigilante(pid, log)
+    vig.start()
+    try:
+        # Etapa 1: routers (si ya estaban en marcha, se dejan)
+        for r in m.LOOPBACK:
+            if nodos(pid)[r]["status"] != "started":
+                nodo(pid, r, "start")
+        t0 = time.time()
+        while ospf_full(pid) < 18 and time.time() - t0 < 120:
+            time.sleep(2)
+        guardar(salida, "1-routers.json", {"ospf_full": ospf_full(pid), "segundos": round(time.time() - t0, 1)})
+        print("etapa 1: OSPF Full", ospf_full(pid), "/18", flush=True)
+
+        # Etapas 2 y 3: todos los enlaces entre switches suspendidos mientras se configuran los OVS
+        for lk in L2_SW:
+            suspender(pid, lk, True)
+        conf = {}
+        for n in DIST + ACCESO:
+            nodo(pid, n, "start")
+            esperar_eth(pid, n)
+            aplicar_ovs(pid, n)
+            verificar_cfg(pid, n)
+            nodo(pid, n, "stop")          # reinicio: los bonds deben salir de bonds.conf
+            nodo(pid, n, "start")
+            esperar_eth(pid, n)
+            verificar_cfg(pid, n)
+            conf[n] = estado_sw(pid, n)
+            comprobar(vig)
+            print("  %s configurado, reiniciado y verificado (aislado)" % n, flush=True)
+        guardar(salida, "2-ovs-aislados.json", conf)
+        # Etapa 2: Po de distribución (D1A-D2A, D1B-D2B), de uno en uno
+        for lk in L2_SW:
+            if lk[0] in DIST and lk[2] in DIST:
+                suspender(pid, lk, False)
+                time.sleep(3)
+                comprobar(vig)
+        time.sleep(8)
+        comprobar(vig)
+        svi = {"D1A-R->D2A-R VLAN10": sh(pid, "D1A-R", "ping -c 3 -W 1 10.10.10.3"),
+               "D1B-R->D2B-R VLAN100": sh(pid, "D1B-R", "ping -c 3 -W 1 10.20.100.3")}
+        guardar(salida, "2-distribucion.json", {"estado": {d: estado_sw(pid, d) for d in DIST}, "ping_svi": svi})
+        print("etapa 2: Po de distribución activos; pico", round(vig.max, 1), flush=True)
+        # Etapa 3: uplinks de acceso, de uno en uno
+        e3 = {}
+        for n in ACCESO:
+            for lk in L2_SW:
+                if n in (lk[0], lk[2]):
+                    suspender(pid, lk, False)
+                    time.sleep(3)
+                    comprobar(vig)
+            time.sleep(6)
+            comprobar(vig)
+            e3[n] = {"acceso": estado_sw(pid, n), "distribucion": {d: estado_sw(pid, d) for d in DIST}}
+            print("etapa 3:", n, "conectado; pico del vigilante", round(vig.max, 1), flush=True)
+        guardar(salida, "3-acceso.json", e3)
+
+        # Etapa 4: hosts (si ya estaban en marcha, se dejan)
+        for h in m.HOSTS:
+            if nodos(pid)[h]["status"] != "started":
+                nodo(pid, h, "start")
+        time.sleep(8)
+        comprobar(vig)
+        pings = {}
+        for h, (v, i) in m.HOSTS.items():
+            red, _ = m.SUBRED[v]
+            pings[h] = {d: sh(pid, h, "ping -c 2 -W 1 %s.%d | tail -2" % (red, d)) for d in (2, 3)}
+        time.sleep(5)
+        comprobar(vig)
+        final = {n: estado_sw(pid, n) for n in OVS}
+        guardar(salida, "4-hosts-y-final.json", {"pings_svi": pings, "estado": final, "ospf_full": ospf_full(pid)})
+        print("etapa 4: hosts en marcha", flush=True)
+    finally:
+        vig.alto = True
+        vig.join(timeout=5)
+        log["pico_tramas_s"] = round(vig.max, 1)
+        log["disparado"] = vig.disparado
+        log["fin"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+        guardar(salida, "0-vigilante.json", log)
+        print("vigilante: pico", round(vig.max, 1), "tramas/s; disparado:", vig.disparado, flush=True)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

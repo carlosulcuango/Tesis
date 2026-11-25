@@ -7,7 +7,7 @@ De aquí salen la topología GNS3 (construir.py) y los archivos de configs/
 pendiente de revisión (ver gns3/divergencias-pendientes.md).
 """
 
-TEMPLATES = {"frr": "FRR 10.7.1", "ovs": "Open vSwitch 2.17.12", "host": "campus-host 1.0"}
+TEMPLATES = {"frr": "FRR 10.7.1", "ovs": "campus-ovs 1.0", "host": "campus-host 1.0"}  # OVS: D-15
 
 # --- VLAN (§4.2) -----------------------------------------------------------
 VLAN_A = [10, 20, 30, 40]
@@ -34,6 +34,10 @@ DIST_R = {"D1A-R": ("A", 2), "D2A-R": ("A", 3), "D1B-R": ("B", 2), "D2B-R": ("B"
 # --- Switches OVS ----------------------------------------------------------
 # Puertos: ("acceso", vlan) | ("troncal", bloque) | ("bond", nombre, [miembros], bloque)
 RSTP_PRIORIDAD = {"D1A-SW": 4096, "D2A-SW": 8192, "D1B-SW": 4096, "D2B-SW": 8192}  # §4.4
+# D-15 (usuario, 25/11/2026): costes RSTP explícitos, iguales a los que Packet Tracer muestra en V-03
+# (Port-channel de 2 Gi = 3, GigabitEthernet = 4), para que el agregado gane a un enlace suelto.
+COSTE_RSTP = {"bond": 3, "troncal": 4}
+# Bonds: 802.3ad del núcleo (campus-ovs: campus-bonds.sh), no bonds de OVS (no entran en RSTP).
 SWITCHES = {
     "D1A-SW": {"bloque": "A", "troncales": [0, 5, 6], "bonds": {"po1": [1, 2], "po2": [3, 4]}, "acceso": {}},
     "D2A-SW": {"bloque": "A", "troncales": [0, 3, 4, 5], "bonds": {"po1": [1, 2]}, "acceso": {}},
