@@ -34,15 +34,17 @@ En **2 de las 3 paradas de captura** largas (unos 200 s, con la sonda a 2 × 100
 
 Las capturas cortas y de poco tráfico de las pruebas anteriores nunca fallaron. Es una inferencia por coincidencia de tiempos: no está aislado. `run_escenario.py` ahora comprueba antes de cerrar que siguen vivos todos los uBridge; en el segundo fallo pasó esa comprobación, porque el fallo ocurrió dentro de la propia parada.
 
-## Ejecución válida: `P0-F-P/run-01` (tercera prueba)
+## Tercera prueba, con capturas uBridge: `prueba3-ubridge/run-01`
+
+Antes estaba en `P0-F-P/run-01`. El `meta.json` se corrigió con los criterios actuales; el cálculo antiguo queda en `t_out_preliminar_v1_OBSOLETO`.
 
 `meta.json`: t₀ = 15:43:54,064 (1795639434064 ms). Orden de inyección de 56 ms. Restauración a +61 084 ms.
 
 | Medida | SRV1 (10.20.100.11) | Gateway virtual (10.10.20.1) |
 |---|---|---|
 | Sondas/s | 98,1 | 99,2 |
-| **T_out de la falla** (primer tramo tras t₀, `t_out_recalculado.json`) | **20 ms** (2 sondas) a +40 ms | **20 ms** (2 sondas) a +42 ms |
-| Corte de la recuperación (mayor tramo) | **1990 ms** (199 sondas) a +955 ms de la restauración | 10 ms |
+| **T_out de la falla** (primer tramo tras t₀) | **20 ms** (2 sondas) a +40 ms | **20 ms** (2 sondas) a +42 ms |
+| T_out de la recuperación (tramo más largo hasta el verde) | **1990 ms** (199 sondas) a +955 ms de la restauración; 209 sondas perdidas en total | 10 ms; 2 sondas en total |
 | Pérdidas sueltas de fondo en los 60 s de falla | 14 sondas, en tramos de 1–3 | 7 sondas |
 
 - **E2b, hipótesis (§9.2):** «T_L2 sub‑segundo con detección por portadora». El corte de 20 ms es coherente con la detección local en AA2 y el paso inmediato del puerto alternativo a raíz. T_L2 propiamente dicho (desde las capturas) no se calculó todavía.
@@ -52,9 +54,48 @@ Las capturas cortas y de poco tráfico de las pruebas anteriores nunca fallaron.
 - **CPU:** media de 39,6 %, máximo de 61 %; no supera el 85 % de R‑04.
 - `commit` 236910b3 con `arbol_modificado: true`, porque el borrador aún no estaba en un commit.
 
+## Cuarta prueba: capturas con `captura_ns.py`, `P0-F-P/run-01` y `run-02`
+
+- **Capturas:** tcpdump en el espacio de red del nodo, con el reloj del sistema (`scripts/captura_ns.py`). No se usa uBridge para capturar. El reloj está validado frente a `fping -D` con un desfase < 1 ms (`../captura-reloj/resultado.md`).
+- **Procesos:**
+  - Al empezar y al terminar, la sonda y iperf3 se paran **dentro** del contenedor.
+  - Los procesos auxiliares se cierran aunque la ejecución aborte.
+  - Al terminar no quedó ningún fping, vmstat ni auxiliar de captura.
+  - No hubo ningún fallo de uBridge en el núcleo.
+- **Criterio de T_out:**
+  - En la falla, el primer tramo de sondas perdidas tras t₀.
+  - En la recuperación, el tramo **más largo** entre la restauración y el verde (fin de la verificación que da PASS), más el total de sondas perdidas en esa ventana.
+
+| | run‑01 | run‑02 |
+|---|---|---|
+| t₀ | 16:32:34,373 | 16:37:07,145 |
+| Validación de t₀ (§10.1): última trama de H20 en el uplink | +48,1 ms | +46,7 ms |
+| T_out de la falla, SRV1 / .1 | 10 ms a +44 ms / 0 ms | 10 ms a +42 ms / 10 ms a +48 ms |
+| Pérdidas en los 60 s de falla, SRV1 / .1 | 1 / 0 | 1 / 1 |
+| Tramas de H20 en el uplink durante la falla | 0 | 0 |
+| T_out de la recuperación, SRV1 | **1990 ms** (199 sondas) a +671 ms | **1990 ms** (199 sondas) a +1013 ms |
+| Total de sondas perdidas en la recuperación, SRV1 / .1 (ventana de ~128 s) | 209 / 0 | 210 / 1 |
+| Verificación de recuperación | PASS (empieza a +61,0 s y dura 67,7 s) | PASS (empieza a +60,2 s y dura 67,6 s) |
+| CPU, media / máx. | 39,4 % / 59 % | 38,9 % / 60 % |
+| Fase de recuperación válida (vigía) | sí | sí |
+
+- **t₀ y la captura:**
+  - t₀ es el instante en que se envía la orden.
+  - La última trama de H20 pasa por el uplink unos 47 ms después. Corresponde al tiempo que tarda `docker exec … ovs-ofctl mod-port` en hacer efecto (orden de unos 56 ms en la tercera prueba).
+  - Desde t₀ + 47 ms, H20 no vuelve a usar el uplink hasta la restauración.
+  - **Pendiente de decisión:** si el T_out de la falla se mide desde t₀ (la orden) o desde la evidencia de la captura.
+- **Corte de la recuperación de 1,99 s hacia SRV1:** se repite en las tres ejecuciones (199 sondas). La hipótesis del tramo de la tercera prueba sigue sin comprobar.
+- **Pérdidas sueltas:**
+  - En la ventana de falla casi desaparecen: solo queda el propio tramo de la falla, frente a 14 sondas sueltas con las capturas uBridge.
+  - En la ventana de recuperación siguen apareciendo de 7 a 9 pérdidas sueltas de 1–2 sondas hacia SRV1, que incluyen la duración de `verificar.py`.
+  - Indicio, no comprobado, de que parte de las pérdidas de fondo se debían a la captura uBridge.
+- **Árbol modificado:** el `commit` del `meta.json` es 652c3b71 con `arbol_modificado: true`, porque `run_escenario.py` y `captura_ns.py` aún no estaban en un commit.
+
 ## Pendiente
 
-1. **Estabilidad de uBridge con capturas largas**, bloqueante para las campañas: decidir entre investigarlo (reproducirlo de forma aislada), capturas más cortas o rotativas, o capturar con `tcpdump` dentro de los contenedores (§5.1 ya lo incluye; difiere de §10.2, que dice «desde el servidor GNS3»).
-2. **Criterio de T_out por fase:** el primer tramo de pérdidas sirve en la falla, pero en la recuperación el corte importante no es el primero. Falta definirlo en el análisis, por ejemplo como el primer tramo por encima de las pérdidas sueltas de fondo, y explicar esas pérdidas sueltas (¿CPU de `fping` o de uBridge?).
-3. T_L2, T_FHRP y la validación de t₀ con la primera evidencia en la captura (§10.1), todavía no calculados.
-4. P1, F‑S en el escenario completo, el resto de escenarios y T‑fondo (D‑06/D‑10).
+1. ~~Estabilidad de uBridge~~: las campañas capturan con `captura_ns.py`. El fallo no se reprodujo de forma aislada (`../ubridge-aislado/resultado.md`).
+2. ~~Criterio de T_out por fase~~: definido por el usuario y aplicado. Falta decidir el origen del T_out de la falla, t₀ o la evidencia de la captura (unos 47 ms de diferencia).
+3. T_L2 y T_FHRP a partir de las capturas, todavía sin calcular. La validación de t₀ ya se calcula (`t0_validacion` en `meta.json`).
+4. Causa del corte de 1,99 s en la recuperación hacia SRV1.
+5. P1, F‑S en el escenario completo, el resto de escenarios y T‑fondo (D‑06/D‑10).
+6. §10.2 dice que las capturas se hacen «desde el servidor GNS3»; ahora se hacen en el espacio de red del nodo. Es una divergencia para el SPEC, que no se ha modificado.

@@ -24,41 +24,38 @@ Bridge ID:
 
 ### ovs-ofctl dump-ports br0
 OFPST_PORT reply (xid=0x2): 4 ports
-  port LOCAL: rx pkts=218, bytes=11854, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=865, bytes=45866, drop=0, errs=0, coll=0
-  port  1: rx pkts=977, bytes=52400, drop=3, errs=0, frame=0, over=0, crc=0
-           tx pkts=102, bytes=7331, drop=0, errs=0, coll=0
-  port  2: rx pkts=852, bytes=45281, drop=2, errs=0, frame=0, over=0, crc=0
-           tx pkts=67, bytes=4179, drop=0, errs=0, coll=0
-  port  3: rx pkts=44, bytes=3532, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=364, bytes=19226, drop=0, errs=0, coll=0
+  port LOCAL: rx pkts=605, bytes=32399, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=4029, bytes=205446, drop=0, errs=0, coll=0
+  port  1: rx pkts=175520, bytes=17669670, drop=2, errs=0, frame=0, over=0, crc=0
+           tx pkts=171105, bytes=17445461, drop=0, errs=0, coll=0
+  port  2: rx pkts=4400, bytes=225177, drop=2, errs=0, frame=0, over=0, crc=0
+           tx pkts=69, bytes=4336, drop=0, errs=0, coll=0
+  port  3: rx pkts=171044, bytes=16757452, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=172530, bytes=16829520, drop=0, errs=0, coll=0
 
 ### ovs-appctl fdb/show br0
 port  VLAN  MAC                Age
-    1    10  02:42:af:47:14:00  152
-    1   999  02:42:af:47:14:00  144
-    1    30  02:42:af:47:14:00  144
-    1    30  02:42:cb:c5:67:00  136
-    1    40  02:42:cb:c5:67:00  116
-    1    10  02:42:cb:c5:67:00  112
-    1   999  02:42:cb:c5:67:00  103
-    1    40  02:42:af:47:14:00   95
-    1    20  02:42:af:47:14:00   87
-    1   999  02:42:c0:d8:25:02   71
-    1   999  02:42:44:df:73:05   66
-    1   999  02:42:b7:7e:da:01   58
-    1   999  02:42:89:8e:11:01   50
-    1   999  02:42:a9:08:78:01   46
-    1    30  02:42:69:fc:f4:00   41
-    1    20  02:42:cb:c5:67:00   36
-    1   999  02:42:89:8e:11:00   30
+    1   999  02:42:af:47:14:00  107
+    1   999  02:42:a9:08:78:01  107
+    1    10  02:42:cb:c5:67:00  107
+    1    30  02:42:cb:c5:67:00  107
+LOCAL     0  76:05:17:1b:40:4e   74
+    1    20  02:42:af:47:14:00   74
+    1    10  02:42:af:47:14:00   74
+    1    40  02:42:af:47:14:00   74
+    1   999  02:42:c0:d8:25:00   74
+    1   999  02:42:c0:d8:25:02   74
+    1   999  02:42:b7:7e:da:01   74
+    1    10  02:42:9b:d5:0f:00   66
+    1    20  02:42:cb:c5:67:00   42
+    1    30  02:42:69:fc:f4:00   42
+    1    30  02:42:af:47:14:00   41
+    1   999  02:42:cb:c5:67:00   41
+    1    40  02:42:cb:c5:67:00   41
     1    40  02:42:20:30:33:00   29
-LOCAL     0  76:05:17:1b:40:4e    5
-    3    20  02:42:92:e9:21:00    1
-    1   999  02:42:c0:d8:25:00    1
-    1    10  02:42:9b:d5:0f:00    1
-    1    30  00:00:5e:00:01:1e    0
-    1    10  00:00:5e:00:01:0a    0
-    1    40  00:00:5e:00:01:28    0
+    3    20  02:42:92:e9:21:00    9
     1    20  00:00:5e:00:01:14    0
+    1    30  00:00:5e:00:01:1e    0
+    1    40  00:00:5e:00:01:28    0
+    1    10  00:00:5e:00:01:0a    0
 

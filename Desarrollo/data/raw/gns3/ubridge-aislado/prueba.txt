@@ -1,0 +1,28 @@
+# Prueba aislada de uBridge, 2026-11-25 16:18:47. ubridge version 1.0.1
+A: 1 captura(s) iniciadas a las 16:18:47; uBridge vivos 20
+A: parando a las 16:22:07 (200 s de captura)
+   stop_capture ubridge_A_D1A-SW5-AA20.pcap: OK en 0.01 s
+A: uBridge vivos 20 | servidor responde True | fallos en el núcleo: ninguno
+   ubridge_A_D1A-SW5-AA20.pcap: 9437488 bytes
+B: 3 captura(s) iniciadas a las 16:22:10; uBridge vivos 20
+B: parando a las 16:25:30 (200 s de captura)
+   stop_capture ubridge_B_D1A-SW5-AA20.pcap: OK en 0.02 s
+   stop_capture ubridge_B_D1A-SW1-D2A-SW1.pcap: OK en 0.01 s
+   stop_capture ubridge_B_D1A-SW2-D2A-SW2.pcap: OK en 0.01 s
+B: uBridge vivos 20 | servidor responde True | fallos en el núcleo: ninguno
+   ubridge_B_D1A-SW5-AA20.pcap: 9440250 bytes
+   ubridge_B_D1A-SW1-D2A-SW1.pcap: 2459614 bytes
+   ubridge_B_D1A-SW2-D2A-SW2.pcap: 54408 bytes
+RESULTADO: sin fallo de uBridge
+# journalctl -k (uBridge) desde el inicio:
+(ninguna línea)
+
+
+# Fallos anteriores (journalctl -k; dmesg directo necesita privilegios):
+nov 25 15:32:14 carlos-Pro kernel: traps: ubridge[1147750] general protection fault ip:7e3b41e8c0eb sp:7e3b37fe69d0 error:0 in libc.so.6[8c0eb,7e3b41e28000+198000]
+nov 25 15:51:34 carlos-Pro kernel: traps: ubridge[1347510] general protection fault ip:76d58128c0eb sp:76d5767e39d0 error:0 in libc.so.6[8c0eb,76d581228000+198000]
+dmesg: fallo al leer el «buffer» del núcleo: Operación no permitida
+
+# Conclusión: no reproducido en aislado (A: 1 captura de 200 s; B: 3 capturas simultáneas en el uBridge de D1A-SW;
+# sonda de H20 a 2 x 100/s). Diferencia con los fallos: allí, durante la captura, la interfaz del otro extremo del enlace
+# capturado (AA2 eth0) se bajó 60 s y se subió (F-P) y se ejecutó verificar.py. Hipótesis no comprobada (límite de 20 min).

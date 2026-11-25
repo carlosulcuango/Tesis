@@ -31,3 +31,7 @@ __pycache__/
 
 # Excepción: los .log de los datos en bruto (fping, CPU, arranques) son evidencia y se versionan (RNF-01)
 !Desarrollo/data/raw/**/*.log
+
+# Capturas de las campañas fuera de Git (25/11/2026): integridad en Desarrollo/data/raw/manifiesto_capturas.sha256
+# (scripts/manifiesto_capturas.py). Las capturas de verificación ya versionadas siguen en Git.
+Desarrollo/data/raw/gns3/E[0-9]*/*/run-*/capturas/*.pcap

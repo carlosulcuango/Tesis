@@ -18,54 +18,52 @@ Bridge ID:
   Interface  Role       State      Cost     Pri.Nbr 
   ---------- ---------- ---------- -------- -------
   eth5       Designated Forwarding 4        128.4
-  eth6       Designated Forwarding 4        128.1
+  po1        Designated Forwarding 3        128.1
   eth0       Designated Forwarding 4        128.5
-  po1        Designated Forwarding 3        128.2
+  eth6       Designated Forwarding 4        128.2
   po2        Designated Forwarding 3        128.3
 
 ### ovs-ofctl dump-ports br0
 OFPST_PORT reply (xid=0x2): 6 ports
-  port  7: rx pkts=501, bytes=58242, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=1911, bytes=131991, drop=1, errs=0, coll=0
-  port LOCAL: rx pkts=820, bytes=43760, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=1403, bytes=73018, drop=0, errs=0, coll=0
-  port  8: rx pkts=1348, bytes=69416, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=367, bytes=25584, drop=0, errs=0, coll=0
-  port 10: rx pkts=59, bytes=4765, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=1481, bytes=78439, drop=0, errs=0, coll=0
-  port  6: rx pkts=561, bytes=65424, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=1939, bytes=135981, drop=0, errs=0, coll=0
-  port  9: rx pkts=59, bytes=4786, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=1484, bytes=78565, drop=0, errs=0, coll=0
+  port LOCAL: rx pkts=2762, bytes=146720, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=4563, bytes=232398, drop=0, errs=0, coll=0
+  port  7: rx pkts=2003, bytes=244078, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=6952, bytes=496901, drop=1, errs=0, coll=0
+  port  8: rx pkts=105884, bytes=10567216, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=171768, bytes=17485574, drop=0, errs=0, coll=0
+  port  6: rx pkts=71664, bytes=7348897, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=6984, bytes=500436, drop=1, errs=0, coll=0
+  port 10: rx pkts=64, bytes=5127, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=5033, bytes=258519, drop=0, errs=0, coll=0
+  port  9: rx pkts=171062, bytes=17442916, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=176027, bytes=17695798, drop=0, errs=0, coll=0
 
 ### ovs-appctl fdb/show br0
 port  VLAN  MAC                Age
-    8   999  02:42:af:47:14:00  145
-    6   999  02:42:cb:c5:67:00  104
-    8    10  02:42:af:47:14:00   90
-    8    20  02:42:af:47:14:00   88
-    8    30  02:42:af:47:14:00   86
-    8    40  02:42:af:47:14:00   84
-    9   999  02:42:b7:7e:da:00   76
-    6   999  02:42:c0:d8:25:02   72
-    6   999  02:42:b7:7e:da:01   59
-    6    10  02:42:cb:c5:67:00   53
-    6   999  02:42:89:8e:11:01   51
-    6   999  02:42:a9:08:78:01   47
-    6    20  02:42:cb:c5:67:00   37
-   10   999  02:42:89:8e:11:00   31
-   10    30  02:42:69:fc:f4:00   29
+    8   999  02:42:af:47:14:00  107
+    6   999  02:42:a9:08:78:01  107
+LOCAL     0  f2:ef:36:93:03:42   74
+    8    20  02:42:af:47:14:00   74
+    8    10  02:42:af:47:14:00   74
+    8    40  02:42:af:47:14:00   74
+    7   999  02:42:c0:d8:25:00   74
+    6   999  02:42:c0:d8:25:02   74
+    6   999  02:42:b7:7e:da:01   74
+    7    10  02:42:9b:d5:0f:00   54
+    6    10  02:42:cb:c5:67:00   54
+    6    20  02:42:cb:c5:67:00   42
+    8    30  02:42:af:47:14:00   41
+    9   999  02:42:b7:7e:da:00   41
+    6   999  02:42:cb:c5:67:00   41
     6    30  02:42:cb:c5:67:00   29
+   10    30  02:42:69:fc:f4:00   29
     6    40  02:42:cb:c5:67:00   17
     7    40  02:42:20:30:33:00   17
-LOCAL     0  f2:ef:36:93:03:42   10
-    7   999  02:42:c0:d8:25:00    2
-    9    20  02:42:92:e9:21:00    2
-    7    10  02:42:9b:d5:0f:00    2
-    8    10  00:00:5e:00:01:0a    1
-    8    20  00:00:5e:00:01:14    1
-    8    40  00:00:5e:00:01:28    1
-    8    30  00:00:5e:00:01:1e    1
+    9    20  02:42:92:e9:21:00    9
+    8    40  00:00:5e:00:01:28    0
+    8    10  00:00:5e:00:01:0a    0
+    8    30  00:00:5e:00:01:1e    0
+    8    20  00:00:5e:00:01:14    0
 
 ### /proc/net/bonding/po1
 Ethernet Channel Bonding Driver: v7.0.0-44-generic

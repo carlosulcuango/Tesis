@@ -18,54 +18,52 @@ Bridge ID:
 
   Interface  Role       State      Cost     Pri.Nbr 
   ---------- ---------- ---------- -------- -------
-  eth5       Designated Forwarding 4        128.4
+  eth4       Designated Forwarding 4        128.4
   po1        Root       Forwarding 3        128.1
   eth3       Designated Forwarding 4        128.5
   eth0       Designated Forwarding 4        128.2
-  eth4       Designated Forwarding 4        128.3
+  eth5       Designated Forwarding 4        128.3
 
 ### ovs-ofctl dump-ports br0
 OFPST_PORT reply (xid=0x2): 6 ports
-  port  8: rx pkts=13, bytes=972, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=1333, bytes=70198, drop=0, errs=0, coll=0
-  port  7: rx pkts=373, bytes=21818, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=1228, bytes=64960, drop=0, errs=0, coll=0
-  port 10: rx pkts=12, bytes=919, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=1340, bytes=70627, drop=0, errs=0, coll=0
-  port  6: rx pkts=1639, bytes=119129, drop=4, errs=0, frame=0, over=0, crc=0
-           tx pkts=810, bytes=79472, drop=0, errs=0, coll=0
-  port LOCAL: rx pkts=676, bytes=36128, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=1353, bytes=70470, drop=0, errs=0, coll=0
-  port  9: rx pkts=13, bytes=972, drop=0, errs=0, frame=0, over=0, crc=0
-           tx pkts=1332, bytes=70145, drop=0, errs=0, coll=0
+  port  8: rx pkts=16, bytes=1182, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=4876, bytes=249829, drop=0, errs=0, coll=0
+  port  7: rx pkts=69970, bytes=7119108, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=4786, bytes=245016, drop=0, errs=0, coll=0
+  port 10: rx pkts=14, bytes=1059, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=4881, bytes=250114, drop=0, errs=0, coll=0
+  port LOCAL: rx pkts=2212, bytes=117553, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=4514, bytes=229924, drop=0, errs=0, coll=0
+  port  6: rx pkts=6684, bytes=483917, drop=2, errs=0, frame=0, over=0, crc=0
+           tx pkts=71917, bytes=7363269, drop=0, errs=0, coll=0
+  port  9: rx pkts=15, bytes=1129, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=4878, bytes=249925, drop=0, errs=0, coll=0
 
 ### ovs-appctl fdb/show br0
 port  VLAN  MAC                Age
-    6   999  02:42:af:47:14:00  145
-    6    30  02:42:af:47:14:00  145
-    6    20  02:42:af:47:14:00  117
-    7   999  02:42:cb:c5:67:00  104
-    6    40  02:42:af:47:14:00   96
-    6   999  02:42:b7:7e:da:00   76
-    8   999  02:42:c0:d8:25:02   72
-LOCAL     0  96:f2:f0:fc:e8:4d   67
-    6   999  02:42:44:df:73:01   67
-    9   999  02:42:b7:7e:da:01   59
-    7    10  02:42:cb:c5:67:00   53
-   10   999  02:42:89:8e:11:01   51
-    7    20  02:42:cb:c5:67:00   37
-    6    30  02:42:69:fc:f4:00   33
-    6   999  02:42:89:8e:11:00   31
+    6   999  02:42:af:47:14:00  107
+    8   999  02:42:c0:d8:25:02   74
+    9   999  02:42:b7:7e:da:01   74
+    6   999  02:42:44:df:73:01   74
+    6    20  02:42:af:47:14:00   74
+    6    10  02:42:af:47:14:00   74
+    6    40  02:42:af:47:14:00   74
+    6   999  02:42:c0:d8:25:00   74
+    6    10  02:42:9b:d5:0f:00   57
+    7    10  02:42:cb:c5:67:00   54
+    7    20  02:42:cb:c5:67:00   42
+    7   999  02:42:cb:c5:67:00   41
+    6    30  02:42:af:47:14:00   41
+    6   999  02:42:b7:7e:da:00   41
+    6    30  02:42:69:fc:f4:00   32
     7    30  02:42:cb:c5:67:00   29
     6    40  02:42:20:30:33:00   20
     7    40  02:42:cb:c5:67:00   17
-    6   999  02:42:c0:d8:25:00    2
-    6    20  02:42:92:e9:21:00    2
-    6    10  02:42:9b:d5:0f:00    2
-    6    40  00:00:5e:00:01:28    1
-    6    20  00:00:5e:00:01:14    1
-    6    30  00:00:5e:00:01:1e    1
-    6    10  00:00:5e:00:01:0a    1
+    6    20  02:42:92:e9:21:00    9
+    6    10  00:00:5e:00:01:0a    0
+    6    30  00:00:5e:00:01:1e    0
+    6    40  00:00:5e:00:01:28    0
+    6    20  00:00:5e:00:01:14    0
 
 ### /proc/net/bonding/po1
 Ethernet Channel Bonding Driver: v7.0.0-44-generic

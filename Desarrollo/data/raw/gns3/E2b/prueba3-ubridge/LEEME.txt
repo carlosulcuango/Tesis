@@ -1,0 +1,6 @@
+Tercera prueba del borrador (25/11/2026, 15:43): E2b P0 F-P, capturas con uBridge (API de GNS3).
+Antes estaba en P0-F-P/run-01 (commit 652c3b7); se movió aquí el 25/11/2026 para dejar P0-F-P/ a las ejecuciones con
+captura_ns.py (tcpdump en el espacio de red del nodo). Sus capturas uBridge se conservan en Git porque ya estaban subidas.
+meta.json corregido el 25/11/2026: el cálculo antiguo de T_out queda en «t_out_preliminar_v1_OBSOLETO»; «t_out_preliminar»
+usa los criterios actuales (falla: primer tramo tras t0; recuperación: tramo más largo entre la restauración y el verde,
+más el total de sondas perdidas en esa ventana). Se borró t_out_recalculado.json (queda en el historial de Git).

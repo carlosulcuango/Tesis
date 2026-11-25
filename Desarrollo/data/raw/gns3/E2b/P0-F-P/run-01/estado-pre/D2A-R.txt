@@ -23,7 +23,7 @@ Virtual Router ID                       10
  Master Advertisement Interval (v6) Rx   0 ms (stale)        
  Advertisements Tx (v4)                  141                 
  Advertisements Tx (v6)                  0                   
- Advertisements Rx (v4)                  236                 
+ Advertisements Rx (v4)                  1012                
  Advertisements Rx (v6)                  0                   
  Gratuitous ARP Tx (v4)                  1                   
  Neigh. Adverts Tx (v6)                  0                   
@@ -62,7 +62,7 @@ Virtual Router ID                       10
  Master Advertisement Interval (v6) Rx   0 ms (stale)        
  Advertisements Tx (v4)                  141                 
  Advertisements Tx (v6)                  0                   
- Advertisements Rx (v4)                  236                 
+ Advertisements Rx (v4)                  1012                
  Advertisements Rx (v6)                  0                   
  Gratuitous ARP Tx (v4)                  1                   
  Neigh. Adverts Tx (v6)                  0                   
@@ -101,7 +101,7 @@ Virtual Router ID                       10
  Master Advertisement Interval (v6) Rx   0 ms (stale)        
  Advertisements Tx (v4)                  141                 
  Advertisements Tx (v6)                  0                   
- Advertisements Rx (v4)                  236                 
+ Advertisements Rx (v4)                  1012                
  Advertisements Rx (v6)                  0                   
  Gratuitous ARP Tx (v4)                  1                   
  Neigh. Adverts Tx (v6)                  0                   
@@ -140,7 +140,7 @@ Virtual Router ID                       10
  Master Advertisement Interval (v6) Rx   0 ms (stale)        
  Advertisements Tx (v4)                  141                 
  Advertisements Tx (v6)                  0                   
- Advertisements Rx (v4)                  236                 
+ Advertisements Rx (v4)                  1012                
  Advertisements Rx (v6)                  0                   
  Gratuitous ARP Tx (v4)                  1                   
  Neigh. Adverts Tx (v6)                  0                   
@@ -163,41 +163,41 @@ Codes: K - kernel route, C - connected, L - local, S - static,
        t - trapped, o - offload failure
 
 IPv4 unicast VRF default:
-O>* 10.0.0.1/32 [110/10] via 10.255.0.9, eth1, weight 1, 00:06:09
-O>* 10.0.0.2/32 [110/10] via 10.255.0.25, eth2, weight 1, 00:05:35
-O>* 10.0.0.11/32 [110/20] via 10.255.0.9, eth1, weight 1, 00:05:35
-  *                       via 10.255.0.25, eth2, weight 1, 00:05:35
-L * 10.0.0.12/32 is directly connected, lo, weight 1, 00:06:20
-C>* 10.0.0.12/32 is directly connected, lo, weight 1, 00:06:20
-O>* 10.0.0.21/32 [110/20] via 10.255.0.9, eth1, weight 1, 00:05:35
-  *                       via 10.255.0.25, eth2, weight 1, 00:05:35
-O>* 10.0.0.22/32 [110/20] via 10.255.0.9, eth1, weight 1, 00:05:35
-  *                       via 10.255.0.25, eth2, weight 1, 00:05:35
-C>* 10.10.10.0/24 is directly connected, eth0.10, weight 1, 00:06:20
-L>* 10.10.10.3/32 is directly connected, eth0.10, weight 1, 00:06:20
-C>* 10.10.20.0/24 is directly connected, eth0.20, weight 1, 00:06:20
-L>* 10.10.20.3/32 is directly connected, eth0.20, weight 1, 00:06:20
-C>* 10.10.30.0/23 is directly connected, eth0.30, weight 1, 00:06:20
-L>* 10.10.30.3/32 is directly connected, eth0.30, weight 1, 00:06:20
-C>* 10.10.40.0/24 is directly connected, eth0.40, weight 1, 00:06:20
-L>* 10.10.40.3/32 is directly connected, eth0.40, weight 1, 00:06:20
-O>* 10.20.100.0/24 [110/30] via 10.255.0.9, eth1, weight 1, 00:05:35
-  *                         via 10.255.0.25, eth2, weight 1, 00:05:35
-O>* 10.255.0.0/30 [110/20] via 10.255.0.9, eth1, weight 1, 00:05:35
-  *                        via 10.255.0.25, eth2, weight 1, 00:05:35
-O>* 10.255.0.4/30 [110/20] via 10.255.0.9, eth1, weight 1, 00:05:51
-C>* 10.255.0.8/30 is directly connected, eth1, weight 1, 00:06:20
-L>* 10.255.0.10/32 is directly connected, eth1, weight 1, 00:06:20
-O>* 10.255.0.12/30 [110/20] via 10.255.0.9, eth1, weight 1, 00:06:09
-O>* 10.255.0.16/30 [110/20] via 10.255.0.9, eth1, weight 1, 00:06:09
-O>* 10.255.0.20/30 [110/20] via 10.255.0.25, eth2, weight 1, 00:05:35
-C>* 10.255.0.24/30 is directly connected, eth2, weight 1, 00:06:20
-L>* 10.255.0.26/32 is directly connected, eth2, weight 1, 00:06:20
-O>* 10.255.0.28/30 [110/20] via 10.255.0.25, eth2, weight 1, 00:05:35
-O>* 10.255.0.32/30 [110/20] via 10.255.0.25, eth2, weight 1, 00:05:35
+O>* 10.0.0.1/32 [110/10] via 10.255.0.9, eth1, weight 1, 00:19:06
+O>* 10.0.0.2/32 [110/10] via 10.255.0.25, eth2, weight 1, 00:18:33
+O>* 10.0.0.11/32 [110/20] via 10.255.0.9, eth1, weight 1, 00:18:33
+  *                       via 10.255.0.25, eth2, weight 1, 00:18:33
+L * 10.0.0.12/32 is directly connected, lo, weight 1, 00:19:18
+C>* 10.0.0.12/32 is directly connected, lo, weight 1, 00:19:18
+O>* 10.0.0.21/32 [110/20] via 10.255.0.9, eth1, weight 1, 00:18:33
+  *                       via 10.255.0.25, eth2, weight 1, 00:18:33
+O>* 10.0.0.22/32 [110/20] via 10.255.0.9, eth1, weight 1, 00:18:33
+  *                       via 10.255.0.25, eth2, weight 1, 00:18:33
+C>* 10.10.10.0/24 is directly connected, eth0.10, weight 1, 00:19:18
+L>* 10.10.10.3/32 is directly connected, eth0.10, weight 1, 00:19:18
+C>* 10.10.20.0/24 is directly connected, eth0.20, weight 1, 00:19:18
+L>* 10.10.20.3/32 is directly connected, eth0.20, weight 1, 00:19:18
+C>* 10.10.30.0/23 is directly connected, eth0.30, weight 1, 00:19:18
+L>* 10.10.30.3/32 is directly connected, eth0.30, weight 1, 00:19:18
+C>* 10.10.40.0/24 is directly connected, eth0.40, weight 1, 00:19:18
+L>* 10.10.40.3/32 is directly connected, eth0.40, weight 1, 00:19:18
+O>* 10.20.100.0/24 [110/30] via 10.255.0.9, eth1, weight 1, 00:18:33
+  *                         via 10.255.0.25, eth2, weight 1, 00:18:33
+O>* 10.255.0.0/30 [110/20] via 10.255.0.9, eth1, weight 1, 00:18:33
+  *                        via 10.255.0.25, eth2, weight 1, 00:18:33
+O>* 10.255.0.4/30 [110/20] via 10.255.0.9, eth1, weight 1, 00:19:06
+C>* 10.255.0.8/30 is directly connected, eth1, weight 1, 00:19:18
+L>* 10.255.0.10/32 is directly connected, eth1, weight 1, 00:19:18
+O>* 10.255.0.12/30 [110/20] via 10.255.0.9, eth1, weight 1, 00:19:06
+O>* 10.255.0.16/30 [110/20] via 10.255.0.9, eth1, weight 1, 00:19:06
+O>* 10.255.0.20/30 [110/20] via 10.255.0.25, eth2, weight 1, 00:18:33
+C>* 10.255.0.24/30 is directly connected, eth2, weight 1, 00:19:18
+L>* 10.255.0.26/32 is directly connected, eth2, weight 1, 00:19:18
+O>* 10.255.0.28/30 [110/20] via 10.255.0.25, eth2, weight 1, 00:18:33
+O>* 10.255.0.32/30 [110/20] via 10.255.0.25, eth2, weight 1, 00:18:33
 
 ### show ip ospf neighbor
 Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
-10.0.0.1          1 Full/DR         6m13s             36.187s 10.255.0.9      eth1:10.255.0.10                     0     0     0
-10.0.0.2          1 Full/Backup     5m40s             37.360s 10.255.0.25     eth2:10.255.0.26                     0     0     0
+10.0.0.1          1 Full/DR         19m11s            39.016s 10.255.0.9      eth1:10.255.0.10                     0     0     0
+10.0.0.2          1 Full/Backup     18m37s            30.197s 10.255.0.25     eth2:10.255.0.26                     0     0     0
 

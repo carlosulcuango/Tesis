@@ -1,0 +1,315 @@
+{
+ "escenario": "E2b",
+ "descripcion": "Caída de uplink de acceso AA2↔D1A (lado de capa 2)",
+ "perfil": "P0",
+ "metodo": "F-P",
+ "run": "run-02",
+ "inicio": "2026-11-25T16:35:46-0500",
+ "unidades": "ms",
+ "computadora": {
+  "hostname": "carlos-Pro",
+  "placa": "ASUSTeK COMPUTER INC. P8H61-M LX R2.0",
+  "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+  "nucleo": "7.0.0-44-generic"
+ },
+ "versiones": {
+  "gns3server": "2.2.61",
+  "docker": "Docker version 29.10.0, build fdd4b8e",
+  "imagenes": {
+   "quay.io/frrouting/frr:10.7.1": "sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+   "campus-ovs:1.0": "sha256:231600b07c497ac570454168bb58dbbfe8266a4bdafd4452ebb1686e652292d5",
+   "campus-host:1.0": "sha256:048fea983dcf41da04aff48ba03e1a2126c2cad47ef2e2ac1c9caaab6a734ea2"
+  }
+ },
+ "commit": "652c3b7105c2f94570ddf12bc3fb1dfe7dd69689",
+ "arbol_modificado": true,
+ "parametros": {
+  "enlace": "D1A-SW5-AA20",
+  "extremo_inyeccion": "AA2 eth0",
+  "sonda": "fping -l -p 10 -D desde H20 hacia 10.20.100.11 y 10.10.20.1",
+  "fondo": "sin tráfico de fondo: el 30 % de la capacidad escalada depende de D-06/D-10 (pendiente)",
+  "espera_pre_s": 10,
+  "espera_falla_s": 60,
+  "recuperacion_min_s": 60
+ },
+ "anclaje": {
+  "desfase_ms": null,
+  "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"
+ },
+ "sondas_previas_eliminadas": true,
+ "t0_ms": 1795642627145,
+ "t0": "2026-11-25T16:37:07.145",
+ "inyeccion": {
+  "orden": "ovs-ofctl mod-port br0 eth0 down en AA2",
+  "duracion_orden_ms": 59
+ },
+ "t_restauracion_ms": 1795642688230,
+ "verificacion_recuperacion": {
+  "espera_minima_s": 60,
+  "intentos": [
+   {
+    "inicio_ms": 1795642748386,
+    "fin_ms": 1795642816018,
+    "duracion_ms": 67632,
+    "inicio_respecto_restauracion_ms": 60156,
+    "pass": true
+   }
+  ],
+  "pass": true,
+  "nota": "la duración real del corte en la recuperación está en t_out_preliminar"
+ },
+ "capturas": [
+  "E2b_P0_F-P_run-02_D1A-SW1-D2A-SW1.pcap",
+  "E2b_P0_F-P_run-02_D1A-SW2-D2A-SW2.pcap",
+  "E2b_P0_F-P_run-02_D1A-SW5-AA20.pcap",
+  "E2b_P0_F-P_run-02_D2A-SW4-AA21.pcap"
+ ],
+ "cpu": {
+  "muestras": 200,
+  "media_%": 38.9,
+  "max_%": 60,
+  "supera_85_%": false
+ },
+ "t_out_preliminar": {
+  "10.20.100.11": {
+   "respuestas": 19562,
+   "sondas_por_s": 98.2,
+   "falla": {
+    "t_out_ms": 10,
+    "t_out_respuestas_ms": 21,
+    "t_out_inicio_respecto_ref_ms": 42,
+    "mayor_tramo_ms": 10,
+    "mayor_tramo_inicio_respecto_ref_ms": 42,
+    "perdidas_totales": 1,
+    "tramos_con_perdida": [
+     {
+      "inicio_ms": 1795642627187,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 42
+     }
+    ]
+   },
+   "recuperacion": {
+    "criterio": "tramo más largo entre la restauración y el verde",
+    "ventana_ms": 127788,
+    "t_out_ms": 1990,
+    "t_out_respuestas_ms": 2020,
+    "t_out_inicio_respecto_ref_ms": 1013,
+    "perdidas_totales": 210,
+    "tramos_con_perdida": [
+     {
+      "inicio_ms": 1795642688235,
+      "perdidas": 2,
+      "t_out_sondas_ms": 20,
+      "t_out_respuestas_ms": 31,
+      "inicio_respecto_ref_ms": 5
+     },
+     {
+      "inicio_ms": 1795642688295,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 65
+     },
+     {
+      "inicio_ms": 1795642689243,
+      "perdidas": 199,
+      "t_out_sondas_ms": 1990,
+      "t_out_respuestas_ms": 2020,
+      "inicio_respecto_ref_ms": 1013
+     },
+     {
+      "inicio_ms": 1795642696454,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 8224
+     },
+     {
+      "inicio_ms": 1795642701251,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 19,
+      "inicio_respecto_ref_ms": 13021
+     },
+     {
+      "inicio_ms": 1795642715510,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 27280
+     },
+     {
+      "inicio_ms": 1795642722268,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 34038
+     },
+     {
+      "inicio_ms": 1795642734311,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 46081
+     },
+     {
+      "inicio_ms": 1795642778220,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 19,
+      "inicio_respecto_ref_ms": 89990
+     },
+     {
+      "inicio_ms": 1795642787319,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 99089
+     },
+     {
+      "inicio_ms": 1795642805336,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 117106
+     }
+    ]
+   }
+  },
+  "10.10.20.1": {
+   "respuestas": 19772,
+   "sondas_por_s": 99.2,
+   "falla": {
+    "t_out_ms": 10,
+    "t_out_respuestas_ms": 19,
+    "t_out_inicio_respecto_ref_ms": 48,
+    "mayor_tramo_ms": 10,
+    "mayor_tramo_inicio_respecto_ref_ms": 48,
+    "perdidas_totales": 1,
+    "tramos_con_perdida": [
+     {
+      "inicio_ms": 1795642627193,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 19,
+      "inicio_respecto_ref_ms": 48
+     }
+    ]
+   },
+   "recuperacion": {
+    "criterio": "tramo más largo entre la restauración y el verde",
+    "ventana_ms": 127788,
+    "t_out_ms": 10,
+    "t_out_respuestas_ms": 22,
+    "t_out_inicio_respecto_ref_ms": 1016,
+    "perdidas_totales": 1,
+    "tramos_con_perdida": [
+     {
+      "inicio_ms": 1795642689246,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 1016
+     }
+    ]
+   }
+  }
+ },
+ "vigia_base_tramas_s": {
+  "D1A-SW.eth0": 105.6,
+  "D1A-SW.eth1": 102.1,
+  "D1A-SW.eth2": 1.0,
+  "D1A-SW.eth3": 1.0,
+  "D1A-SW.eth4": 1.0,
+  "D1A-SW.eth5": 203.1,
+  "D1A-SW.eth6": 0.0,
+  "D1A-SW.eth7": 0.0,
+  "D2A-SW.eth0": 100.5,
+  "D2A-SW.eth1": 6.1,
+  "D2A-SW.eth2": 1.0,
+  "D2A-SW.eth3": 0.0,
+  "D2A-SW.eth4": 0.0,
+  "D2A-SW.eth5": 0.0,
+  "D2A-SW.eth6": 0.0,
+  "D2A-SW.eth7": 0.0,
+  "D1B-SW.eth0": 2.0,
+  "D1B-SW.eth1": 101.1,
+  "D1B-SW.eth2": 1.0,
+  "D1B-SW.eth3": 100.1,
+  "D1B-SW.eth4": 0.0,
+  "D1B-SW.eth5": 0.0,
+  "D1B-SW.eth6": 0.0,
+  "D1B-SW.eth7": 0.0,
+  "D2B-SW.eth0": 100.1,
+  "D2B-SW.eth1": 3.1,
+  "D2B-SW.eth2": 1.0,
+  "D2B-SW.eth3": 0.0,
+  "D2B-SW.eth4": 0.0,
+  "D2B-SW.eth5": 0.0,
+  "D2B-SW.eth6": 0.0,
+  "D2B-SW.eth7": 0.0,
+  "AA1.eth0": 6.1,
+  "AA1.eth1": 1.0,
+  "AA1.eth2": 5.1,
+  "AA1.eth3": 0.0,
+  "AA1.eth4": 0.0,
+  "AA1.eth5": 0.0,
+  "AA1.eth6": 0.0,
+  "AA1.eth7": 0.0,
+  "AA2.eth0": 205.8,
+  "AA2.eth1": 5.1,
+  "AA2.eth2": 200.7,
+  "AA2.eth3": 0.0,
+  "AA2.eth4": 0.0,
+  "AA2.eth5": 0.0,
+  "AA2.eth6": 0.0,
+  "AA2.eth7": 0.0,
+  "AA3.eth0": 5.1,
+  "AA3.eth1": 5.1,
+  "AA3.eth2": 0.0,
+  "AA3.eth3": 0.0,
+  "AA3.eth4": 0.0,
+  "AA3.eth5": 0.0,
+  "AA3.eth6": 0.0,
+  "AA3.eth7": 0.0,
+  "AB1.eth0": 101.9,
+  "AB1.eth1": 2.0,
+  "AB1.eth2": 100.1,
+  "AB1.eth3": 0.0,
+  "AB1.eth4": 0.0,
+  "AB1.eth5": 0.0,
+  "AB1.eth6": 0.0,
+  "AB1.eth7": 0.0
+ },
+ "fin": "2026-11-25T16:40:18-0500",
+ "restauracion": {
+  "metodo": "subir el puerto (F-P)",
+  "detalle": {
+   "orden": "ovs-ofctl mod-port br0 eth0 up en AA2"
+  },
+  "vigilancia": {
+   "umbral_bucle_tramas_s": 200,
+   "umbral_sobre_base": true,
+   "bucle_detectado": false,
+   "primer_exceso": null,
+   "pico": [
+    1795642689.74,
+    175.4,
+    "D2A-SW.eth4"
+   ],
+   "muestras": 60
+  }
+ },
+ "bucle_en_restauracion": false,
+ "fase_recuperacion_valida": true,
+ "t0_validacion": {
+  "t0_captura_ms": 1795642627192,
+  "desfase_respecto_t0_ms": 46.736,
+  "criterio": "última trama del host de la sonda por el enlace que falla",
+  "captura": "E2b_P0_F-P_run-02_D1A-SW5-AA20.pcap",
+  "nota": "añadido el 25/11/2026 tras la ejecución, con la misma función que usa ya run_escenario.py"
+ }
+}
