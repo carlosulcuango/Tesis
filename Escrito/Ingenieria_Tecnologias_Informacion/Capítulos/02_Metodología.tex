@@ -602,7 +602,7 @@ La Tabla~\ref{tab:protocolos_capa} ordena los protocolos del modelo por capa y l
     \hline
     \Ri Enrutamiento interior & \Ri OSPFv2, área única 0 & \Ri FRRouting & \Ri IOS de los conmutadores multicapa 3650 \tabularnewline
     \hline
-    \Ri Primer salto & \Ri VRRPv3 & \Ri VRRPv3; implementación pendiente (D-03) & \Ri HSRPv2, porque Packet Tracer 9.0.1 no implementa VRRP (V-03) \tabularnewline
+    \Ri Primer salto & \Ri VRRPv3 & \Ri VRRPv3 con \texttt{vrrpd} de FRRouting & \Ri HSRPv2, porque Packet Tracer 9.0.1 no implementa VRRP (V-03) \tabularnewline
     \hline
     \Ri Detección rápida & \Ri BFD \cite{rfc5880} & \Ri Solo como extensión opcional & \Ri No soportada; excluida de la comparación \tabularnewline
     \hline
@@ -727,7 +727,7 @@ Todas las mediciones, en GNS3 y en Packet Tracer, se ejecutan en una única comp
   \fuente{Elaboración propia}
 \end{table}
 
-La ejecución obedece a cinco reglas:
+La única configuración del sistema que requiere el modelo es ampliar el perfil de AppArmor que Ubuntu aplica a \texttt{vrrpd}, para permitirle los sockets que VRRP necesita, sin modificar el perfil original. La ejecución obedece a cinco reglas:
 
 \begin{itemize}
   \item \textbf{Aislamiento.} El proyecto GNS3 no contiene nodos que lo conecten con la tarjeta de red física. Si las tramas de los protocolos del modelo salieran a la red de la universidad, el trabajo intervendría sobre la infraestructura. Se comprueba capturando en la tarjeta física: en V-04 no apareció ninguna trama del modelo, y la prueba se repite en E0.
@@ -941,7 +941,7 @@ La Tabla~\ref{tab:decisiones} recoge las decisiones de diseño y su estado a la 
     \hline
     \Ri D-02 & \Ri OSPFv2 en área única 0 & \Ri Propuesta; comprobada en GNS3 y en la prueba de Packet Tracer & \Ri Multiárea; EIGRP, descartado \tabularnewline
     \hline
-    \Ri D-03 & \Ri VRRPv3 en GNS3 y HSRPv2 en Packet Tracer, con temporizadores alineados & \Ri Packet Tracer: confirmada (V-03). GNS3: implementación pendiente & \Ri \texttt{vrrpd} de FRRouting o \texttt{keepalived} \tabularnewline
+    \Ri D-03 & \Ri VRRPv3 en GNS3 y HSRPv2 en Packet Tracer, con temporizadores alineados & \Ri Implementada en ambos modelos & \Ri \texttt{keepalived}, no necesario \tabularnewline
     \hline
     \Ri D-04 & \Ri RSTP con la misma raíz para todas las VLAN & \Ri Propuesta; implementada en GNS3 & \Ri MSTP, fuera del alcance \tabularnewline
     \hline
@@ -980,7 +980,7 @@ La Tabla~\ref{tab:decisiones} recoge las decisiones de diseño y su estado a la 
 
 \textbf{Enrutamiento interior.} Se elige OSPFv2 \cite{rfc2328} porque es un protocolo abierto y común a los dos entornos. EIGRP se descarta porque es de origen propietario y no está disponible de forma equivalente en los dos entornos. Se usa un área única; la división en un área por bloque queda como alternativa (D-02). Con dos caminos de igual coste desde cada nodo de distribución hacia el núcleo, la tabla de reenvío reparte el tráfico por flujo mediante ECMP \cite{rfc2991,rfc2992}.
 
-\textbf{Primer salto.} El estándar de referencia es VRRPv3 \cite{rfc9568}, que en GNS3 se ejecutará en los nodos FRRouting; la implementación concreta queda pendiente (D-03). Packet Tracer 9.0.1 no implementa VRRP (V-03), por lo que en ese entorno se usa HSRPv2 \cite{rfc2281} con temporizadores alineados. La comparación del primer salto es, por tanto, funcional: mide cuánto tarda el respaldo en asumir la puerta de enlace, no el mismo protocolo en dos implementaciones.
+\textbf{Primer salto.} El estándar de referencia es VRRPv3 \cite{rfc9568}, que en GNS3 ejecuta el demonio \texttt{vrrpd} de FRRouting sobre interfaces virtuales con la dirección MAC virtual del estándar; el respaldo declara caído al maestro a los 3,6~s (D-03). Packet Tracer 9.0.1 no implementa VRRP (V-03), por lo que en ese entorno se usa HSRPv2 \cite{rfc2281} con temporizadores alineados. La comparación del primer salto es, por tanto, funcional: mide cuánto tarda el respaldo en asumir la puerta de enlace, no el mismo protocolo en dos implementaciones.
 
 \textbf{Árbol de expansión y agregación.} Se usa RSTP \cite{ieee8021d2004} con la misma raíz y las mismas prioridades para todas las VLAN, de modo que el árbol de una sola instancia de Open vSwitch coincida con el de la variante por VLAN de Packet Tracer. La agregación se negocia con LACP \cite{ieee8021ax2020}, disponible en ambos entornos; PAgP se descarta por ser propietario. En GNS3 se usa la tasa rápida de LACP: si la falla de un miembro no interrumpe la portadora, se detecta a los 3~s en lugar de a los 90~s. Packet Tracer no permite elegir la tasa, pero envía los mensajes LACP cada segundo (DV-08). Los agregados propios de Open vSwitch no participan en RSTP, según su documentación, y eso provocó un bucle al cerrar la topología. Por eso el agregado lo forma el núcleo de Linux con 802.3ad y se conecta a Open vSwitch como un puerto más, que sí participa en el árbol; los costes RSTP se fijan en 3 para el agregado y 4 para un enlace suelto, los mismos que usa Packet Tracer, para que ambos modelos elijan el mismo árbol (D-15). El modelo se arranca por etapas, con los enlaces entre conmutadores suspendidos hasta comprobar cada uno.
 

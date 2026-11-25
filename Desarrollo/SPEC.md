@@ -149,7 +149,7 @@ Packet Tracer 9.0.1 rechaza las máscaras /31 en enlaces enrutados («Bad mask /
 | Agregación | IEEE 802.1AX (LACP) | *Bonding* 802.3ad del núcleo Linux (`lacp_rate fast`, hash `layer3+4`) creado en el contenedor OVS y conectado a Open vSwitch como un puerto (D‑15) | `channel-group N mode active` | LACP en ambos; PAgP descartado por ser propietario |
 | Árbol de expansión | IEEE 802.1w | OVS RSTP (instancia única), con costes fijados: agregado 3 y troncal suelto 4, como en PT | `spanning-tree mode rapid-pvst` | Ver divergencia DV‑01 |
 | IGP | OSPFv2, área única 0 | FRRouting (`ospfd`) | IOS (3650) | Común a ambos entornos y abierto; EIGRP descartado por ser de origen propietario y no estar disponible de forma equivalente en ambos entornos |
-| FHRP | RFC 9568 (VRRPv3) | VRRPv3; implementación pendiente (D‑03) | **HSRPv2** | Packet Tracer 9.0.1 no implementa VRRP (V‑03). Ver DV‑02 |
+| FHRP | RFC 9568 (VRRPv3) | VRRPv3 con `vrrpd` de FRRouting sobre interfaces *macvlan* (VRID = número de VLAN) | **HSRPv2** | Packet Tracer 9.0.1 no implementa VRRP (V‑03). Ver DV‑02 |
 | Detección rápida | BFD (RFC 5880) | Solo extensión opcional | No soportado | Excluido de la comparación |
 
 **Temporizadores de línea base (idénticos en ambos entornos cuando la plataforma lo permite):**
@@ -246,6 +246,7 @@ Las mediciones de los escenarios (E0–E4), en GNS3 y en Packet Tracer, se ejecu
 - **RAM** mínima de 8 GB. El modelo en reposo ocupa menos de 0,5 GB (§5.3), y el resto queda para el sistema, el tráfico de prueba y las capturas.
 - **Disco** con al menos 40 GB libres.
 - **Permisos** de administrador para instalar el software.
+- **AppArmor:** Ubuntu 26.04 aplica a `/usr/lib/frr/vrrpd` un perfil que no permite sockets *raw*, también dentro de los contenedores. Se amplía, sin modificar el perfil original, con `/etc/apparmor.d/local/vrrpd` (`capability net_raw,`) y se recarga con `apparmor_parser -r` (D‑03). Es la única configuración del sistema que requiere el modelo.
 - **Persistencia:** lo instalado y los datos DEBEN conservarse al apagar. En la computadora identificada se observó que lo instalado se conservó tras apagados completos (23 y 24/11/2026).
 - **Internet** para iniciar sesión en Packet Tracer (Cisco Networking Academy) y para el *push* a Git.
 - **Software** (versiones exactas fijadas en D‑07):
@@ -608,7 +609,9 @@ Desarrollo/
   - `links/{id}` con `suspend: true/false`;
   - `links/{id}/start_capture` y `stop_capture`;
   - `nodes/{id}/start` y `stop`.
-- **Arranque del modelo:** siempre con `scripts/arranque_por_etapas.py` (R‑12).
+- **Arranque del modelo:** siempre con `scripts/arranque_por_etapas.py` (R‑12). Cada router borra los `.pid` antiguos de FRRouting antes de arrancar, porque GNS3 reutiliza el contenedor, y el script comprueba que siga vivo.
+- **Ajustes de los routers de distribución para VRRP:** `arp_ignore=1`, para que el respaldo no responda al ARP de la IP virtual, e `ignore_routes_with_linkdown=1`, para que el núcleo no use por ECMP la ruta de la interfaz virtual inactiva del respaldo.
+- **Verificación:** `scripts/verificar.py` comprueba RF‑02, RF‑04, RF‑05, RF‑06 y RF‑07 y devuelve PASS o FAIL; RF‑03 requiere capturas.
 - **Configuración de nodos:** las configuraciones de FRRouting, OVS y hosts se generan con `scripts/generar_configs.py` a partir del plan de §4 definido en `scripts/modelo.py`, se versionan como texto en `configs/` y se copian a los contenedores. Un nodo Docker se reinicia con *stop* + *start* desde la API, porque en GNS3 2.2.61 *reload* lo deja sin interfaces.
 - **Comandos dentro de los nodos:** se ejecutan con `docker exec` sobre los contenedores (`scripts/construir.py`).
 - **Flujo de `run_escenario.py <Exx> <perfil> <método> <n>`:**
@@ -642,7 +645,7 @@ Desarrollo/
 |---|---|---|---|---|
 | D‑01 | Herramientas limitadas a las «Tecnologías sugeridas» de la propuesta. En GNS3: FRRouting + Open vSwitch + Docker/VPCS; sin imágenes de fabricante | **Aprobada**; actualizada por D‑14 (VyOS deja de usarse) | — | — |
 | D‑02 | IGP: OSPFv2 en área única 0 | Propuesta. En GNS3, 18 adyacencias FULL y ECMP (evidencia de D‑09); en PT, OSPF y ECMP comprobados en la topología mínima de V‑03 | Multiárea (área por bloque); EIGRP (descartado) | Aprobación en H1 |
-| D‑03 | FHRP: HSRPv2 en PT y VRRPv3 en GNS3, con temporizadores alineados | **PT: confirmada por V‑03** (PT 9.0.1 no implementa VRRP; HSRPv2 con 1 s / 3 s funciona). **GNS3: pendiente** de elegir la implementación de VRRPv3 (`vrrpd` de FRRouting, que requiere interfaces *macvlan*, o `keepalived`, que VyOS usa internamente pero no está en la lista de §5.1 y requeriría justificarlo) y probarla | — | Antes de H1 |
+| D‑03 | FHRP: HSRPv2 en PT y VRRPv3 en GNS3, con temporizadores alineados | **Implementada en ambos.** PT: HSRPv2 (V‑03; PT 9.0.1 no implementa VRRP). GNS3: `vrrpd` de FRRouting sobre *macvlan* con la MAC virtual 00:00:5e:00:01:<VRID>, VRID = VLAN, prioridades 110/100, anuncio de 1 s y *preempt*; maestro caído a los 3,6 s; RF‑02 y RF‑07 en PASS (evidencia en `data/raw/gns3/D-03/`) | `keepalived` (no necesario; fuera de §5.1) | — |
 | D‑04 | STP: RSTP; la raíz es la misma para todas las VLAN | Propuesta; implementada en GNS3 (raíz D1x, puertos alternativos en el acceso) tras D‑15 | MSTP (802.1s), fuera del alcance | Antes de H1 |
 | D‑05 | Solo IPv4 en la línea base | Propuesta | Dual stack (extensión) | Aprobación en H1 |
 | D‑06 | Factor de escala de capacidad k = 1:100 | Provisional | 1:10 si la computadora lo soporta | Semana 6 (prueba de capacidad) |
@@ -704,6 +707,7 @@ Desarrollo/
 | R‑08 | Pérdida de trabajo o configuraciones | Baja | Alto | Git con push diario a un remoto privado |
 | R‑09 | Computadora de ejecución con disponibilidad limitada | Media | Alto | Acceso presencial y remoto; acuerdo de uso para las semanas 6–8 (D‑11); *push* al final de cada sesión; ejecución sin supervisión |
 | R‑12 | Bucles de capa 2 durante el arranque del modelo GNS3 (ocurrió dos veces antes de cerrar D‑15) | Media | Alto | Arrancar siempre por etapas con `scripts/arranque_por_etapas.py`: routers, cada switch aislado, distribución y acceso de uno en uno, con un vigilante de tramas por segundo que corta los enlaces si se dispara |
+| R‑13 | Pico transitorio de tramas al conectar enlaces de acceso (1 200 tramas/s durante 1 s al conectar el tercer enlace de AA1) | Media | Medio | Investigarlo antes de E2 y E4; vigilante con umbral de 2 000 tramas/s activo en cada arranque |
 | R‑10 | Diferencias de hardware entre computadoras, si se usa más de una, que alteran los tiempos | Media | Medio | Una sola computadora por campaña; identificador en `meta.json` |
 | R‑11 | Tramas del modelo filtradas a la red del laboratorio | Baja | Alto | Sin nodos *Cloud*/*NAT* puenteados; prueba de aislamiento en V‑04 (§5.4) |
 
@@ -776,3 +780,4 @@ Desarrollo/
 | §2, §13 (D‑16) | Se registra la aprobación de los cuatro objetivos específicos | Revisión del tutor del 17/11/2026 (A1) |
 | §4.4, §5.5, §7.1 (DV‑08), §9.2, §12.1, §12.2, D‑02, D‑03, D‑07, D‑13 | Precisiones tras contrastar el SPEC con la evidencia del repositorio: periodo LACP de GNS3 por medir, comprobaciones de V‑03 pendientes, scripts y archivos reales, ejecución de PT manual o automatizada, versiones de Wireshark y Python | Revisión de la evidencia de V‑01, V‑03 y V‑04 (25/11/2026) |
 | §4.4, §5.3, RF‑05, §12.2, D‑04, D‑15, R‑12 | LACP con el *bonding* del núcleo como puerto de OVS, imagen `campus-ovs`, costes RSTP 3/4 y arranque por etapas | Cierre de D‑15 (25/11/2026) |
+| §4.4, §5.4, §12.2, D‑03, R‑13 | VRRPv3 con `vrrpd` y *macvlan*, ampliación de AppArmor, ajustes `arp_ignore` e `ignore_routes_with_linkdown`, `verificar.py` | Cierre de D‑03 (25/11/2026) |
