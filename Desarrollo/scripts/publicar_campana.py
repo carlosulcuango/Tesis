@@ -2,7 +2,14 @@
 con --subir, la publica como assets de una release de GitHub (25/11/2026).
 
 Uso (desde Desarrollo/):
-    python3 scripts/publicar_campana.py data/raw/gns3/E2b [--fecha 2026-11-25] [--salida ~/TESIS-releases] [--subir]
+    python3 scripts/publicar_campana.py data/raw/gns3/E2b [--fecha 2026-11-25] [--salida ~/TESIS-releases]
+                                        [--comprobar | --subir]
+
+0. Con --subir o --comprobar, antes de nada: el commit local (HEAD) tiene que estar ya subido a la rama remota
+   (git fetch y HEAD contenido en origin/<rama>), y la carpeta y el manifiesto no pueden tener cambios sin commit
+   ni archivos sin seguimiento (salvo los ignorados, las capturas). Si no, se aborta con un mensaje. Así la etiqueta de
+   la release (--target HEAD) coincide con los datos del .tar. --comprobar hace solo esto y la verificación del
+   manifiesto (paso 1), muestra la orden gh que se ejecutaría y no crea ningún .tar ni sube nada.
 
 1. Comprueba que cada .pcap/.pcapng de la carpeta está en data/raw/manifiesto_capturas.sha256 con el mismo SHA-256
    (si falta alguno o no coincide, se detiene: hay que regenerar el manifiesto con manifiesto_capturas.py).
@@ -11,7 +18,8 @@ Uso (desde Desarrollo/):
    El primero lleva además «manifiesto_campana.sha256» (las líneas del manifiesto de esa carpeta).
 3. Relee cada .tar y comprueba el SHA-256 de cada captura frente al manifiesto; escribe <etiqueta>.SHA256SUMS con
    la suma de cada .tar.
-4. Con --subir: gh release create campana-<Exx>-<fecha> <tars> <SHA256SUMS> (requiere gh con sesión iniciada).
+4. Con --subir: gh release create campana-<Exx>-<fecha> <tars> <SHA256SUMS> --target <HEAD> (requiere gh con sesión
+   iniciada).
 """
 import argparse
 import hashlib
@@ -69,12 +77,41 @@ def repartir(lista):
     return grupos
 
 
+def git(*args):
+    r = subprocess.run(["git", *args], cwd=RAIZ, capture_output=True, text=True)
+    return r.returncode, r.stdout.strip(), r.stderr.strip()
+
+
+def commit_publicado(carpeta):
+    """Devuelve el SHA de HEAD si ya está en la rama remota y la carpeta coincide con él; si no, aborta."""
+    cod, rama_rem, err = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
+    if cod:
+        raise SystemExit("ABORTADO: la rama local no tiene rama remota asociada (%s)" % err)
+    remoto = rama_rem.split("/", 1)[0]
+    cod, _, err = git("fetch", "--quiet", remoto)
+    if cod:
+        raise SystemExit("ABORTADO: no se pudo consultar %s (git fetch): %s" % (remoto, err))
+    _, head, _ = git("rev-parse", "HEAD")
+    if git("merge-base", "--is-ancestor", head, rama_rem)[0]:
+        _, pend, _ = git("log", "--oneline", "%s..HEAD" % rama_rem)
+        raise SystemExit("ABORTADO: el commit local %s no está subido a %s. Haz push antes de publicar.\n"
+                         "Commits sin subir:\n%s" % (head[:7], rama_rem, pend))
+    _, sucio, _ = git("status", "--porcelain", "--", carpeta, MANIFIESTO)
+    if sucio:
+        raise SystemExit("ABORTADO: la carpeta o el manifiesto tienen cambios sin commit o archivos sin seguimiento; "
+                         "el .tar no coincidiría con %s:\n%s" % (head[:7], sucio))
+    return head, rama_rem
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("carpeta")
     ap.add_argument("--fecha", default=time.strftime("%Y-%m-%d"))
     ap.add_argument("--salida", default=os.path.expanduser("~/TESIS-releases"))
-    ap.add_argument("--subir", action="store_true")
+    grupo = ap.add_mutually_exclusive_group()
+    grupo.add_argument("--subir", action="store_true")
+    grupo.add_argument("--comprobar", action="store_true",
+                       help="solo comprueba commit y manifiesto y muestra la orden gh; no crea .tar ni sube nada")
     ap.add_argument("--notas", default="")
     ap.add_argument("--limite-mb", type=float, help="solo para probar el reparto en partes (por defecto, < 2 GB)")
     o = ap.parse_args()
@@ -84,6 +121,10 @@ def main():
     carpeta = os.path.abspath(o.carpeta)
     esc = os.path.basename(carpeta.rstrip("/"))
     etiqueta = "campana-%s-%s" % (esc, o.fecha)
+    head = None
+    if o.subir or o.comprobar:
+        head, rama_rem = commit_publicado(carpeta)
+        print("commit %s: subido a %s y sin cambios locales en la carpeta ni en el manifiesto" % (head[:7], rama_rem))
     man = leer_manifiesto()
     lista = archivos(carpeta)
     # 1. capturas frente al manifiesto
@@ -96,6 +137,12 @@ def main():
         raise SystemExit("capturas que NO coinciden con el manifiesto: %s" % distintas[:5])
     print("%s: %d archivos (%.1f MB), %d capturas, todas coinciden con el manifiesto"
           % (etiqueta, len(lista), sum(t for _, t in lista) / 1e6, len(caps)))
+    if o.comprobar:
+        n = len(repartir(lista))
+        partes = ["%s.tar" % etiqueta] if n == 1 else ["%s-parte%d.tar" % (etiqueta, i) for i in range(1, n + 1)]
+        print("COMPROBACIÓN (no se crea ni se sube nada). Se ejecutaría:\n  gh release create %s %s %s.SHA256SUMS "
+              "--target %s --title %s --notes ..." % (etiqueta, " ".join(partes), etiqueta, head, etiqueta))
+        return 0
     # 2. .tar de menos de 2 GB
     os.makedirs(o.salida, exist_ok=True)
     grupos = repartir(lista)
@@ -137,7 +184,8 @@ def main():
                             "manifiesto_campana.sha256 dentro del .tar y data/raw/manifiesto_capturas.sha256 en el "
                             "repositorio; sumas de los .tar en %s." % (esc, os.path.relpath(carpeta, RAIZ),
                                                                          os.path.basename(sumas)))
-        r = subprocess.run(["gh", "release", "create", etiqueta, *tars, sumas, "--title", etiqueta, "--notes", notas],
+        r = subprocess.run(["gh", "release", "create", etiqueta, *tars, sumas, "--target", head,
+                            "--title", etiqueta, "--notes", notas],
                            cwd=RAIZ, capture_output=True, text=True)
         print(r.stdout.strip() or r.stderr.strip())
         return r.returncode
