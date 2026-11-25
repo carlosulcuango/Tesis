@@ -1,0 +1,7 @@
+# D-03 · Primer arranque con vrrpd funcionando (tras la ampliación de AppArmor), 25/11/2026.
+# VRRP correcto (D1x Master, D2x Backup; RF-07 PASS) pero RF-02 FAIL: todo el tráfico entre bloques se perdía.
+# Causa: en el Backup la macvlan (protodown) deja la ruta conectada 10.10.x.0/24 «linkdown» y el núcleo la elige:
+#   D2A-R: 10.10.10.0/24 dev vrrp4-10 ... linkdown  ->  ip route get 10.10.10.11 = dev vrrp4-10
+#   C1 envía 10.10.10.0/24 por ECMP a D1A-R y D2A-R, así que la parte que pasa por el Backup se descartaba.
+# Corrección: net.ipv4.conf.all.ignore_routes_with_linkdown=1 en arranque.sh de la distribución. Probado en caliente:
+#   D2A-R ip route get 10.10.10.11 = dev eth0.10; H10 y H30 -> 10.20.100.11/.12: 5/5.

@@ -1,0 +1,22 @@
+# D-03 · Fallo del 25/11/2026 09:54: el contenedor C1 terminó solo (exit 0) ~1 s después de arrancar.
+# docker logs: watchfrr «Terminating on signal». docker events (sin evento kill externo):
+09:54:16 start
+09:54:17 attach
+09:54:17 exec_create: /gns3/bin/busybox sh -c while true; do TERM=vt100 /gns3/bin/busybox sh; done
+09:54:17 exec_start: /gns3/bin/busybox sh -c while true; do TERM=vt100 /gns3/bin/busybox sh; done
+09:54:17 exec_create: sh -c ls /sys/class/net
+09:54:17 exec_start: sh -c ls /sys/class/net
+09:54:17 exec_die
+09:54:17 exec_create: sh -c cat > /etc/frr/daemons && chown frr:frr /etc/frr/daemons
+09:54:17 exec_start: sh -c cat > /etc/frr/daemons && chown frr:frr /etc/frr/daemons
+09:54:17 exec_die
+09:54:17 exec_create: sh -c cat > /etc/frr/vtysh.conf && chown frr:frr /etc/frr/vtysh.conf
+09:54:17 exec_start: sh -c cat > /etc/frr/vtysh.conf && chown frr:frr /etc/frr/vtysh.conf
+09:54:17 exec_die
+09:54:17 exec_create: sh -c cat > /etc/frr/frr.conf && chown frr:frr /etc/frr/frr.conf
+09:54:17 exec_start: sh -c cat > /etc/frr/frr.conf && chown frr:frr /etc/frr/frr.conf
+09:54:17 exec_die
+09:54:17 die
+# Hipótesis (no reproducida a voluntad): .pid antiguos en /var/run/frr (no es tmpfs y GNS3 reutiliza el contenedor);
+# daemon_stop de frrcommon.sh hace kill al PID del .pid si existe (kill -0), y con PID reutilizados puede matar a watchfrr.
+# Medidas: arranque.sh borra /var/run/frr/*.pid; arranque_por_etapas.py comprueba que el router sigue vivo y vtysh responde, con un reintento.

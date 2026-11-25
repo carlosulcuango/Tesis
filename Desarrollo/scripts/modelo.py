@@ -30,6 +30,12 @@ P2P = [("C1", 0, "C2", 0),
 P2P_PREFIJO = 30
 # Distribución: eth0 = troncal 802.1Q interno hacia Dx-SW. D1 = .2, D2 = .3 (§4.2)
 DIST_R = {"D1A-R": ("A", 2), "D2A-R": ("A", 3), "D1B-R": ("B", 2), "D2B-R": ("B", 3)}
+# FHRP en GNS3 (D-03, usuario 25/11/2026): VRRPv3 con vrrpd de FRRouting. IP virtual .1 en cada VLAN,
+# D1x prioridad 110 (maestro), D2x 100, preempt activado, anuncio cada 1000 ms (SPEC §4.4, P0 y P1).
+# ELECCIÓN: VRID = número de VLAN; MAC virtual 00:00:5e:00:01:<VRID> (RFC 9568).
+VRRP_ANUNCIO_MS = 1000
+VRRP_PRIORIDAD = {2: 110, 3: 100}   # por el .2 / .3 del router en DIST_R
+VRRP_VIP_HOST = 1
 
 # --- Switches OVS ----------------------------------------------------------
 # Puertos: ("acceso", vlan) | ("troncal", bloque) | ("bond", nombre, [miembros], bloque)

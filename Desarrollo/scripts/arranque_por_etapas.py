@@ -1,6 +1,6 @@
 """Arranque del campus por etapas con vigilante de tramas/s (D-15, 25/11/2026).
 
-Etapa 1: routers FRR. Etapa 2: distribución (Dx-SW). Etapa 3: acceso, de uno en uno, con sus
+Etapa 1: routers FRR (con configs/frr/ copiado). Etapa 2: distribución (Dx-SW). Etapa 3: acceso, de uno en uno, con sus
 enlaces suspendidos hasta aplicar la configuración nueva. Etapa 4: hosts. Después de configurar,
 cada OVS se reinicia (stop + start) para comprobar que los bonds se recrean solos.
 Vigilante: si un puerto de cualquier OVS supera UMBRAL tramas/s, suspende todos los enlaces
@@ -155,6 +155,60 @@ def verificar_cfg(pid, n):
         raise SystemExit("%s: verificación fallida: %s" % (n, "; ".join(errores)))
 
 
+def copiar(pid, n, origen, destino, propietario=None):
+    with open(origen) as f:
+        cmd = "cat > %s" % destino + (" && chown %s %s" % (propietario, destino) if propietario else "")
+        r = subprocess.run(["docker", "exec", "-i", contenedor(pid, n), "sh", "-c", cmd], input=f.read(),
+                           capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit("%s: no se pudo escribir %s: %s" % (n, destino, r.stderr))
+
+
+REINTENTOS = []   # (router, motivo): se guarda en 0-vigilante.json
+
+
+def vivo(pid, n):
+    r = subprocess.run(["docker", "inspect", "-f", "{{.State.Running}}", contenedor(pid, n)],
+                       capture_output=True, text=True)
+    return r.stdout.strip() == "true"
+
+
+def arrancar_router(pid, r):
+    """start (o stop+start) y comprobar que el contenedor sigue vivo y vtysh responde; un reintento."""
+    for intento in (1, 2):
+        if intento == 2 or nodos(pid)[r]["status"] == "started":
+            nodo(pid, r, "stop")
+        nodo(pid, r, "start")
+        esperar_eth(pid, r)
+        bien = False
+        for _ in range(30):
+            time.sleep(1)
+            if not vivo(pid, r):
+                break
+            if subprocess.run(["docker", "exec", contenedor(pid, r), "vtysh", "-c", "show version"],
+                              capture_output=True).returncode == 0:
+                time.sleep(3)
+                bien = vivo(pid, r)
+                break
+        if bien:
+            return
+        REINTENTOS.append([r, intento, time.strftime("%H:%M:%S"), "contenedor caído o vtysh sin respuesta"])
+    raise SystemExit("%s: FRR no arranca tras 2 intentos" % r)
+
+
+def aplicar_frr(pid, r):
+    """configs/frr/<r>/ -> /etc/frr (volumen persistente) y stop + start para que arranque.sh y FRR la lean."""
+    for arch in ("daemons", "vtysh.conf", "frr.conf", "arranque.sh"):
+        copiar(pid, r, os.path.join(CONFIGS, "frr", r, arch), "/etc/frr/" + arch, "frr:frr")
+    arrancar_router(pid, r)
+
+
+def aplicar_host(pid, h):
+    copiar(pid, h, os.path.join(CONFIGS, "hosts", h + ".interfaces"), "/etc/network/interfaces")
+    nodo(pid, h, "stop")
+    nodo(pid, h, "start")
+
+
 def estado_sw(pid, n):
     bonds = sorted(m.SWITCHES[n]["bonds"])
     return {"rstp": sh(pid, n, "ovs-appctl rstp/show br0"),
@@ -192,8 +246,8 @@ def main(salida):
     try:
         # Etapa 1: routers (si ya estaban en marcha, se dejan)
         for r in m.LOOPBACK:
-            if nodos(pid)[r]["status"] != "started":
-                nodo(pid, r, "start")
+            arrancar_router(pid, r)
+            aplicar_frr(pid, r)           # configuración desde el repositorio (RF-08)
         t0 = time.time()
         while ospf_full(pid) < 18 and time.time() - t0 < 120:
             time.sleep(2)
@@ -247,6 +301,8 @@ def main(salida):
         for h in m.HOSTS:
             if nodos(pid)[h]["status"] != "started":
                 nodo(pid, h, "start")
+            esperar_eth(pid, h)
+            aplicar_host(pid, h)
         time.sleep(8)
         comprobar(vig)
         pings = {}
@@ -263,6 +319,7 @@ def main(salida):
         vig.join(timeout=5)
         log["pico_tramas_s"] = round(vig.max, 1)
         log["disparado"] = vig.disparado
+        log["reintentos_router"] = REINTENTOS
         log["fin"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
         guardar(salida, "0-vigilante.json", log)
         print("vigilante: pico", round(vig.max, 1), "tramas/s; disparado:", vig.disparado, flush=True)

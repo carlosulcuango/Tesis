@@ -1,0 +1,40 @@
+# D-03 · vrrpd bloqueado por AppArmor del host (25/11/2026)
+# El perfil /etc/apparmor.d/vrrpd (paquete apparmor de Ubuntu 26.04, Canonical 2024) se asocia por ruta a
+# /usr/lib/frr/vrrpd, también dentro de los contenedores, y no concede capability net_raw.
+
+## vrrpd (log FRR de D1A-R)
+2026/11/25 15:06:48.808 VRRP: [R3SM7-1JZFQ] [CORE] [VRID 10] [IPv4] 'Startup' event
+2026/11/25 15:06:48.808 VRRP: [QWWVP-4FYKK] [ARP] Error initializing gratuitous ARP subsystem
+2026/11/25 15:06:48.808 VRRP: [N2VG4-BNQDR] [CORE] [VRID 10] [IPv4] Can't create VRRP Rx socket
+2026/11/25 15:06:48.808 VRRP: [ZSJEW-4RZ0P] [CORE] [VRID 10] [IPv4] Failed to initialize VRRP router
+
+## Capacidades del proceso vrrpd (D1A-R)
+Uid:	100	100	100	100
+CapPrm:	0000000000002000
+CapEff:	0000000000000000
+# CapPrm 0x2000 = bit 13 = CAP_NET_RAW (permitida; FRR la eleva con frr_with_privs)
+
+## Núcleo (journalctl -k)
+type=1400 audit(1795618786.547:552): apparmor="DENIED" operation="capable" class="cap" profile="vrrpd" pid=258046 comm="vrrpd" capability=13  capname="net_raw"
+type=1400 audit(1795619208.807:553): apparmor="DENIED" operation="capable" class="cap" profile="vrrpd" pid=253269 comm="vrrpd" capability=13  capname="net_raw"
+type=1400 audit(1795619208.807:554): apparmor="DENIED" operation="capable" class="cap" profile="vrrpd" pid=253269 comm="vrrpd" capability=13  capname="net_raw"
+
+## dpkg -S /etc/apparmor.d/vrrpd
+apparmor: /etc/apparmor.d/vrrpd
+
+## /etc/apparmor.d/vrrpd
+abi <abi/5.0>,
+include <tunables/global>
+profile vrrpd /usr/lib/frr/vrrpd flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/frr>
+  @{exec_path} mr,
+  include if exists <local/vrrpd>
+}
+
+## /etc/apparmor.d/ospfd (líneas de capacidad, para comparar)
+  capability net_raw,
+  capability sys_admin,
+
+## Código: vrrpd/vrrp_main.c (frr-10.7.1) pide solo ZCAP_NET_RAW
+36:	ZCAP_NET_RAW,

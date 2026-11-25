@@ -13,7 +13,7 @@ import modelo as m  # noqa: E402
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "configs")
 
-DAEMONS = """# Generado por scripts/generar_configs.py. Solo se activa ospfd.
+DAEMONS = """# Generado por scripts/generar_configs.py. ospfd (y vrrpd en la distribución, D-03).
 bgpd=no
 ospfd=yes
 ospf6d=no
@@ -30,7 +30,7 @@ sharpd=no
 pbrd=no
 bfdd=no
 fabricd=no
-vrrpd=no
+vrrpd=%(vrrpd)s
 pathd=no
 vtysh_enable=yes
 zebra_options="  -A 127.0.0.1 -s 90000000"
@@ -61,7 +61,13 @@ def frr(nodo, p2p):
         for v in (m.VLAN_A if bloque == "A" else m.VLAN_B):
             red, pref = m.SUBRED[v]
             lineas += ["interface eth0.%d" % v, " ip address %s.%d/%d" % (red, host, pref),
-                       " ip ospf area 0", " ip ospf passive", "exit", "!"]
+                       " ip ospf area 0", " ip ospf passive",
+                       " vrrp %d version 3" % v,
+                       " vrrp %d priority %d" % (v, m.VRRP_PRIORIDAD[host]),
+                       " vrrp %d advertisement-interval %d" % (v, m.VRRP_ANUNCIO_MS),
+                       " vrrp %d preempt" % v,
+                       " vrrp %d ip %s.%d" % (v, red, m.VRRP_VIP_HOST),
+                       "exit", "!"]
     lineas += ["router ospf", " ospf router-id " + m.LOOPBACK[nodo], "exit", "!", "end", ""]
     return "\n".join(lineas)
 
@@ -73,10 +79,29 @@ def arranque(nodo):
     s = ["#!/bin/sh", "# Generado por scripts/generar_configs.py. Lo ejecuta la plantilla",
          "# GNS3 «FRR 10.7.1» antes de /usr/lib/frr/docker-start.",
          "/sbin/sysctl -qw net.ipv4.ip_forward=1",
-         "mkdir -p /var/log/frr && chown frr:frr /var/log/frr"]
+         "mkdir -p /var/log/frr && chown frr:frr /var/log/frr",
+         "# GNS3 reutiliza el contenedor en stop+start: los .pid de la ejecución anterior siguen en /var/run/frr y",
+         "# daemon_stop (frrcommon.sh) mata el PID que contengan si existe. Con PID reutilizados eso tumbó C1 (25/11/2026).",
+         "rm -f /var/run/frr/*.pid"]
     for v in vlans:
         s += ["/sbin/ip link show eth0.%d >/dev/null 2>&1 || /sbin/ip link add link eth0 name eth0.%d type vlan id %d" % (v, v, v),
               "/sbin/ip link set eth0.%d up" % v]
+    if vlans:
+        # D-03: macvlan de VRRP por VLAN (FRR no las crea). Modo bridge y addrgenmode random, como pide la
+        # documentación de vrrpd; addrgenmode se fija tras crearla porque en la creación el núcleo lo rechaza
+        # («Address family not supported»). arp_ignore=1: el Backup no responde ARP de la IP virtual por eth0.<vlan>.
+        s += ["/sbin/sysctl -qw net.ipv4.conf.all.arp_ignore=1 net.ipv4.conf.default.arp_ignore=1"]
+        # En el Backup la macvlan está en protodown y su ruta conectada queda «linkdown», pero el núcleo la sigue
+        # eligiendo: el tráfico que el núcleo (ECMP) envía por el Backup se perdía (RF-02, 25/11/2026).
+        s += ["/sbin/sysctl -qw net.ipv4.conf.all.ignore_routes_with_linkdown=1 net.ipv4.conf.default.ignore_routes_with_linkdown=1"]
+        for v in vlans:
+            red, pref = m.SUBRED[v]
+            mv = "vrrp4-%d" % v
+            s += ["/sbin/ip link show %s >/dev/null 2>&1 || /sbin/ip link add %s link eth0.%d type macvlan mode bridge" % (mv, mv, v),
+                  "/sbin/ip link set dev %s address 00:00:5e:00:01:%02x" % (mv, v),
+                  "/sbin/ip link set dev %s addrgenmode random" % mv,
+                  "/sbin/ip addr replace %s.%d/%d dev %s" % (red, m.VRRP_VIP_HOST, pref, mv),
+                  "/sbin/ip link set dev %s up" % mv]
     return "\n".join(s) + "\n"
 
 
@@ -126,7 +151,7 @@ def main():
     for nodo in m.LOOPBACK:
         d = os.path.join(RAIZ, "frr", nodo)
         escribir(os.path.join(d, "frr.conf"), frr(nodo, p2p))
-        escribir(os.path.join(d, "daemons"), DAEMONS)
+        escribir(os.path.join(d, "daemons"), DAEMONS % {"vrrpd": "yes" if nodo in m.DIST_R else "no"})
         escribir(os.path.join(d, "vtysh.conf"), "service integrated-vtysh-config\n")
         escribir(os.path.join(d, "arranque.sh"), arranque(nodo))
     for nodo in m.SWITCHES:

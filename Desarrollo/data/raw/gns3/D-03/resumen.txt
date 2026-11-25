@@ -1,0 +1,62 @@
+verificar.py (2026-11-25T10:38:58-0500 → 2026-11-25T10:40:06-0500)
+  RF-02 PASS
+  RF-04 PASS
+  RF-05 PASS
+  RF-06 PASS
+  RF-07 PASS
+
+RF-07 · VRRP (show vrrp json):
+  D1A-R  VRID 10  eth0.10   Master  prio 110 anuncio 1000 ms preempt True
+  D1A-R  VRID 20  eth0.20   Master  prio 110 anuncio 1000 ms preempt True
+  D1A-R  VRID 30  eth0.30   Master  prio 110 anuncio 1000 ms preempt True
+  D1A-R  VRID 40  eth0.40   Master  prio 110 anuncio 1000 ms preempt True
+  D1B-R  VRID 100 eth0.100  Master  prio 110 anuncio 1000 ms preempt True
+  D2A-R  VRID 10  eth0.10   Backup  prio 100 anuncio 1000 ms preempt True
+  D2A-R  VRID 20  eth0.20   Backup  prio 100 anuncio 1000 ms preempt True
+  D2A-R  VRID 30  eth0.30   Backup  prio 100 anuncio 1000 ms preempt True
+  D2A-R  VRID 40  eth0.40   Backup  prio 100 anuncio 1000 ms preempt True
+  D2B-R  VRID 100 eth0.100  Backup  prio 100 anuncio 1000 ms preempt True
+RF-07 · MAC con que cada host aprende su .1:
+  H10   10.10.10.1   00:00:5e:00:01:0a OK
+  H20   10.10.20.1   00:00:5e:00:01:14 OK
+  H30   10.10.30.1   00:00:5e:00:01:1e OK
+  H40   10.10.40.1   00:00:5e:00:01:28 OK
+  SRV1  10.20.100.1  00:00:5e:00:01:64 OK
+  SRV2  10.20.100.1  00:00:5e:00:01:64 OK
+
+RF-02 · pérdida (5 pings tras 1 de calentamiento):
+  H10   -> 10.10.10.1   0.0 %
+  H10   -> 10.20.100.11 0.0 %
+  H10   -> 10.20.100.12 0.0 %
+  H20   -> 10.10.20.1   0.0 %
+  H20   -> 10.20.100.11 0.0 %
+  H20   -> 10.20.100.12 0.0 %
+  H30   -> 10.10.30.1   0.0 %
+  H30   -> 10.20.100.11 0.0 %
+  H30   -> 10.20.100.12 0.0 %
+  H40   -> 10.10.40.1   0.0 %
+  H40   -> 10.20.100.11 0.0 %
+  H40   -> 10.20.100.12 0.0 %
+  SRV1  -> 10.20.100.1  0.0 %
+  SRV1  -> 10.20.100.12 0.0 %
+  SRV2  -> 10.20.100.1  0.0 %
+  SRV2  -> 10.20.100.11 0.0 %
+
+RF-06 · OSPF Full 18/18; ECMP: {'D1A-R': 2, 'D1B-R': 2, 'D2A-R': 2, 'D2B-R': 2}
+
+Estado de las macvlan en los Backup (protodown):
+  D2A-R vrrp4-10 protodown=protodown on DOWN
+  D2A-R vrrp4-20 protodown=protodown on DOWN
+  D2A-R vrrp4-30 protodown=protodown on DOWN
+  D2A-R vrrp4-40 protodown=protodown on DOWN
+  D2B-R vrrp4-100 protodown=protodown on DOWN
+Masters:
+  D1A-R vrrp4-10 UP
+  D1A-R vrrp4-20 UP
+  D1A-R vrrp4-30 UP
+  D1A-R vrrp4-40 UP
+  D1B-R vrrp4-100 UP
+
+Anuncios VRRP (D1A-R, VRID 10):
+  D1A-R VRID 10: Master, masterAdverInterval=1000 ms, skewTime=570 ms, masterDownInterval=3570 ms, adverTx=448, adverRx=0, garpTx=1, transiciones=2
+  D2A-R VRID 10: Backup, masterAdverInterval=1000 ms, skewTime=600 ms, masterDownInterval=3600 ms, adverTx=135, adverRx=1469, garpTx=1, transiciones=3
