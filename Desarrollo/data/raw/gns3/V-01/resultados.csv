@@ -1,0 +1,26 @@
+t0,enlace,tipo,inyeccion,A_antes,A_despues,B_antes,B_despues,B_flags_despues,ospf_B_vecino_A_t+3s
+2026-11-24T08:20:33.169-05:00,C1 eth0 -> C2 eth0,FRR-FRR,ip link down (en A),unknown/1,down/cat: read error: Invalid argument,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP",Full/Backup
+2026-11-24T08:20:39.512-05:00,C1 eth0 -> C2 eth0,FRR-FRR,suspender enlace (GNS3),unknown/1,unknown/1,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP",Init/DROther
+2026-11-24T08:20:45.909-05:00,C1 eth0 -> C2 eth0,FRR-FRR,detener nodo A (GNS3),unknown/1,n/d/n/d,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP",Full/Backup
+2026-11-24T08:20:53.839-05:00,D1A-R eth0 -> D1A-SW eth0,FRR-OVS,ip link down (en A),unknown/1,down/cat: read error: Invalid argument,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:21:00.125-05:00,D1A-R eth0 -> D1A-SW eth0,FRR-OVS,suspender enlace (GNS3),unknown/1,unknown/1,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:21:06.464-05:00,D1A-R eth0 -> D1A-SW eth0,FRR-OVS,detener nodo A (GNS3),unknown/1,n/d/n/d,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:21:14.226-05:00,D1A-SW eth0 -> D1A-R eth0,OVS-FRR,ip link down (en A),unknown/1,down/cat: read error: Invalid argument,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP",
+2026-11-24T08:21:20.505-05:00,D1A-SW eth0 -> D1A-R eth0,OVS-FRR,puerto down OVS (ovs-ofctl mod-port),unknown/1,down/cat: read error: Invalid argument,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP",
+2026-11-24T08:21:26.796-05:00,D1A-SW eth0 -> D1A-R eth0,OVS-FRR,suspender enlace (GNS3),unknown/1,unknown/1,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP",
+2026-11-24T08:21:33.138-05:00,D1A-SW eth0 -> D1A-R eth0,OVS-FRR,detener nodo A (GNS3),unknown/1,n/d/n/d,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP",
+2026-11-24T08:21:46.433-05:00,D1A-SW eth5 -> AA2 eth0,OVS-OVS (troncal),ip link down (en A),unknown/1,down/cat: read error: Invalid argument,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:21:52.792-05:00,D1A-SW eth5 -> AA2 eth0,OVS-OVS (troncal),puerto down OVS (ovs-ofctl mod-port),unknown/1,down/cat: read error: Invalid argument,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:21:59.429-05:00,D1A-SW eth5 -> AA2 eth0,OVS-OVS (troncal),suspender enlace (GNS3),unknown/1,unknown/1,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:22:06.104-05:00,D1A-SW eth5 -> AA2 eth0,OVS-OVS (troncal),detener nodo A (GNS3),unknown/1,n/d/n/d,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:22:19.295-05:00,D1A-SW eth3 -> AA1 eth0,OVS-OVS (miembro LACP),ip link down (en A),unknown/1,down/cat: read error: Invalid argument,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:22:26.435-05:00,D1A-SW eth3 -> AA1 eth0,OVS-OVS (miembro LACP),puerto down OVS (ovs-ofctl mod-port),unknown/1,down/cat: read error: Invalid argument,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:22:33.740-05:00,D1A-SW eth3 -> AA1 eth0,OVS-OVS (miembro LACP),suspender enlace (GNS3),unknown/1,unknown/1,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:22:41.226-05:00,D1A-SW eth3 -> AA1 eth0,OVS-OVS (miembro LACP),detener nodo A (GNS3),unknown/1,n/d/n/d,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:22:54.506-05:00,AA2 eth2 -> H20 eth0,OVS-host,ip link down (en A),unknown/1,down/cat: read error: Invalid argument,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP",
+2026-11-24T08:23:01.622-05:00,AA2 eth2 -> H20 eth0,OVS-host,puerto down OVS (ovs-ofctl mod-port),unknown/1,down/cat: read error: Invalid argument,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP",
+2026-11-24T08:23:09.016-05:00,AA2 eth2 -> H20 eth0,OVS-host,suspender enlace (GNS3),unknown/1,unknown/1,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP",
+2026-11-24T08:23:16.705-05:00,AA2 eth2 -> H20 eth0,OVS-host,detener nodo A (GNS3),unknown/1,n/d/n/d,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP",
+2026-11-24T08:23:31.288-05:00,H20 eth0 -> AA2 eth2,host-OVS,ip link down (en A),unknown/1,down/cat: read error: Invalid argument,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:23:38.466-05:00,H20 eth0 -> AA2 eth2,host-OVS,suspender enlace (GNS3),unknown/1,unknown/1,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",
+2026-11-24T08:23:46.321-05:00,H20 eth0 -> AA2 eth2,host-OVS,detener nodo A (GNS3),unknown/1,n/d/n/d,unknown/1,unknown/1,"BROADCAST,MULTICAST,UP,LOWER_UP100",

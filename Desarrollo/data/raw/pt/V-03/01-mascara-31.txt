@@ -1,0 +1,20 @@
+# V-03 · T1 — Máscara /31 en puerto enrutado del Catalyst 3650-24PS (IOS-XE 16.3.2)
+# Enlace C1 Gi1/0/3 — C2 Gi1/0/3 (C1-C2 es el primer P2P de SPEC §4.3)
+
+C1(config)#ip routing
+C1(config)#interface GigabitEthernet1/0/3
+C1(config-if)#no switchport
+C1(config-if)#ip address 10.255.0.0 255.255.255.254
+Bad mask /31 for address 10.255.0.0
+
+C2(config)#ip routing
+C2(config)#interface GigabitEthernet1/0/3
+C2(config-if)#no switchport
+C2(config-if)#ip address 10.255.0.1 255.255.255.254
+Bad mask /31 for address 10.255.0.1
+
+C1#show ip interface brief | include 1/0/3
+GigabitEthernet1/0/3   unassigned      YES unset  up                    up
+
+# Nota: «do show running-config interface ...» no existe en PT ("% Invalid input").
+# RESULTADO: /31 RECHAZADO; la interfaz queda sin dirección.

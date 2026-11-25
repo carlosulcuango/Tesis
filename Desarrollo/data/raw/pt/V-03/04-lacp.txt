@@ -1,0 +1,57 @@
+# V-03 · T4 — LACP (802.1AX) y «lacp rate fast» en Catalyst 3650-24PS (IOS-XE 16.3.2)
+# D1 Gi1/0/3-4 <-> D2 Gi1/0/3-4, Po1 troncal 802.1Q, nativa 999, permitidas 10,999 (SPEC §4.2)
+# Misma configuración en D1 y D2:
+
+D1(config)#vlan 10
+D1(config-vlan)#name ADMINISTRATIVOS
+D1(config-vlan)#vlan 999
+D1(config-vlan)#name NATIVA-NO-USADA
+D1(config)#interface range GigabitEthernet1/0/3 - 4
+D1(config-if-range)#channel-group 1 mode active
+%EC-5-L3DONTBNDL2: Gig1/0/3 suspended: LACP currently not enabled on the remote port.
+%EC-5-L3DONTBNDL2: Gig1/0/4 suspended: LACP currently not enabled on the remote port.
+D1(config)#interface Port-channel1
+D1(config-if)#switchport mode trunk
+D1(config-if)#switchport trunk native vlan 999
+D1(config-if)#switchport trunk allowed vlan 10,999
+D1(config)#interface GigabitEthernet1/0/3
+D1(config-if)#lacp rate fast
+               ^
+% Invalid input detected at '^' marker.
+
+D2(config-if)#lacp rate fast
+               ^
+% Invalid input detected at '^' marker.
+# (en D2 aparecieron los mismos mensajes %EC-5-L3DONTBNDL2 al configurar; son transitorios)
+
+D1(config-if)#lacp ?
+% Unrecognized command
+
+# Tras pt_fast_forward:
+D1#show etherchannel summary
+[...]
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           LACP   Gig1/0/3(P) Gig1/0/4(P)
+
+D1#show lacp neighbor
+         ^
+% Invalid input detected at '^' marker.
+
+D1#show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Po1         on           802.1q         trunking      999
+
+Port        Vlans allowed on trunk
+Po1         10,999
+[...]
+Port        Vlans in spanning tree forwarding state and not pruned
+Po1         10,999
+
+# RESULTADO: LACP activo FUNCIONA (Po1(SU), 2 miembros P). «lacp rate fast» NO EXISTE:
+#            el 3650 de PT no tiene ningún subcomando «lacp» de interfaz, y «show lacp …» tampoco existe.
+#            No se puede saber por CLI qué periodo de LACPDU usa PT (posible observación en modo simulación).

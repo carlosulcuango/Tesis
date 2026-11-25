@@ -1,0 +1,42 @@
+# V-03 · T3 — Temporizadores OSPF hello/dead 1/4 (perfil P1, SPEC §4.4) en Catalyst 3650-24PS
+# Aplicado en ambos extremos del enlace C1 Gi1/0/1 — D1 Gi1/0/1; el enlace D1–C2 conserva P0 (10/40).
+
+C1(config)#interface GigabitEthernet1/0/1
+C1(config-if)#ip ospf hello-interval 1
+C1(config-if)#ip ospf dead-interval 4
+D1(config)#interface GigabitEthernet1/0/1
+D1(config-if)#ip ospf hello-interval 1
+D1(config-if)#ip ospf dead-interval 4
+# (ambas líneas aceptadas sin mensaje, en C1 y en D1)
+
+# Tras pt_fast_forward:
+D1#show ip ospf interface GigabitEthernet1/0/1
+GigabitEthernet1/0/1 is up, line protocol is up
+  Internet address is 10.255.0.6/30, Area 0
+  Process ID 1, Router ID 10.0.0.11, Network Type BROADCAST, Cost: 1
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 10.0.0.11, Interface address 10.255.0.6
+  Backup Designated Router (ID) 10.0.0.1, Interface address 10.255.0.5
+  Timer intervals configured, Hello 1, Dead 4, Wait 4, Retransmit 5
+    Hello due in 00:00:00
+  [...]
+  Neighbor Count is 1, Adjacent neighbor count is 1
+    Adjacent with neighbor 10.0.0.1  (Backup Designated Router)
+
+D1#show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.0.0.1          1   FULL/BDR        00:00:03    10.255.0.5      GigabitEthernet1/0/1
+10.0.0.2          1   FULL/BDR        00:00:39    10.255.0.13     GigabitEthernet1/0/2
+
+D1#show running-config | section GigabitEthernet1/0/1
+interface GigabitEthernet1/0/1
+ no switchport
+ ip address 10.255.0.6 255.255.255.252
+ ip ospf hello-interval 1
+ ip ospf dead-interval 4
+ duplex auto
+ speed auto
+
+# RESULTADO: hello/dead 1/4 ACEPTADO y en vigor (Hello 1, Dead 4); adyacencia FULL.
+# NO comprobado aquí: que la caída se detecte en ≤ 4 s en el reloj de PT (es medición, no soporte;
+# depende de la resolución del Event List, pendiente de la revisión manual).

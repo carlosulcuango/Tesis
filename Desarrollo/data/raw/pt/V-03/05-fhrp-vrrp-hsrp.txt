@@ -1,0 +1,92 @@
+# V-03 · T5 — FHRP en Catalyst 3650-24PS (IOS-XE 16.3.2): VRRP y HSRPv2 con temporizadores 1/3
+# VLAN 10: SVI D1 10.10.10.2, D2 10.10.10.3, IP virtual 10.10.10.1 (SPEC §4.2); grupo 10
+# D1 prioridad 110 + preempt; D2 prioridad 100 + preempt (SPEC §4.4, P1: HSRP 1 s / 3 s)
+# Troncales D1 Gi1/0/5 y D2 Gi1/0/5 <-> A1 Gi0/1-2 (nativa 999, permitidas 10,999); PC1 en A1 Fa0/1 (VLAN 10)
+
+## VRRP
+D1(config)#interface Vlan10
+D1(config-if)#ip address 10.10.10.2 255.255.255.0
+D1(config-if)#no shutdown
+D1(config-if)#vrrp 10 ip 10.10.10.1
+              ^
+% Invalid input detected at '^' marker.
+D1(config-if)#vrrp ?
+% Unrecognized command
+D2(config-if)#vrrp 10 ip 10.10.10.1
+              ^
+% Invalid input detected at '^' marker.
+
+## HSRPv2 con timers 1 3 (todas las líneas aceptadas sin mensaje en D1 y D2)
+D1(config-if)#standby version 2
+D1(config-if)#standby 10 ip 10.10.10.1
+D1(config-if)#standby 10 priority 110
+D1(config-if)#standby 10 preempt
+D1(config-if)#standby 10 timers 1 3
+(D2 igual con «standby 10 priority 100»)
+
+# Tras pt_fast_forward:
+D1#show standby
+Vlan10 - Group 10 (version 2)
+  State is Active
+    6 state changes, last state change 00:05:37
+  Virtual IP address is 10.10.10.1
+  Active virtual MAC address is 0000.0C9F.F00A
+    Local virtual MAC address is 0000.0C9F.F00A (v2 default)
+  Hello time 1 sec, hold time 3 sec
+    Next hello sent in 0.528 secs
+  Preemption enabled
+  Active router is local
+  Standby router is 10.10.10.3
+  Priority 110 (configured 110)
+  Group name is hsrp-Vl1-10 (default)
+
+D1#show standby brief
+Interface   Grp  Pri P State    Active          Standby         Virtual IP
+Vl10        10   110 P Active   local           10.10.10.3      10.10.10.1
+
+D2#show standby
+Vlan10 - Group 10 (version 2)
+  State is Standby
+    8 state changes, last state change 00:05:40
+  Virtual IP address is 10.10.10.1
+  Active virtual MAC address is 0000.0C9F.F00A
+    Local virtual MAC address is 0000.0C9F.F00A (v2 default)
+  Hello time 1 sec, hold time 3 sec
+    Next hello sent in 0.441 secs
+  Preemption enabled
+  Active router is 10.10.10.2
+  Standby router is local
+  Priority 100 (default 100)
+  Group name is hsrp-Vl1-10 (default)
+
+PC1 (10.10.10.11/24, gw 10.10.10.1)> ping 10.10.10.1
+Reply from 10.10.10.1: bytes=32 time<1ms TTL=255   (4/4, 0% loss)
+
+## Observación adicional (fuera del alcance de V-03; UN solo ensayo, no concluyente)
+# Inyección: «shutdown» de la SVI Vlan10 en D1 (el Active).
+D1(config)#interface Vlan10
+D1(config-if)#shutdown
+# Tras pt_fast_forward:
+D2#show standby brief
+Vl10        10   100 P Active   local           unknown         10.10.10.1
+D1#show ip interface brief | include Vlan
+Vlan10                 10.10.10.2      YES manual administratively down down
+D1#show standby brief
+Vl10        10   110 P Active   local           10.10.10.3      10.10.10.1
+#   -> D1 SIGUE mostrándose Active con su SVI apagada: D1 y D2 Active a la vez.
+PC1> ping 10.10.10.1      -> Request timed out x4 (dos intentos, 0/8)
+PC1> ping 10.10.10.3      -> 4/4
+PC1> ping 10.0.0.12       -> 4/4 (TTL=255)
+# (se añadió «passive-interface Vlan10» y «network 10.10.10.0 0.0.0.255 area 0» en D1 y D2)
+PC1> ping 10.0.0.1        -> 4/4 (TTL=254)
+PC1> tracert 10.0.0.1
+  1   0 ms      0 ms      0 ms      10.255.0.6      <- interfaz de D1
+  2   0 ms      0 ms      0 ms      10.0.0.1
+A1#show mac address-table   -> 0000.0c9f.f00a en Gig0/1 (hacia D1)
+D1#show mac address-table   -> 0000.0c9f.f00a en Po1 (hacia D2)
+# Restauración: D1 «no shutdown» -> D1 Active / D2 Standby; ping 10.10.10.1 3/4 (1.º perdido por ARP).
+
+# RESULTADO: VRRP NO EXISTE. HSRPv2 FUNCIONA; «standby 10 timers 1 3» ACEPTADO y EN VIGOR
+#            (Hello 1 s / hold 3 s en ambos; contador «Next hello» con resolución de ms).
+# OBSERVACIÓN: en PT, «shutdown» de la SVI del Active no deja un failover limpio (doble Active y
+#            tráfico encaminado aún por D1). Pendiente decidir/ensayar otra forma de inyección para el FHRP.

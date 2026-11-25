@@ -1,0 +1,95 @@
+"""Definición única del modelo GNS3 de referencia (SPEC §4.1–§4.4, §5.2).
+
+Routers con FRRouting en Docker (decisión del 24/11/2026), conmutación con
+Open vSwitch en Docker y hosts/servidores con la imagen campus-host.
+De aquí salen la topología GNS3 (construir.py) y los archivos de configs/
+(generar_configs.py). Lo marcado «ELECCIÓN» no lo fija el SPEC y está
+pendiente de revisión (ver gns3/divergencias-pendientes.md).
+"""
+
+TEMPLATES = {"frr": "FRR 10.7.1", "ovs": "Open vSwitch 2.17.12", "host": "campus-host 1.0"}
+
+# --- VLAN (§4.2) -----------------------------------------------------------
+VLAN_A = [10, 20, 30, 40]
+VLAN_B = [100]
+VLAN_GESTION = 99
+VLAN_NATIVA = 999
+SUBRED = {10: ("10.10.10", 24), 20: ("10.10.20", 24), 30: ("10.10.30", 23),
+          40: ("10.10.40", 24), 100: ("10.20.100", 24)}
+TRONCAL = {"A": VLAN_A + [VLAN_GESTION, VLAN_NATIVA], "B": VLAN_B + [VLAN_GESTION, VLAN_NATIVA]}
+
+# --- Routers (§4.3) --------------------------------------------------------
+LOOPBACK = {"C1": "10.0.0.1", "C2": "10.0.0.2", "D1A-R": "10.0.0.11",
+            "D2A-R": "10.0.0.12", "D1B-R": "10.0.0.21", "D2B-R": "10.0.0.22"}
+# Enlaces P2P en el orden de §4.3. D-09 (usuario, 24/11/2026): /30 en ambos modelos,
+# porque PT 9.0.1 rechaza /31 (V-03). Enlace n (desde 0) -> 10.255.0.4n/30; .4n+1 en el
+# primer equipo del par y .4n+2 en el segundo.
+P2P = [("C1", 0, "C2", 0),
+       ("C1", 1, "D1A-R", 1), ("C1", 2, "D2A-R", 1), ("C1", 3, "D1B-R", 1), ("C1", 4, "D2B-R", 1),
+       ("C2", 1, "D1A-R", 2), ("C2", 2, "D2A-R", 2), ("C2", 3, "D1B-R", 2), ("C2", 4, "D2B-R", 2)]
+P2P_PREFIJO = 30
+# Distribución: eth0 = troncal 802.1Q interno hacia Dx-SW. D1 = .2, D2 = .3 (§4.2)
+DIST_R = {"D1A-R": ("A", 2), "D2A-R": ("A", 3), "D1B-R": ("B", 2), "D2B-R": ("B", 3)}
+
+# --- Switches OVS ----------------------------------------------------------
+# Puertos: ("acceso", vlan) | ("troncal", bloque) | ("bond", nombre, [miembros], bloque)
+RSTP_PRIORIDAD = {"D1A-SW": 4096, "D2A-SW": 8192, "D1B-SW": 4096, "D2B-SW": 8192}  # §4.4
+SWITCHES = {
+    "D1A-SW": {"bloque": "A", "troncales": [0, 5, 6], "bonds": {"po1": [1, 2], "po2": [3, 4]}, "acceso": {}},
+    "D2A-SW": {"bloque": "A", "troncales": [0, 3, 4, 5], "bonds": {"po1": [1, 2]}, "acceso": {}},
+    "D1B-SW": {"bloque": "B", "troncales": [0, 3], "bonds": {"po1": [1, 2]}, "acceso": {}},
+    "D2B-SW": {"bloque": "B", "troncales": [0, 3], "bonds": {"po1": [1, 2]}, "acceso": {}},
+    "AA1": {"bloque": "A", "troncales": [2], "bonds": {"po1": [0, 1]}, "acceso": {3: 10, 4: 40}},
+    "AA2": {"bloque": "A", "troncales": [0, 1], "bonds": {}, "acceso": {2: 20}},
+    "AA3": {"bloque": "A", "troncales": [0, 1], "bonds": {}, "acceso": {2: 30}},
+    "AB1": {"bloque": "B", "troncales": [0, 1], "bonds": {}, "acceso": {2: 100, 3: 100}},
+}
+
+# --- Hosts y servidores ----------------------------------------------------
+# ELECCIÓN: 4 hosts (uno por VLAN de usuarios, mínimo del rango 4–8 de §5.3)
+# y 2 servidores; dirección .11/.12 de cada subred; gateway = IP virtual .1.
+HOSTS = {"H10": (10, 11), "H20": (20, 11), "H30": (30, 11), "H40": (40, 11),
+         "SRV1": (100, 11), "SRV2": (100, 12)}
+
+# --- Enlaces L2 (nodo, adaptador, nodo, adaptador) --------------------------
+L2 = [("D1A-R", 0, "D1A-SW", 0), ("D2A-R", 0, "D2A-SW", 0),
+      ("D1B-R", 0, "D1B-SW", 0), ("D2B-R", 0, "D2B-SW", 0),
+      ("D1A-SW", 1, "D2A-SW", 1), ("D1A-SW", 2, "D2A-SW", 2),   # Po LACP bloque A
+      ("D1B-SW", 1, "D2B-SW", 1), ("D1B-SW", 2, "D2B-SW", 2),   # Po LACP bloque B
+      ("D1A-SW", 3, "AA1", 0), ("D1A-SW", 4, "AA1", 1),         # AA1: LACP 2 miembros a D1A
+      ("D2A-SW", 3, "AA1", 2),
+      ("D1A-SW", 5, "AA2", 0), ("D2A-SW", 4, "AA2", 1),
+      ("D1A-SW", 6, "AA3", 0), ("D2A-SW", 5, "AA3", 1),
+      ("D1B-SW", 3, "AB1", 0), ("D2B-SW", 3, "AB1", 1),
+      ("AA1", 3, "H10", 0), ("AA1", 4, "H40", 0), ("AA2", 2, "H20", 0), ("AA3", 2, "H30", 0),
+      ("AB1", 2, "SRV1", 0), ("AB1", 3, "SRV2", 0)]
+
+# --- Posiciones en el lienzo de GNS3 -----------------------------------------
+POS = {"C1": (-150, -320), "C2": (200, -320),
+       "D1A-R": (-450, -180), "D2A-R": (-150, -180), "D1B-R": (200, -180), "D2B-R": (450, -180),
+       "D1A-SW": (-450, -60), "D2A-SW": (-150, -60), "D1B-SW": (200, -60), "D2B-SW": (450, -60),
+       "AA1": (-550, 90), "AA2": (-300, 90), "AA3": (-80, 90), "AB1": (325, 90),
+       "H10": (-620, 230), "H40": (-480, 230), "H20": (-300, 230), "H30": (-80, 230),
+       "SRV1": (260, 230), "SRV2": (390, 230)}
+
+
+def tipo(nodo):
+    if nodo in LOOPBACK:
+        return "frr"
+    if nodo in SWITCHES:
+        return "ovs"
+    return "host"
+
+
+def p2p_direcciones():
+    """Devuelve {(nodo, adaptador): "a.b.c.d/prefijo"}."""
+    out = {}
+    for i, (a, ia, b, ib) in enumerate(P2P):
+        base = 2 * i if P2P_PREFIJO == 31 else 4 * i
+        off = 0 if P2P_PREFIJO == 31 else 1
+        out[(a, ia)] = "10.255.0.%d/%d" % (base + off, P2P_PREFIJO)
+        out[(b, ib)] = "10.255.0.%d/%d" % (base + off + 1, P2P_PREFIJO)
+    return out
+
+
+ENLACES = [(a, ia, b, ib) for a, ia, b, ib in P2P] + L2

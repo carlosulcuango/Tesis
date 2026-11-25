@@ -1,0 +1,66 @@
+# V-03 · T2 — OSPFv2 área 0 y ECMP en Catalyst 3650-24PS (IOS-XE 16.3.2), perfil P0
+# P2P en /30 dentro de 10.255.0.0/24 (alternativa D-09 al /31 rechazado en T1):
+#   C1-C2 .0/30 (C1 .1, C2 .2) · C1-D1 .4/30 (.5/.6) · C1-D2 .8/30 (.9/.10)
+#   C2-D1 .12/30 (.13/.14) · C2-D2 .16/30 (.17/.18) · Loopback0: C1 10.0.0.1, C2 .2, D1 .11, D2 .12
+# Configuración (igual en los cuatro, con sus direcciones):
+#   ip routing / interface GiX no switchport, ip address … 255.255.255.252
+#   router ospf 1 / router-id … / network <loopback> 0.0.0.0 area 0 / network 10.255.0.0 0.0.0.255 area 0
+# Tras dos pt_fast_forward:
+
+D1#show ip ospf neighbor
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.0.0.1          1   FULL/BDR        00:00:32    10.255.0.5      GigabitEthernet1/0/1
+10.0.0.2          1   FULL/BDR        00:00:32    10.255.0.13     GigabitEthernet1/0/2
+
+D1#show ip route 10.0.0.12
+Routing entry for 10.0.0.12/32
+Known via "ospf 1", distance 110, metric 3, type intra area
+  Last update from 10.255.0.5 on GigabitEthernet1/0/1, 00:00:22 ago
+  Routing Descriptor Blocks:
+  * 10.255.0.5, from 10.0.0.12, 00:00:22 ago, via GigabitEthernet1/0/1
+      Route metric is 3, traffic share count is 1
+    10.255.0.13, from 10.0.0.12, 00:00:22 ago, via GigabitEthernet1/0/2
+      Route metric is 3, traffic share count is 1
+
+D1#show ip route ospf
+     10.0.0.0/8 is variably subnetted, 11 subnets, 2 masks
+O       10.0.0.1 [110/2] via 10.255.0.5, 00:00:22, GigabitEthernet1/0/1
+O       10.0.0.2 [110/2] via 10.255.0.13, 00:00:22, GigabitEthernet1/0/2
+O       10.0.0.12 [110/3] via 10.255.0.5, 00:00:22, GigabitEthernet1/0/1
+                  [110/3] via 10.255.0.13, 00:00:22, GigabitEthernet1/0/2
+O       10.255.0.0 [110/2] via 10.255.0.5, 00:00:22, GigabitEthernet1/0/1
+                   [110/2] via 10.255.0.13, 00:00:22, GigabitEthernet1/0/2
+O       10.255.0.8 [110/2] via 10.255.0.5, 00:00:22, GigabitEthernet1/0/1
+O       10.255.0.16 [110/2] via 10.255.0.13, 00:00:22, GigabitEthernet1/0/2
+
+D1#show ip ospf interface GigabitEthernet1/0/1
+GigabitEthernet1/0/1 is up, line protocol is up
+  Internet address is 10.255.0.6/30, Area 0
+  Process ID 1, Router ID 10.0.0.11, Network Type BROADCAST, Cost: 1
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 10.0.0.11, Interface address 10.255.0.6
+  Backup Designated Router (ID) 10.0.0.1, Interface address 10.255.0.5
+  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+    Hello due in 00:00:03
+  Index 2/2, flood queue length 0
+  Next 0x0(0)/0x0(0)
+  Last flood scan length is 1, maximum is 1
+  Last flood scan time is 0 msec, maximum is 0 msec
+  Neighbor Count is 1, Adjacent neighbor count is 1
+    Adjacent with neighbor 10.0.0.1  (Backup Designated Router)
+  Suppress hello for 0 neighbor(s)
+
+D1#show ip protocols
+Routing Protocol is "ospf 1"
+  [...]
+  Router ID 10.0.0.11
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    10.0.0.11 0.0.0.0 area 0
+    10.255.0.0 0.0.0.255 area 0
+  [...]
+
+# Nota: en PT, «show ip ospf interface … | include …» y «show ip protocols | include …» dan "% Invalid input".
+# RESULTADO: OSPF FULL; ECMP con 2 caminos de igual coste (Maximum path: 4);
+#            tipo de red por defecto BROADCAST (DR/BDR); P0 = Hello 10 / Dead 40.
