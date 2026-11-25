@@ -68,8 +68,8 @@ Antes estaba en `P0-F-P/run-01`. El `meta.json` se corrigió con los criterios a
 
 | | run‑01 | run‑02 |
 |---|---|---|
-| t₀ | 16:32:34,373 | 16:37:07,145 |
-| Validación de t₀ (§10.1): última trama de H20 en el uplink | +48,1 ms | +46,7 ms |
+| t0_orden | 16:32:34,373 | 16:37:07,145 |
+| t0_evidencia (última trama desde AA2 por el uplink) y latencia de la orden | 16:32:34,421 · 48 ms | 16:37:07,192 · 47 ms |
 | T_out de la falla, SRV1 / .1 | 10 ms a +44 ms / 0 ms | 10 ms a +42 ms / 10 ms a +48 ms |
 | Pérdidas en los 60 s de falla, SRV1 / .1 | 1 / 0 | 1 / 1 |
 | Tramas de H20 en el uplink durante la falla | 0 | 0 |
@@ -79,12 +79,12 @@ Antes estaba en `P0-F-P/run-01`. El `meta.json` se corrigió con los criterios a
 | CPU, media / máx. | 39,4 % / 59 % | 38,9 % / 60 % |
 | Fase de recuperación válida (vigía) | sí | sí |
 
-- **t₀ y la captura:**
-  - t₀ es el instante en que se envía la orden.
-  - La última trama de H20 pasa por el uplink unos 47 ms después. Corresponde al tiempo que tarda `docker exec … ovs-ofctl mod-port` en hacer efecto (orden de unos 56 ms en la tercera prueba).
-  - Desde t₀ + 47 ms, H20 no vuelve a usar el uplink hasta la restauración.
-  - **Pendiente de decisión:** si el T_out de la falla se mide desde t₀ (la orden) o desde la evidencia de la captura.
-- **Corte de la recuperación de 1,99 s hacia SRV1:** se repite en las tres ejecuciones (199 sondas). La hipótesis del tramo de la tercera prueba sigue sin comprobar.
+- **t₀ (decisión del usuario, 25/11/2026):**
+  - `meta.json` registra `t0_orden` (cuando se envía la orden) y `t0_evidencia` (la última trama desde el lado inyectado por el enlace que falla, en la captura del extremo no inyectado).
+  - La diferencia se guarda como `latencia_orden_ms`: 46–53 ms en las cuatro ejecuciones.
+  - El T_out se sigue midiendo con las sondas perdidas; la descomposición de tiempos usa `t0_evidencia`.
+  - Las ejecuciones anteriores se actualizaron con los mismos campos: `t0_ms` y `t0` pasaron a llamarse `t0_orden_ms` y `t0_orden`.
+- **Corte de la recuperación de 1,99 s hacia SRV1:** se repite en las cuatro ejecuciones (199 sondas). Empieza con el retorno del puerto raíz de AA2. Dura hasta el segundo TC de RSTP, 2 s después (*hello*): hasta entonces D2A‑SW mantiene a H20 en el puerto hacia AA2 `eth1`, ya Alternate, y por ahí entran las respuestas de SRV1 que llegan por D2A‑R (`corte-recuperacion/resultado.md`).
 - **Pérdidas sueltas:**
   - En la ventana de falla casi desaparecen: solo queda el propio tramo de la falla, frente a 14 sondas sueltas con las capturas uBridge.
   - En la ventana de recuperación siguen apareciendo de 7 a 9 pérdidas sueltas de 1–2 sondas hacia SRV1, que incluyen la duración de `verificar.py`.
@@ -94,8 +94,8 @@ Antes estaba en `P0-F-P/run-01`. El `meta.json` se corrigió con los criterios a
 ## Pendiente
 
 1. ~~Estabilidad de uBridge~~: las campañas capturan con `captura_ns.py`. El fallo no se reprodujo de forma aislada (`../ubridge-aislado/resultado.md`).
-2. ~~Criterio de T_out por fase~~: definido por el usuario y aplicado. Falta decidir el origen del T_out de la falla, t₀ o la evidencia de la captura (unos 47 ms de diferencia).
-3. T_L2 y T_FHRP a partir de las capturas, todavía sin calcular. La validación de t₀ ya se calcula (`t0_validacion` en `meta.json`).
-4. Causa del corte de 1,99 s en la recuperación hacia SRV1.
+2. ~~Criterio de T_out por fase~~ y ~~origen de t₀~~: decididos por el usuario y aplicados.
+3. T_L2 y T_FHRP a partir de las capturas, todavía sin calcular. Usarán `t0_evidencia`.
+4. ~~Causa del corte de 1,99 s~~: explicada (`corte-recuperacion/resultado.md`). Queda sin comprobar por qué el primer TC no deja borrada la entrada de H20 en D2A‑SW (posible carrera).
 5. P1, F‑S en el escenario completo, el resto de escenarios y T‑fondo (D‑06/D‑10).
 6. §10.2 dice que las capturas se hacen «desde el servidor GNS3»; ahora se hacen en el espacio de red del nodo. Es una divergencia para el SPEC, que no se ha modificado.

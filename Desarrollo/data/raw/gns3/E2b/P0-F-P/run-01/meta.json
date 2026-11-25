@@ -37,8 +37,6 @@
   "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"
  },
  "sondas_previas_eliminadas": true,
- "t0_ms": 1795642354373,
- "t0": "2026-11-25T16:32:34.373",
  "inyeccion": {
   "orden": "ovs-ofctl mod-port br0 eth0 down en AA2",
   "duracion_orden_ms": 56
@@ -87,9 +85,11 @@
       "perdidas": 1,
       "t_out_sondas_ms": 10,
       "t_out_respuestas_ms": 19,
-      "inicio_respecto_ref_ms": 44
+      "inicio_respecto_ref_ms": 44,
+      "inicio_respecto_t0_evidencia_ms": -4
      }
-    ]
+    ],
+    "t_out_inicio_respecto_t0_evidencia_ms": -4
    },
    "recuperacion": {
     "criterio": "tramo más largo entre la restauración y el verde",
@@ -175,7 +175,8 @@
     "mayor_tramo_ms": 0,
     "mayor_tramo_inicio_respecto_ref_ms": null,
     "perdidas_totales": 0,
-    "tramos_con_perdida": []
+    "tramos_con_perdida": [],
+    "t_out_inicio_respecto_t0_evidencia_ms": null
    },
    "recuperacion": {
     "criterio": "tramo más largo entre la restauración y el verde",
@@ -275,11 +276,20 @@
  },
  "bucle_en_restauracion": false,
  "fase_recuperacion_valida": true,
- "t0_validacion": {
-  "t0_captura_ms": 1795642354421,
-  "desfase_respecto_t0_ms": 48.111,
-  "criterio": "última trama del host de la sonda por el enlace que falla",
+ "t0_orden": "2026-11-25T16:32:34.373",
+ "t0_orden_ms": 1795642354373,
+ "t0_evidencia_ms": 1795642354421,
+ "t0_evidencia": "2026-11-25T16:32:34.421",
+ "latencia_orden_ms": 48,
+ "t0_evidencia_detalle": {
+  "t0_evidencia_ms": 1795642354421,
+  "t0_evidencia": "2026-11-25T16:32:34.421",
+  "mac_origen": "02:42:92:e9:21:00",
   "captura": "E2b_P0_F-P_run-01_D1A-SW5-AA20.pcap",
-  "nota": "añadido el 25/11/2026 tras la ejecución, con la misma función que usa ya run_escenario.py"
+  "criterio": "última trama desde el lado inyectado por el enlace que falla (captura del extremo no inyectado)"
+ },
+ "referencia_descomposicion": "t0_evidencia",
+ "correccion": {
+  "t0": "25/11/2026: t0_ms/t0 renombrados a t0_orden_ms/t0_orden; añadidos t0_evidencia y latencia_orden_ms (decisión del usuario)"
  }
 }

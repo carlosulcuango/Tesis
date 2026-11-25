@@ -1,0 +1,579 @@
+{
+ "escenario": "E2b",
+ "descripcion": "Caída de uplink de acceso AA2↔D1A (lado de capa 2)",
+ "perfil": "P0",
+ "metodo": "F-P",
+ "run": "run-01",
+ "inicio": "2026-11-25T17:02:21-0500",
+ "unidades": "ms",
+ "computadora": {
+  "hostname": "carlos-Pro",
+  "placa": "ASUSTeK COMPUTER INC. P8H61-M LX R2.0",
+  "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+  "nucleo": "7.0.0-44-generic"
+ },
+ "versiones": {
+  "gns3server": "2.2.61",
+  "docker": "Docker version 29.10.0, build fdd4b8e",
+  "imagenes": {
+   "quay.io/frrouting/frr:10.7.1": "sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+   "campus-ovs:1.0": "sha256:231600b07c497ac570454168bb58dbbfe8266a4bdafd4452ebb1686e652292d5",
+   "campus-host:1.0": "sha256:048fea983dcf41da04aff48ba03e1a2126c2cad47ef2e2ac1c9caaab6a734ea2"
+  }
+ },
+ "commit": "ae13dd68d758132e2a90599e639ca02b096f2dcb",
+ "arbol_modificado": true,
+ "parametros": {
+  "enlace": "D1A-SW5-AA20",
+  "extremo_inyeccion": "AA2 eth0",
+  "sonda": "fping -l -p 10 -D desde H20 hacia 10.20.100.11 y 10.10.20.1",
+  "fondo": "sin tráfico de fondo: el 30 % de la capacidad escalada depende de D-06/D-10 (pendiente)",
+  "espera_pre_s": 10,
+  "espera_falla_s": 60,
+  "recuperacion_min_s": 60
+ },
+ "anclaje": {
+  "desfase_ms": null,
+  "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"
+ },
+ "sondas_previas_eliminadas": true,
+ "t0_orden_ms": 1795644223083,
+ "t0_orden": "2026-11-25T17:03:43.083",
+ "inyeccion": {
+  "orden": "ovs-ofctl mod-port br0 eth0 down en AA2",
+  "duracion_orden_ms": 62
+ },
+ "t_restauracion_ms": 1795644284272,
+ "verificacion_recuperacion": {
+  "espera_minima_s": 60,
+  "intentos": [
+   {
+    "inicio_ms": 1795644344687,
+    "fin_ms": 1795644412586,
+    "duracion_ms": 67899,
+    "inicio_respecto_restauracion_ms": 60415,
+    "pass": true
+   }
+  ],
+  "pass": true,
+  "nota": "la duración real del corte en la recuperación está en t_out_preliminar"
+ },
+ "capturas": [
+  "E2b_P0_F-P_run-01_D1A-SW1-D2A-SW1.pcap",
+  "E2b_P0_F-P_run-01_D1A-SW2-D2A-SW2.pcap",
+  "E2b_P0_F-P_run-01_D1A-SW5-AA20.pcap",
+  "E2b_P0_F-P_run-01_D2A-SW4-AA21.pcap"
+ ],
+ "monitor_l2": {
+  "archivo": "monitor-l2.json",
+  "lecturas_por_s": {
+   "AA2": 9.4,
+   "D1A-SW": 9.4,
+   "D2A-SW": 9.4
+  }
+ },
+ "cpu": {
+  "muestras": 201,
+  "media_%": 39.2,
+  "max_%": 68,
+  "supera_85_%": false
+ },
+ "t_out_preliminar": {
+  "10.20.100.11": {
+   "respuestas": 19680,
+   "sondas_por_s": 98.0,
+   "falla": {
+    "t_out_ms": 10,
+    "t_out_respuestas_ms": 21,
+    "t_out_inicio_respecto_ref_ms": 47,
+    "mayor_tramo_ms": 50,
+    "mayor_tramo_inicio_respecto_ref_ms": 53636,
+    "perdidas_totales": 7,
+    "tramos_con_perdida": [
+     {
+      "inicio_ms": 1795644223130,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 47,
+      "inicio_respecto_t0_evidencia_ms": -6
+     },
+     {
+      "inicio_ms": 1795644276719,
+      "perdidas": 5,
+      "t_out_sondas_ms": 50,
+      "t_out_respuestas_ms": 63,
+      "inicio_respecto_ref_ms": 53636,
+      "inicio_respecto_t0_evidencia_ms": 53583
+     },
+     {
+      "inicio_ms": 1795644276841,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 53758,
+      "inicio_respecto_t0_evidencia_ms": 53705
+     }
+    ],
+    "t_out_inicio_respecto_t0_evidencia_ms": -6
+   },
+   "recuperacion": {
+    "criterio": "tramo más largo entre la restauración y el verde",
+    "ventana_ms": 128314,
+    "t_out_ms": 1990,
+    "t_out_respuestas_ms": 2025,
+    "t_out_inicio_respecto_ref_ms": 292,
+    "perdidas_totales": 242,
+    "tramos_con_perdida": [
+     {
+      "inicio_ms": 1795644284268,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 23,
+      "inicio_respecto_ref_ms": -4
+     },
+     {
+      "inicio_ms": 1795644284291,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 19
+     },
+     {
+      "inicio_ms": 1795644284330,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 24,
+      "inicio_respecto_ref_ms": 58
+     },
+     {
+      "inicio_ms": 1795644284564,
+      "perdidas": 199,
+      "t_out_sondas_ms": 1990,
+      "t_out_respuestas_ms": 2025,
+      "inicio_respecto_ref_ms": 292
+     },
+     {
+      "inicio_ms": 1795644287766,
+      "perdidas": 2,
+      "t_out_sondas_ms": 20,
+      "t_out_respuestas_ms": 30,
+      "inicio_respecto_ref_ms": 3494
+     },
+     {
+      "inicio_ms": 1795644287878,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 3606
+     },
+     {
+      "inicio_ms": 1795644289591,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 5319
+     },
+     {
+      "inicio_ms": 1795644289817,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 17,
+      "inicio_respecto_ref_ms": 5545
+     },
+     {
+      "inicio_ms": 1795644290026,
+      "perdidas": 2,
+      "t_out_sondas_ms": 20,
+      "t_out_respuestas_ms": 30,
+      "inicio_respecto_ref_ms": 5754
+     },
+     {
+      "inicio_ms": 1795644291014,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 6742
+     },
+     {
+      "inicio_ms": 1795644295884,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 23,
+      "inicio_respecto_ref_ms": 11612
+     },
+     {
+      "inicio_ms": 1795644297023,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 12751
+     },
+     {
+      "inicio_ms": 1795644298221,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 13949
+     },
+     {
+      "inicio_ms": 1795644303108,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 25,
+      "inicio_respecto_ref_ms": 18836
+     },
+     {
+      "inicio_ms": 1795644306314,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 22042
+     },
+     {
+      "inicio_ms": 1795644307523,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 23251
+     },
+     {
+      "inicio_ms": 1795644307545,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 19,
+      "inicio_respecto_ref_ms": 23273
+     },
+     {
+      "inicio_ms": 1795644308571,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 24299
+     },
+     {
+      "inicio_ms": 1795644311252,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 26980
+     },
+     {
+      "inicio_ms": 1795644314467,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 23,
+      "inicio_respecto_ref_ms": 30195
+     },
+     {
+      "inicio_ms": 1795644314819,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 30547
+     },
+     {
+      "inicio_ms": 1795644317905,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 33633
+     },
+     {
+      "inicio_ms": 1795644322796,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 23,
+      "inicio_respecto_ref_ms": 38524
+     },
+     {
+      "inicio_ms": 1795644324736,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 40464
+     },
+     {
+      "inicio_ms": 1795644325813,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 24,
+      "inicio_respecto_ref_ms": 41541
+     },
+     {
+      "inicio_ms": 1795644332168,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 47896
+     },
+     {
+      "inicio_ms": 1795644336342,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 52070
+     },
+     {
+      "inicio_ms": 1795644337310,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 23,
+      "inicio_respecto_ref_ms": 53038
+     },
+     {
+      "inicio_ms": 1795644338280,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 54008
+     },
+     {
+      "inicio_ms": 1795644339247,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 23,
+      "inicio_respecto_ref_ms": 54975
+     },
+     {
+      "inicio_ms": 1795644339360,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 55088
+     },
+     {
+      "inicio_ms": 1795644340327,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 56055
+     },
+     {
+      "inicio_ms": 1795644341094,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 56822
+     },
+     {
+      "inicio_ms": 1795644344985,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 23,
+      "inicio_respecto_ref_ms": 60713
+     },
+     {
+      "inicio_ms": 1795644345530,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 61258
+     },
+     {
+      "inicio_ms": 1795644346187,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 20,
+      "inicio_respecto_ref_ms": 61915
+     },
+     {
+      "inicio_ms": 1795644350347,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 66075
+     },
+     {
+      "inicio_ms": 1795644362645,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 78373
+     },
+     {
+      "inicio_ms": 1795644366764,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 23,
+      "inicio_respecto_ref_ms": 82492
+     },
+     {
+      "inicio_ms": 1795644383277,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 99005
+     },
+     {
+      "inicio_ms": 1795644412434,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 23,
+      "inicio_respecto_ref_ms": 128162
+     },
+     {
+      "inicio_ms": 1795644412577,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 128305
+     }
+    ]
+   }
+  },
+  "10.10.20.1": {
+   "respuestas": 19928,
+   "sondas_por_s": 99.2,
+   "falla": {
+    "t_out_ms": 10,
+    "t_out_respuestas_ms": 22,
+    "t_out_inicio_respecto_ref_ms": 51,
+    "mayor_tramo_ms": 10,
+    "mayor_tramo_inicio_respecto_ref_ms": 51,
+    "perdidas_totales": 2,
+    "tramos_con_perdida": [
+     {
+      "inicio_ms": 1795644223134,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 22,
+      "inicio_respecto_ref_ms": 51,
+      "inicio_respecto_t0_evidencia_ms": -2
+     },
+     {
+      "inicio_ms": 1795644276758,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 19,
+      "inicio_respecto_ref_ms": 53675,
+      "inicio_respecto_t0_evidencia_ms": 53622
+     }
+    ],
+    "t_out_inicio_respecto_t0_evidencia_ms": -2
+   },
+   "recuperacion": {
+    "criterio": "tramo más largo entre la restauración y el verde",
+    "ventana_ms": 128314,
+    "t_out_ms": 10,
+    "t_out_respuestas_ms": 19,
+    "t_out_inicio_respecto_ref_ms": 64,
+    "perdidas_totales": 2,
+    "tramos_con_perdida": [
+     {
+      "inicio_ms": 1795644284336,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 19,
+      "inicio_respecto_ref_ms": 64
+     },
+     {
+      "inicio_ms": 1795644284570,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 16,
+      "inicio_respecto_ref_ms": 298
+     }
+    ]
+   }
+  }
+ },
+ "t0_evidencia_ms": 1795644223136,
+ "t0_evidencia": "2026-11-25T17:03:43.136",
+ "latencia_orden_ms": 53,
+ "t0_evidencia_detalle": {
+  "t0_evidencia_ms": 1795644223136,
+  "t0_evidencia": "2026-11-25T17:03:43.136",
+  "mac_origen": "02:42:92:e9:21:00",
+  "captura": "E2b_P0_F-P_run-01_D1A-SW5-AA20.pcap",
+  "criterio": "última trama desde el lado inyectado por el enlace que falla (captura del extremo no inyectado)"
+ },
+ "referencia_descomposicion": "t0_evidencia",
+ "vigia_base_tramas_s": {
+  "D1A-SW.eth0": 107.1,
+  "D1A-SW.eth1": 101.9,
+  "D1A-SW.eth2": 1.0,
+  "D1A-SW.eth3": 1.0,
+  "D1A-SW.eth4": 1.0,
+  "D1A-SW.eth5": 201.9,
+  "D1A-SW.eth6": 0.0,
+  "D1A-SW.eth7": 0.0,
+  "D2A-SW.eth0": 100.0,
+  "D2A-SW.eth1": 8.6,
+  "D2A-SW.eth2": 1.0,
+  "D2A-SW.eth3": 1.0,
+  "D2A-SW.eth4": 0.0,
+  "D2A-SW.eth5": 0.0,
+  "D2A-SW.eth6": 0.0,
+  "D2A-SW.eth7": 0.0,
+  "D1B-SW.eth0": 1.0,
+  "D1B-SW.eth1": 101.6,
+  "D1B-SW.eth2": 1.0,
+  "D1B-SW.eth3": 100.6,
+  "D1B-SW.eth4": 0.0,
+  "D1B-SW.eth5": 0.0,
+  "D1B-SW.eth6": 0.0,
+  "D1B-SW.eth7": 0.0,
+  "D2B-SW.eth0": 101.6,
+  "D2B-SW.eth1": 3.8,
+  "D2B-SW.eth2": 1.0,
+  "D2B-SW.eth3": 0.0,
+  "D2B-SW.eth4": 0.0,
+  "D2B-SW.eth5": 0.0,
+  "D2B-SW.eth6": 0.0,
+  "D2B-SW.eth7": 0.0,
+  "AA1.eth0": 8.6,
+  "AA1.eth1": 1.0,
+  "AA1.eth2": 8.6,
+  "AA1.eth3": 0.0,
+  "AA1.eth4": 0.0,
+  "AA1.eth5": 0.0,
+  "AA1.eth6": 0.0,
+  "AA1.eth7": 0.0,
+  "AA2.eth0": 206.5,
+  "AA2.eth1": 5.7,
+  "AA2.eth2": 201.7,
+  "AA2.eth3": 0.0,
+  "AA2.eth4": 0.0,
+  "AA2.eth5": 0.0,
+  "AA2.eth6": 0.0,
+  "AA2.eth7": 0.0,
+  "AA3.eth0": 4.8,
+  "AA3.eth1": 5.7,
+  "AA3.eth2": 0.0,
+  "AA3.eth3": 0.0,
+  "AA3.eth4": 0.0,
+  "AA3.eth5": 0.0,
+  "AA3.eth6": 0.0,
+  "AA3.eth7": 0.0,
+  "AB1.eth0": 102.8,
+  "AB1.eth1": 2.9,
+  "AB1.eth2": 100.5,
+  "AB1.eth3": 1.0,
+  "AB1.eth4": 0.0,
+  "AB1.eth5": 0.0,
+  "AB1.eth6": 0.0,
+  "AB1.eth7": 0.0
+ },
+ "fin": "2026-11-25T17:06:55-0500",
+ "restauracion": {
+  "metodo": "subir el puerto (F-P)",
+  "detalle": {
+   "orden": "ovs-ofctl mod-port br0 eth0 up en AA2"
+  },
+  "vigilancia": {
+   "umbral_bucle_tramas_s": 200,
+   "umbral_sobre_base": true,
+   "bucle_detectado": false,
+   "primer_exceso": null,
+   "pico": [
+    1795644322.08,
+    108.1,
+    "D1A-SW.eth0"
+   ],
+   "muestras": 58
+  }
+ },
+ "bucle_en_restauracion": false,
+ "fase_recuperacion_valida": true
+}

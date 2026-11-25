@@ -37,8 +37,6 @@
   "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"
  },
  "sondas_previas_eliminadas": true,
- "t0_ms": 1795642627145,
- "t0": "2026-11-25T16:37:07.145",
  "inyeccion": {
   "orden": "ovs-ofctl mod-port br0 eth0 down en AA2",
   "duracion_orden_ms": 59
@@ -87,9 +85,11 @@
       "perdidas": 1,
       "t_out_sondas_ms": 10,
       "t_out_respuestas_ms": 21,
-      "inicio_respecto_ref_ms": 42
+      "inicio_respecto_ref_ms": 42,
+      "inicio_respecto_t0_evidencia_ms": -5
      }
-    ]
+    ],
+    "t_out_inicio_respecto_t0_evidencia_ms": -5
    },
    "recuperacion": {
     "criterio": "tramo más largo entre la restauración y el verde",
@@ -195,9 +195,11 @@
       "perdidas": 1,
       "t_out_sondas_ms": 10,
       "t_out_respuestas_ms": 19,
-      "inicio_respecto_ref_ms": 48
+      "inicio_respecto_ref_ms": 48,
+      "inicio_respecto_t0_evidencia_ms": 1
      }
-    ]
+    ],
+    "t_out_inicio_respecto_t0_evidencia_ms": 1
    },
    "recuperacion": {
     "criterio": "tramo más largo entre la restauración y el verde",
@@ -305,11 +307,20 @@
  },
  "bucle_en_restauracion": false,
  "fase_recuperacion_valida": true,
- "t0_validacion": {
-  "t0_captura_ms": 1795642627192,
-  "desfase_respecto_t0_ms": 46.736,
-  "criterio": "última trama del host de la sonda por el enlace que falla",
+ "t0_orden": "2026-11-25T16:37:07.145",
+ "t0_orden_ms": 1795642627145,
+ "t0_evidencia_ms": 1795642627192,
+ "t0_evidencia": "2026-11-25T16:37:07.192",
+ "latencia_orden_ms": 47,
+ "t0_evidencia_detalle": {
+  "t0_evidencia_ms": 1795642627192,
+  "t0_evidencia": "2026-11-25T16:37:07.192",
+  "mac_origen": "02:42:92:e9:21:00",
   "captura": "E2b_P0_F-P_run-02_D1A-SW5-AA20.pcap",
-  "nota": "añadido el 25/11/2026 tras la ejecución, con la misma función que usa ya run_escenario.py"
+  "criterio": "última trama desde el lado inyectado por el enlace que falla (captura del extremo no inyectado)"
+ },
+ "referencia_descomposicion": "t0_evidencia",
+ "correccion": {
+  "t0": "25/11/2026: t0_ms/t0 renombrados a t0_orden_ms/t0_orden; añadidos t0_evidencia y latencia_orden_ms (decisión del usuario)"
  }
 }

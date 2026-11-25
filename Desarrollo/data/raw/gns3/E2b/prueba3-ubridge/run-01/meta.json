@@ -36,8 +36,6 @@
   "desfase_ms": null,
   "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"
  },
- "t0_ms": 1795639434064,
- "t0": "2026-11-25T15:43:54.064",
  "inyeccion": {
   "orden": "ovs-ofctl mod-port br0 eth0 down en AA2",
   "duracion_orden_ms": 56
@@ -365,51 +363,59 @@
       "perdidas": 2,
       "t_out_sondas_ms": 20,
       "t_out_respuestas_ms": 30,
-      "inicio_respecto_ref_ms": 40
+      "inicio_respecto_ref_ms": 40,
+      "inicio_respecto_t0_evidencia_ms": -6
      },
      {
       "inicio_ms": 1795639450933,
       "perdidas": 3,
       "t_out_sondas_ms": 30,
       "t_out_respuestas_ms": 44,
-      "inicio_respecto_ref_ms": 16869
+      "inicio_respecto_ref_ms": 16869,
+      "inicio_respecto_t0_evidencia_ms": 16823
      },
      {
       "inicio_ms": 1795639452074,
       "perdidas": 3,
       "t_out_sondas_ms": 30,
       "t_out_respuestas_ms": 42,
-      "inicio_respecto_ref_ms": 18010
+      "inicio_respecto_ref_ms": 18010,
+      "inicio_respecto_t0_evidencia_ms": 17964
      },
      {
       "inicio_ms": 1795639460885,
       "perdidas": 1,
       "t_out_sondas_ms": 10,
       "t_out_respuestas_ms": 21,
-      "inicio_respecto_ref_ms": 26821
+      "inicio_respecto_ref_ms": 26821,
+      "inicio_respecto_t0_evidencia_ms": 26775
      },
      {
       "inicio_ms": 1795639462788,
       "perdidas": 2,
       "t_out_sondas_ms": 20,
       "t_out_respuestas_ms": 32,
-      "inicio_respecto_ref_ms": 28724
+      "inicio_respecto_ref_ms": 28724,
+      "inicio_respecto_t0_evidencia_ms": 28678
      },
      {
       "inicio_ms": 1795639483083,
       "perdidas": 2,
       "t_out_sondas_ms": 20,
       "t_out_respuestas_ms": 35,
-      "inicio_respecto_ref_ms": 49019
+      "inicio_respecto_ref_ms": 49019,
+      "inicio_respecto_t0_evidencia_ms": 48973
      },
      {
       "inicio_ms": 1795639493076,
       "perdidas": 3,
       "t_out_sondas_ms": 30,
       "t_out_respuestas_ms": 46,
-      "inicio_respecto_ref_ms": 59012
+      "inicio_respecto_ref_ms": 59012,
+      "inicio_respecto_t0_evidencia_ms": 58966
      }
-    ]
+    ],
+    "t_out_inicio_respecto_t0_evidencia_ms": -6
    },
    "recuperacion": {
     "criterio": "tramo más largo entre la restauración y el verde",
@@ -508,44 +514,51 @@
       "perdidas": 2,
       "t_out_sondas_ms": 20,
       "t_out_respuestas_ms": 32,
-      "inicio_respecto_ref_ms": 42
+      "inicio_respecto_ref_ms": 42,
+      "inicio_respecto_t0_evidencia_ms": -4
      },
      {
       "inicio_ms": 1795639450933,
       "perdidas": 2,
       "t_out_sondas_ms": 20,
       "t_out_respuestas_ms": 35,
-      "inicio_respecto_ref_ms": 16869
+      "inicio_respecto_ref_ms": 16869,
+      "inicio_respecto_t0_evidencia_ms": 16823
      },
      {
       "inicio_ms": 1795639452090,
       "perdidas": 2,
       "t_out_sondas_ms": 20,
       "t_out_respuestas_ms": 29,
-      "inicio_respecto_ref_ms": 18026
+      "inicio_respecto_ref_ms": 18026,
+      "inicio_respecto_t0_evidencia_ms": 17980
      },
      {
       "inicio_ms": 1795639462793,
       "perdidas": 1,
       "t_out_sondas_ms": 10,
       "t_out_respuestas_ms": 23,
-      "inicio_respecto_ref_ms": 28729
+      "inicio_respecto_ref_ms": 28729,
+      "inicio_respecto_t0_evidencia_ms": 28683
      },
      {
       "inicio_ms": 1795639483091,
       "perdidas": 1,
       "t_out_sondas_ms": 10,
       "t_out_respuestas_ms": 17,
-      "inicio_respecto_ref_ms": 49027
+      "inicio_respecto_ref_ms": 49027,
+      "inicio_respecto_t0_evidencia_ms": 48981
      },
      {
       "inicio_ms": 1795639493079,
       "perdidas": 1,
       "t_out_sondas_ms": 10,
       "t_out_respuestas_ms": 24,
-      "inicio_respecto_ref_ms": 59015
+      "inicio_respecto_ref_ms": 59015,
+      "inicio_respecto_t0_evidencia_ms": 58969
      }
-    ]
+    ],
+    "t_out_inicio_respecto_t0_evidencia_ms": -4
    },
    "recuperacion": {
     "criterio": "tramo más largo entre la restauración y el verde",
@@ -577,6 +590,21 @@
   "fecha": "2026-11-25",
   "motivo": "el cálculo v1 tomaba el MAYOR tramo de pérdidas de cada ventana; criterios actuales: falla = primer tramo tras t0; recuperación = tramo más largo entre la restauración y el verde (fin de la verificación que da PASS), con el total de sondas perdidas en esa ventana",
   "campo_obsoleto": "t_out_preliminar_v1_OBSOLETO",
-  "capturas": "uBridge (método anterior a captura_ns.py)"
- }
+  "capturas": "uBridge (método anterior a captura_ns.py)",
+  "t0": "25/11/2026: t0_ms/t0 renombrados a t0_orden_ms/t0_orden; añadidos t0_evidencia y latencia_orden_ms (decisión del usuario)"
+ },
+ "t0_orden": "2026-11-25T15:43:54.064",
+ "t0_orden_ms": 1795639434064,
+ "t0_evidencia_ms": 1795639434110,
+ "t0_evidencia": "2026-11-25T15:43:54.110",
+ "latencia_orden_ms": 46,
+ "t0_evidencia_detalle": {
+  "t0_evidencia_ms": 1795639434110,
+  "t0_evidencia": "2026-11-25T15:43:54.110",
+  "mac_origen": "02:42:92:e9:21:00",
+  "captura": "E2b_P0_F-P_run-01_D1A-SW5-AA20.pcap",
+  "criterio": "última trama desde el lado inyectado por el enlace que falla (captura del extremo no inyectado)",
+  "nota": "captura uBridge (método anterior)"
+ },
+ "referencia_descomposicion": "t0_evidencia"
 }

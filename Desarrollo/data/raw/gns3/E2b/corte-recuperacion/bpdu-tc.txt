@@ -1,0 +1,28 @@
+# BPDU RSTP alrededor de la restauración (ms respecto a la restauración); flags: TC=0x01, propuesta=0x02, acuerdo=0x40
+== D2A-SW4-AA21
+     -677 ms  origen 02:42:a9:08:78:04  flags 0x3c  TC=0  rol puerto=Desig  propuesta=0 acuerdo=0
+     +297 ms  origen 02:42:a9:08:78:04  flags 0x3d  TC=1  rol puerto=Desig  propuesta=0 acuerdo=0
+    +1331 ms  origen 02:42:a9:08:78:04  flags 0x3d  TC=1  rol puerto=Desig  propuesta=0 acuerdo=0
+    +3341 ms  origen 02:42:a9:08:78:04  flags 0x3c  TC=0  rol puerto=Desig  propuesta=0 acuerdo=0
+== D1A-SW1-D2A-SW1
+     +294 ms  origen 02:42:44:df:73:01  flags 0x3c  TC=0  rol puerto=Desig  propuesta=0 acuerdo=0
+     +296 ms  origen 02:42:44:df:73:01  flags 0x3d  TC=1  rol puerto=Desig  propuesta=0 acuerdo=0
+    +2299 ms  origen 02:42:44:df:73:01  flags 0x3d  TC=1  rol puerto=Desig  propuesta=0 acuerdo=0
+    +4300 ms  origen 02:42:44:df:73:01  flags 0x3c  TC=0  rol puerto=Desig  propuesta=0 acuerdo=0
+== D1A-SW5-AA20
+      +68 ms  origen 02:42:b7:7e:da:00  flags 0x0e  TC=0  rol puerto=Desig  propuesta=1 acuerdo=0
+     +294 ms  origen 02:42:44:df:73:05  flags 0x3c  TC=0  rol puerto=Desig  propuesta=0 acuerdo=0
+     +295 ms  origen 02:42:b7:7e:da:00  flags 0x48  TC=0  rol puerto=Root  propuesta=0 acuerdo=1
+     +295 ms  origen 02:42:b7:7e:da:00  flags 0x79  TC=1  rol puerto=Root  propuesta=0 acuerdo=1
+    +1925 ms  origen 02:42:b7:7e:da:00  flags 0x79  TC=1  rol puerto=Root  propuesta=0 acuerdo=1
+    +2299 ms  origen 02:42:44:df:73:05  flags 0x3c  TC=0  rol puerto=Desig  propuesta=0 acuerdo=0
+    +4300 ms  origen 02:42:44:df:73:05  flags 0x3c  TC=0  rol puerto=Desig  propuesta=0 acuerdo=0
+
+# Tramas con origen H20 (02:42:92:e9:21:00) en el enlace AA2 eth1 - D2A-SW eth4 (captura en D2A-SW eth4), ms respecto a la restauración
+  (ventana de toda la captura: 12200 tramas, unas 199/s, la sonda) última antes de +3 s: +296.0 ms; después de +297 ms (TC recibido en D2A-SW): []
+
+# Las cuatro ejecuciones: tramo de pérdidas hacia SRV1 frente a las BPDU con TC de D1A-SW hacia D2A-SW (Po, los dos miembros)
+corte-recuperacion/run-01  tramo +292 .. +2282 ms (1990 ms) | TC de D1A-SW a D2A-SW en: [296, 2299] ms
+P0-F-P/run-01              tramo +671 .. +2661 ms (1990 ms) | TC de D1A-SW a D2A-SW en: [675, 2681] ms
+P0-F-P/run-02              tramo +1013 .. +3003 ms (1990 ms) | TC de D1A-SW a D2A-SW en: [1022, 3020] ms
+prueba3-ubridge/run-01     tramo +955 .. +2945 ms (1990 ms) | TC de D1A-SW a D2A-SW en: [963, 2961] ms

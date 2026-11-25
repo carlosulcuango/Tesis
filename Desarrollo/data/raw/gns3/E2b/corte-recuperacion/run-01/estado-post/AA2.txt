@@ -1,0 +1,65 @@
+### ovs-appctl rstp/show br0
+---- br0 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   f2:ef:36:93:03:42
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       eth1
+  root-path-cost  7
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   76:05:17:1b:40:4e
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  eth0       Disabled   Discarding 4        128.1
+  eth1       Root       Forwarding 4        128.2
+  eth2       Designated Forwarding 2000     128.3
+
+### ovs-ofctl dump-ports br0
+OFPST_PORT reply (xid=0x2): 4 ports
+  port  6: rx pkts=14245, bytes=1394782, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=14710, bytes=1417530, drop=0, errs=0, coll=0
+  port LOCAL: rx pkts=271, bytes=14663, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=1254, bytes=65512, drop=0, errs=0, coll=0
+  port  4: rx pkts=3396, bytes=290752, drop=283, errs=0, frame=0, over=0, crc=0
+           tx pkts=2363, bytes=237736, drop=0, errs=0, coll=0
+  port  5: rx pkts=13226, bytes=1285051, drop=2, errs=0, frame=0, over=0, crc=0
+           tx pkts=12012, bytes=1222061, drop=0, errs=0, coll=0
+
+### ovs-appctl fdb/show br0
+port  VLAN  MAC                Age
+    5    30  02:42:af:47:14:00  229
+    5   999  02:42:af:47:14:00  225
+    5   999  02:42:cb:c5:67:00  213
+    5    10  02:42:cb:c5:67:00  205
+    5   999  02:42:44:df:73:05  168
+    5   999  02:42:a9:08:78:01  156
+    5   999  02:42:b7:7e:da:01  143
+    5   999  02:42:89:8e:11:00  115
+    5    10  02:42:9b:d5:0f:00  111
+    5    30  02:42:69:fc:f4:00   98
+    5   999  02:42:c0:d8:25:00   94
+    5    40  02:42:20:30:33:00   82
+    5   999  02:42:c0:d8:25:02   61
+LOCAL     0  76:05:17:1b:40:4e   57
+    5    20  02:42:af:47:14:00   41
+    5   999  02:42:a9:08:78:04   37
+    5    40  02:42:cb:c5:67:00   37
+    5    40  02:42:af:47:14:00   25
+    5    10  02:42:af:47:14:00   25
+    5   999  02:42:89:8e:11:01   12
+    5    20  02:42:cb:c5:67:00    0
+    5    20  00:00:5e:00:01:14    0
+    5    10  00:00:5e:00:01:0a    0
+    6    20  02:42:92:e9:21:00    0
+    5    30  00:00:5e:00:01:1e    0
+    5    40  00:00:5e:00:01:28    0
+    5    30  02:42:cb:c5:67:00    0
+
