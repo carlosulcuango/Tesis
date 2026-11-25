@@ -1,0 +1,1700 @@
+{
+ "auto_edge": false,
+ "evento_portadora": true,
+ "casos": [
+  {
+   "rep": 1,
+   "t_falla": 1795636351.647,
+   "restauracion": {
+    "enlaces": [
+     "SW11-SW21",
+     "SW12-SW22"
+    ],
+    "interfaces": {
+     "SW1": [
+      "eth1",
+      "eth2"
+     ],
+     "SW2": [
+      "eth1",
+      "eth2"
+     ]
+    },
+    "t": {
+     "abajo": 1795636411.767479,
+     "reactivar": 1795636412.8688378,
+     "arriba": 1795636413.504422
+    }
+   },
+   "vigilancia": {
+    "umbral_bucle_tramas_s": 200,
+    "bucle_detectado": false,
+    "primer_exceso": null,
+    "pico": [
+     1795636413.12,
+     13.1,
+     "SW2.eth3"
+    ],
+    "muestras": 36
+   },
+   "fase_recuperacion_valida": true,
+   "fping_huecos_mayores_0_3s": [
+    [
+     1795636351.604,
+     4.3
+    ],
+    [
+     1795636414.903,
+     1.5
+    ]
+   ],
+   "fping_respuestas": 768,
+   "eventos": {
+    "SW1": [
+     [
+      1795636341.807,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:cb:4f:95:01"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636357.257,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636412.09,
+      {
+       "bond_carrier": "0",
+       "miembros": [
+        [
+         "eth1",
+         "down"
+        ],
+        [
+         "eth2",
+         "down"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [],
+       "socio": [],
+       "rstp_bond0": "Disabled Discarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636413.704,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636413.919,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:cb:4f:95:01"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636414.995,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:cb:4f:95:01"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ]
+    ],
+    "SW2": [
+     [
+      1795636341.807,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Root Forwarding",
+       "rstp_eth3": "Alternate Discarding"
+      }
+     ],
+     [
+      1795636355.96,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636357.26,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636358.014,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Learning",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636360.067,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636412.09,
+      {
+       "bond_carrier": "0",
+       "miembros": [
+        [
+         "eth1",
+         "down"
+        ],
+        [
+         "eth2",
+         "down"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [],
+       "socio": [],
+       "rstp_bond0": "Disabled Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636413.811,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636413.918,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636414.135,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636414.995,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Root Forwarding",
+       "rstp_eth3": "Alternate Discarding"
+      }
+     ]
+    ]
+   },
+   "capturas": {
+    "m1": {
+     "tramas": 647,
+     "pico_tramas_100ms": 6,
+     "pico_en_s_desde_inicio": 5.0,
+     "pico_respecto_eth2_s": -66.8,
+     "tramas_identicas_repetidas_5_o_mas": 66,
+     "distintas_repetidas": 3,
+     "max_copias_de_una_trama": 27,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ICMP",
+       352
+      ],
+      [
+       "LACP",
+       44
+      ],
+      [
+       "BPDU",
+       16
+      ],
+      [
+       "IPv6",
+       3
+      ],
+      [
+       "ARP",
+       2
+      ]
+     ]
+    },
+    "m2": {
+     "tramas": 64,
+     "pico_tramas_100ms": 2,
+     "pico_en_s_desde_inicio": 1.9,
+     "pico_respecto_eth2_s": -69.9,
+     "tramas_identicas_repetidas_5_o_mas": 53,
+     "distintas_repetidas": 2,
+     "max_copias_de_una_trama": 27,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       44
+      ],
+      [
+       "IPv6",
+       1
+      ]
+     ]
+    },
+    "bucle": {
+     "tramas": 1271,
+     "pico_tramas_100ms": 5,
+     "pico_en_s_desde_inicio": 35.8,
+     "pico_respecto_eth2_s": -36.0,
+     "tramas_identicas_repetidas_5_o_mas": 45,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 45,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ICMP",
+       57
+      ],
+      [
+       "BPDU",
+       11
+      ],
+      [
+       "ARP",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "rep": 2,
+   "t_falla": 1795636454.97,
+   "restauracion": {
+    "enlaces": [
+     "SW11-SW21",
+     "SW12-SW22"
+    ],
+    "interfaces": {
+     "SW1": [
+      "eth1",
+      "eth2"
+     ],
+     "SW2": [
+      "eth1",
+      "eth2"
+     ]
+    },
+    "t": {
+     "abajo": 1795636515.1117263,
+     "reactivar": 1795636516.22478,
+     "arriba": 1795636516.8529444
+    }
+   },
+   "vigilancia": {
+    "umbral_bucle_tramas_s": 200,
+    "bucle_detectado": false,
+    "primer_exceso": null,
+    "pico": [
+     1795636521.99,
+     14.7,
+     "SW1.eth4"
+    ],
+    "muestras": 36
+   },
+   "fase_recuperacion_valida": true,
+   "fping_huecos_mayores_0_3s": [
+    [
+     1795636455.017,
+     4.201
+    ],
+    [
+     1795636518.519,
+     1.099
+    ]
+   ],
+   "fping_respuestas": 772,
+   "eventos": {
+    "SW1": [
+     [
+      1795636445.13,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:cb:4f:95:01"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636460.582,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636515.311,
+      {
+       "bond_carrier": "0",
+       "miembros": [
+        [
+         "eth1",
+         "down"
+        ],
+        [
+         "eth2",
+         "down"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [],
+       "socio": [],
+       "rstp_bond0": "Disabled Discarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636517.052,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636518.239,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:cb:4f:95:01"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636518.674,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:cb:4f:95:01"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ]
+    ],
+    "SW2": [
+     [
+      1795636445.134,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Root Forwarding",
+       "rstp_eth3": "Alternate Discarding"
+      }
+     ],
+     [
+      1795636459.276,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636460.469,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636461.336,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Learning",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636463.393,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636515.414,
+      {
+       "bond_carrier": "0",
+       "miembros": [
+        [
+         "eth1",
+         "down"
+        ],
+        [
+         "eth2",
+         "down"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [],
+       "socio": [],
+       "rstp_bond0": "Disabled Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636517.157,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636518.351,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636518.673,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Root Forwarding",
+       "rstp_eth3": "Alternate Discarding"
+      }
+     ]
+    ]
+   },
+   "capturas": {
+    "m1": {
+     "tramas": 93,
+     "pico_tramas_100ms": 5,
+     "pico_en_s_desde_inicio": 71.6,
+     "pico_respecto_eth2_s": 0.06,
+     "tramas_identicas_repetidas_5_o_mas": 66,
+     "distintas_repetidas": 3,
+     "max_copias_de_una_trama": 27,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       43
+      ],
+      [
+       "BPDU",
+       16
+      ],
+      [
+       "IPv6",
+       4
+      ],
+      [
+       "ARP",
+       4
+      ]
+     ]
+    },
+    "m2": {
+     "tramas": 619,
+     "pico_tramas_100ms": 4,
+     "pico_en_s_desde_inicio": 8.0,
+     "pico_respecto_eth2_s": -63.84,
+     "tramas_identicas_repetidas_5_o_mas": 53,
+     "distintas_repetidas": 2,
+     "max_copias_de_una_trama": 27,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ICMP",
+       356
+      ],
+      [
+       "LACP",
+       43
+      ]
+     ]
+    },
+    "bucle": {
+     "tramas": 1257,
+     "pico_tramas_100ms": 4,
+     "pico_en_s_desde_inicio": 15.9,
+     "pico_respecto_eth2_s": -55.64,
+     "tramas_identicas_repetidas_5_o_mas": 45,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 45,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ICMP",
+       55
+      ],
+      [
+       "BPDU",
+       11
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "rep": 3,
+   "t_falla": 1795636558.414,
+   "restauracion": {
+    "enlaces": [
+     "SW11-SW21",
+     "SW12-SW22"
+    ],
+    "interfaces": {
+     "SW1": [
+      "eth1",
+      "eth2"
+     ],
+     "SW2": [
+      "eth1",
+      "eth2"
+     ]
+    },
+    "t": {
+     "abajo": 1795636618.5462053,
+     "reactivar": 1795636619.667451,
+     "arriba": 1795636620.2980654
+    }
+   },
+   "vigilancia": {
+    "umbral_bucle_tramas_s": 200,
+    "bucle_detectado": false,
+    "primer_exceso": null,
+    "pico": [
+     1795636629.8,
+     13.1,
+     "SW2.eth1"
+    ],
+    "muestras": 36
+   },
+   "fase_recuperacion_valida": true,
+   "fping_huecos_mayores_0_3s": [
+    [
+     1795636558.375,
+     3.598
+    ],
+    [
+     1795636622.575,
+     0.499
+    ]
+   ],
+   "fping_respuestas": 784,
+   "eventos": {
+    "SW1": [
+     [
+      1795636548.577,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:cb:4f:95:01"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636563.905,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636618.823,
+      {
+       "bond_carrier": "0",
+       "miembros": [
+        [
+         "eth1",
+         "down"
+        ],
+        [
+         "eth2",
+         "down"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [],
+       "socio": [],
+       "rstp_bond0": "Disabled Discarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636620.55,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636620.762,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:cb:4f:95:01"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ],
+     [
+      1795636621.835,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:cb:4f:95:01"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Designated Forwarding"
+      }
+     ]
+    ],
+    "SW2": [
+     [
+      1795636548.585,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Root Forwarding",
+       "rstp_eth3": "Alternate Discarding"
+      }
+     ],
+     [
+      1795636562.087,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636563.906,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636564.119,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Learning",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636566.167,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Forwarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636618.828,
+      {
+       "bond_carrier": "0",
+       "miembros": [
+        [
+         "eth1",
+         "down"
+        ],
+        [
+         "eth2",
+         "down"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [],
+       "socio": [],
+       "rstp_bond0": "Disabled Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636620.667,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636620.773,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "1"
+       ],
+       "puertos_activos": [
+        "1"
+       ],
+       "socio": [
+        "00:00:00:00:00:00"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636620.986,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Designated Discarding",
+       "rstp_eth3": "Root Forwarding"
+      }
+     ],
+     [
+      1795636621.845,
+      {
+       "bond_carrier": "1",
+       "miembros": [
+        [
+         "eth1",
+         "up"
+        ],
+        [
+         "eth2",
+         "up"
+        ]
+       ],
+       "agregador_activo": [
+        "2"
+       ],
+       "puertos_activos": [
+        "2"
+       ],
+       "socio": [
+        "02:42:ef:a4:6c:01"
+       ],
+       "rstp_bond0": "Root Forwarding",
+       "rstp_eth3": "Alternate Discarding"
+      }
+     ]
+    ]
+   },
+   "capturas": {
+    "m1": {
+     "tramas": 665,
+     "pico_tramas_100ms": 4,
+     "pico_en_s_desde_inicio": 1.8,
+     "pico_respecto_eth2_s": -70.03,
+     "tramas_identicas_repetidas_5_o_mas": 66,
+     "distintas_repetidas": 3,
+     "max_copias_de_una_trama": 27,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ICMP",
+       376
+      ],
+      [
+       "LACP",
+       44
+      ],
+      [
+       "BPDU",
+       14
+      ],
+      [
+       "IPv6",
+       2
+      ],
+      [
+       "ARP",
+       2
+      ]
+     ]
+    },
+    "m2": {
+     "tramas": 67,
+     "pico_tramas_100ms": 3,
+     "pico_en_s_desde_inicio": 71.1,
+     "pico_respecto_eth2_s": 0.04,
+     "tramas_identicas_repetidas_5_o_mas": 53,
+     "distintas_repetidas": 2,
+     "max_copias_de_una_trama": 27,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       44
+      ],
+      [
+       "IPv6",
+       3
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ]
+    },
+    "bucle": {
+     "tramas": 1261,
+     "pico_tramas_100ms": 5,
+     "pico_en_s_desde_inicio": 52.0,
+     "pico_respecto_eth2_s": -19.66,
+     "tramas_identicas_repetidas_5_o_mas": 45,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 45,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ICMP",
+       39
+      ],
+      [
+       "BPDU",
+       11
+      ],
+      [
+       "IPv6",
+       1
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

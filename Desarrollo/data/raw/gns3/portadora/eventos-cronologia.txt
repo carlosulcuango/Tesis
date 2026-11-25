@@ -1,0 +1,44 @@
+
+## rep 1  (t=0: suspensión del bond; restauración: abajo +60.12, reactivar +61.22, arriba +61.86 s)
+  cortes de fping (>0,3 s): -0.04 s → 4.30 s, +63.26 s → 1.50 s
+  bucle: False | fase válida: True
+  SW2:
+     +60.44 s  carrier=0 miembros=['down', 'down'] agg=['2'] puertos=[] socio=- | bond0 Disabled Discarding | eth3 Root Forwarding
+     +62.16 s  carrier=1 miembros=['up', 'up'] agg=['2'] puertos=['1'] socio=00:00:00 | bond0 Designated Discarding | eth3 Root Forwarding
+     +62.27 s  carrier=1 miembros=['up', 'up'] agg=['1'] puertos=['1'] socio=00:00:00 | bond0 Designated Discarding | eth3 Root Forwarding
+     +62.49 s  carrier=1 miembros=['up', 'up'] agg=['2'] puertos=['2'] socio=a4:6c:01 | bond0 Designated Discarding | eth3 Root Forwarding
+     +63.35 s  carrier=1 miembros=['up', 'up'] agg=['2'] puertos=['2'] socio=a4:6c:01 | bond0 Root Forwarding | eth3 Alternate Discarding
+  SW1:
+     +60.44 s  carrier=0 miembros=['down', 'down'] agg=['2'] puertos=[] socio=- | bond0 Disabled Discarding | eth3 Designated Forwarding
+     +62.06 s  carrier=1 miembros=['up', 'up'] agg=['1'] puertos=['1'] socio=00:00:00 | bond0 Designated Discarding | eth3 Designated Forwarding
+     +62.27 s  carrier=1 miembros=['up', 'up'] agg=['2'] puertos=['2'] socio=4f:95:01 | bond0 Designated Discarding | eth3 Designated Forwarding
+     +63.35 s  carrier=1 miembros=['up', 'up'] agg=['2'] puertos=['2'] socio=4f:95:01 | bond0 Designated Forwarding | eth3 Designated Forwarding
+
+## rep 2  (t=0: suspensión del bond; restauración: abajo +60.14, reactivar +61.25, arriba +61.88 s)
+  cortes de fping (>0,3 s): +0.05 s → 4.20 s, +63.55 s → 1.10 s
+  bucle: False | fase válida: True
+  SW2:
+     +60.44 s  carrier=0 miembros=['down', 'down'] agg=['1'] puertos=[] socio=- | bond0 Disabled Discarding | eth3 Root Forwarding
+     +62.19 s  carrier=1 miembros=['up', 'up'] agg=['1'] puertos=['1'] socio=00:00:00 | bond0 Designated Discarding | eth3 Root Forwarding
+     +63.38 s  carrier=1 miembros=['up', 'up'] agg=['1'] puertos=['2'] socio=a4:6c:01 | bond0 Designated Discarding | eth3 Root Forwarding
+     +63.70 s  carrier=1 miembros=['up', 'up'] agg=['1'] puertos=['2'] socio=a4:6c:01 | bond0 Root Forwarding | eth3 Alternate Discarding
+  SW1:
+     +60.34 s  carrier=0 miembros=['down', 'down'] agg=['1'] puertos=[] socio=- | bond0 Disabled Discarding | eth3 Designated Forwarding
+     +62.08 s  carrier=1 miembros=['up', 'up'] agg=['1'] puertos=['1'] socio=00:00:00 | bond0 Designated Discarding | eth3 Designated Forwarding
+     +63.27 s  carrier=1 miembros=['up', 'up'] agg=['1'] puertos=['2'] socio=4f:95:01 | bond0 Designated Discarding | eth3 Designated Forwarding
+     +63.70 s  carrier=1 miembros=['up', 'up'] agg=['1'] puertos=['2'] socio=4f:95:01 | bond0 Designated Forwarding | eth3 Designated Forwarding
+
+## rep 3  (t=0: suspensión del bond; restauración: abajo +60.13, reactivar +61.25, arriba +61.88 s)
+  cortes de fping (>0,3 s): -0.04 s → 3.60 s, +64.16 s → 0.50 s
+  bucle: False | fase válida: True
+  SW2:
+     +60.41 s  carrier=0 miembros=['down', 'down'] agg=['2'] puertos=[] socio=- | bond0 Disabled Discarding | eth3 Root Forwarding
+     +62.25 s  carrier=1 miembros=['up', 'up'] agg=['2'] puertos=['1'] socio=00:00:00 | bond0 Designated Discarding | eth3 Root Forwarding
+     +62.36 s  carrier=1 miembros=['up', 'up'] agg=['1'] puertos=['1'] socio=00:00:00 | bond0 Designated Discarding | eth3 Root Forwarding
+     +62.57 s  carrier=1 miembros=['up', 'up'] agg=['2'] puertos=['2'] socio=a4:6c:01 | bond0 Designated Discarding | eth3 Root Forwarding
+     +63.43 s  carrier=1 miembros=['up', 'up'] agg=['2'] puertos=['2'] socio=a4:6c:01 | bond0 Root Forwarding | eth3 Alternate Discarding
+  SW1:
+     +60.41 s  carrier=0 miembros=['down', 'down'] agg=['2'] puertos=[] socio=- | bond0 Disabled Discarding | eth3 Designated Forwarding
+     +62.14 s  carrier=1 miembros=['up', 'up'] agg=['1'] puertos=['1'] socio=00:00:00 | bond0 Designated Discarding | eth3 Designated Forwarding
+     +62.35 s  carrier=1 miembros=['up', 'up'] agg=['2'] puertos=['2'] socio=4f:95:01 | bond0 Designated Discarding | eth3 Designated Forwarding
+     +63.42 s  carrier=1 miembros=['up', 'up'] agg=['2'] puertos=['2'] socio=4f:95:01 | bond0 Designated Forwarding | eth3 Designated Forwarding

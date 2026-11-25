@@ -1,0 +1,39 @@
+{
+ "restauracion": {
+  "metodo": "evento de portadora (ip link down/up en ambos extremos)",
+  "detalle": {
+   "enlaces": [
+    "SW11-SW21",
+    "SW12-SW22"
+   ],
+   "interfaces": {
+    "SW1": [
+     "eth1",
+     "eth2"
+    ],
+    "SW2": [
+     "eth1",
+     "eth2"
+    ]
+   },
+   "t": {
+    "abajo": 1795636618.5462053,
+    "reactivar": 1795636619.667451,
+    "arriba": 1795636620.2980654
+   }
+  },
+  "vigilancia": {
+   "umbral_bucle_tramas_s": 200,
+   "bucle_detectado": false,
+   "primer_exceso": null,
+   "pico": [
+    1795636629.8,
+    13.1,
+    "SW2.eth1"
+   ],
+   "muestras": 36
+  }
+ },
+ "bucle_en_restauracion": false,
+ "fase_recuperacion_valida": true
+}
