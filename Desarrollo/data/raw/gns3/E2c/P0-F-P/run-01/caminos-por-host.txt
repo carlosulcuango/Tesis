@@ -1,0 +1,9 @@
+# Camino ECMP real por host (ip route get <destino> from <origen> iif <interfaz de entrada>), hash L3 por defecto
+H10  VLAN 10 -> SRV1: ida en D1A-R: 10.20.100.11 from 10.10.10.11 via 10.255.0.5 dev eth1 
+H10  VLAN 10 -> SRV2: ida en D1A-R: 10.20.100.12 from 10.10.10.11 via 10.255.0.21 dev eth2 
+H20  VLAN 20 -> SRV1: ida en D1A-R: 10.20.100.11 from 10.10.20.11 via 10.255.0.21 dev eth2 
+H20  VLAN 20 -> SRV2: ida en D1A-R: 10.20.100.12 from 10.10.20.11 via 10.255.0.5 dev eth1 
+H30  VLAN 30 -> SRV1: ida en D1A-R: 10.20.100.11 from 10.10.30.11 via 10.255.0.5 dev eth1 
+H30  VLAN 30 -> SRV2: ida en D1A-R: 10.20.100.12 from 10.10.30.11 via 10.255.0.5 dev eth1 
+H40  VLAN 40 -> SRV1: ida en D1A-R: 10.20.100.11 from 10.10.40.11 via 10.255.0.21 dev eth2 
+H40  VLAN 40 -> SRV2: ida en D1A-R: 10.20.100.12 from 10.10.40.11 via 10.255.0.5 dev eth1 

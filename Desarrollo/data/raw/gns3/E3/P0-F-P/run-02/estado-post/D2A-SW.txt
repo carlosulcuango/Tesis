@@ -1,0 +1,131 @@
+### ovs-appctl rstp/show br0
+---- br0 ----
+Root ID:
+  stp-priority    8192
+  stp-system-id   96:f2:f0:fc:e8:4d
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  This bridge is the root
+
+Bridge ID:
+  stp-priority    8192
+  stp-system-id   96:f2:f0:fc:e8:4d
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  eth5       Designated Forwarding 4        128.4
+  po1        Designated Forwarding 3        128.1
+  eth3       Designated Forwarding 4        128.5
+  eth0       Designated Forwarding 4        128.2
+  eth4       Designated Forwarding 4        128.3
+
+### ovs-ofctl dump-ports br0
+OFPST_PORT reply (xid=0x2): 6 ports
+  port  8: rx pkts=22, bytes=1521, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=9084, bytes=574953, drop=0, errs=0, coll=0
+  port  7: rx pkts=90568, bytes=9187496, drop=4, errs=0, frame=0, over=0, crc=0
+           tx pkts=34746, bytes=3227227, drop=0, errs=0, coll=0
+  port LOCAL: rx pkts=3176, bytes=168662, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=8494, bytes=543024, drop=0, errs=0, coll=0
+  port  6: rx pkts=10105, bytes=775371, drop=4, errs=0, frame=0, over=0, crc=0
+           tx pkts=66008, bytes=6739837, drop=120, errs=0, coll=0
+  port 10: rx pkts=22, bytes=1521, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=9082, bytes=574832, drop=0, errs=0, coll=0
+  port  9: rx pkts=31494, bytes=3211238, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=40542, bytes=3783348, drop=0, errs=0, coll=0
+
+### ovs-appctl fdb/show br0
+port  VLAN  MAC                Age
+    7    10  02:42:cb:c5:67:00  128
+    7    30  02:42:cb:c5:67:00  103
+    7    40  02:42:cb:c5:67:00   91
+    7    20  02:42:cb:c5:67:00   59
+    9    20  02:42:92:e9:21:00    0
+    7    20  00:00:5e:00:01:14    0
+    7    30  00:00:5e:00:01:1e    0
+    7    40  00:00:5e:00:01:28    0
+    7    10  00:00:5e:00:01:0a    0
+
+### /proc/net/bonding/po1
+Ethernet Channel Bonding Driver: v7.0.0-44-generic
+
+Bonding Mode: IEEE 802.3ad Dynamic link aggregation
+Transmit Hash Policy: layer3+4 (1)
+MII Status: up
+MII Polling Interval (ms): 100
+Up Delay (ms): 0
+Down Delay (ms): 0
+Peer Notification Delay (ms): 0
+
+802.3ad info
+LACP active: on
+LACP rate: fast
+Min links: 0
+Aggregator selection policy (ad_select): stable
+System priority: 65535
+System MAC address: 02:42:a9:08:78:01
+Active Aggregator Info:
+	Aggregator ID: 1
+	Number of ports: 1
+	Actor Key: 15
+	Partner Key: 1
+	Partner Mac Address: 00:00:00:00:00:00
+
+Slave Interface: eth1
+MII Status: up
+Speed: 10000 Mbps
+Duplex: full
+Link Failure Count: 2
+Permanent HW addr: 02:42:a9:08:78:01
+Slave queue ID: 0
+Aggregator ID: 1
+Actor Churn State: monitoring
+Partner Churn State: monitoring
+Actor Churned Count: 1
+Partner Churned Count: 2
+details actor lacp pdu:
+    system priority: 65535
+    system mac address: 02:42:a9:08:78:01
+    port key: 15
+    port priority: 255
+    port number: 1
+    port state: 79
+details partner lacp pdu:
+    system priority: 65535
+    system mac address: 00:00:00:00:00:00
+    oper key: 1
+    port priority: 255
+    port number: 1
+    port state: 0
+
+Slave Interface: eth2
+MII Status: up
+Speed: 10000 Mbps
+Duplex: full
+Link Failure Count: 2
+Permanent HW addr: 02:42:a9:08:78:02
+Slave queue ID: 0
+Aggregator ID: 2
+Actor Churn State: monitoring
+Partner Churn State: monitoring
+Actor Churned Count: 1
+Partner Churned Count: 2
+details actor lacp pdu:
+    system priority: 65535
+    system mac address: 02:42:a9:08:78:01
+    port key: 15
+    port priority: 255
+    port number: 2
+    port state: 71
+details partner lacp pdu:
+    system priority: 65535
+    system mac address: 00:00:00:00:00:00
+    oper key: 1
+    port priority: 255
+    port number: 1
+    port state: 0
+

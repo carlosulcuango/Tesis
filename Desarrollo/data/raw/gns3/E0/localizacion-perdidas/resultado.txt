@@ -1,0 +1,31 @@
+# Localización de pérdidas sin falla (2026-11-25 17:58:08): fping H20 -> SRV1, 30 s, 4 sondas perdidas
+MAC de routers: {'02:42:af:47:14:00': 'D1A-R', '02:42:cb:c5:67:00': 'D2A-R'}
+1-D1A-SW-eth5-salida   respuestas  2978 | de las perdidas, vistas aquí:   4 | duplicadas: 0 | origen {'D2A-R': 2978}
+2-AA2-eth0-entrada     respuestas  2978 | de las perdidas, vistas aquí:   4 | duplicadas: 0 | origen {'D2A-R': 2978}
+3-AA2-eth2             respuestas  2978 | de las perdidas, vistas aquí:   4 | duplicadas: 0 | origen {'D2A-R': 2978}
+4-H20-eth0             respuestas  2978 | de las perdidas, vistas aquí:   4 | duplicadas: 0 | origen {'D2A-R': 2978}
+perdidas: [2700, 2701, 2702, 2703]
+
+# Sondas alrededor del tramo perdido: envío y respuesta en H20 eth0 y línea de fping (ms relativos al envío de 2699)
+  seq 2696  envío    -30.2  respuesta en eth0    -23.7  RTT en eth0 6.53  | fping: anotada    -23.7, RTT 6.54
+  seq 2697  envío    -20.1  respuesta en eth0    -13.5  RTT en eth0 6.59  | fping: anotada    -13.5, RTT 6.61
+  seq 2698  envío    -10.1  respuesta en eth0     -5.1  RTT en eth0 5.02  | fping: anotada     -5.1, RTT 5.03
+  seq 2699  envío     +0.0  respuesta en eth0     +5.9  RTT en eth0 5.88  | fping: anotada     +5.9, RTT 5.90
+  seq 2700  envío    +10.1  respuesta en eth0    +22.2  RTT en eth0 12.14  | fping: SIN LÍNEA (perdida)
+  seq 2701  envío    +20.2  respuesta en eth0    +37.9  RTT en eth0 17.67  | fping: SIN LÍNEA (perdida)
+  seq 2702  envío    +30.8  respuesta en eth0    +42.2  RTT en eth0 11.42  | fping: SIN LÍNEA (perdida)
+  seq 2703  envío    +40.9  respuesta en eth0    +53.3  RTT en eth0 12.35  | fping: SIN LÍNEA (perdida)
+  seq 2704  envío    +51.0  respuesta en eth0    +58.5  RTT en eth0 7.52  | fping: anotada    +58.5, RTT 7.54
+  seq 2705  envío    +61.1  respuesta en eth0    +67.4  RTT en eth0 6.24  | fping: anotada    +67.4, RTT 6.26
+  seq 2706  envío    +71.4  respuesta en eth0    +76.3  RTT en eth0 4.89  | fping: anotada    +76.3, RTT 4.93
+  seq 2707  envío    +81.5  respuesta en eth0    +86.2  RTT en eth0 4.70  | fping: anotada    +86.2, RTT 4.73
+RTT en eth0 de todas: mediana 5.51, máx 17.67 ms
+10.20.100.11 : xmt/rcv/%loss = 2979/2979/0%, min/avg/max = 3.81/5.62/9.27
+respuestas 2979 | con RTT > 10 ms: 0
+   ^ fping -l -p 10 (sin -t)
+10.20.100.11 : xmt/rcv/%loss = 2979/2979/0%, min/avg/max = 3.76/5.58/23.1
+respuestas 2979 | con RTT > 10 ms: 3
+   ^ fping -l -p 10 -t 500
+   -t, --timeout=MSEC individual target initial timeout (default: 500 ms,
+                      except with -l/-c/-C, where it's the -p period up to 2000 ms)
+       --check-source discard replies not from target address

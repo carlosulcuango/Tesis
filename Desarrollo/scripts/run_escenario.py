@@ -1,19 +1,29 @@
-"""Orquestación de un escenario GNS3 (SPEC §12.2). BORRADOR del 25/11/2026: solo E2b, perfil P0, F-P y F-S.
+"""Orquestación de un escenario GNS3 (SPEC §12.2). BORRADOR del 25/11/2026: E0, E2b, E2c y E3, perfil P0.
 
 Uso (desde Desarrollo/, con el campus arrancado por etapas):
     python3 scripts/run_escenario.py <Exx> <perfil> <método> <n> [--fondo-mbps X] [--monitor-l2] [--dir-base D]
-    ej.: python3 scripts/run_escenario.py E2b P0 F-P 2
+    ej.: python3 scripts/run_escenario.py E2b P0 F-P 2       ·  python3 scripts/run_escenario.py E0 P0 - 1
     --monitor-l2: registra RSTP y tabla MAC cada 0,1 s (diagnóstico; añade carga, no usar en las campañas)
     --dir-base D: carpeta donde se crean los run-NN (por defecto data/raw/gns3/<Exx>/<perfil>-<método>)
+Escenarios (§9.2) y métodos:
+    E0  línea base, sin falla: 60 s de medición (pérdidas sueltas de fondo, RTT, estados). Método «-» (se acepta F-P
+        y se ignora). Carpeta <perfil>-base.
+    E2b caída del uplink de acceso AA2↔D1A. F-P: ovs-ofctl mod-port br0 eth0 down en AA2. F-S: suspend link.
+    E2c caída del P2P D1A↔C1. F-P: ip link set eth1 down en D1A-R. F-S: suspend link.
+    E3  pérdida de D1A completo (D1A-R y D1A-SW). F-P: detener los dos nodos desde la API de GNS3, a la vez.
+        Restauración: arranque por etapas de D1A (enlaces de D1A-SW suspendidos, configuración, verificación y
+        reconexión con evento de portadora), como en arranque_por_etapas.py.
 Cada ejecución queda en data/raw/gns3/<Exx>/<perfil>-<método>/run-NN/ (§10.4):
     meta.json · fping-<destino>.log · cpu.log · capturas/*.pcap · estado-pre/ · estado-post/ · estado-recuperacion/
-Capturas: tcpdump en el espacio de red del nodo (scripts/captura_ns.py, reloj del sistema), no uBridge: su proceso
-murió 2 de 3 veces al parar capturas largas (data/raw/gns3/E2b/fallo-ubridge-run01/). Se captura en el extremo del
-enlace que NO recibe la inyección (si la interfaz capturada cae, tcpdump se detiene).
+Capturas: tcpdump en el espacio de red del nodo (scripts/captura_ns.py, reloj del sistema), no uBridge (R-14). Se
+captura en el extremo del enlace que NO recibe la inyección. t0_evidencia (§10.1) sale de una captura adicional solo
+de entrada (tcpdump -Q in) en ese extremo: la última trama que entra es la última que cruzó el enlace desde el lado de
+la falla.
 Flujo (§12.2): 1 restaurar estado base · 2 verificar.py (si falla, abortar) · 3 capturas y sonda ·
 4 tráfico de fondo · 5 esperar 10 s · 6 inyectar la falla y registrar t0 · 7 esperar 60 s · 8 estado posterior ·
-9 restaurar (F-S: evento de portadora, restauracion.py; F-P: subir el puerto) y esperar ≥ 60 s a que verificar.py
-dé verde · 10 parar capturas y escribir meta.json (con la marca de bucle de restauracion.py, EL-14).
+9 restaurar y esperar ≥ 60 s a que verificar.py dé verde · 10 parar capturas y escribir meta.json (con la marca de
+bucle de restauracion.py, EL-14). En E0 no hay pasos 6 ni 9: la ventana de 60 s empieza tras la espera del paso 5 y
+al final se ejecuta verificar.py una vez.
 Tiempos en meta.json: marcas en ms desde la época (reloj de la computadora, el mismo de capturas y fping -D) y
 duraciones en ms. T_out es PRELIMINAR (cálculo directo sobre fping.log); el análisis definitivo va en analysis/.
 """
@@ -21,8 +31,10 @@ import json
 import os
 import re
 import socket
+import statistics
 import subprocess
 import sys
+import threading
 import time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -40,34 +52,65 @@ MONITOR = {"activo": False, "obj": None, "res": None}
 RAIZ = os.path.join(AQUI, "..", "data", "raw", "gns3")
 SONDA_MS = 10                    # T-sonda: fping -l -p 10 -D (§9.3)
 ESPERA_PRE_S, ESPERA_FALLA_S, RECUPERACION_MIN_S = 10, 60, 60
+SONDA = {"host": "H20", "destinos": ["10.20.100.11", "10.10.20.1"]}   # SRV1 y gateway virtual de la VLAN 20
+ROUTERS_A = ["D1A-R", "D2A-R"]
+NUCLEO = ["C1", "C2"]
 
-# Escenarios implementados. ELECCIÓN (E2b): la falla se inyecta en el extremo del acceso (AA2 eth0),
-# que pierde la portadora; D1A-SW solo puede detectarla por temporizadores (DV-07).
+# Escenarios implementados. «tipo» fija cómo se inyecta y se restaura la falla. «capturas»: (nodo, interfaz,
+# etiqueta), siempre en el extremo no inyectado. «evidencia»: (nodo, interfaz) del extremo no inyectado del enlace que
+# falla; ahí se captura además solo la entrada para t0_evidencia.
 ESCENARIOS = {
+    "E0": {
+        "descripcion": "Línea base sin falla: 60 s de medición (pérdidas sueltas de fondo, RTT, estados)",
+        "tipo": "base", "metodos": {"-"},
+        "capturas": [("D1A-SW", "eth5", "D1A-SW5-AA20"), ("D1A-SW", "eth1", "D1A-SW1-D2A-SW1")],
+        "estado": ["AA2", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A + NUCLEO,
+    },
     "E2b": {
+        # ELECCIÓN: la falla se inyecta en el extremo del acceso (AA2 eth0), que pierde la portadora; D1A-SW solo
+        # puede detectarla por temporizadores (DV-07).
         "descripcion": "Caída de uplink de acceso AA2↔D1A (lado de capa 2)",
-        "enlace": ("D1A-SW", 5, "AA2", 0),
-        "extremo": ("AA2", "eth0"),
-        "sonda": {"host": "H20", "destinos": ["10.20.100.11", "10.10.20.1"]},   # SRV1 y gateway virtual de la VLAN 20
-        # (nodo, interfaz) donde se captura cada enlace: uplink, alternativo y los dos miembros del Po D1A–D2A
+        "tipo": "puerto_ovs", "metodos": {"F-P", "F-S"},
+        "enlace": ("D1A-SW", 5, "AA2", 0), "extremo": ("AA2", "eth0"), "evidencia": ("D1A-SW", "eth5"),
+        # uplink, alternativo y los dos miembros del Po D1A–D2A
         "capturas": [("D1A-SW", "eth5", "D1A-SW5-AA20"), ("D2A-SW", "eth4", "D2A-SW4-AA21"),
                      ("D1A-SW", "eth1", "D1A-SW1-D2A-SW1"), ("D1A-SW", "eth2", "D1A-SW2-D2A-SW2")],
-        "estado": ["AA2", "D1A-SW", "D2A-SW"],
-        # t0_evidencia (§10.1): última trama desde AA2 por el enlace que falla (captura en D1A-SW, extremo no inyectado)
-        "t0_evidencia": "D1A-SW5-AA20",
+        "estado": ["AA2", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A,
         # diagnóstico del corte de la recuperación (--monitor-l2): switches y MAC que se registran cada 0,1 s
         "monitor_l2": {"switches": ["AA2", "D1A-SW", "D2A-SW"],
                        "macs": [("H20", "eth0"), ("SRV1", "eth0"), ("D1A-R", "eth0"), ("D2A-R", "eth0")],
                        "mac_fija": {"00:00:5e:00:01:14": "VMAC-VRRP-20"}},
-        "routers": ["D1A-R", "D2A-R"],
+    },
+    "E2c": {
+        # ELECCIÓN (usuario, 25/11/2026): ip link set down en D1A; C1 solo lo detecta por OSPF (DV-07).
+        "descripcion": "Caída del enlace L3 de distribución D1A↔C1 (lado de capa 3)",
+        "tipo": "interfaz_frr", "metodos": {"F-P", "F-S"},
+        "enlace": ("C1", 1, "D1A-R", 1), "extremo": ("D1A-R", "eth1"), "evidencia": ("C1", "eth1"),
+        # P2P que falla y caminos alternativos por el núcleo (D1A-R↔C2, D2A-R↔C1, D2A-R↔C2)
+        "capturas": [("C1", "eth1", "C1-1-D1A-R1"), ("C2", "eth1", "C2-1-D1A-R2"),
+                     ("C1", "eth2", "C1-2-D2A-R1"), ("C2", "eth2", "C2-2-D2A-R2")],
+        "estado": [], "routers": ROUTERS_A + NUCLEO,
+    },
+    "E3": {
+        "descripcion": "Pérdida del nodo de distribución D1A completo (router y switch: raíz y maestro FHRP)",
+        "tipo": "nodos", "metodos": {"F-P"},
+        "nodos": ["D1A-R", "D1A-SW"], "evidencia": ("AA2", "eth0"),
+        # uplink de AA2 hacia D1A-SW (lado AA2), alternativo, Po desde D2A-SW y P2P D1A-R↔C1 desde C1
+        "capturas": [("AA2", "eth0", "AA2-0-D1A-SW5"), ("AA2", "eth1", "AA2-1-D2A-SW4"),
+                     ("D2A-SW", "eth1", "D2A-SW1-D1A-SW1"), ("D2A-SW", "eth2", "D2A-SW2-D1A-SW2"),
+                     ("C1", "eth1", "C1-1-D1A-R1")],
+        "estado": ["AA2", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A + NUCLEO,
     },
 }
 PERFILES = {"P0"}            # P1 (OSPF 1/4) pendiente: falta el mecanismo de cambio de perfil
-METODOS = {"F-P", "F-S"}
 
 
 def ms(t):
     return int(round(t * 1000))
+
+
+def hora(t):
+    return time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t)) + ".%03d" % (ms(t) % 1000)
 
 
 def siguiente_run(base):
@@ -77,29 +120,53 @@ def siguiente_run(base):
 
 
 def volcar_estado(pid, esc, destino):
+    """Estado de switches y routers; los nodos detenidos (E3) se anotan como tales."""
     os.makedirs(destino, exist_ok=True)
     for n in esc["estado"]:
         with open(os.path.join(destino, n + ".txt"), "w") as f:
+            if not a.vivo(pid, n):
+                f.write("### nodo detenido\n")
+                continue
             for cmd in ("ovs-appctl rstp/show br0", "ovs-ofctl dump-ports br0", "ovs-appctl fdb/show br0"):
                 f.write("### %s\n%s\n\n" % (cmd, a.sh(pid, n, cmd)))
             for b in sorted(m.SWITCHES[n]["bonds"]):
                 f.write("### /proc/net/bonding/%s\n%s\n\n" % (b, a.sh(pid, n, "cat /proc/net/bonding/%s" % b)))
     for r in esc["routers"]:
         with open(os.path.join(destino, r + ".txt"), "w") as f:
+            if not a.vivo(pid, r):
+                f.write("### nodo detenido\n")
+                continue
             for cmd in ("show vrrp", "show ip route", "show ip ospf neighbor"):
                 f.write("### %s\n%s\n\n" % (cmd, a.sh(pid, r, "vtysh -c '%s'" % cmd)))
+            # camino ECMP real de la sonda: con el origen del flujo (el hash L3 usa origen y destino; sin «from»,
+            # ip route get usa la dirección del router y puede dar otro siguiente salto, prueba E2c del 25/11/2026)
+            iif_ida = "eth0.20" if r in m.DIST_R else "eth1"
+            for dst, src, iif in (("10.20.100.11", "10.10.20.11", iif_ida), ("10.10.20.11", "10.20.100.11", "eth1")):
+                cmd = "ip route get %s from %s iif %s" % (dst, src, iif)
+                f.write("### %s\n%s\n" % (cmd, a.sh(pid, r, cmd)))
 
 
-def respuestas_fping(ruta):
-    """[(secuencia, marca de tiempo en s)] de las respuestas de fping -l -D a un destino."""
+FPING = re.compile(r"^\[(\d+\.\d+)\]\s+\S+\s+:\s+\[(\d+)\],\s+\d+ bytes,\s+([\d.]+) ms")
+
+
+def respuestas_fping(ruta, con_rtt=False):
+    """[(secuencia, marca de tiempo en s)] (y RTT en ms si con_rtt) de las respuestas de fping -l -D a un destino."""
     out = []
-    pat = re.compile(r"^\[(\d+\.\d+)\]\s+\S+\s+:\s+\[(\d+)\],\s+\d+ bytes")
     with open(ruta, errors="replace") as f:
         for linea in f:
-            mt = pat.match(linea)
+            mt = FPING.match(linea)
             if mt:
-                out.append((int(mt.group(2)), float(mt.group(1))))
+                x = (int(mt.group(2)), float(mt.group(1)))
+                out.append(x + (float(mt.group(3)),) if con_rtt else x)
     return sorted(out)
+
+
+def rtt(resp_rtt, desde, hasta):
+    v = sorted(r for _, t, r in resp_rtt if desde <= t <= hasta)
+    if not v:
+        return None
+    return {"respuestas": len(v), "mediana_ms": round(statistics.median(v), 3), "media_ms": round(statistics.mean(v), 3),
+            "p95_ms": v[int(0.95 * (len(v) - 1))], "p99_ms": v[int(0.99 * (len(v) - 1))], "max_ms": v[-1], "min_ms": v[0]}
 
 
 def perdidas(resp, desde, hasta):
@@ -115,7 +182,7 @@ def perdidas(resp, desde, hasta):
 
 
 def resumir_recuperacion(resp, t_rest, t_verde):
-    """Criterio del usuario (25/11/2026): T_out de la recuperación = el tramo MÁS LARGO de sondas perdidas
+    """Criterio del usuario (25/11/2026, §10.1): T_out de la recuperación = el tramo MÁS LARGO de sondas perdidas
     consecutivas entre la restauración y el verde (fin de la verificación que da PASS); además, el total de
     sondas perdidas en esa ventana."""
     tramos = perdidas(resp, t_rest - 0.05, t_verde)
@@ -131,12 +198,11 @@ def resumir_recuperacion(resp, t_rest, t_verde):
 
 def resumir_tout(resp, ref, ventana_s):
     """T_out del evento = PRIMER tramo de pérdidas tras el evento (ref). El mayor tramo de la ventana y el total se
-    registran aparte, porque hay pérdidas sueltas de fondo (1-3 sondas cada pocos segundos, prueba del 25/11/2026)."""
+    registran aparte, porque hay pérdidas sueltas de fondo (se contrastan con E0)."""
     tramos = perdidas(resp, ref - 0.05, ref + ventana_s)
     for tr in tramos:
         tr["inicio_respecto_ref_ms"] = tr["inicio_ms"] - ms(ref)
     primero = tramos[0] if tramos else None
-    # criterio de la falla: el primer tramo de pérdidas tras t0
     mayor = max(tramos, key=lambda x: x["perdidas"]) if tramos else None
     return {"t_out_ms": primero["t_out_sondas_ms"] if primero else 0,
             "t_out_respuestas_ms": primero["t_out_respuestas_ms"] if primero else 0,
@@ -146,42 +212,50 @@ def resumir_tout(resp, ref, ventana_s):
             "perdidas_totales": sum(x["perdidas"] for x in tramos), "tramos_con_perdida": tramos}
 
 
-def lado_inyectado(nodo):
-    """MAC del lado donde se inyecta la falla: todas las interfaces del nodo y los hosts conectados a él (modelo.L2)."""
-    return [nodo] + [b if x == nodo else x for x, _, b, _ in m.L2 if nodo in (x, b) and (b if x == nodo else x) in m.HOSTS]
+def resumir_base(resp, desde, hasta):
+    """E0: todas las pérdidas de la ventana sin falla (pérdidas sueltas de fondo)."""
+    tramos = perdidas(resp, desde, hasta)
+    for tr in tramos:
+        tr["inicio_respecto_ref_ms"] = tr["inicio_ms"] - ms(desde)
+    enviadas = [s for s, t in resp if desde <= t <= hasta]
+    esperadas = (max(enviadas) - min(enviadas) + 1) if enviadas else 0
+    tam = {}
+    for tr in tramos:
+        tam[tr["perdidas"]] = tam.get(tr["perdidas"], 0) + 1
+    return {"ventana_ms": ms(hasta) - ms(desde), "sondas_en_ventana": esperadas,
+            "perdidas_totales": sum(x["perdidas"] for x in tramos), "tramos": len(tramos),
+            "tramos_por_tamano": {str(k): v for k, v in sorted(tam.items())},
+            "mayor_tramo_ms": max((x["t_out_sondas_ms"] for x in tramos), default=0),
+            "tasa_perdida_%": round(100 * sum(x["perdidas"] for x in tramos) / esperadas, 3) if esperadas else None,
+            "tramos_con_perdida": tramos}
 
 
-def t0_evidencia(dir_run, nombre_cap, macs, t0, t_rest):
-    """Decisión del usuario (25/11/2026): t0_evidencia = última trama que entra por el enlace que falla desde el lado
-    inyectado (origen en «macs»), en la captura de ese enlace, entre t0_orden − 1 s y t0_orden + 5 s (antes de restaurar).
-    La captura está en el extremo que NO se inyecta, así que esa trama es la última que cruzó el enlace."""
+def t0_evidencia(dir_run, nombre_cap, t0, t_fin_orden, t_rest):
+    """Decisión del usuario (25/11/2026, §10.1): t0_evidencia = última trama que cruza el enlace desde el lado de la
+    falla, tomada de la captura del otro extremo. Aquí: la última trama de la captura SOLO DE ENTRADA (tcpdump -Q in)
+    del extremo no inyectado, entre t0_orden − 1 s y el fin de la orden + 5 s (y antes de restaurar)."""
     from rafaga_acceso import leer_pcap
     ruta = os.path.join(dir_run, "capturas", nombre_cap)
     if not os.path.exists(ruta):
         return None
-    ts = [(t, b[6:12].hex(":")) for t, b in leer_pcap(ruta)
-          if b[6:12].hex(":") in macs and t0 - 1 <= t <= min(t0 + 5, t_rest)]
+    ts = [(t, b[6:12].hex(":")) for t, b in leer_pcap(ruta) if t0 - 1 <= t <= min(t_fin_orden + 5, t_rest)]
     if not ts:
         return None
     t, mac = max(ts)
     return {"t0_evidencia_ms": ms(t), "t0_evidencia": hora(t), "mac_origen": mac, "captura": nombre_cap,
-            "criterio": "última trama desde el lado inyectado por el enlace que falla (captura del extremo no inyectado)"}
-
-
-def hora(t):
-    return time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(t)) + ".%03d" % (ms(t) % 1000)
+            "criterio": "última trama que entra por el extremo no inyectado del enlace que falla (tcpdump -Q in)"}
 
 
 def registrar_t0(meta, ev, resumen_falla):
-    """Campos de t0 (decisión del usuario, 25/11/2026). El T_out se sigue midiendo con las sondas perdidas; la
-    descomposición de tiempos usa t0_evidencia; t0_evidencia − t0_orden se registra como latencia de la orden."""
+    """Campos de t0 (§10.1). El T_out se sigue midiendo con las sondas perdidas; la descomposición de tiempos usa
+    t0_evidencia; t0_evidencia − t0_orden se registra como latencia de la orden."""
     meta["t0_evidencia_ms"] = ev["t0_evidencia_ms"] if ev else None
     meta["t0_evidencia"] = ev["t0_evidencia"] if ev else None
     meta["latencia_orden_ms"] = (ev["t0_evidencia_ms"] - meta["t0_orden_ms"]) if ev else None
     meta["t0_evidencia_detalle"] = ev
     meta["referencia_descomposicion"] = "t0_evidencia" if ev else "t0_orden (no hay evidencia en la captura)"
     if ev:
-        for dst, v in resumen_falla.items():
+        for v in resumen_falla.values():
             for tr in v["falla"]["tramos_con_perdida"]:
                 tr["inicio_respecto_t0_evidencia_ms"] = tr["inicio_ms"] - ev["t0_evidencia_ms"]
             v["falla"]["t_out_inicio_respecto_t0_evidencia_ms"] = (
@@ -243,34 +317,152 @@ def cerrar(sondas, vmstat, iperf, caps, pid, host=None):
         MONITOR["res"], MONITOR["obj"] = MONITOR["obj"].parar(), None
 
 
+# --- inyección y restauración por tipo de escenario -------------------------------------------------------------
+
+def esta_suspendido(pid, lk):
+    ns = a.nodos(pid)
+    obj = {(ns[lk[0]]["node_id"], lk[1]), (ns[lk[2]]["node_id"], lk[3])}
+    return next(l["suspend"] for l in a.g.get("/projects/%s/links" % pid)
+                if {(x["node_id"], x["adapter_number"]) for x in l["nodes"]} == obj)
+
+
+def estado_base(pid, esc, metodo):
+    """Paso 1: deja el enlace o los nodos del escenario como en el estado base."""
+    tipo = esc["tipo"]
+    if tipo == "puerto_ovs":
+        a.sh(pid, esc["extremo"][0], "ovs-ofctl mod-port br0 %s up" % esc["extremo"][1])
+    elif tipo == "interfaz_frr":
+        a.sh(pid, esc["extremo"][0], "ip link set %s up" % esc["extremo"][1])
+    elif tipo == "nodos":
+        parados = [n for n in esc["nodos"] if not a.vivo(pid, n)]
+        if parados:
+            raise SystemExit("%s detenidos: arranca el campus con arranque_por_etapas.py antes de E3" % parados)
+    if esc.get("enlace") and esta_suspendido(pid, esc["enlace"]):
+        a.reconectar(pid, [esc["enlace"]])
+
+
+def inyectar(pid, esc, metodo):
+    """Paso 6. Devuelve (t0_orden, t_fin_orden, detalle)."""
+    tipo = esc["tipo"]
+    if tipo == "nodos":
+        # los nodos se detienen a la vez (un hilo por nodo); t0_orden = envío de las órdenes
+        dur = {}
+
+        def parar(n):
+            ti = time.time()
+            a.nodo(pid, n, "stop")
+            dur[n] = ms(time.time()) - ms(ti)
+        hilos = [threading.Thread(target=parar, args=(n,)) for n in esc["nodos"]]
+        t0 = time.time()
+        for h in hilos:
+            h.start()
+        for h in hilos:
+            h.join()
+        return t0, time.time(), {"orden": "stop de %s (API GNS3, en paralelo)" % " y ".join(esc["nodos"]),
+                                 "duracion_por_nodo_ms": dur}
+    n_ext, if_ext = esc["extremo"]
+    if metodo == "F-S":
+        t0 = time.time()
+        a.suspender(pid, esc["enlace"], True)
+        return t0, time.time(), {"orden": "suspend link %s%d-%s%d (API GNS3)" % esc["enlace"]}
+    orden = ("ovs-ofctl mod-port br0 %s down" if tipo == "puerto_ovs" else "ip link set %s down") % if_ext
+    t0 = time.time()
+    a.sh(pid, n_ext, orden)
+    return t0, time.time(), {"orden": "%s en %s" % (orden, n_ext)}
+
+
+def restaurar_nodos(pid, nodos):
+    """E3: arranque por etapas de los nodos detenidos (como arranque_por_etapas.py, etapas 1–3), con el Vigilante
+    (corte de seguridad a 2000 tramas/s) en marcha. Los enlaces entre switches del switch se suspenden antes de
+    arrancarlo y se reconectan con evento de portadora tras configurarlo y verificarlo."""
+    reg = {"pasos": []}
+    log = {"vigilante": []}
+    vig = a.Vigilante(pid, log)
+    vig.start()
+    try:
+        sw = [n for n in nodos if n in m.SWITCHES]
+        lks = [lk for lk in a.L2_SW if lk[0] in sw or lk[2] in sw]
+        for lk in lks:
+            a.suspender(pid, lk, True)
+        reg["pasos"].append([ms(time.time()), "enlaces suspendidos: %d" % len(lks)])
+        for r in [n for n in nodos if n not in m.SWITCHES]:
+            a.arrancar_router(pid, r)
+            a.aplicar_frr(pid, r)
+            reg["pasos"].append([ms(time.time()), "%s arrancado y configurado" % r])
+        for n in sw:
+            a.nodo(pid, n, "start")
+            a.esperar_eth(pid, n)
+            a.aplicar_ovs(pid, n)
+            a.verificar_cfg(pid, n)
+            a.nodo(pid, n, "stop")           # reinicio: los bonds deben salir de bonds.conf
+            a.nodo(pid, n, "start")
+            a.esperar_eth(pid, n)
+            a.verificar_cfg(pid, n)
+            a.comprobar(vig)
+            reg["pasos"].append([ms(time.time()), "%s configurado, reiniciado y verificado (aislado)" % n])
+        po = [lk for lk in lks if lk[0] in a.DIST and lk[2] in a.DIST]
+        reg["reconexion_po"] = a.reconectar(pid, po)
+        a.comprobar(vig)
+        reg["pasos"].append([ms(time.time()), "Po reconectado"])
+        for n in a.ACCESO:
+            mios = [lk for lk in lks if n in (lk[0], lk[2])]
+            if mios:
+                reg.setdefault("reconexion_acceso", {})[n] = a.reconectar(pid, mios)
+                a.comprobar(vig)
+                reg["pasos"].append([ms(time.time()), "%s reconectado" % n])
+    finally:
+        vig.alto = True
+        vig.join(timeout=5)
+        reg["vigilante"] = {"pico_tramas_s": round(vig.max, 1), "disparado": vig.disparado}
+    return reg
+
+
+def restaurar(pid, esc, metodo):
+    """Paso 9. Devuelve (detalle, descripción del método)."""
+    tipo = esc["tipo"]
+    if tipo == "nodos":
+        return restaurar_nodos(pid, esc["nodos"]), "arranque por etapas de %s" % " y ".join(esc["nodos"])
+    if metodo == "F-S":
+        bonds_de = lambda n: m.SWITCHES[n]["bonds"] if n in m.SWITCHES else {}
+        rec = rst.restaurar_con_portadora([esc["enlace"]], lambda x, si: a.suspender(pid, x, si),
+                                          lambda n, c: a.sh(pid, n, c), bonds_de, lambda n: n in m.SWITCHES)
+        return rec, "evento de portadora (ip link down/up en ambos extremos)"
+    n_ext, if_ext = esc["extremo"]
+    orden = ("ovs-ofctl mod-port br0 %s up" if tipo == "puerto_ovs" else "ip link set %s up") % if_ext
+    a.sh(pid, n_ext, orden)
+    return {"orden": "%s en %s" % (orden, n_ext)}, "subir la interfaz (F-P)"
+
+
+# --- ejecución -----------------------------------------------------------------------------------------------------
+
 def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
     esc = ESCENARIOS[nombre_esc]
-    lk = esc["enlace"]
-    n_ext, if_ext = esc["extremo"]
     os.makedirs(os.path.join(dir_run, "capturas"), exist_ok=True)
-    meta = {"escenario": nombre_esc, "descripcion": esc["descripcion"], "perfil": perfil, "metodo": metodo,
+    meta = {"escenario": nombre_esc, "descripcion": esc["descripcion"], "perfil": perfil,
+            "metodo": metodo if esc["tipo"] != "base" else "sin falla",
             "run": os.path.basename(dir_run), "inicio": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "unidades": "ms"}
     meta.update(entorno())
-    meta["parametros"] = {"enlace": "%s%d-%s%d" % lk, "extremo_inyeccion": "%s %s" % esc["extremo"],
-                          "sonda": "fping -l -p %d -D desde %s hacia %s" % (SONDA_MS, esc["sonda"]["host"],
-                                                                         " y ".join(esc["sonda"]["destinos"])),
+    meta["parametros"] = {"sonda": "fping -l -p %d -D desde %s hacia %s" % (SONDA_MS, SONDA["host"],
+                                                                         " y ".join(SONDA["destinos"])),
                           "fondo": ("iperf3 TCP %s Mbit/s" % fondo_mbps) if fondo_mbps else
                                    "sin tráfico de fondo: el 30 % de la capacidad escalada depende de D-06/D-10 (pendiente)",
                           "espera_pre_s": ESPERA_PRE_S, "espera_falla_s": ESPERA_FALLA_S,
-                          "recuperacion_min_s": RECUPERACION_MIN_S}
+                          "recuperacion_min_s": RECUPERACION_MIN_S,
+                          "fib_multipath_hash_policy": {r: a.sh(pid, r, "sysctl -n net.ipv4.fib_multipath_hash_policy")
+                                                        for r in ROUTERS_A + NUCLEO}}
+    if esc.get("enlace"):
+        meta["parametros"]["enlace"] = "%s%d-%s%d" % esc["enlace"]
+    if esc.get("extremo"):
+        meta["parametros"]["extremo_inyeccion"] = "%s %s" % esc["extremo"]
+    if esc.get("nodos"):
+        meta["parametros"]["nodos"] = esc["nodos"]
     meta["anclaje"] = {"desfase_ms": None,
                        "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"}
 
     # 1. estado base (incluye eliminar sondas o iperf3 que hayan quedado de una ejecución anterior)
-    parar_sondas(pid, esc["sonda"]["host"])
+    parar_sondas(pid, SONDA["host"])
     meta["sondas_previas_eliminadas"] = True
-    if metodo == "F-P":
-        a.sh(pid, n_ext, "ovs-ofctl mod-port br0 %s up" % if_ext)
-    susp = {tuple(sorted((x["node_id"], x["adapter_number"]) for x in l["nodes"])): l["suspend"]
-            for l in a.g.get("/projects/%s/links" % pid)}
-    ns = a.nodos(pid)
-    if susp[tuple(sorted(((ns[lk[0]]["node_id"], lk[1]), (ns[lk[2]]["node_id"], lk[3]))))]:
-        a.reconectar(pid, [lk])
+    estado_base(pid, esc, metodo)
     # 2. verificación previa
     if not verificar.main(os.path.join(dir_run, "estado-pre")):
         meta["abortada"] = "verificar.py FAIL antes de inyectar"
@@ -279,37 +471,44 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
     volcar_estado(pid, esc, os.path.join(dir_run, "estado-pre"))
     # 3. capturas (tcpdump en el espacio de red del nodo) y sonda
     caps = {}
-    for nodo_c, ifc, etiqueta in esc["capturas"]:
-        nombre = "%s_%s_%s_%s_%s.pcap" % (nombre_esc, perfil, metodo, meta["run"], etiqueta)
-        caps[nombre] = captura_ns.iniciar(a.contenedor(pid, nodo_c), ifc, os.path.join(dir_run, "capturas", nombre))
+    pref = "%s_%s_%s_%s_" % (nombre_esc, perfil, meta["metodo"].replace(" ", "-"), meta["run"])
+    try:
+        for nodo_c, ifc, etiqueta in esc["capturas"]:
+            caps[pref + etiqueta + ".pcap"] = captura_ns.iniciar(a.contenedor(pid, nodo_c), ifc,
+                                                                 os.path.join(dir_run, "capturas", pref + etiqueta + ".pcap"))
+        if esc.get("evidencia"):
+            nodo_c, ifc = esc["evidencia"]
+            nombre_ev = pref + "%s-%s-entrada.pcap" % (nodo_c, ifc)
+            caps[nombre_ev] = captura_ns.iniciar(a.contenedor(pid, nodo_c), ifc,
+                                                 os.path.join(dir_run, "capturas", nombre_ev), solo_entrada=True)
+    except BaseException:
+        cerrar([], None, None, caps, pid)
+        raise
     # un fping por destino: con varios destinos en un solo fping, el intervalo mínimo entre envíos (-i, 10 ms) se
     # reparte entre ellos y cada destino recibe 50 sondas/s en lugar de 100 (prueba del 25/11/2026)
     sondas, f_fping = [], []
-    for dst in esc["sonda"]["destinos"]:
+    for dst in SONDA["destinos"]:
         f = open(os.path.join(dir_run, "fping-%s.log" % dst), "w")
         f_fping.append(f)
-        sondas.append(subprocess.Popen(["docker", "exec", a.contenedor(pid, esc["sonda"]["host"]), "fping", "-l", "-p",
+        sondas.append(subprocess.Popen(["docker", "exec", a.contenedor(pid, SONDA["host"]), "fping", "-l", "-p",
                                         str(SONDA_MS), "-D", dst], stdout=f, stderr=subprocess.STDOUT))
     f_cpu = open(os.path.join(dir_run, "cpu.log"), "w")
     vmstat = subprocess.Popen(["vmstat", "-n", "1"], stdout=f_cpu, stderr=subprocess.DEVNULL)
-    # 4. tráfico de fondo
-    iperf = None
     try:
-        return _ejecucion_medida(pid, esc, nombre_esc, perfil, metodo, dir_run, fondo_mbps, meta, lk, n_ext, if_ext,
-                                 caps, sondas, f_fping, vmstat, f_cpu)
+        return _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas, f_fping, vmstat, f_cpu)
     except BaseException:
-        cerrar(sondas, vmstat, None, caps, pid, esc["sonda"]["host"])
+        cerrar(sondas, vmstat, None, caps, pid, SONDA["host"])
         raise
 
 
-def _ejecucion_medida(pid, esc, nombre_esc, perfil, metodo, dir_run, fondo_mbps, meta, lk, n_ext, if_ext,
-                      caps, sondas, f_fping, vmstat, f_cpu):
+def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas, f_fping, vmstat, f_cpu):
+    # 4. tráfico de fondo
     iperf = None
     if fondo_mbps:
         a.sh(pid, "SRV1", "iperf3 -s -D")
-        iperf = subprocess.Popen(["docker", "exec", a.contenedor(pid, esc["sonda"]["host"]), "iperf3", "-c", "10.20.100.11",
-                                  "-b", "%sM" % fondo_mbps, "-t", "200", "-i", "1", "-J"],
-                                 stdout=open(os.path.join(dir_run, "iperf3-%s.json" % esc["sonda"]["host"]), "w"),
+        iperf = subprocess.Popen(["docker", "exec", a.contenedor(pid, SONDA["host"]), "iperf3", "-c", "10.20.100.11",
+                                  "-b", "%sM" % fondo_mbps, "-t", "300", "-i", "1", "-J"],
+                                 stdout=open(os.path.join(dir_run, "iperf3-%s.json" % SONDA["host"]), "w"),
                                  stderr=subprocess.DEVNULL)
     if MONITOR["activo"] and esc.get("monitor_l2"):
         ml = esc["monitor_l2"]
@@ -324,47 +523,64 @@ def _ejecucion_medida(pid, esc, nombre_esc, perfil, metodo, dir_run, fondo_mbps,
     time.sleep(ESPERA_PRE_S)
     vbase.parar()
     base = vbase.maximos
-    # 6. inyección y t0
-    t0 = time.time()
-    if metodo == "F-P":
-        a.sh(pid, n_ext, "ovs-ofctl mod-port br0 %s down" % if_ext)
-    else:
-        a.suspender(pid, lk, True)
-    t0_fin = time.time()
-    meta["t0_orden_ms"] = ms(t0)
-    meta["t0_orden"] = hora(t0)
-    meta["inyeccion"] = {"orden": ("ovs-ofctl mod-port br0 %s down en %s" % (if_ext, n_ext)) if metodo == "F-P"
-                         else "suspend link %s%d-%s%d (API GNS3)" % lk, "duracion_orden_ms": ms(t0_fin) - ms(t0)}
-    # 7. falla
-    time.sleep(ESPERA_FALLA_S)
-    # 8. estado posterior
-    volcar_estado(pid, esc, os.path.join(dir_run, "estado-post"))
-    # 9. restauración y recuperación
-    vig = rst.Vigia(leer, base=base)
-    vig.start()
-    t_rest = time.time()
-    if metodo == "F-P":
-        a.sh(pid, n_ext, "ovs-ofctl mod-port br0 %s up" % if_ext)
-        rec, metodo_rest = {"orden": "ovs-ofctl mod-port br0 %s up en %s" % (if_ext, n_ext)}, "subir el puerto (F-P)"
-    else:
-        bonds_de = lambda n: m.SWITCHES[n]["bonds"] if n in m.SWITCHES else {}
-        rec = rst.restaurar_con_portadora([lk], lambda x, si: a.suspender(pid, x, si), lambda n, c: a.sh(pid, n, c),
-                                          bonds_de, lambda n: n in m.SWITCHES)
-        metodo_rest = "evento de portadora (ip link down/up en ambos extremos)"
-    meta["t_restauracion_ms"] = ms(t_rest)
-    time.sleep(RECUPERACION_MIN_S)
-    vg = vig.parar()
-    verifs = []
-    while len(verifs) < 3 and not (verifs and verifs[-1]["pass"]):
+    base_sin_falla = esc["tipo"] == "base"
+    if base_sin_falla:
+        # E0: ventana de medición de 60 s sin falla, con el vigía de bucles en marcha
+        vig = rst.Vigia(leer, base=base)
+        vig.start()
+        t0 = time.time()
+        meta["ventana_inicio_ms"], meta["ventana_inicio"] = ms(t0), hora(t0)
+        time.sleep(ESPERA_FALLA_S)
+        t_fin = time.time()
+        meta["ventana_fin_ms"] = ms(t_fin)
+        vg = vig.parar()
+        volcar_estado(pid, esc, os.path.join(dir_run, "estado-post"))
         ti = time.time()
-        ok = verificar.main(os.path.join(dir_run, "estado-recuperacion"))
-        verifs.append({"inicio_ms": ms(ti), "fin_ms": ms(time.time()), "duracion_ms": ms(time.time()) - ms(ti),
-                       "inicio_respecto_restauracion_ms": ms(ti) - ms(t_rest), "pass": ok})
-    meta["verificacion_recuperacion"] = {"espera_minima_s": RECUPERACION_MIN_S, "intentos": verifs,
-                                         "pass": verifs[-1]["pass"],
-                                         "nota": "la duración real del corte en la recuperación está en t_out_preliminar"}
+        ok = verificar.main(os.path.join(dir_run, "estado-final"))
+        meta["verificacion_final"] = {"inicio_ms": ms(ti), "duracion_ms": ms(time.time()) - ms(ti), "pass": ok}
+        rec, metodo_rest = None, "sin restauración (E0, sin falla)"
+    else:
+        # 6. inyección y t0
+        t0, t0_fin, det = inyectar(pid, esc, metodo)
+        meta["t0_orden_ms"], meta["t0_orden"] = ms(t0), hora(t0)
+        det["duracion_orden_ms"] = ms(t0_fin) - ms(t0)
+        meta["inyeccion"] = det
+        # 7. falla. En los últimos 10 s se mide otra vez el tráfico por puerto: durante la falla el tráfico legítimo
+        # cambia de camino (E3: la sonda pasa por D2A-SW eth4, que antes recibía 0 tramas/s) y, con la base previa,
+        # el vigía lo tomaba por bucle al empezar la restauración (falso positivo en E3 run-01, 25/11/2026).
+        time.sleep(max(0, ESPERA_FALLA_S - ESPERA_PRE_S - (time.time() - t0)))
+        vfalla = rst.Vigia(leer, umbral=float("inf"))
+        vfalla.start()
+        time.sleep(max(0, ESPERA_FALLA_S - (time.time() - t0)))
+        vfalla.parar()
+        base_falla = vfalla.maximos
+        meta["vigia_base_falla_tramas_s"] = {k: round(v, 1) for k, v in base_falla.items()}
+        # 8. estado posterior
+        volcar_estado(pid, esc, os.path.join(dir_run, "estado-post"))
+        # 9. restauración y recuperación; base del vigía = máximo por puerto antes de la falla y al final de la falla
+        base_rest = {k: max(base.get(k, 0.0), base_falla.get(k, 0.0)) for k in set(base) | set(base_falla)}
+        meta["vigia_base_restauracion"] = "máximo por puerto de la base previa y de los últimos 10 s de la falla"
+        vig = rst.Vigia(leer, base=base_rest)
+        vig.start()
+        t_rest = time.time()
+        rec, metodo_rest = restaurar(pid, esc, metodo)
+        t_listo = time.time()
+        meta["t_restauracion_ms"] = ms(t_rest)
+        meta["restauracion_completa_ms"] = ms(t_listo)
+        meta["duracion_orden_restauracion_ms"] = ms(t_listo) - ms(t_rest)
+        time.sleep(RECUPERACION_MIN_S)
+        vg = vig.parar()
+        verifs = []
+        while len(verifs) < 3 and not (verifs and verifs[-1]["pass"]):
+            ti = time.time()
+            ok = verificar.main(os.path.join(dir_run, "estado-recuperacion"))
+            verifs.append({"inicio_ms": ms(ti), "fin_ms": ms(time.time()), "duracion_ms": ms(time.time()) - ms(ti),
+                           "inicio_respecto_restauracion_ms": ms(ti) - ms(t_rest), "pass": ok})
+        meta["verificacion_recuperacion"] = {"espera_minima_s": RECUPERACION_MIN_S, "intentos": verifs,
+                                             "pass": verifs[-1]["pass"],
+                                             "nota": "la duración real del corte en la recuperación está en t_out_preliminar"}
     # 10. cierre
-    cerrar(sondas, vmstat, iperf, caps, pid, esc["sonda"]["host"])
+    cerrar(sondas, vmstat, iperf, caps, pid, SONDA["host"])
     for f in f_fping:
         f.close()
     f_cpu.close()
@@ -374,31 +590,50 @@ def _ejecucion_medida(pid, esc, nombre_esc, perfil, metodo, dir_run, fondo_mbps,
         meta["monitor_l2"] = {"archivo": "monitor-l2.json", "lecturas_por_s": MONITOR["res"]["lecturas_por_s"]}
         MONITOR["res"] = None
     meta["cpu"] = cpu(os.path.join(dir_run, "cpu.log"))
-    # T_out preliminar (§10.1): t(1.ª respuesta tras la falla) − t(última respuesta antes), por destino
     tout = {}
-    verde = next((v for v in verifs if v["pass"]), None)
-    fin_rec = (verde["fin_ms"] / 1000) if verde else time.time()
-    for dst in esc["sonda"]["destinos"]:
-        resp = respuestas_fping(os.path.join(dir_run, "fping-%s.log" % dst))
+    for dst in SONDA["destinos"]:
+        r3 = respuestas_fping(os.path.join(dir_run, "fping-%s.log" % dst), con_rtt=True)
+        resp = [(s, t) for s, t, _ in r3]
         dur = resp[-1][1] - resp[0][1] if len(resp) > 1 else 0
-        tout[dst] = {"respuestas": len(resp), "sondas_por_s": round(len(resp) / dur, 1) if dur else None,
-                     "falla": resumir_tout(resp, t0, ESPERA_FALLA_S),
-                     "recuperacion": resumir_recuperacion(resp, t_rest, fin_rec)}
+        tout[dst] = {"respuestas": len(resp), "sondas_por_s": round(len(resp) / dur, 1) if dur else None}
+        if base_sin_falla:
+            tout[dst]["ventana_base"] = resumir_base(resp, t0, t_fin)
+            tout[dst]["rtt_ventana"] = rtt(r3, t0, t_fin)
+        else:
+            tout[dst]["rtt_antes_de_la_falla"] = rtt(r3, t0 - ESPERA_PRE_S, t0)
+            tout[dst]["falla"] = resumir_tout(resp, t0, ESPERA_FALLA_S)
+            verde = next((v for v in verifs if v["pass"]), None)
+            fin_rec = (verde["fin_ms"] / 1000) if verde else time.time()
+            tout[dst]["recuperacion"] = resumir_recuperacion(resp, t_rest, fin_rec)
     meta["t_out_preliminar"] = tout
-    ev = None
-    if esc.get("t0_evidencia"):
-        macs = set()
-        for nodo in lado_inyectado(n_ext):
-            macs |= set(a.sh(pid, nodo, "cat /sys/class/net/eth*/address").split())
-        nombre_cap = "%s_%s_%s_%s_%s.pcap" % (nombre_esc, perfil, metodo, meta["run"], esc["t0_evidencia"])
-        ev = t0_evidencia(dir_run, nombre_cap, macs, t0, t_rest)
-    registrar_t0(meta, ev, tout)
+    if not base_sin_falla:
+        ev = None
+        if esc.get("evidencia"):
+            nombre_ev = [c for c in caps if c.endswith("-entrada.pcap")][0]
+            ev = t0_evidencia(dir_run, nombre_ev, t0, t0_fin, t_rest)
+        registrar_t0(meta, ev, tout)
     meta["vigia_base_tramas_s"] = {k: round(v, 1) for k, v in base.items()}
     meta["fin"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     ruta = os.path.join(dir_run, "meta.json")
     json.dump(meta, open(ruta, "w"), indent=1, ensure_ascii=False)
     rst.marcar_meta(ruta, vg, rec, metodo_rest)           # añade la marca de bucle (EL-14)
     return json.load(open(ruta))
+
+
+def resumen(d, meta):
+    t = meta["t_out_preliminar"]
+    if meta["escenario"] == "E0":
+        return "%s: pérdidas en 60 s sin falla %s | mayor tramo (ms) %s | RTT mediana (ms) %s | verde %s | CPU máx %s %%" % (
+            os.path.relpath(d, RAIZ), {k: v["ventana_base"]["perdidas_totales"] for k, v in t.items()},
+            {k: v["ventana_base"]["mayor_tramo_ms"] for k, v in t.items()},
+            {k: (v["rtt_ventana"] or {}).get("mediana_ms") for k, v in t.items()},
+            meta["verificacion_final"]["pass"], meta["cpu"]["max_%"])
+    return ("%s: T_out falla (ms) %s | recuperación %s | sondas/s %s | latencia orden %s ms | verde %s | CPU máx %s %% "
+            "| fase recuperación válida %s" % (
+                os.path.relpath(d, RAIZ), {k: v["falla"]["t_out_ms"] for k, v in t.items()},
+                {k: v["recuperacion"]["t_out_ms"] for k, v in t.items()}, {k: v["sondas_por_s"] for k, v in t.items()},
+                meta["latencia_orden_ms"], meta["verificacion_recuperacion"]["pass"], meta["cpu"]["max_%"],
+                meta["fase_recuperacion_valida"]))
 
 
 def main():
@@ -411,20 +646,19 @@ def main():
         sys.exit("Escenario %s aún no implementado en este borrador (solo: %s)" % (nombre_esc, ", ".join(ESCENARIOS)))
     if perfil not in PERFILES:
         sys.exit("Perfil %s aún no implementado (solo: %s)" % (perfil, ", ".join(sorted(PERFILES))))
-    if metodo not in METODOS:
-        sys.exit("Método %s no válido (%s)" % (metodo, ", ".join(sorted(METODOS))))
+    esc = ESCENARIOS[nombre_esc]
+    if esc["tipo"] == "base":
+        metodo = "-"
+    if metodo not in esc["metodos"]:
+        sys.exit("Método %s no válido en %s (%s)" % (metodo, nombre_esc, ", ".join(sorted(esc["metodos"]))))
     pid = a.proyecto()
-    base = os.path.join(RAIZ, nombre_esc, "%s-%s" % (perfil, metodo))
+    base = os.path.join(RAIZ, nombre_esc, "%s-%s" % (perfil, "base" if esc["tipo"] == "base" else metodo))
     if "--dir-base" in sys.argv:
         base = os.path.abspath(sys.argv[sys.argv.index("--dir-base") + 1])
     for _ in range(n):
         d = siguiente_run(base)
         meta = ejecucion(pid, nombre_esc, perfil, metodo, d, fondo)
-        t = meta["t_out_preliminar"]
-        print("%s: T_out falla (ms) %s | recuperación %s | sondas/s %s | verde %s | CPU máx %s %% | fase recuperación válida %s"
-              % (os.path.relpath(d, RAIZ), {k: v["falla"]["t_out_ms"] for k, v in t.items()},
-                 {k: v["recuperacion"]["t_out_ms"] for k, v in t.items()}, {k: v["sondas_por_s"] for k, v in t.items()},
-                 meta["verificacion_recuperacion"]["pass"], meta["cpu"]["max_%"], meta["fase_recuperacion_valida"]), flush=True)
+        print(resumen(d, meta), flush=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,55 @@
+### ovs-appctl rstp/show br0
+---- br0 ----
+Root ID:
+  stp-priority    8192
+  stp-system-id   96:f2:f0:fc:e8:4d
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       eth1
+  root-path-cost  4
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   76:05:17:1b:40:4e
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  eth0       Designated Forwarding 4        128.1
+  eth1       Root       Forwarding 4        128.2
+  eth2       Designated Forwarding 2000     128.3
+
+### ovs-ofctl dump-ports br0
+OFPST_PORT reply (xid=0x2): 4 ports
+  port  1: rx pkts=115438, bytes=11477523, drop=4, errs=0, frame=0, over=0, crc=0
+           tx pkts=112308, bytes=11412441, drop=0, errs=0, coll=0
+  port LOCAL: rx pkts=919, bytes=49041, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=5807, bytes=295794, drop=0, errs=0, coll=0
+  port  2: rx pkts=40024, bytes=3754479, drop=2, errs=0, frame=0, over=0, crc=0
+           tx pkts=31504, bytes=3210050, drop=0, errs=0, coll=0
+  port  3: rx pkts=142972, bytes=14006080, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=143271, bytes=13929482, drop=0, errs=0, coll=0
+
+### ovs-appctl fdb/show br0
+port  VLAN  MAC                Age
+    2    10  02:42:9b:d5:0f:00  290
+    2   999  02:42:c0:d8:25:02  290
+    2   999  02:42:89:8e:11:01  224
+    2   999  02:42:b7:7e:da:01  192
+    2    10  02:42:af:47:14:00  134
+    2    20  02:42:af:47:14:00  110
+    2    30  02:42:af:47:14:00  110
+    2    40  02:42:af:47:14:00  102
+    2   999  02:42:89:8e:11:00   93
+    2   999  02:42:af:47:14:00   81
+    2   999  02:42:44:df:73:05   69
+    2    20  02:42:cb:c5:67:00   59
+    2    30  00:00:5e:00:01:1e    1
+    2    10  00:00:5e:00:01:0a    1
+    2    40  00:00:5e:00:01:28    1
+    2    20  00:00:5e:00:01:14    0
+    3    20  02:42:92:e9:21:00    0
+

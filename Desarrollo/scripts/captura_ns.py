@@ -16,8 +16,10 @@ import time
 IMAGEN = "campus-host:1.0"
 
 
-def iniciar(contenedor, interfaz, destino_pcap):
-    """Arranca la captura en segundo plano; devuelve el nombre del contenedor auxiliar."""
+def iniciar(contenedor, interfaz, destino_pcap, solo_entrada=False):
+    """Arranca la captura en segundo plano; devuelve el nombre del contenedor auxiliar.
+    solo_entrada: tcpdump -Q in (solo las tramas que llegan a la interfaz). Sirve para t0_evidencia: la última trama
+    que entra por el extremo no inyectado es la última que cruzó el enlace desde el lado de la falla."""
     d = os.path.dirname(os.path.abspath(destino_pcap))
     os.makedirs(d, exist_ok=True)
     nombre = "cap-%s-%s-%d" % (contenedor.split(".")[1] if "." in contenedor else contenedor, interfaz,
@@ -28,7 +30,8 @@ def iniciar(contenedor, interfaz, destino_pcap):
                         "--cap-add", "NET_RAW", "--cap-add", "NET_ADMIN",
                         "-v", "%s:/cap" % d, "--label", "captura_ns=%s" % os.path.abspath(destino_pcap),
                         "--entrypoint", "tcpdump", IMAGEN,
-                        "-i", interfaz, "-j", "host", "-U", "-n", "-w", "/cap/" + os.path.basename(destino_pcap)],
+                        "-i", interfaz, "-j", "host", "-U", "-n"] + (["-Q", "in"] if solo_entrada else []) +
+                       ["-w", "/cap/" + os.path.basename(destino_pcap)],
                        capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError("captura %s %s: %s" % (contenedor, interfaz, r.stderr.strip()))
