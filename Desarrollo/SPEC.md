@@ -163,7 +163,7 @@ Packet Tracer 9.0.1 rechaza las máscaras /31 en enlaces enrutados («Bad mask /
 | LACP rate | GNS3: fast (1 s, configurado) · PT: no configurable; se observan LACPDU cada 1 s | igual que P0 |
 | RSTP | por defecto (hello 2 s) | por defecto |
 
-Resultado de V‑03 en Packet Tracer 9.0.1: los temporizadores OSPF 1 s / 4 s y HSRP 1 s / 3 s se aceptan y quedan en vigor. `lacp rate fast` no existe, pero el *Event List* muestra LACPDU cada 1 s (DV‑08). En GNS3 el periodo de 1 s está configurado pero aún no medido; se comprueba capturando LACPDU entre D1A‑SW y D2A‑SW. Los temporizadores HSRP no se guardan en el `.pkt`: el procedimiento de P1 en PT DEBE volver a aplicarlos tras abrir el archivo y verificarlos con `show standby` (DV‑09). Lo que la versión instalada no admita se registra como divergencia en §7.1, no se aproxima.
+Resultado de V‑03 en Packet Tracer 9.0.1: los temporizadores OSPF 1 s / 4 s y HSRP 1 s / 3 s se aceptan y quedan en vigor. `lacp rate fast` no existe, pero el *Event List* muestra LACPDU cada 1 s (DV‑08). En GNS3 la tasa rápida está activa en los dos extremos y el periodo medido es de 1 040 ms (mín. 1 038, máx. 1 042; `data/raw/gns3/lacp-periodo/`). Los temporizadores HSRP no se guardan en el `.pkt`: el procedimiento de P1 en PT DEBE volver a aplicarlos tras abrir el archivo y verificarlos con `show standby` (DV‑09). Lo que la versión instalada no admita se registra como divergencia en §7.1, no se aproxima.
 
 **Alineación de roles (línea base):** D1x es **raíz RSTP** (prioridad 4096) y **maestro FHRP** (prioridad 110) de todas las VLAN de su bloque. D2x es raíz secundaria (8192) y respaldo FHRP (100). El escenario E4 rompe deliberadamente esta alineación.
 
@@ -298,7 +298,7 @@ Estas pruebas se hacen antes de congelar el SPEC, porque sus resultados cambian 
 | RNF‑01 | **Reproducibilidad.** Configuraciones, scripts y datos crudos versionados en Git. Cada ejecución queda identificada por su commit. |
 | RNF‑02 | **Herramientas.** Solo se usan las de §5.1, todas gratuitas o de código abierto. No se usan imágenes propietarias de fabricante en GNS3. |
 | RNF‑03 | **Resolución temporal.** La medición de convergencia en GNS3 DEBE tener una resolución ≤ 10 ms. |
-| RNF‑04 | **Coherencia temporal.** Nunca se restan marcas de relojes distintos. Las capturas pcap (uBridge), `fping` y los logs de FRRouting se ejecutan en la computadora de ejecución o en contenedores que comparten su reloj, y con ellas se fijan t₀ y T_out. V‑02 confirma que las marcas de los logs son directamente comparables con las de las capturas; si no lo fueran, se aplica el anclaje de §10.2. |
+| RNF‑04 | **Coherencia temporal.** Nunca se restan marcas de relojes distintos. Las capturas pcap (`tcpdump` en la red de cada nodo), `fping` y los logs de FRRouting se ejecutan en la computadora de ejecución o en contenedores que comparten su reloj, y con ellas se fijan t₀ y T_out. V‑02 confirma que las marcas de los logs son directamente comparables con las de las capturas; si no lo fueran, se aplica el anclaje de §10.2. |
 | RNF‑05 | **Documentación.** Todo en español, en Markdown dentro del repositorio, exportable a PDF para el informe. |
 
 ---
@@ -331,7 +331,7 @@ Antes de ejecutar escenarios se DEBE completar y firmar con el tutor la **matriz
 | DV‑05 | PT no permite inyectar retardo ni limitar ancho de banda arbitrarios | La parametrización en PT se limita a velocidades de interfaz (§8.3) |
 | DV‑06 | En GNS3 el nodo de distribución son 2 nodos (OVS + FRRouting); en PT es un único switch multicapa | El escenario E3 los detiene de forma atómica (script único). En PT, E3 se inyecta apagando el equipo |
 | DV‑07 | En GNS3, ninguna forma de inyección hace caer la portadora en el extremo remoto (V‑01); en PT se espera que apagar un equipo o hacer `shutdown` sí la haga caer en el vecino (se verifica al preparar E2/E3 en PT) | Los vecinos de la falla en GNS3 solo la detectan por temporizadores. La diferencia resultante en E2/E3 se atribuye a la causa (b), limitación del entorno, y no a la naturaleza de la técnica |
-| DV‑08 | PT no permite configurar la tasa de LACP (`lacp rate fast` no existe); en GNS3 se usa `lacp-time=fast` | En PT se observan LACPDU cada 1 s (V‑03); en GNS3 el periodo de 1 s se confirma con una captura. Si coincide, se registra como límite de equivalencia y no como divergencia de periodo. El tiempo de detección de un miembro silencioso solo importa en F‑S, que en PT es NR |
+| DV‑08 | PT no permite configurar la tasa de LACP (`lacp rate fast` no existe); en GNS3 se usa `lacp-time=fast` | En PT se observan LACPDU cada 1 000–1 004 ms (V‑03); en GNS3, cada 1 040 ms (captura del 25/11/2026). Ambos son el periodo rápido de 1 s: se registra como límite de equivalencia y no como divergencia de periodo. El tiempo de detección de un miembro silencioso solo importa en F‑S, que en PT es NR |
 | DV‑09 | PT no guarda los temporizadores HSRP en el `.pkt` (vuelven a 3 s / 10 s al abrir el archivo) | El procedimiento de P1 en PT reaplica `standby … timers 1 3` y lo verifica con `show standby` antes de cada ejecución |
 
 ---
@@ -424,6 +424,8 @@ En PT, `shutdown` en la SVI del activo HSRP no produjo una conmutación limpia e
 
 **Restauración tras F‑S.** Al reactivar el enlace con evento de portadora, el puerto pasa por Discarding y negociación RSTP, como un cable físico reconectado. En el banco esto añade un segundo corte de 0,5 a 1,5 s que coincide con el retorno del puerto raíz al camino de menor coste, no con la renegociación de LACP (`data/raw/gns3/portadora/resultado.md`). Ese corte forma parte de la fase de recuperación y se mide como tal.
 
+**Hallazgo en E2b (GNS3, F‑P).** En la recuperación hay un corte de 1 990 ms hacia SRV1 en las cuatro ejecuciones de prueba. Empieza cuando el puerto raíz de AA2 vuelve al uplink preferido y termina con el segundo aviso de cambio de topología (TC) de RSTP, un hello (2 s) después, que es cuando D2A‑SW borra la entrada MAC antigua del host (`data/raw/gns3/E2b/corte-recuperacion/`). Se registra como hallazgo de GNS3; se clasificará como coincidencia o divergencia al comparar con PT. Predicción: con P1 el corte escala con el hello de RSTP.
+
 Cada escenario de falla se ejecuta en **P0 y P1** (perfiles de temporizadores) × **F‑P y F‑S**, siempre que el entorno lo permita.
 
 ### 9.3 Perfiles de tráfico sintético
@@ -474,10 +476,16 @@ Cada ejecución DEBE estar automatizada (§12.2) para que el volumen sea viable 
 | RTT bajo carga | fping durante T‑sat | ms |
 | Pérdida en cola | Contadores de descarte de la interfaz saturada (`tc -s qdisc` en FRRouting, `ovs-ofctl dump-ports` en OVS) | paquetes |
 
-t₀ = instante de la inyección. En GNS3 se registra como la marca temporal en la que el script ejecuta la acción y se valida con la primera evidencia en la captura (por ejemplo, la última trama atravesando el enlace).
+t₀ = instante de la inyección. En GNS3 se registran dos marcas en `meta.json`:
+- `t0_orden`: el instante en que el script ejecuta la acción;
+- `t0_evidencia`: la última trama que atraviesa el enlace desde el lado de la falla, tomada de la captura del otro extremo.
+
+La descomposición de tiempos (T_L2, T_det, T_FHRP…) se mide desde `t0_evidencia`; la diferencia con `t0_orden` se registra como `latencia_orden_ms` (46–53 ms en las pruebas de E2b). T_out no depende de t₀, porque se calcula con las sondas perdidas.
+
+**T_out en la recuperación.** Tras restaurar la falla se reportan dos valores en la ventana entre la restauración y el verde de `verificar.py`: el **tramo más largo** de sondas perdidas consecutivas × intervalo, y el **total** de sondas perdidas. Las pérdidas sueltas de 1–3 sondas se contrastan con E0 para separar el ruido de fondo.
 
 ### 10.2 Medición en GNS3
-- **Fuente de verdad temporal:** capturas pcap en los enlaces relevantes, tomadas desde el servidor GNS3 (uBridge), más `fping -D` en un único host de medición. Todas las marcas provienen del mismo reloj, el de la computadora (RNF‑04).
+- **Fuente de verdad temporal:** capturas pcap en los enlaces relevantes, más `fping -D` en un único host de medición. Las capturas se toman con `tcpdump -j host` desde un contenedor auxiliar que comparte la red del nodo (`scripts/captura_ns.py`), y no con la captura de GNS3 (uBridge), por R‑14. Todas las marcas provienen del mismo reloj, el de la computadora (RNF‑04): frente a `fping -D`, el desfase es menor de 1 ms en las 992 respuestas comprobadas.
 - **Evidencias de protocolo:**
   - BPDU RSTP (flags proposal/agreement, TC).
   - OSPF Hello/LSU/LSAck.
@@ -516,6 +524,8 @@ Esquema consolidado `data/processed/resultados.csv`:
 ```
 entorno,escenario,perfil,metodo,run,t_out_ms,t_l2_ms,t_det_ms,t_spf_ms,t_fib_ms,t_fhrp_ms,ruta_alt,goodput_mbps,retx,notas
 ```
+
+**Almacenamiento de las capturas.** Los `.pcap` de las campañas no se versionan en Git: el repositorio guarda `data/raw/manifiesto_capturas.sha256`. Al terminar cada campaña, `scripts/publicar_campana.py` empaqueta su carpeta en un `.tar` (menos de 2 GB por archivo), lo verifica contra el manifiesto y lo publica como *release* del repositorio (`campana-<Exx>-<fecha>`) con su archivo de sumas SHA‑256. Cualquier copia se comprueba con `sha256sum -c`.
 
 ### 10.5 Tratamiento estadístico
 - Por cada combinación se reportan la media, la mediana, la desviación estándar, el mín./máx., el p95 y el IC 95 %.
@@ -711,6 +721,7 @@ Desarrollo/
 | R‑09 | Computadora de ejecución con disponibilidad limitada | Media | Alto | Acceso presencial y remoto; acuerdo de uso para las semanas 6–8 (D‑11); *push* al final de cada sesión; ejecución sin supervisión |
 | R‑12 | Bucles de capa 2 durante el arranque del modelo GNS3 (ocurrió dos veces antes de cerrar D‑15) | Media | Alto | Arrancar siempre por etapas con `scripts/arranque_por_etapas.py`: routers, cada switch aislado, distribución y acceso de uno en uno, con un vigilante de tramas por segundo que corta los enlaces si se dispara |
 | R‑13 | Bucle transitorio de capa 2 al conectar o restaurar enlaces entre switches (hasta 2 374 tramas/s). Causa: la suspensión de GNS3 no corta la portadora y OVS trataba esos puertos como de borde (*auto‑edge*), así que ambos extremos quedaban reenviando | Baja (mitigado) | Medio | *Auto‑edge* desactivado en los puertos entre switches; restauración de F‑S y reconexión en el arranque con un **evento de portadora** (bajar las interfaces en ambos extremos, y todos los miembros si es un *bond*, reactivar el enlace y subirlas). Validado el 25/11/2026: 0 bucles en 13 pruebas (`data/raw/gns3/portadora/`). Salvaguarda EL‑14: si un puerto supera 200 tramas/s durante la restauración, la fase de recuperación se marca no válida en `meta.json` y se excluye; el corte de seguridad a 2 000 tramas/s se mantiene |
+| R‑14 | Caída de uBridge 1.0.1 (fallo de protección general en libc) al detener capturas largas de GNS3; ocurrió 2 veces el 25/11/2026 y deja sin respuesta al servidor GNS3. No se reprodujo de forma aislada | Media | Alto | Las campañas no usan la captura de GNS3: se captura con `tcpdump` en la red de cada nodo (§10.2) |
 | R‑10 | Diferencias de hardware entre computadoras, si se usa más de una, que alteran los tiempos | Media | Medio | Una sola computadora por campaña; identificador en `meta.json` |
 | R‑11 | Tramas del modelo filtradas a la red del laboratorio | Baja | Alto | Sin nodos *Cloud*/*NAT* puenteados; prueba de aislamiento en V‑04 (§5.4) |
 
@@ -785,3 +796,4 @@ Desarrollo/
 | §4.4, §5.3, RF‑05, §12.2, D‑04, D‑15, R‑12 | LACP con el *bonding* del núcleo como puerto de OVS, imagen `campus-ovs`, costes RSTP 3/4 y arranque por etapas | Cierre de D‑15 (25/11/2026) |
 | §4.4, §5.4, §12.2, D‑03, R‑13 | VRRPv3 con `vrrpd` y *macvlan*, ampliación de AppArmor, ajustes `arp_ignore` e `ignore_routes_with_linkdown`, `verificar.py` | Cierre de D‑03 (25/11/2026) |
 | §9.2, §12.2, D‑13, R‑13 | Restauración de F‑S y reconexión en el arranque con evento de portadora, salvaguarda EL‑14 y segundo corte de recuperación por retorno RSTP | Validación del 25/11/2026 (`data/raw/gns3/portadora/`) |
+| §4.4, §7.1 (DV‑08), §9.2, §10.1, §10.2, §10.4, RNF‑04, R‑14 | Periodo LACP medido en GNS3 (1 040 ms); captura con `tcpdump` en la red de cada nodo; t₀ de orden y de evidencia; T_out en la recuperación; hallazgo del corte de 2 s en E2b; almacenamiento de capturas en *releases* con manifiesto SHA‑256 | Pruebas del borrador de `run_escenario.py` (25/11/2026) |

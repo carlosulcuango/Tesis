@@ -243,7 +243,7 @@ La Tabla~\ref{tab:instrumentos} enumera los instrumentos de medición y registro
     \hline
     \Ri iperf3 (\texttt{-J}) & \Ri Tráfico de fondo y de saturación; \textit{goodput}, retransmisiones, ventana y RTT por intervalo & \Ri GNS3 & \Ri \texttt{iperf3-*.json} \tabularnewline
     \hline
-    \Ri Captura de enlaces (uBridge) y tcpdump & \Ri Tramas BPDU, OSPF, VRRP, LACPDU y de datos & \Ri GNS3 & \Ri \texttt{capturas/*.pcapng} \tabularnewline
+    \Ri tcpdump en la red de cada nodo & \Ri Tramas BPDU, OSPF, VRRP, LACPDU y de datos & \Ri GNS3 & \Ri \texttt{capturas/*.pcapng} \tabularnewline
     \hline
     \Ri Wireshark y tshark & \Ri Análisis con filtros guardados y exportación de campos a CSV & \Ri GNS3 & \Ri \texttt{analysis/filtros/} \tabularnewline
     \hline
@@ -266,7 +266,7 @@ La Tabla~\ref{tab:instrumentos} enumera los instrumentos de medición y registro
 
 \subsection{Métricas}
 
-La Tabla~\ref{tab:metricas} define de forma operativa cada métrica. El instante de la inyección de la falla se denota t\textsubscript{0}. En GNS3 se registra como la marca temporal en la que el script ejecuta la acción y se valida con la primera evidencia en la captura.
+La Tabla~\ref{tab:metricas} define de forma operativa cada métrica. El instante de la inyección de la falla se denota t\textsubscript{0}. En GNS3 se registran dos marcas: el instante en que el script ejecuta la acción y la última trama que atraviesa el enlace según la captura. Los tiempos de cada fase se miden desde esta segunda marca, y la diferencia entre ambas, de unos 50~ms en las pruebas, se registra como latencia de la orden; T\textsubscript{out} no depende de t\textsubscript{0}, porque se calcula con las sondas perdidas. En la recuperación se reportan el tramo más largo de sondas perdidas consecutivas y el total de sondas perdidas.
 
 \begin{table}[htbp]
   \centering
@@ -310,7 +310,7 @@ El corte de servicio aplica el método de medición de la convergencia del plano
 
 \subsection{Medición en GNS3}
 
-Todas las marcas temporales que fijan t\textsubscript{0} y T\textsubscript{out} proceden de un mismo reloj, el de la computadora: en ella se ejecutan de forma nativa el servidor GNS3, que toma las capturas de los enlaces, y los contenedores, entre ellos el único host de medición, donde corre la sonda fping. Los registros de FRRouting se configuran con precisión de milisegundos y con la depuración de eventos OSPF y de la tabla de rutas limitada a la ventana de la falla. Como los nodos FRRouting son contenedores, sus registros usan el mismo reloj de la computadora y sus marcas son comparables con las de las capturas. La verificación V-02 lo confirma con un evento ancla que aparece a la vez en el registro y en la captura, por ejemplo la actualización de estado de enlace que el nodo emite tras detectar la falla; si apareciera un desfase mayor que la resolución de 10~ms, se guardaría con los datos de cada ejecución y se aplicaría.
+Todas las marcas temporales que fijan t\textsubscript{0} y T\textsubscript{out} proceden de un mismo reloj, el de la computadora: en ella se ejecutan de forma nativa el servidor GNS3 y los contenedores. Las capturas se toman con tcpdump dentro de la red de cada nodo y no con la captura integrada de GNS3, cuyo componente uBridge falló dos veces al detener capturas largas; frente a la sonda, el desfase es menor de 1~ms. Entre los contenedores está el único host de medición, donde corre la sonda fping. Los registros de FRRouting se configuran con precisión de milisegundos y con la depuración de eventos OSPF y de la tabla de rutas limitada a la ventana de la falla. Como los nodos FRRouting son contenedores, sus registros usan el mismo reloj de la computadora y sus marcas son comparables con las de las capturas. La verificación V-02 lo confirma con un evento ancla que aparece a la vez en el registro y en la captura, por ejemplo la actualización de estado de enlace que el nodo emite tras detectar la falla; si apareciera un desfase mayor que la resolución de 10~ms, se guardaría con los datos de cada ejecución y se aplicaría.
 
 \subsection{Medición en Packet Tracer}
 
@@ -770,7 +770,7 @@ Antes de ejecutar escenarios se completa la matriz de correspondencia entre los 
     \hline
     \Ri DV-07 & \Ri En GNS3 ninguna forma de inyección hace caer la portadora en el extremo remoto (V-01); en Packet Tracer se espera que sí caiga, lo que se verifica al preparar E2 y E3 & \Ri Los vecinos de la falla en GNS3 la detectan solo por temporizadores; la diferencia en E2 y E3 se atribuye a una limitación del entorno, causa (b) \tabularnewline
     \hline
-    \Ri DV-08 & \Ri Packet Tracer no permite configurar la tasa de LACP & \Ri En Packet Tracer se observan mensajes LACP cada segundo (V-03), y en GNS3 el mismo periodo se confirma con una captura; si coincide, se registra como límite de equivalencia \tabularnewline
+    \Ri DV-08 & \Ri Packet Tracer no permite configurar la tasa de LACP & \Ri En Packet Tracer se observan mensajes LACP cada segundo (V-03), y en GNS3 cada 1\,040~ms, medidos con una captura; ambos corresponden al periodo rápido de 1~s, así que se registra como límite de equivalencia \tabularnewline
     \hline
     \Ri DV-09 & \Ri Packet Tracer no guarda los temporizadores HSRP en el archivo del modelo & \Ri En el perfil P1 se vuelven a aplicar y se verifican antes de cada ejecución \tabularnewline
     \hline
@@ -919,7 +919,7 @@ El tráfico de prueba sigue tres perfiles. La sonda envía 100 paquetes por segu
   \fuente{Elaboración propia}
 \end{table}
 
-Cada ejecución en GNS3 está automatizada para que este volumen sea viable en las semanas 7 y 8. Si el tiempo no alcanzara para los escenarios obligatorios, sus repeticiones se reducirían de 10 a 5. La automatización controla nodos, enlaces y capturas mediante la API REST de GNS3 y envía los comandos a los nodos por la consola Telnet que expone GNS3, ambas desde Python con su biblioteca estándar \cite{gns3docs}. Cada ejecución sigue la secuencia de la Figura~\ref{fig:flujo_datos}: restaurar el estado base y verificarlo, iniciar las capturas y la sonda, iniciar el tráfico de fondo, esperar 10~s, inyectar la falla y registrar t\textsubscript{0}, esperar 60~s, recoger el estado posterior, restaurar y esperar a que la verificación vuelva a ser correcta, con un mínimo de 60~s, y cerrar las capturas y los metadatos.
+Cada ejecución en GNS3 está automatizada para que este volumen sea viable en las semanas 7 y 8. Si el tiempo no alcanzara para los escenarios obligatorios, sus repeticiones se reducirían de 10 a 5. La automatización controla nodos y enlaces mediante la API REST de GNS3, desde Python con su biblioteca estándar \cite{gns3docs}, y envía los comandos y lanza las capturas en los nodos con \texttt{docker exec}. Cada ejecución sigue la secuencia de la Figura~\ref{fig:flujo_datos}: restaurar el estado base y verificarlo, iniciar las capturas y la sonda, iniciar el tráfico de fondo, esperar 10~s, inyectar la falla y registrar t\textsubscript{0}, esperar 60~s, recoger el estado posterior, restaurar y esperar a que la verificación vuelva a ser correcta, con un mínimo de 60~s, y cerrar las capturas y los metadatos.
 
 % =====================================================================
 \section{Justificación Técnica}
