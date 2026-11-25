@@ -7,7 +7,7 @@ Con el campus en marcha (arranque_por_etapas.py), repite solo la conexión de un
   4. reactiva los uplinks en el orden del arranque, cada 3 s, y muestrea rx de AA1, D1A-SW y D2A-SW cada ~0,5 s;
   5. para las capturas y analiza: tramas por 100 ms y tramas idénticas repetidas (indicio de bucle).
 Uso (desde Desarrollo/):
-  python3 scripts/rafaga_acceso.py <salida> <repeticiones> [--switch AA1|AA2|AA3|AB1] [sin-autoedge]
+  python3 scripts/rafaga_acceso.py <salida> <repeticiones> [--switch AA1|AA2|AA3|AB1] [--portadora] [sin-autoedge]
 «sin-autoedge» pone other_config:rstp-port-auto-edge=false en los puertos entre switches de AA1, D1A-SW y
 D2A-SW durante la prueba (control) y al final lo deja como estaba (se borra la clave).
 Vigilante: si un puerto supera 2000 tramas/s se suspenden los uplinks de AA1 y se aborta.
@@ -26,6 +26,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import modelo as m  # noqa: E402
 import arranque_por_etapas as a  # noqa: E402
+import restauracion as rst  # noqa: E402
+
+PORTADORA = False   # --portadora: reconexión con evento de portadora (restauracion.py)
 
 ACC = "AA1"
 UPLINKS, PO, SW = [], [], []
@@ -170,11 +173,19 @@ def una(pid, salida, k, ids_link, cap_dir):
     th.start()
     time.sleep(2)
     t_act = {}
-    for lk in UPLINKS:
-        t_act["%s%d-%s%d" % lk] = time.time()
-        a.suspender(pid, lk, False)
-        time.sleep(3)
-    time.sleep(8)
+    rec = None
+    if PORTADORA:
+        rec = a.reconectar(pid, UPLINKS)
+        for h in rec["restauracion"]:
+            for e in h["enlaces"]:
+                t_act[e] = h["t"]["arriba"]
+        time.sleep(5)
+    else:
+        for lk in UPLINKS:
+            t_act["%s%d-%s%d" % lk] = time.time()
+            a.suspender(pid, lk, False)
+            time.sleep(3)
+        time.sleep(8)
     alto[0] = True
     th.join(timeout=5)
     for lk in UPLINKS + PO:
@@ -187,7 +198,10 @@ def una(pid, salida, k, ids_link, cap_dir):
             shutil.copy2(c, os.path.join(salida, "capturas", os.path.basename(c)))
     an = analizar(capturas, t_eth2)
     pico = max((x for x in muestras if isinstance(x[1], (int, float))), key=lambda x: x[1], default=None)
-    return {"rep": k, "switch": ACC, "ultimo_uplink": "%s%d-%s%d" % UPLINKS[-1], "rstp_antes_de_reactivar": antes, "rstp_despues": despues, "t_reactivacion": t_act,
+    meta = None
+    if PORTADORA:
+        meta = rst.marcar_meta(os.path.join(salida, ACC, "rep%d" % k, "meta.json"), rec["vigilancia"], rec["restauracion"])
+    return {"rep": k, "switch": ACC, "portadora": PORTADORA, "meta_fase_recuperacion_valida": meta["fase_recuperacion_valida"] if meta else None, "ultimo_uplink": "%s%d-%s%d" % UPLINKS[-1], "rstp_antes_de_reactivar": antes, "rstp_despues": despues, "t_reactivacion": t_act,
             "muestreo_0_5s": muestras, "pico_muestreo": pico,
             "pico_respecto_eth2_s": round(pico[0] - t_eth2, 2) if pico else None, "capturas": an}
 
@@ -198,6 +212,8 @@ def main():
     control = "sin-autoedge" in resto
     if "--switch" in resto:
         fijar_switch(resto[resto.index("--switch") + 1])
+    global PORTADORA
+    PORTADORA = "--portadora" in resto
     os.makedirs(os.path.join(salida, "capturas"), exist_ok=True)
     pid = a.proyecto()
     proj = a.g.get("/projects/%s" % pid)
@@ -225,7 +241,7 @@ def main():
             for n_ in SW:
                 for p in puertos_entre_switches(n_):
                     a.sh(pid, n_, "ovs-vsctl remove port %s other_config rstp-port-auto-edge" % p)
-        nombre = "rafaga-%s-%s.json" % (ACC, "sin-autoedge" if control else "base")
+        nombre = "rafaga-%s-%s.json" % (ACC, "portadora" if PORTADORA else ("sin-autoedge" if control else "base"))
         with open(os.path.join(salida, nombre), "w") as f:
             json.dump({"control_sin_autoedge": control, "espera_s": ESPERA_S, "repeticiones": resultados},
                       f, indent=1, ensure_ascii=False)

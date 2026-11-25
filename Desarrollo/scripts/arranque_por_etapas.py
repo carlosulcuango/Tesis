@@ -18,6 +18,7 @@ import time
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import modelo as m  # noqa: E402
+import restauracion as rst  # noqa: E402
 from construir import proyecto, nodos, g, contenedor, CONFIGS  # noqa: E402
 
 UMBRAL = 2000
@@ -267,6 +268,21 @@ def parar_capturas(pid, caps, salida):
     return analizar(rutas, t_ult - 9)
 
 
+def reconectar(pid, lks, vig_log=None):
+    """(c) Reactiva enlaces suspendidos con evento de portadora, por grupos de puerto RSTP, cada 3 s.
+    Devuelve el registro de la restauración y la vigilancia de bucle (umbral rst.UMBRAL_BUCLE)."""
+    bonds_de = lambda n: m.SWITCHES[n]["bonds"] if n in m.SWITCHES else {}
+    v = rst.Vigia(lambda: Vigilante.rx(type("V", (), {"pid": pid})()))
+    v.start()
+    hechos = []
+    for gr in rst.grupos(lks, bonds_de):
+        hechos.append(rst.restaurar_con_portadora(
+            gr, lambda lk, si: suspender(pid, lk, si), lambda n, c: sh(pid, n, c), bonds_de, lambda n: n in m.SWITCHES))
+        time.sleep(3)
+    time.sleep(3)
+    return {"restauracion": hechos, "vigilancia": v.parar()}
+
+
 def guardar(salida, nombre, obj):
     with open(os.path.join(salida, nombre), "w") as f:
         json.dump(obj, f, indent=1, ensure_ascii=False)
@@ -317,32 +333,29 @@ def main(salida):
             print("  %s configurado, reiniciado y verificado (aislado)" % n, flush=True)
         guardar(salida, "2-ovs-aislados.json", conf)
         # Etapa 2: Po de distribución (D1A-D2A, D1B-D2B), de uno en uno
-        for lk in L2_SW:
-            if lk[0] in DIST and lk[2] in DIST:
-                suspender(pid, lk, False)
-                time.sleep(3)
-                comprobar(vig)
+        po = [lk for lk in L2_SW if lk[0] in DIST and lk[2] in DIST]
+        rec_po = reconectar(pid, po)
+        comprobar(vig)
         time.sleep(8)
         comprobar(vig)
         svi = {"D1A-R->D2A-R VLAN10": sh(pid, "D1A-R", "ping -c 3 -W 1 10.10.10.3"),
                "D1B-R->D2B-R VLAN100": sh(pid, "D1B-R", "ping -c 3 -W 1 10.20.100.3")}
-        guardar(salida, "2-distribucion.json", {"estado": {d: estado_sw(pid, d) for d in DIST}, "ping_svi": svi})
+        guardar(salida, "2-distribucion.json", {"estado": {d: estado_sw(pid, d) for d in DIST}, "ping_svi": svi,
+                                                "reconexion_po": rec_po})
         print("etapa 2: Po de distribución activos; pico", round(vig.max, 1), flush=True)
         # Etapa 3: uplinks de acceso, de uno en uno
         e3 = {}
         for n in ACCESO:
             caps = iniciar_capturas(pid, n, salida) if n in CAPTURAR else None
-            for lk in L2_SW:
-                if n in (lk[0], lk[2]):
-                    suspender(pid, lk, False)
-                    time.sleep(3)
-                    comprobar(vig)
-            time.sleep(6)
+            rec = reconectar(pid, [lk for lk in L2_SW if n in (lk[0], lk[2])])
+            e3.setdefault("reconexion", {})[n] = rec
+            time.sleep(3)
             comprobar(vig)
             if caps:
                 e3.setdefault("capturas", {})[n] = parar_capturas(pid, caps, salida)
             e3[n] = {"acceso": estado_sw(pid, n), "distribucion": {d: estado_sw(pid, d) for d in DIST}}
-            print("etapa 3:", n, "conectado; pico del vigilante", round(vig.max, 1), flush=True)
+            print("etapa 3:", n, "conectado (evento de portadora); bucle detectado:", rec["vigilancia"]["bucle_detectado"],
+                  "| pico de la ventana", rec["vigilancia"]["pico"], flush=True)
         guardar(salida, "3-acceso.json", e3)
 
         # Etapa 4: hosts (si ya estaban en marcha, se dejan)

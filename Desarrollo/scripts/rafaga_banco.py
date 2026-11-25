@@ -4,7 +4,7 @@ Banco: SW1 (raíz) y SW2 unidos por bond 802.3ad del núcleo (m1, m2) y por un e
 Cada repetición: suspende los 3 enlaces ESPERA_S s, anota RSTP, captura en los 3 enlaces con H1 generando
 peticiones ARP de difusión, reactiva m1 y m2, y 3 s después el enlace paralelo.
 Uso (desde Desarrollo/):  python3 scripts/rafaga_banco.py <salida> <repeticiones> [sin-autoedge]
-                          python3 scripts/rafaga_banco.py <salida> fs
+                          python3 scripts/rafaga_banco.py <salida> fs [--portadora]
 Modo «fs»: con auto-edge=false (configuración aprobada el 25/11/2026), falla F-S como en E2 (§12.2): 10 s de
 base, suspensión de 60 s y restauración con 20 s de observación, con fping H1->H2 cada 100 ms y ARP de difusión.
 Vigilante: si un puerto supera 2000 tramas/s, suspende el enlace paralelo y termina la repetición.
@@ -20,6 +20,7 @@ import time
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import d15_prueba as d  # noqa: E402
+import restauracion as rst  # noqa: E402
 from rafaga_acceso import analizar  # noqa: E402
 
 ESPERA_S = 15
@@ -125,8 +126,10 @@ FS_CASOS = [("bond", ["m1", "m2"]), ("bond", ["m1", "m2"]), ("bond", ["m1", "m2"
             ("miembro", ["m1"]), ("alternativo", ["bucle"])]
 
 
-def fs(salida):
-    """Suspensión y restauración F-S, como en E2, con la configuración de bordes nueva."""
+def fs(salida, portadora=False):
+    """Suspensión y restauración F-S, como en E2, con la configuración de bordes nueva.
+    portadora=True: 5 fallas del bond entero restauradas con evento de portadora y meta.json por repetición."""
+    casos = [("bond", ["m1", "m2"])] * 5 if portadora else FS_CASOS
     os.makedirs(os.path.join(salida, "capturas"), exist_ok=True)
     p = d.pid()
     cap_dir = os.path.join(d.g.get("/projects/%s" % p)["path"], "project-files", "captures")
@@ -140,7 +143,7 @@ def fs(salida):
     time.sleep(10)
     res = []
     try:
-        for k, (caso, enlaces) in enumerate(FS_CASOS, 1):
+        for k, (caso, enlaces) in enumerate(casos, 1):
             caps = {}
             for e in ENL:
                 nombre = "fs_r%d_%s_%s.pcap" % (k, caso, e)
@@ -178,10 +181,24 @@ def fs(salida):
             durante = rstp(p)
             time.sleep(30)
             t_rest = time.time()
+            rec = None
             if not alto[0]:
-                for e in enlaces:
-                    d.suspender(p, e, False)
+                if portadora:
+                    nombre_de = {d.ENLACES[e]: e for e in d.ENLACES}
+                    vig = rst.Vigia(lambda: d.rx(p))
+                    vig.start()
+                    rec = rst.restaurar_con_portadora(
+                        [d.ENLACES[e] for e in enlaces], lambda lk, si: d.suspender(p, nombre_de[lk], si),
+                        lambda n, c: d.sh(d.cont(p, n), c, ok=False), lambda n: {"bond0": [1, 2]} if n in ("SW1", "SW2") else {},
+                        lambda n: n in ("SW1", "SW2"))
+                    t_rest = rec["t"]["arriba"]
+                else:
+                    for e in enlaces:
+                        d.suspender(p, e, False)
             time.sleep(20)
+            if rec is not None:
+                vg = vig.parar()
+                meta = rst.marcar_meta(os.path.join(salida, "fs-portadora", "rep%d" % k, "meta.json"), vg, rec)
             alto[0] = True
             th.join(timeout=5)
             arp.kill()
@@ -206,6 +223,10 @@ def fs(salida):
                  "pico_tras_restaurar": pico_rest, "corte_vigilante": any(m_[0] == "CORTE" for m_ in muestras),
                  "fping_respuestas": len(ts), "fping_mayores_huecos_s": [round(h, 3) for h in huecos],
                  "capturas": an}
+            if rec is not None:
+                r["restauracion"] = rec
+                r["vigilancia_restauracion"] = vg
+                r["meta_fase_recuperacion_valida"] = meta["fase_recuperacion_valida"]
             res.append(r)
             print("fs rep %d (%s): pico tras restaurar %s tramas/s | corte %s | máx copias %s | huecos fping %s | SW2 durante: %s"
                   % (k, caso, pico_rest[1] if pico_rest else None, r["corte_vigilante"],
@@ -215,14 +236,15 @@ def fs(salida):
     finally:
         for e in ENL:
             d.suspender(p, e, True)
-        with open(os.path.join(salida, "banco-fs.json"), "w") as f:
-            json.dump({"auto_edge": False, "casos": res}, f, indent=1, ensure_ascii=False)
-        print("evidencia: banco-fs.json")
+        nombre = "banco-fs-portadora.json" if portadora else "banco-fs.json"
+        with open(os.path.join(salida, nombre), "w") as f:
+            json.dump({"auto_edge": False, "evento_portadora": portadora, "casos": res}, f, indent=1, ensure_ascii=False)
+        print("evidencia:", nombre)
 
 
 def main():
     if sys.argv[2] == "fs":
-        return fs(sys.argv[1])
+        return fs(sys.argv[1], portadora="--portadora" in sys.argv)
     salida, n = sys.argv[1], int(sys.argv[2])
     control = len(sys.argv) > 3 and sys.argv[3] == "sin-autoedge"
     sufijo = "sin-autoedge" if control else "base"

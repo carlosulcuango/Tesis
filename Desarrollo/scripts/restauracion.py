@@ -1,0 +1,117 @@
+"""Restauración de enlaces suspendidos con evento de portadora y vigilancia de bucles (25/11/2026).
+
+En GNS3, suspender un enlace no quita la portadora (V-01): para RSTP el enlace queda «mudo» y los dos extremos
+pueden acabar en Forwarding; al reactivarlo se forma un bucle transitorio (< 1 s) hasta el intercambio de BPDU
+(data/raw/gns3/bordes-rstp/). Decisión del usuario (25/11/2026):
+  (a)/(c) restaurar con un evento de portadora: bajar las interfaces de los dos extremos, reactivar el enlace y
+          volver a subirlas, para que RSTP vea la subida del enlace y el puerto arranque en Discarding;
+  (b)     si aun así se detecta un bucle al restaurar, la ejecución se marca en meta.json y su fase de recuperación
+          no se usa en el análisis (analysis/meta_filtro.py).
+Si un extremo es miembro de un bond, se bajan TODOS los miembros de ese bond en ese switch: mientras quede uno
+activo, el bond conserva la portadora y RSTP no reinicia el puerto.
+El módulo es independiente del proyecto: recibe funciones para suspender enlaces, ejecutar órdenes y leer contadores.
+"""
+import json
+import os
+import threading
+import time
+
+UMBRAL_BUCLE = 200      # tramas/s por puerto: base <= 15, bucles residuales medidos 688-24755
+SEGUNDOS_BAJADO = 1.0   # tiempo con las interfaces abajo antes de reactivar el enlace
+
+
+def extremos(lks, bonds_de):
+    """{switch: {interfaces}} a bajar/subir, con los bonds completos. lks: [(a, ia, b, ib)]."""
+    out = {}
+    for a, ia, b, ib in lks:
+        for n, i in ((a, ia), (b, ib)):
+            eth = "eth%d" % i
+            bonds = bonds_de(n)
+            miembros = next(([("eth%d" % x) for x in mi] for mi in bonds.values() if i in mi), [eth])
+            out.setdefault(n, set()).update(miembros)
+    return out
+
+
+def grupos(lks, bonds_de):
+    """Agrupa los enlaces por puerto RSTP: los miembros de un mismo bond se restauran juntos."""
+    gs, vistos = [], set()
+    for lk in lks:
+        if lk in vistos:
+            continue
+        a, ia, b, ib = lk
+        mi = next((m for m in bonds_de(a).values() if ia in m), None)
+        g = [x for x in lks if x[0] == a and x[2] == b and mi and x[1] in mi] if mi else [lk]
+        vistos.update(g)
+        gs.append(g)
+    return gs
+
+
+def restaurar_con_portadora(lks, suspender, sh, bonds_de, es_switch):
+    """Opción (a): interfaces abajo en ambos extremos -> reactivar enlaces -> interfaces arriba.
+
+    suspender(lk, bool); sh(nodo, orden) -> str; bonds_de(nodo) -> {bond: [adaptadores]};
+    es_switch(nodo) -> bool (solo se tocan interfaces de switches; los hosts y routers no ejecutan RSTP).
+    Devuelve el registro de lo hecho, con marcas de tiempo.
+    """
+    ext = {n: sorted(i) for n, i in extremos(lks, bonds_de).items() if es_switch(n)}
+    reg = {"enlaces": ["%s%d-%s%d" % lk for lk in lks], "interfaces": ext, "t": {}}
+    reg["t"]["abajo"] = time.time()
+    for n, ifs in ext.items():
+        sh(n, "; ".join("ip link set %s down" % i for i in ifs))
+    time.sleep(SEGUNDOS_BAJADO)
+    reg["t"]["reactivar"] = time.time()
+    for lk in lks:
+        suspender(lk, False)
+    time.sleep(0.5)
+    reg["t"]["arriba"] = time.time()
+    for n, ifs in ext.items():
+        sh(n, "; ".join("ip link set %s up" % i for i in ifs))
+    return reg
+
+
+class Vigia(threading.Thread):
+    """Opción (b): mide tramas/s por puerto durante la ventana de restauración."""
+
+    def __init__(self, leer_rx, periodo=0.5, umbral=UMBRAL_BUCLE):
+        super().__init__(daemon=True)
+        self.leer_rx, self.periodo, self.umbral = leer_rx, periodo, umbral
+        self.alto, self.muestras, self.bucle = False, [], None
+
+    def run(self):
+        x, tx = self.leer_rx(), time.time()
+        while not self.alto:
+            time.sleep(self.periodo)
+            try:
+                y, ty = self.leer_rx(), time.time()
+            except Exception:
+                continue
+            tasas = {k: (y[k] - x[k]) / (ty - tx) for k in y if k in x}
+            if tasas:
+                k = max(tasas, key=tasas.get)
+                self.muestras.append([round(ty, 2), round(tasas[k], 1), k])
+                if tasas[k] > self.umbral and self.bucle is None:
+                    self.bucle = {"t": round(ty, 2), "tramas_s": round(tasas[k], 1), "puerto": k}
+            x, tx = y, ty
+
+    def parar(self):
+        self.alto = True
+        self.join(timeout=5)
+        pico = max(self.muestras, key=lambda m: m[1]) if self.muestras else None
+        return {"umbral_bucle_tramas_s": self.umbral, "bucle_detectado": self.bucle is not None,
+                "primer_exceso": self.bucle, "pico": pico, "muestras": len(self.muestras)}
+
+
+def marcar_meta(ruta_meta, vigilancia, restauracion=None):
+    """Escribe/actualiza meta.json: con bucle detectado, la fase de recuperación queda marcada como no válida."""
+    meta = {}
+    if os.path.exists(ruta_meta):
+        with open(ruta_meta) as f:
+            meta = json.load(f)
+    meta["restauracion"] = {"metodo": "evento de portadora (ip link down/up en ambos extremos)",
+                            "detalle": restauracion, "vigilancia": vigilancia}
+    meta["bucle_en_restauracion"] = vigilancia["bucle_detectado"]
+    meta["fase_recuperacion_valida"] = not vigilancia["bucle_detectado"]
+    os.makedirs(os.path.dirname(os.path.abspath(ruta_meta)), exist_ok=True)
+    with open(ruta_meta, "w") as f:
+        json.dump(meta, f, indent=1, ensure_ascii=False)
+    return meta

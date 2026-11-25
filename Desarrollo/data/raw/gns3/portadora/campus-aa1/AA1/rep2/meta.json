@@ -1,0 +1,59 @@
+{
+ "restauracion": {
+  "metodo": "evento de portadora (ip link down/up en ambos extremos)",
+  "detalle": [
+   {
+    "enlaces": [
+     "D1A-SW3-AA10",
+     "D1A-SW4-AA11"
+    ],
+    "interfaces": {
+     "D1A-SW": [
+      "eth3",
+      "eth4"
+     ],
+     "AA1": [
+      "eth0",
+      "eth1"
+     ]
+    },
+    "t": {
+     "abajo": 1795625023.4553826,
+     "reactivar": 1795625024.5881197,
+     "arriba": 1795625025.2650447
+    }
+   },
+   {
+    "enlaces": [
+     "D2A-SW3-AA12"
+    ],
+    "interfaces": {
+     "D2A-SW": [
+      "eth3"
+     ],
+     "AA1": [
+      "eth2"
+     ]
+    },
+    "t": {
+     "abajo": 1795625028.373393,
+     "reactivar": 1795625029.5023496,
+     "arriba": 1795625030.0935252
+    }
+   }
+  ],
+  "vigilancia": {
+   "umbral_bucle_tramas_s": 200,
+   "bucle_detectado": false,
+   "primer_exceso": null,
+   "pico": [
+    1795625028.76,
+    8.3,
+    "AA1.eth0"
+   ],
+   "muestras": 13
+  }
+ },
+ "bucle_en_restauracion": false,
+ "fase_recuperacion_valida": true
+}
