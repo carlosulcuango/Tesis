@@ -1,0 +1,22 @@
+# AA1 durante el aislamiento (3 uplinks suspendidos a la vez), 25/11/2026
+t=-1s  no-raíz | po1=Root Forwarding eth2=Alternate Discarding | bond: carrier=1 agregador=1 puertos=2 socio=02:42:44:df:73:03
+t= 1.2s no-raíz | po1=Root Forwarding eth2=Alternate Discarding | bond: carrier=1 agregador=1 puertos=2 socio=02:42:44:df:73:03
+t= 2.4s no-raíz | po1=Root Forwarding eth2=Alternate Discarding | bond: carrier=1 agregador=1 puertos=2 socio=02:42:44:df:73:03
+t= 3.5s no-raíz | po1=Root Forwarding eth2=Alternate Discarding | bond: carrier=1 agregador=1 puertos=2 socio=02:42:44:df:73:03
+t= 4.7s no-raíz | po1=Designated Discarding eth2=Root Forwarding | bond: carrier=1 agregador=1 puertos=2 socio=02:42:44:df:73:03
+t= 5.8s raíz | po1=Designated Discarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t= 7.0s raíz | po1=Designated Learning eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t= 8.1s raíz | po1=Designated Learning eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t= 9.3s raíz | po1=Designated Forwarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t=10.4s raíz | po1=Designated Forwarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t=11.5s raíz | po1=Designated Forwarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t=12.7s raíz | po1=Designated Forwarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t=13.8s raíz | po1=Designated Forwarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t=15.0s raíz | po1=Designated Forwarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t=16.1s raíz | po1=Designated Forwarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t=17.3s raíz | po1=Designated Forwarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t=18.4s raíz | po1=Designated Forwarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t=19.5s raíz | po1=Designated Forwarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+t=20.7s raíz | po1=Designated Forwarding eth2=Designated Forwarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00
+tras restaurar: máx tramas/s (media 14 s) = 5.7
+t=final no-raíz | po1=Root Forwarding eth2=Alternate Discarding | bond: carrier=1 agregador=1 puertos=1 socio=00:00:00:00:00:00

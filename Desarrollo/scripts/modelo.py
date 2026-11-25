@@ -43,6 +43,13 @@ RSTP_PRIORIDAD = {"D1A-SW": 4096, "D2A-SW": 8192, "D1B-SW": 4096, "D2B-SW": 8192
 # D-15 (usuario, 25/11/2026): costes RSTP explícitos, iguales a los que Packet Tracer muestra en V-03
 # (Port-channel de 2 Gi = 3, GigabitEthernet = 4), para que el agregado gane a un enlace suelto.
 COSTE_RSTP = {"bond": 3, "troncal": 4}
+# Bordes RSTP (usuario, 25/11/2026; data/raw/gns3/rafaga-aa1/): con el auto-edge por defecto de OVS, un puerto que
+# deja de recibir BPDU (enlace suspendido en GNS3, sin pérdida de portadora) pasa a edge Forwarding y al restaurar
+# el enlace se forma un bucle transitorio. Por eso:
+#  - puertos entre switches (bonds y troncales): rstp-port-auto-edge=false (como los Catalyst de PT, sin portfast);
+#  - troncal interno Dx-SW -> Dx-R: rstp-port-admin-edge=true (el router FRR no es un bridge);
+#  - puertos de host: rstp-port-admin-edge=true (sin cambios).
+RSTP_AUTO_EDGE_ENTRE_SWITCHES = False
 # Bonds: 802.3ad del núcleo (campus-ovs: campus-bonds.sh), no bonds de OVS (no entran en RSTP).
 SWITCHES = {
     "D1A-SW": {"bloque": "A", "troncales": [0, 5, 6], "bonds": {"po1": [1, 2], "po2": [3, 4]}, "acceso": {}},

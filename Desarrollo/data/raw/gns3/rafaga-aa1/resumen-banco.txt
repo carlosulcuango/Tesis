@@ -1,0 +1,18 @@
+## banco-base.json | espera con enlaces suspendidos: 15 s
+  rep 1: pico  2656.7 tramas/s a +0.52 s | corte vigilante: True  | SW2 antes: ['bond0 Designated Forwarding', 'eth3 Designated Forwarding']
+         enlace m1   :   2843 tramas, pico   641 por 100 ms a +0.25 s del enlace paralelo; máx. copias de una trama  1377; las más repetidas: [['ARP', 2]]
+  rep 2: pico   726.3 tramas/s a +0.44 s | corte vigilante: False | SW2 antes: ['bond0 Designated Forwarding', 'eth3 Designated Forwarding']
+         enlace m1   :    983 tramas, pico   314 por 100 ms a -0.01 s del enlace paralelo; máx. copias de una trama   398; las más repetidas: [['ARP', 2]]
+  rep 3: pico    24.5 tramas/s a +0.50 s | corte vigilante: False | SW2 antes: ['bond0 Designated Forwarding', 'eth3 Designated Forwarding']
+         enlace m1   :    432 tramas, pico    19 por 100 ms a +0.18 s del enlace paralelo; máx. copias de una trama   107; las más repetidas: [['ARP', 2], ['BPDU', 1]]
+  rep 4: pico  2357.3 tramas/s a +0.49 s | corte vigilante: True  | SW2 antes: ['bond0 Designated Forwarding', 'eth3 Designated Forwarding']
+         enlace m1   :   2280 tramas, pico   606 por 100 ms a +0.22 s del enlace paralelo; máx. copias de una trama  1049; las más repetidas: [['ARP', 2], ['BPDU', 1]]
+  rep 5: pico 24754.7 tramas/s a +0.58 s | corte vigilante: True  | SW2 antes: ['bond0 Designated Forwarding', 'eth3 Designated Forwarding']
+         enlace bucle:  20256 tramas, pico  4381 por 100 ms a +0.14 s del enlace paralelo; máx. copias de una trama 19374; las más repetidas: [['ARP', 2]]
+## banco-sin-autoedge.json | espera con enlaces suspendidos: 15 s
+  rep 1: pico    21.3 tramas/s a +0.47 s | corte vigilante: False | SW2 antes: ['bond0 Designated Discarding', 'eth3 Designated Discarding']
+         enlace m1   :    375 tramas, pico     8 por 100 ms a -0.51 s del enlace paralelo; máx. copias de una trama    91; las más repetidas: [['ARP', 2]]
+  rep 2: pico    22.9 tramas/s a -1.96 s | corte vigilante: False | SW2 antes: ['bond0 Designated Forwarding', 'eth3 Designated Discarding']
+         enlace m1   :    421 tramas, pico     9 por 100 ms a -1.31 s del enlace paralelo; máx. copias de una trama   103; las más repetidas: [['ARP', 2], ['BPDU', 1]]
+  rep 3: pico    21.3 tramas/s a -0.15 s | corte vigilante: False | SW2 antes: ['bond0 Designated Forwarding', 'eth3 Designated Discarding']
+         enlace m1   :    396 tramas, pico    10 por 100 ms a +2.40 s del enlace paralelo; máx. copias de una trama    97; las más repetidas: [['ARP', 2], ['BPDU', 1]]

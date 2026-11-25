@@ -1,0 +1,858 @@
+{
+ "control_sin_autoedge": false,
+ "espera_s": 15,
+ "repeticiones": [
+  {
+   "rep": 1,
+   "switch": "AB1",
+   "ultimo_uplink": "D2B-SW3-AB11",
+   "rstp_antes_de_reactivar": {
+    "AB1": [
+     "eth2 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding",
+     "eth1 Designated Discarding"
+    ],
+    "D1B-SW": [
+     "po1 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ],
+    "D2B-SW": [
+     "po1 Root Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ]
+   },
+   "rstp_despues": {
+    "AB1": [
+     "eth2 Designated Forwarding",
+     "eth0 Root Forwarding",
+     "eth3 Designated Forwarding",
+     "eth1 Alternate Discarding"
+    ],
+    "D1B-SW": [
+     "po1 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ],
+    "D2B-SW": [
+     "po1 Root Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ]
+   },
+   "t_reactivacion": {
+    "D1B-SW3-AB10": 1795623322.7615001,
+    "D2B-SW3-AB11": 1795623325.8472254
+   },
+   "muestreo_0_5s": [
+    [
+     1795623321.59,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623322.25,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623322.92,
+     1.5,
+     "D1B-SW.eth1"
+    ],
+    [
+     1795623323.59,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623324.25,
+     3.0,
+     "AB1.eth0"
+    ],
+    [
+     1795623324.91,
+     1.5,
+     "AB1.eth0"
+    ],
+    [
+     1795623325.57,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623326.24,
+     3.0,
+     "AB1.eth0"
+    ],
+    [
+     1795623326.9,
+     1.5,
+     "AB1.eth1"
+    ],
+    [
+     1795623327.56,
+     1.5,
+     "AB1.eth0"
+    ],
+    [
+     1795623328.22,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623328.88,
+     1.5,
+     "AB1.eth1"
+    ],
+    [
+     1795623329.55,
+     1.5,
+     "AB1.eth0"
+    ],
+    [
+     1795623330.22,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623330.89,
+     1.5,
+     "AB1.eth1"
+    ],
+    [
+     1795623331.56,
+     1.5,
+     "AB1.eth0"
+    ],
+    [
+     1795623332.22,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623332.88,
+     1.5,
+     "AB1.eth1"
+    ],
+    [
+     1795623333.55,
+     1.5,
+     "AB1.eth0"
+    ],
+    [
+     1795623334.21,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623334.87,
+     1.5,
+     "AB1.eth1"
+    ],
+    [
+     1795623335.54,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623336.2,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623336.86,
+     1.5,
+     "AB1.eth1"
+    ],
+    [
+     1795623337.53,
+     3.0,
+     "D2B-SW.eth1"
+    ]
+   ],
+   "pico_muestreo": [
+    1795623328.22,
+    4.5,
+    "D2B-SW.eth1"
+   ],
+   "pico_respecto_eth2_s": 2.37,
+   "capturas": {
+    "D1B-SW3-AB10": {
+     "tramas": 24,
+     "pico_tramas_100ms": 2,
+     "pico_en_s_desde_inicio": 0.7,
+     "pico_respecto_eth2_s": -2.2,
+     "tramas_identicas_repetidas_5_o_mas": 7,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 7,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       12
+      ],
+      [
+       "BPDU",
+       6
+      ]
+     ]
+    },
+    "D2B-SW3-AB11": {
+     "tramas": 18,
+     "pico_tramas_100ms": 1,
+     "pico_en_s_desde_inicio": 0.0,
+     "pico_respecto_eth2_s": 0.1,
+     "tramas_identicas_repetidas_5_o_mas": 6,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 6,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       12
+      ],
+      [
+       "BPDU",
+       6
+      ]
+     ]
+    },
+    "D1B-SW1-D2B-SW1": {
+     "tramas": 58,
+     "pico_tramas_100ms": 3,
+     "pico_en_s_desde_inicio": 8.7,
+     "pico_respecto_eth2_s": 3.79,
+     "tramas_identicas_repetidas_5_o_mas": 40,
+     "distintas_repetidas": 3,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       24
+      ],
+      [
+       "VRRP",
+       12
+      ],
+      [
+       "BPDU",
+       6
+      ]
+     ]
+    },
+    "D1B-SW2-D2B-SW2": {
+     "tramas": 32,
+     "pico_tramas_100ms": 2,
+     "pico_en_s_desde_inicio": 0.0,
+     "pico_respecto_eth2_s": -4.35,
+     "tramas_identicas_repetidas_5_o_mas": 32,
+     "distintas_repetidas": 2,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       24
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "rep": 2,
+   "switch": "AB1",
+   "ultimo_uplink": "D2B-SW3-AB11",
+   "rstp_antes_de_reactivar": {
+    "AB1": [
+     "eth2 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding",
+     "eth1 Designated Discarding"
+    ],
+    "D1B-SW": [
+     "po1 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ],
+    "D2B-SW": [
+     "po1 Root Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ]
+   },
+   "rstp_despues": {
+    "AB1": [
+     "eth2 Designated Forwarding",
+     "eth0 Root Forwarding",
+     "eth3 Designated Forwarding",
+     "eth1 Alternate Discarding"
+    ],
+    "D1B-SW": [
+     "po1 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ],
+    "D2B-SW": [
+     "po1 Root Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ]
+   },
+   "t_reactivacion": {
+    "D1B-SW3-AB10": 1795623356.0360374,
+    "D2B-SW3-AB11": 1795623359.1217668
+   },
+   "muestreo_0_5s": [
+    [
+     1795623354.87,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623355.53,
+     1.5,
+     "D1B-SW.eth0"
+    ],
+    [
+     1795623356.2,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623356.87,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623357.52,
+     3.0,
+     "AB1.eth0"
+    ],
+    [
+     1795623358.19,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623358.85,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623359.52,
+     3.0,
+     "AB1.eth0"
+    ],
+    [
+     1795623360.18,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623360.84,
+     1.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623361.51,
+     3.0,
+     "AB1.eth0"
+    ],
+    [
+     1795623362.18,
+     3.0,
+     "AB1.eth1"
+    ],
+    [
+     1795623362.84,
+     0.0,
+     "AB1.eth0"
+    ],
+    [
+     1795623363.51,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623364.17,
+     3.0,
+     "AB1.eth1"
+    ],
+    [
+     1795623364.85,
+     1.5,
+     "D1B-SW.eth2"
+    ],
+    [
+     1795623365.51,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623366.18,
+     3.0,
+     "AB1.eth1"
+    ],
+    [
+     1795623366.85,
+     1.5,
+     "D1B-SW.eth2"
+    ],
+    [
+     1795623367.52,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623368.18,
+     3.0,
+     "AB1.eth1"
+    ],
+    [
+     1795623368.85,
+     1.5,
+     "D1B-SW.eth1"
+    ],
+    [
+     1795623369.51,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623370.18,
+     3.0,
+     "AB1.eth1"
+    ],
+    [
+     1795623370.85,
+     1.5,
+     "D1B-SW.eth1"
+    ]
+   ],
+   "pico_muestreo": [
+    1795623363.51,
+    4.5,
+    "D2B-SW.eth1"
+   ],
+   "pico_respecto_eth2_s": 4.39,
+   "capturas": {
+    "D1B-SW3-AB10": {
+     "tramas": 23,
+     "pico_tramas_100ms": 2,
+     "pico_en_s_desde_inicio": 0.0,
+     "pico_respecto_eth2_s": -2.39,
+     "tramas_identicas_repetidas_5_o_mas": 7,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 7,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       12
+      ],
+      [
+       "BPDU",
+       6
+      ]
+     ]
+    },
+    "D2B-SW3-AB11": {
+     "tramas": 17,
+     "pico_tramas_100ms": 2,
+     "pico_en_s_desde_inicio": 6.7,
+     "pico_respecto_eth2_s": 6.82,
+     "tramas_identicas_repetidas_5_o_mas": 6,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 6,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       11
+      ],
+      [
+       "BPDU",
+       6
+      ]
+     ]
+    },
+    "D1B-SW1-D2B-SW1": {
+     "tramas": 56,
+     "pico_tramas_100ms": 4,
+     "pico_en_s_desde_inicio": 8.3,
+     "pico_respecto_eth2_s": 3.82,
+     "tramas_identicas_repetidas_5_o_mas": 40,
+     "distintas_repetidas": 3,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       24
+      ],
+      [
+       "VRRP",
+       12
+      ],
+      [
+       "BPDU",
+       6
+      ]
+     ]
+    },
+    "D1B-SW2-D2B-SW2": {
+     "tramas": 32,
+     "pico_tramas_100ms": 2,
+     "pico_en_s_desde_inicio": 0.0,
+     "pico_respecto_eth2_s": -4.34,
+     "tramas_identicas_repetidas_5_o_mas": 32,
+     "distintas_repetidas": 2,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       24
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "rep": 3,
+   "switch": "AB1",
+   "ultimo_uplink": "D2B-SW3-AB11",
+   "rstp_antes_de_reactivar": {
+    "AB1": [
+     "eth2 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding",
+     "eth1 Designated Forwarding"
+    ],
+    "D1B-SW": [
+     "po1 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ],
+    "D2B-SW": [
+     "po1 Root Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ]
+   },
+   "rstp_despues": {
+    "AB1": [
+     "eth2 Designated Forwarding",
+     "eth0 Root Forwarding",
+     "eth3 Designated Forwarding",
+     "eth1 Alternate Discarding"
+    ],
+    "D1B-SW": [
+     "po1 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ],
+    "D2B-SW": [
+     "po1 Root Forwarding",
+     "eth0 Designated Forwarding",
+     "eth3 Designated Forwarding"
+    ]
+   },
+   "t_reactivacion": {
+    "D1B-SW3-AB10": 1795623389.3497636,
+    "D2B-SW3-AB11": 1795623392.43871
+   },
+   "muestreo_0_5s": [
+    [
+     1795623388.18,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623388.85,
+     0.0,
+     "AB1.eth0"
+    ],
+    [
+     1795623389.52,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623390.18,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623390.85,
+     1.5,
+     "D1B-SW.eth2"
+    ],
+    [
+     1795623391.52,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623392.18,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623392.85,
+     1.5,
+     "AB1.eth1"
+    ],
+    [
+     1795623393.52,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623394.19,
+     3.0,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623394.85,
+     1.5,
+     "AB1.eth1"
+    ],
+    [
+     1795623395.52,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623396.18,
+     1.5,
+     "AB1.eth0"
+    ],
+    [
+     1795623396.85,
+     1.5,
+     "AB1.eth1"
+    ],
+    [
+     1795623397.51,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623398.17,
+     1.5,
+     "AB1.eth0"
+    ],
+    [
+     1795623398.84,
+     1.5,
+     "AB1.eth1"
+    ],
+    [
+     1795623399.5,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623400.16,
+     1.5,
+     "AB1.eth0"
+    ],
+    [
+     1795623400.83,
+     1.5,
+     "D1B-SW.eth1"
+    ],
+    [
+     1795623401.5,
+     4.5,
+     "D2B-SW.eth1"
+    ],
+    [
+     1795623402.17,
+     1.5,
+     "AB1.eth0"
+    ],
+    [
+     1795623402.84,
+     1.5,
+     "D1B-SW.eth1"
+    ],
+    [
+     1795623403.5,
+     3.0,
+     "AB1.eth0"
+    ],
+    [
+     1795623404.17,
+     3.0,
+     "D2B-SW.eth1"
+    ]
+   ],
+   "pico_muestreo": [
+    1795623389.52,
+    4.5,
+    "D2B-SW.eth1"
+   ],
+   "pico_respecto_eth2_s": -2.92,
+   "capturas": {
+    "D1B-SW3-AB10": {
+     "tramas": 23,
+     "pico_tramas_100ms": 3,
+     "pico_en_s_desde_inicio": 3.0,
+     "pico_respecto_eth2_s": 0.54,
+     "tramas_identicas_repetidas_5_o_mas": 7,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 7,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       13
+      ],
+      [
+       "BPDU",
+       7
+      ]
+     ]
+    },
+    "D2B-SW3-AB11": {
+     "tramas": 18,
+     "pico_tramas_100ms": 2,
+     "pico_en_s_desde_inicio": 8.3,
+     "pico_respecto_eth2_s": 8.53,
+     "tramas_identicas_repetidas_5_o_mas": 6,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 6,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       12
+      ],
+      [
+       "BPDU",
+       6
+      ]
+     ]
+    },
+    "D1B-SW1-D2B-SW1": {
+     "tramas": 57,
+     "pico_tramas_100ms": 4,
+     "pico_en_s_desde_inicio": 1.0,
+     "pico_respecto_eth2_s": -3.51,
+     "tramas_identicas_repetidas_5_o_mas": 40,
+     "distintas_repetidas": 3,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       24
+      ],
+      [
+       "VRRP",
+       13
+      ],
+      [
+       "BPDU",
+       6
+      ]
+     ]
+    },
+    "D1B-SW2-D2B-SW2": {
+     "tramas": 32,
+     "pico_tramas_100ms": 2,
+     "pico_en_s_desde_inicio": 0.0,
+     "pico_respecto_eth2_s": -4.38,
+     "tramas_identicas_repetidas_5_o_mas": 32,
+     "distintas_repetidas": 2,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       24
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

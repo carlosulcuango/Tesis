@@ -1,0 +1,732 @@
+{
+ "control_sin_autoedge": true,
+ "espera_s": 15,
+ "repeticiones": [
+  {
+   "rep": 1,
+   "rstp_antes_de_reactivar": {
+    "SW1": {
+     "rstp_show": [
+      "bond0 Designated Discarding",
+      "eth3 Designated Discarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Designated, rstp_port_state=Discarding}",
+      "eth3": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Designated, rstp_port_state=Discarding}"
+     }
+    },
+    "SW2": {
+     "rstp_show": [
+      "bond0 Designated Discarding",
+      "eth3 Designated Discarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"2.000.a642d0629548\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Designated, rstp_port_state=Discarding}",
+      "eth3": "{rstp_designated_bridge_id=\"2.000.a642d0629548\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Designated, rstp_port_state=Discarding}"
+     }
+    }
+   },
+   "rstp_despues": {
+    "SW1": {
+     "rstp_show": [
+      "bond0 Designated Forwarding",
+      "eth3 Designated Forwarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Designated, rstp_port_state=Forwarding}",
+      "eth3": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Designated, rstp_port_state=Forwarding}"
+     }
+    },
+    "SW2": {
+     "rstp_show": [
+      "bond0 Root Forwarding",
+      "eth3 Alternate Discarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Root, rstp_port_state=Forwarding}",
+      "eth3": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Alternate, rstp_port_state=Discarding}"
+     }
+    }
+   },
+   "t_reactivacion": {
+    "m1": 1795622226.0919833,
+    "m2": 1795622226.1628327,
+    "bucle": 1795622229.2252235
+   },
+   "muestreo_0_5s": [
+    [
+     1795622224.82,
+     0.0,
+     "SW1.eth0"
+    ],
+    [
+     1795622225.44,
+     3.3,
+     "SW1.eth4"
+    ],
+    [
+     1795622226.04,
+     0.0,
+     "SW1.eth0"
+    ],
+    [
+     1795622226.65,
+     3.3,
+     "SW1.eth4"
+    ],
+    [
+     1795622227.26,
+     0.0,
+     "SW1.eth0"
+    ],
+    [
+     1795622227.87,
+     6.6,
+     "SW1.eth1"
+    ],
+    [
+     1795622228.48,
+     9.8,
+     "SW1.eth1"
+    ],
+    [
+     1795622229.09,
+     17.9,
+     "SW1.eth1"
+    ],
+    [
+     1795622229.7,
+     21.3,
+     "SW2.eth1"
+    ],
+    [
+     1795622230.32,
+     19.5,
+     "SW2.eth1"
+    ],
+    [
+     1795622230.92,
+     19.8,
+     "SW1.eth1"
+    ],
+    [
+     1795622231.53,
+     19.7,
+     "SW1.eth1"
+    ],
+    [
+     1795622232.15,
+     21.2,
+     "SW2.eth1"
+    ],
+    [
+     1795622232.76,
+     19.6,
+     "SW1.eth1"
+    ],
+    [
+     1795622233.37,
+     19.7,
+     "SW2.eth1"
+    ],
+    [
+     1795622233.98,
+     21.3,
+     "SW2.eth1"
+    ],
+    [
+     1795622234.59,
+     19.7,
+     "SW1.eth1"
+    ],
+    [
+     1795622235.2,
+     19.5,
+     "SW1.eth1"
+    ],
+    [
+     1795622235.81,
+     19.7,
+     "SW1.eth1"
+    ],
+    [
+     1795622236.42,
+     19.7,
+     "SW1.eth1"
+    ],
+    [
+     1795622237.04,
+     19.6,
+     "SW1.eth1"
+    ],
+    [
+     1795622237.65,
+     19.7,
+     "SW1.eth1"
+    ]
+   ],
+   "pico": [
+    1795622229.7,
+    21.3,
+    "SW2.eth1"
+   ],
+   "pico_respecto_bucle_s": 0.47,
+   "corte_vigilante": false,
+   "capturas": {
+    "m1": {
+     "tramas": 375,
+     "pico_tramas_100ms": 8,
+     "pico_en_s_desde_inicio": 1.2,
+     "pico_respecto_eth2_s": -0.51,
+     "tramas_identicas_repetidas_5_o_mas": 182,
+     "distintas_repetidas": 2,
+     "max_copias_de_una_trama": 91,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "ARP",
+       2
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ICMP",
+       171
+      ],
+      [
+       "ARP",
+       170
+      ],
+      [
+       "BPDU",
+       5
+      ],
+      [
+       "IPv6",
+       1
+      ]
+     ]
+    },
+    "m2": {
+     "tramas": 0
+    },
+    "bucle": {
+     "tramas": 81,
+     "pico_tramas_100ms": 3,
+     "pico_en_s_desde_inicio": 2.0,
+     "pico_respecto_eth2_s": 2.41,
+     "tramas_identicas_repetidas_5_o_mas": 76,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 76,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "ARP",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ARP",
+       76
+      ],
+      [
+       "BPDU",
+       5
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "rep": 2,
+   "rstp_antes_de_reactivar": {
+    "SW1": {
+     "rstp_show": [
+      "bond0 Designated Forwarding",
+      "eth3 Designated Forwarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Designated, rstp_port_state=Forwarding}",
+      "eth3": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Designated, rstp_port_state=Forwarding}"
+     }
+    },
+    "SW2": {
+     "rstp_show": [
+      "bond0 Designated Forwarding",
+      "eth3 Designated Discarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"2.000.a642d0629548\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Designated, rstp_port_state=Forwarding}",
+      "eth3": "{rstp_designated_bridge_id=\"2.000.a642d0629548\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Designated, rstp_port_state=Discarding}"
+     }
+    }
+   },
+   "rstp_despues": {
+    "SW1": {
+     "rstp_show": [
+      "bond0 Designated Forwarding",
+      "eth3 Designated Forwarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Designated, rstp_port_state=Forwarding}",
+      "eth3": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Designated, rstp_port_state=Forwarding}"
+     }
+    },
+    "SW2": {
+     "rstp_show": [
+      "bond0 Root Forwarding",
+      "eth3 Alternate Discarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Root, rstp_port_state=Forwarding}",
+      "eth3": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Alternate, rstp_port_state=Discarding}"
+     }
+    }
+   },
+   "t_reactivacion": {
+    "m1": 1795622256.4601934,
+    "m2": 1795622256.5312343,
+    "bucle": 1795622259.5942147
+   },
+   "muestreo_0_5s": [
+    [
+     1795622255.19,
+     1.6,
+     "SW1.eth4"
+    ],
+    [
+     1795622255.8,
+     3.3,
+     "SW1.eth4"
+    ],
+    [
+     1795622256.41,
+     1.6,
+     "SW1.eth4"
+    ],
+    [
+     1795622257.02,
+     6.6,
+     "SW1.eth1"
+    ],
+    [
+     1795622257.63,
+     22.9,
+     "SW1.eth1"
+    ],
+    [
+     1795622258.24,
+     19.7,
+     "SW1.eth1"
+    ],
+    [
+     1795622258.85,
+     21.2,
+     "SW2.eth1"
+    ],
+    [
+     1795622259.46,
+     19.7,
+     "SW1.eth1"
+    ],
+    [
+     1795622260.07,
+     19.5,
+     "SW1.eth1"
+    ],
+    [
+     1795622260.69,
+     13.0,
+     "SW2.eth1"
+    ],
+    [
+     1795622261.3,
+     9.8,
+     "SW1.eth1"
+    ],
+    [
+     1795622261.91,
+     19.7,
+     "SW1.eth1"
+    ],
+    [
+     1795622262.52,
+     21.3,
+     "SW2.eth1"
+    ],
+    [
+     1795622263.13,
+     19.6,
+     "SW1.eth1"
+    ],
+    [
+     1795622263.75,
+     22.8,
+     "SW2.eth1"
+    ],
+    [
+     1795622264.36,
+     19.7,
+     "SW1.eth1"
+    ],
+    [
+     1795622264.97,
+     19.6,
+     "SW1.eth1"
+    ],
+    [
+     1795622265.58,
+     19.7,
+     "SW1.eth1"
+    ],
+    [
+     1795622266.19,
+     19.6,
+     "SW1.eth1"
+    ],
+    [
+     1795622266.8,
+     21.3,
+     "SW2.eth1"
+    ],
+    [
+     1795622267.41,
+     19.7,
+     "SW1.eth1"
+    ],
+    [
+     1795622268.02,
+     19.7,
+     "SW2.eth1"
+    ]
+   ],
+   "pico": [
+    1795622257.63,
+    22.9,
+    "SW1.eth1"
+   ],
+   "pico_respecto_bucle_s": -1.96,
+   "corte_vigilante": false,
+   "capturas": {
+    "m1": {
+     "tramas": 421,
+     "pico_tramas_100ms": 9,
+     "pico_en_s_desde_inicio": 1.4,
+     "pico_respecto_eth2_s": -1.31,
+     "tramas_identicas_repetidas_5_o_mas": 210,
+     "distintas_repetidas": 3,
+     "max_copias_de_una_trama": 103,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "ARP",
+       2
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ARP",
+       161
+      ],
+      [
+       "ICMP",
+       160
+      ],
+      [
+       "BPDU",
+       6
+      ],
+      [
+       "IPv6",
+       2
+      ]
+     ]
+    },
+    "m2": {
+     "tramas": 0
+    },
+    "bucle": {
+     "tramas": 55,
+     "pico_tramas_100ms": 3,
+     "pico_en_s_desde_inicio": 0.5,
+     "pico_respecto_eth2_s": 0.53,
+     "tramas_identicas_repetidas_5_o_mas": 49,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 49,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "ARP",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ARP",
+       49
+      ],
+      [
+       "BPDU",
+       6
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "rep": 3,
+   "rstp_antes_de_reactivar": {
+    "SW1": {
+     "rstp_show": [
+      "bond0 Designated Forwarding",
+      "eth3 Designated Forwarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Designated, rstp_port_state=Forwarding}",
+      "eth3": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Designated, rstp_port_state=Forwarding}"
+     }
+    },
+    "SW2": {
+     "rstp_show": [
+      "bond0 Designated Forwarding",
+      "eth3 Designated Discarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"2.000.a642d0629548\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Designated, rstp_port_state=Forwarding}",
+      "eth3": "{rstp_designated_bridge_id=\"2.000.a642d0629548\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Designated, rstp_port_state=Discarding}"
+     }
+    }
+   },
+   "rstp_despues": {
+    "SW1": {
+     "rstp_show": [
+      "bond0 Designated Forwarding",
+      "eth3 Designated Forwarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Designated, rstp_port_state=Forwarding}",
+      "eth3": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Designated, rstp_port_state=Forwarding}"
+     }
+    },
+    "SW2": {
+     "rstp_show": [
+      "bond0 Root Forwarding",
+      "eth3 Alternate Discarding",
+      "eth4 Designated Forwarding"
+     ],
+     "rstp_status": {
+      "bond0": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8001\", rstp_port_id=\"8001\", rstp_port_role=Root, rstp_port_state=Forwarding}",
+      "eth3": "{rstp_designated_bridge_id=\"1.000.e64a01428d47\", rstp_designated_path_cost=\"0\", rstp_designated_port_id=\"8002\", rstp_port_id=\"8002\", rstp_port_role=Alternate, rstp_port_state=Discarding}"
+     }
+    }
+   },
+   "t_reactivacion": {
+    "m1": 1795622286.8505611,
+    "m2": 1795622286.9462986,
+    "bucle": 1795622290.0092783
+   },
+   "muestreo_0_5s": [
+    [
+     1795622285.57,
+     1.6,
+     "SW1.eth4"
+    ],
+    [
+     1795622286.18,
+     1.6,
+     "SW1.eth4"
+    ],
+    [
+     1795622286.79,
+     1.6,
+     "SW1.eth4"
+    ],
+    [
+     1795622287.4,
+     3.3,
+     "SW1.eth1"
+    ],
+    [
+     1795622288.01,
+     21.2,
+     "SW1.eth1"
+    ],
+    [
+     1795622288.63,
+     19.6,
+     "SW1.eth1"
+    ],
+    [
+     1795622289.25,
+     19.4,
+     "SW1.eth4"
+    ],
+    [
+     1795622289.86,
+     21.3,
+     "SW2.eth1"
+    ],
+    [
+     1795622290.47,
+     19.6,
+     "SW2.eth1"
+    ],
+    [
+     1795622291.08,
+     19.6,
+     "SW1.eth1"
+    ],
+    [
+     1795622291.7,
+     21.2,
+     "SW2.eth1"
+    ],
+    [
+     1795622292.31,
+     21.1,
+     "SW2.eth1"
+    ],
+    [
+     1795622292.92,
+     21.3,
+     "SW1.eth1"
+    ],
+    [
+     1795622293.53,
+     14.8,
+     "SW1.eth1"
+    ],
+    [
+     1795622294.15,
+     11.3,
+     "SW2.eth1"
+    ],
+    [
+     1795622294.76,
+     19.7,
+     "SW2.eth1"
+    ],
+    [
+     1795622295.37,
+     19.5,
+     "SW1.eth1"
+    ],
+    [
+     1795622295.98,
+     21.2,
+     "SW2.eth1"
+    ],
+    [
+     1795622296.59,
+     19.6,
+     "SW1.eth1"
+    ],
+    [
+     1795622297.21,
+     19.6,
+     "SW1.eth1"
+    ],
+    [
+     1795622297.82,
+     13.1,
+     "SW1.eth1"
+    ],
+    [
+     1795622298.43,
+     11.4,
+     "SW2.eth1"
+    ]
+   ],
+   "pico": [
+    1795622289.86,
+    21.3,
+    "SW2.eth1"
+   ],
+   "pico_respecto_bucle_s": -0.15,
+   "corte_vigilante": false,
+   "capturas": {
+    "m1": {
+     "tramas": 396,
+     "pico_tramas_100ms": 10,
+     "pico_en_s_desde_inicio": 5.1,
+     "pico_respecto_eth2_s": 2.4,
+     "tramas_identicas_repetidas_5_o_mas": 200,
+     "distintas_repetidas": 3,
+     "max_copias_de_una_trama": 97,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "ARP",
+       2
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ARP",
+       154
+      ],
+      [
+       "ICMP",
+       150
+      ],
+      [
+       "BPDU",
+       5
+      ],
+      [
+       "IPv6",
+       1
+      ]
+     ]
+    },
+    "m2": {
+     "tramas": 0
+    },
+    "bucle": {
+     "tramas": 75,
+     "pico_tramas_100ms": 3,
+     "pico_en_s_desde_inicio": 0.4,
+     "pico_respecto_eth2_s": 0.6,
+     "tramas_identicas_repetidas_5_o_mas": 70,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 70,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "ARP",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "ARP",
+       70
+      ],
+      [
+       "BPDU",
+       4
+      ],
+      [
+       "IPv6",
+       1
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

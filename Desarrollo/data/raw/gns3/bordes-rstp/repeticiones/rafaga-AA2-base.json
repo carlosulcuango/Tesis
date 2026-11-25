@@ -1,0 +1,892 @@
+{
+ "control_sin_autoedge": false,
+ "espera_s": 15,
+ "repeticiones": [
+  {
+   "rep": 1,
+   "switch": "AA2",
+   "ultimo_uplink": "D2A-SW4-AA21",
+   "rstp_antes_de_reactivar": {
+    "AA2": [
+     "eth0 Designated Forwarding",
+     "eth1 Designated Forwarding",
+     "eth2 Designated Forwarding"
+    ],
+    "D1A-SW": [
+     "eth5 Designated Forwarding",
+     "eth6 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "po1 Designated Forwarding",
+     "po2 Designated Forwarding"
+    ],
+    "D2A-SW": [
+     "eth5 Designated Forwarding",
+     "po1 Root Forwarding",
+     "eth3 Designated Forwarding",
+     "eth4 Designated Forwarding",
+     "eth0 Designated Forwarding"
+    ]
+   },
+   "rstp_despues": {
+    "AA2": [
+     "eth0 Root Forwarding",
+     "eth1 Alternate Discarding",
+     "eth2 Designated Forwarding"
+    ],
+    "D1A-SW": [
+     "eth5 Designated Forwarding",
+     "eth6 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "po1 Designated Forwarding",
+     "po2 Designated Forwarding"
+    ],
+    "D2A-SW": [
+     "eth5 Designated Forwarding",
+     "po1 Root Forwarding",
+     "eth3 Designated Forwarding",
+     "eth4 Designated Forwarding",
+     "eth0 Designated Forwarding"
+    ]
+   },
+   "t_reactivacion": {
+    "D1A-SW5-AA20": 1795623123.380535,
+    "D2A-SW4-AA21": 1795623126.48337
+   },
+   "muestreo_0_5s": [
+    [
+     1795623122.26,
+     5.7,
+     "D1A-SW.eth0"
+    ],
+    [
+     1795623122.92,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623123.59,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623124.25,
+     7.5,
+     "AA2.eth0"
+    ],
+    [
+     1795623124.91,
+     7.6,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623125.58,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623126.25,
+     7.5,
+     "AA2.eth0"
+    ],
+    [
+     1795623126.91,
+     7.5,
+     "AA2.eth1"
+    ],
+    [
+     1795623127.58,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623128.25,
+     7.4,
+     "AA2.eth0"
+    ],
+    [
+     1795623128.92,
+     7.5,
+     "AA2.eth1"
+    ],
+    [
+     1795623129.58,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623130.25,
+     7.5,
+     "AA2.eth0"
+    ],
+    [
+     1795623130.91,
+     9.0,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623131.58,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623132.25,
+     9.0,
+     "AA2.eth0"
+    ],
+    [
+     1795623132.91,
+     9.0,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623133.58,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623134.25,
+     7.5,
+     "AA2.eth0"
+    ],
+    [
+     1795623134.91,
+     9.0,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623135.59,
+     7.4,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623136.26,
+     7.5,
+     "AA2.eth0"
+    ],
+    [
+     1795623136.92,
+     9.0,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623137.59,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623138.25,
+     7.5,
+     "AA2.eth0"
+    ]
+   ],
+   "pico_muestreo": [
+    1795623130.91,
+    9.0,
+    "D2A-SW.eth1"
+   ],
+   "pico_respecto_eth2_s": 4.43,
+   "capturas": {
+    "D1A-SW5-AA20": {
+     "tramas": 71,
+     "pico_tramas_100ms": 5,
+     "pico_en_s_desde_inicio": 2.0,
+     "pico_respecto_eth2_s": -0.96,
+     "tramas_identicas_repetidas_5_o_mas": 7,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 7,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       48
+      ],
+      [
+       "BPDU",
+       6
+      ],
+      [
+       "IPv6",
+       1
+      ]
+     ]
+    },
+    "D2A-SW4-AA21": {
+     "tramas": 55,
+     "pico_tramas_100ms": 5,
+     "pico_en_s_desde_inicio": 0.0,
+     "pico_respecto_eth2_s": 0.04,
+     "tramas_identicas_repetidas_5_o_mas": 6,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 6,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       48
+      ],
+      [
+       "BPDU",
+       6
+      ],
+      [
+       "IPv6",
+       1
+      ]
+     ]
+    },
+    "D1A-SW1-D2A-SW1": {
+     "tramas": 109,
+     "pico_tramas_100ms": 6,
+     "pico_en_s_desde_inicio": 15.0,
+     "pico_respecto_eth2_s": 10.04,
+     "tramas_identicas_repetidas_5_o_mas": 40,
+     "distintas_repetidas": 3,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       48
+      ],
+      [
+       "LACP",
+       24
+      ],
+      [
+       "BPDU",
+       6
+      ],
+      [
+       "IPv6",
+       1
+      ]
+     ]
+    },
+    "D1A-SW2-D2A-SW2": {
+     "tramas": 32,
+     "pico_tramas_100ms": 2,
+     "pico_en_s_desde_inicio": 0.0,
+     "pico_respecto_eth2_s": -4.55,
+     "tramas_identicas_repetidas_5_o_mas": 32,
+     "distintas_repetidas": 2,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       24
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "rep": 2,
+   "switch": "AA2",
+   "ultimo_uplink": "D2A-SW4-AA21",
+   "rstp_antes_de_reactivar": {
+    "AA2": [
+     "eth0 Designated Forwarding",
+     "eth1 Designated Forwarding",
+     "eth2 Designated Forwarding"
+    ],
+    "D1A-SW": [
+     "eth5 Designated Forwarding",
+     "eth6 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "po1 Designated Forwarding",
+     "po2 Designated Forwarding"
+    ],
+    "D2A-SW": [
+     "eth5 Designated Forwarding",
+     "po1 Root Forwarding",
+     "eth3 Designated Forwarding",
+     "eth4 Designated Forwarding",
+     "eth0 Designated Forwarding"
+    ]
+   },
+   "rstp_despues": {
+    "AA2": [
+     "eth0 Root Forwarding",
+     "eth1 Alternate Discarding",
+     "eth2 Designated Forwarding"
+    ],
+    "D1A-SW": [
+     "eth5 Designated Forwarding",
+     "eth6 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "po1 Designated Forwarding",
+     "po2 Designated Forwarding"
+    ],
+    "D2A-SW": [
+     "eth5 Designated Forwarding",
+     "po1 Root Forwarding",
+     "eth3 Designated Forwarding",
+     "eth4 Designated Forwarding",
+     "eth0 Designated Forwarding"
+    ]
+   },
+   "t_reactivacion": {
+    "D1A-SW5-AA20": 1795623156.7602167,
+    "D2A-SW4-AA21": 1795623159.8483222
+   },
+   "muestreo_0_5s": [
+    [
+     1795623155.59,
+     9.0,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623156.26,
+     6.0,
+     "D1A-SW.eth0"
+    ],
+    [
+     1795623156.93,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623157.6,
+     8.9,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623158.27,
+     7.5,
+     "AA2.eth0"
+    ],
+    [
+     1795623158.94,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623159.6,
+     9.0,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623160.27,
+     7.5,
+     "AA2.eth0"
+    ],
+    [
+     1795623160.93,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623161.6,
+     9.0,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623162.27,
+     7.5,
+     "AA2.eth0"
+    ],
+    [
+     1795623162.93,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623163.6,
+     9.0,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623164.26,
+     7.5,
+     "AA2.eth0"
+    ],
+    [
+     1795623164.93,
+     9.0,
+     "AA2.eth1"
+    ],
+    [
+     1795623165.6,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623166.27,
+     6.0,
+     "AA2.eth0"
+    ],
+    [
+     1795623166.94,
+     7.4,
+     "AA2.eth0"
+    ],
+    [
+     1795623167.6,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623168.28,
+     5.9,
+     "AA2.eth0"
+    ],
+    [
+     1795623168.94,
+     7.5,
+     "AA2.eth0"
+    ],
+    [
+     1795623169.61,
+     7.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623170.28,
+     6.0,
+     "AA2.eth0"
+    ],
+    [
+     1795623170.94,
+     7.5,
+     "AA2.eth0"
+    ]
+   ],
+   "pico_muestreo": [
+    1795623155.59,
+    9.0,
+    "D2A-SW.eth1"
+   ],
+   "pico_respecto_eth2_s": -4.26,
+   "capturas": {
+    "D1A-SW5-AA20": {
+     "tramas": 65,
+     "pico_tramas_100ms": 5,
+     "pico_en_s_desde_inicio": 4.0,
+     "pico_respecto_eth2_s": 1.7,
+     "tramas_identicas_repetidas_5_o_mas": 7,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 7,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       48
+      ],
+      [
+       "BPDU",
+       7
+      ],
+      [
+       "IPv6",
+       1
+      ]
+     ]
+    },
+    "D2A-SW4-AA21": {
+     "tramas": 40,
+     "pico_tramas_100ms": 5,
+     "pico_en_s_desde_inicio": 4.4,
+     "pico_respecto_eth2_s": 4.61,
+     "tramas_identicas_repetidas_5_o_mas": 0,
+     "distintas_repetidas": 0,
+     "max_copias_de_una_trama": 4,
+     "tipos_de_las_mas_repetidas": [],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       32
+      ],
+      [
+       "BPDU",
+       7
+      ],
+      [
+       "IPv6",
+       1
+      ]
+     ]
+    },
+    "D1A-SW1-D2A-SW1": {
+     "tramas": 105,
+     "pico_tramas_100ms": 5,
+     "pico_en_s_desde_inicio": 5.4,
+     "pico_respecto_eth2_s": 0.61,
+     "tramas_identicas_repetidas_5_o_mas": 40,
+     "distintas_repetidas": 3,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       48
+      ],
+      [
+       "LACP",
+       24
+      ],
+      [
+       "BPDU",
+       5
+      ],
+      [
+       "IPv6",
+       1
+      ]
+     ]
+    },
+    "D1A-SW2-D2A-SW2": {
+     "tramas": 32,
+     "pico_tramas_100ms": 2,
+     "pico_en_s_desde_inicio": 0.0,
+     "pico_respecto_eth2_s": -4.64,
+     "tramas_identicas_repetidas_5_o_mas": 32,
+     "distintas_repetidas": 2,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       24
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "rep": 3,
+   "switch": "AA2",
+   "ultimo_uplink": "D2A-SW4-AA21",
+   "rstp_antes_de_reactivar": {
+    "AA2": [
+     "eth0 Designated Forwarding",
+     "eth1 Designated Forwarding",
+     "eth2 Designated Forwarding"
+    ],
+    "D1A-SW": [
+     "eth5 Designated Forwarding",
+     "eth6 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "po1 Designated Forwarding",
+     "po2 Designated Forwarding"
+    ],
+    "D2A-SW": [
+     "eth5 Designated Forwarding",
+     "po1 Root Forwarding",
+     "eth3 Designated Forwarding",
+     "eth4 Designated Forwarding",
+     "eth0 Designated Forwarding"
+    ]
+   },
+   "rstp_despues": {
+    "AA2": [
+     "eth0 Root Forwarding",
+     "eth1 Alternate Discarding",
+     "eth2 Designated Forwarding"
+    ],
+    "D1A-SW": [
+     "eth5 Designated Forwarding",
+     "eth6 Designated Forwarding",
+     "eth0 Designated Forwarding",
+     "po1 Designated Forwarding",
+     "po2 Designated Forwarding"
+    ],
+    "D2A-SW": [
+     "eth5 Designated Forwarding",
+     "po1 Root Forwarding",
+     "eth3 Designated Forwarding",
+     "eth4 Designated Forwarding",
+     "eth0 Designated Forwarding"
+    ]
+   },
+   "t_reactivacion": {
+    "D1A-SW5-AA20": 1795623189.4517345,
+    "D2A-SW4-AA21": 1795623192.5393188
+   },
+   "muestreo_0_5s": [
+    [
+     1795623188.3,
+     6.0,
+     "D1A-SW.eth0"
+    ],
+    [
+     1795623189.01,
+     7.0,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623189.71,
+     8.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623190.39,
+     5.9,
+     "AA2.eth0"
+    ],
+    [
+     1795623191.08,
+     7.2,
+     "AA2.eth0"
+    ],
+    [
+     1795623191.75,
+     8.9,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623192.47,
+     1.4,
+     "D1A-SW.eth1"
+    ],
+    [
+     1795623193.2,
+     12.3,
+     "AA2.eth0"
+    ],
+    [
+     1795623193.93,
+     8.2,
+     "AA2.eth0"
+    ],
+    [
+     1795623194.75,
+     4.9,
+     "D1A-SW.eth0"
+    ],
+    [
+     1795623195.49,
+     6.7,
+     "AA2.eth0"
+    ],
+    [
+     1795623196.35,
+     7.0,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623197.04,
+     7.3,
+     "AA2.eth0"
+    ],
+    [
+     1795623197.74,
+     8.5,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623198.45,
+     1.4,
+     "D1A-SW.eth1"
+    ],
+    [
+     1795623199.13,
+     7.3,
+     "AA2.eth0"
+    ],
+    [
+     1795623199.85,
+     7.0,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623200.53,
+     1.5,
+     "D1A-SW.eth1"
+    ],
+    [
+     1795623201.21,
+     7.3,
+     "AA2.eth0"
+    ],
+    [
+     1795623201.9,
+     7.3,
+     "D2A-SW.eth1"
+    ],
+    [
+     1795623202.56,
+     1.5,
+     "D1A-SW.eth1"
+    ],
+    [
+     1795623203.23,
+     7.5,
+     "AA2.eth0"
+    ],
+    [
+     1795623203.89,
+     7.5,
+     "D2A-SW.eth1"
+    ]
+   ],
+   "pico_muestreo": [
+    1795623193.2,
+    12.3,
+    "AA2.eth0"
+   ],
+   "pico_respecto_eth2_s": 0.66,
+   "capturas": {
+    "D1A-SW5-AA20": {
+     "tramas": 77,
+     "pico_tramas_100ms": 11,
+     "pico_en_s_desde_inicio": 3.0,
+     "pico_respecto_eth2_s": 0.03,
+     "tramas_identicas_repetidas_5_o_mas": 7,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 7,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       54
+      ],
+      [
+       "BPDU",
+       7
+      ],
+      [
+       "IPv6",
+       3
+      ]
+     ]
+    },
+    "D2A-SW4-AA21": {
+     "tramas": 63,
+     "pico_tramas_100ms": 11,
+     "pico_en_s_desde_inicio": 0.0,
+     "pico_respecto_eth2_s": 0.03,
+     "tramas_identicas_repetidas_5_o_mas": 6,
+     "distintas_repetidas": 1,
+     "max_copias_de_una_trama": 6,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       54
+      ],
+      [
+       "BPDU",
+       6
+      ],
+      [
+       "IPv6",
+       3
+      ]
+     ]
+    },
+    "D1A-SW1-D2A-SW1": {
+     "tramas": 118,
+     "pico_tramas_100ms": 10,
+     "pico_en_s_desde_inicio": 5.1,
+     "pico_respecto_eth2_s": 0.01,
+     "tramas_identicas_repetidas_5_o_mas": 41,
+     "distintas_repetidas": 3,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ],
+      [
+       "BPDU",
+       1
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "VRRP",
+       54
+      ],
+      [
+       "LACP",
+       22
+      ],
+      [
+       "BPDU",
+       6
+      ],
+      [
+       "IPv6",
+       3
+      ]
+     ]
+    },
+    "D1A-SW2-D2A-SW2": {
+     "tramas": 32,
+     "pico_tramas_100ms": 2,
+     "pico_en_s_desde_inicio": 0.0,
+     "pico_respecto_eth2_s": -5.09,
+     "tramas_identicas_repetidas_5_o_mas": 32,
+     "distintas_repetidas": 2,
+     "max_copias_de_una_trama": 16,
+     "tipos_de_las_mas_repetidas": [
+      [
+       "LACP",
+       2
+      ]
+     ],
+     "tipos_desde_eth2": [
+      [
+       "LACP",
+       22
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

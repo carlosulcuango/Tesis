@@ -6,7 +6,7 @@ cada OVS se reinicia (stop + start) para comprobar que los bonds se recrean solo
 Vigilante: si un puerto de cualquier OVS supera UMBRAL tramas/s, suspende todos los enlaces
 entre switches, detiene los OVS y aborta.
 
-Uso (desde Desarrollo/):  python3 scripts/arranque_por_etapas.py data/raw/gns3/D-15/campus
+Uso (desde Desarrollo/):  python3 scripts/arranque_por_etapas.py <salida> [--capturar AA1,AA2]
 """
 import json
 import os
@@ -150,6 +150,14 @@ def verificar_cfg(pid, n):
     for i in sw["troncales"]:
         if sh(pid, n, "ovs-vsctl get port eth%d other_config:rstp-path-cost" % i) != '"%d"' % m.COSTE_RSTP["troncal"]:
             errores.append("eth%d sin coste %d" % (i, m.COSTE_RSTP["troncal"]))
+    # bordes RSTP: auto-edge=false entre switches; admin-edge=true hacia el router FRR
+    hacia_router = {ib for a_, ia, b_, ib in m.L2 if b_ == n and a_ in m.DIST_R}
+    for p_ in list(sw["bonds"]) + ["eth%d" % i for i in sw["troncales"] if i not in hacia_router]:
+        if sh(pid, n, "ovs-vsctl get port %s other_config:rstp-port-auto-edge" % p_) != '"false"':
+            errores.append("%s sin auto-edge=false" % p_)
+    for i in hacia_router:
+        if sh(pid, n, "ovs-vsctl get port eth%d other_config:rstp-port-admin-edge" % i) != '"true"':
+            errores.append("eth%d (router) sin admin-edge=true" % i)
     if errores:
         cortar(pid)
         raise SystemExit("%s: verificación fallida: %s" % (n, "; ".join(errores)))
@@ -223,6 +231,42 @@ def ospf_full(pid):
     return sum(sh(pid, r, "vtysh -c 'show ip ospf neighbor'").count("Full") for r in m.LOOPBACK)
 
 
+CAPTURAR = []     # switches de acceso cuya conexión se captura (--capturar AA1,AA2)
+
+
+def iniciar_capturas(pid, acc, salida):
+    """Captura (uBridge) en los uplinks del acceso y en el Po de distribución de su bloque."""
+    bloque = m.SWITCHES[acc]["bloque"]
+    dist = [d for d in DIST if m.SWITCHES[d]["bloque"] == bloque]
+    lks = [lk for lk in L2_SW if acc in (lk[0], lk[2])] + [lk for lk in L2_SW if lk[0] in dist and lk[2] in dist]
+    caps = {}
+    for lk in lks:
+        nombre = "arranque_%s_%s%d-%s%d.pcap" % (acc, lk[0], lk[1], lk[2], lk[3])
+        g.post("/projects/%s/links/%s/start_capture" % (pid, enlace(pid, *lk)),
+               {"capture_file_name": nombre, "data_link_type": "DLT_EN10MB"})
+        caps["%s%d-%s%d" % lk] = (lk, nombre)
+    return {"acceso": acc, "enlaces": caps, "t_ultimo_uplink": None,
+            "ultimo": "%s%d-%s%d" % [lk for lk in L2_SW if acc in (lk[0], lk[2])][-1]}
+
+
+def parar_capturas(pid, caps, salida):
+    import shutil
+    from rafaga_acceso import analizar
+    cap_dir = os.path.join(g.get("/projects/%s" % pid)["path"], "project-files", "captures")
+    os.makedirs(os.path.join(salida, "capturas"), exist_ok=True)
+    rutas = {}
+    for k, (lk, nombre) in caps["enlaces"].items():
+        g.post("/projects/%s/links/%s/stop_capture" % (pid, enlace(pid, *lk)))
+        rutas[k] = os.path.join(cap_dir, nombre)
+    time.sleep(1)
+    for r in rutas.values():
+        if os.path.exists(r):
+            shutil.copy2(r, os.path.join(salida, "capturas", os.path.basename(r)))
+    t_ult = min(os.path.getmtime(r) for r in rutas.values() if os.path.exists(r)) if rutas else time.time()
+    # referencia temporal: el primer paquete de la captura del último uplink tras reactivarlo
+    return analizar(rutas, t_ult - 9)
+
+
 def guardar(salida, nombre, obj):
     with open(os.path.join(salida, nombre), "w") as f:
         json.dump(obj, f, indent=1, ensure_ascii=False)
@@ -231,6 +275,7 @@ def guardar(salida, nombre, obj):
 
 def comprobar(vig):
     if vig.disparado:
+        vig.join(timeout=300)          # esperar a que el corte (suspender + detener OVS) termine del todo
         raise SystemExit("VIGILANTE: tormenta detectada, enlaces suspendidos y OVS detenidos")
     if not vig.is_alive():
         cortar(vig.pid)
@@ -286,6 +331,7 @@ def main(salida):
         # Etapa 3: uplinks de acceso, de uno en uno
         e3 = {}
         for n in ACCESO:
+            caps = iniciar_capturas(pid, n, salida) if n in CAPTURAR else None
             for lk in L2_SW:
                 if n in (lk[0], lk[2]):
                     suspender(pid, lk, False)
@@ -293,6 +339,8 @@ def main(salida):
                     comprobar(vig)
             time.sleep(6)
             comprobar(vig)
+            if caps:
+                e3.setdefault("capturas", {})[n] = parar_capturas(pid, caps, salida)
             e3[n] = {"acceso": estado_sw(pid, n), "distribucion": {d: estado_sw(pid, d) for d in DIST}}
             print("etapa 3:", n, "conectado; pico del vigilante", round(vig.max, 1), flush=True)
         guardar(salida, "3-acceso.json", e3)
@@ -326,4 +374,6 @@ def main(salida):
 
 
 if __name__ == "__main__":
+    if "--capturar" in sys.argv:
+        CAPTURAR = sys.argv[sys.argv.index("--capturar") + 1].split(",")
     main(sys.argv[1])

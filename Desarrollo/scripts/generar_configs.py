@@ -121,12 +121,18 @@ def ovs(nodo):
           "for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B \"$p\"; done",
           "ovs-vsctl set bridge $B rstp_enable=true other_config:rstp-priority=%d"
           % m.RSTP_PRIORIDAD.get(nodo, 32768)]
+    hacia_router = {ib for a, ia, b, ib in m.L2 if b == nodo and a in m.DIST_R}
+    auto = "true" if m.RSTP_AUTO_EDGE_ENTRE_SWITCHES else "false"
     for nombre in sorted(sw["bonds"]):
-        s.append("ovs-vsctl add-port $B %s %s -- set port %s other_config:rstp-path-cost=%d"
-                 % (nombre, troncal, nombre, m.COSTE_RSTP["bond"]))
+        s.append("ovs-vsctl add-port $B %s %s -- set port %s other_config:rstp-path-cost=%d other_config:rstp-port-auto-edge=%s"
+                 % (nombre, troncal, nombre, m.COSTE_RSTP["bond"], auto))
     for i in sw["troncales"]:
-        s.append("ovs-vsctl add-port $B eth%d %s -- set port eth%d other_config:rstp-path-cost=%d"
-                 % (i, troncal, i, m.COSTE_RSTP["troncal"]))
+        if i in hacia_router:   # troncal interno hacia el router FRR: borde administrativo
+            s.append("ovs-vsctl add-port $B eth%d %s -- set port eth%d other_config:rstp-path-cost=%d other_config:rstp-port-admin-edge=true"
+                     % (i, troncal, i, m.COSTE_RSTP["troncal"]))
+        else:
+            s.append("ovs-vsctl add-port $B eth%d %s -- set port eth%d other_config:rstp-path-cost=%d other_config:rstp-port-auto-edge=%s"
+                     % (i, troncal, i, m.COSTE_RSTP["troncal"], auto))
     for i, v in sorted(sw["acceso"].items()):
         s.append("ovs-vsctl add-port $B eth%d tag=%d -- set port eth%d other_config:rstp-port-admin-edge=true"
                  % (i, v, i))
