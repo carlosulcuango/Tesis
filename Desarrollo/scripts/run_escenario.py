@@ -1,7 +1,7 @@
 """Orquestación de un escenario GNS3 (SPEC §12.2). BORRADOR del 25/11/2026: E0, E2b, E2c y E3; perfiles P0 y P1.
 
 Uso (desde Desarrollo/, con el campus arrancado por etapas):
-    python3 scripts/run_escenario.py <Exx> <perfil> <método> <n> [--fondo-mbps X] [--monitor-l2] [--dir-base D]
+    python3 scripts/run_escenario.py <Exx> <perfil> <método> <n> [--fondo-mbps X] [--monitor-l2] [--monitor-arp] [--dir-base D]
     ej.: python3 scripts/run_escenario.py E2b P0 F-P 2       ·  python3 scripts/run_escenario.py E0 P0 - 1
 Sondas: fping -l -p 10 -t 1000 -D, un proceso por destino. H20 (referencia) en todos los escenarios y, además, el host
 cuyo flujo atraviesa el elemento que falla (E2c: H10→SRV1). Antes de cada ejecución se comprueba con
@@ -10,6 +10,13 @@ falla; se guarda en meta.json («cruce_de_la_falla») y, si no la cruza, se abor
 Validez de la recuperación: recuperacion_valida = false si hay bucle (vigía) o si la CPU de la recuperación supera
 el 85 % (R-04, motivo «CPU»). La CPU de la fase de falla se acepta y se registra.
     --monitor-l2: registra RSTP y tabla MAC cada 0,1 s (diagnóstico; añade carga, no usar en las campañas)
+    --monitor-arp: registra cada 0,5 s en el router de esc["monitor_arp"] (E2c: D1A-R) el vecino ARP, los grupos de
+        nexthops y el camino que elige el núcleo (diagnóstico; monitor-arp.json y meta.json «monitor_arp»)
+V-02 (§10.2, scripts/v02_anclaje.py): en los escenarios con «v02» (E2c, E3) se activa en los routers vivos debug
+ospf event, debug ospf nsm, debug ospf packet ls-update send y debug zebra rib (log en «debugging», ms) solo entre
+justo antes de inyectar y el final de la ventana de falla; el log de la ventana queda en frr/<router>.log. Con él y
+las capturas se calculan el anclaje (desfase captura − log del primer LSU tras t0, meta.json «anclaje») y T_det,
+T_spf y T_fib por router (meta.json «v02», v02.json).
     --dir-base D: carpeta donde se crean los run-NN (por defecto data/raw/gns3/<Exx>/<perfil>-<método>)
 Escenarios (§9.2) y métodos:
     E0  línea base, sin falla: 60 s de medición (pérdidas sueltas de fondo, RTT, estados). Método «-» (se acepta F-P
@@ -62,9 +69,16 @@ import verificar  # noqa: E402
 import arranque_por_etapas as a  # noqa: E402
 import captura_ns  # noqa: E402
 import monitor_l2  # noqa: E402
+import monitor_arp  # noqa: E402
+import v02_anclaje as v02  # noqa: E402
 
 # --monitor-l2: RSTP y tabla MAC cada 0,1 s en esc["monitor_l2"] (diagnóstico, no forma parte del flujo §12.2)
 MONITOR = {"activo": False, "obj": None, "res": None}
+# --monitor-arp: vecino ARP, nexthops y camino elegido cada 0,5 s en esc["monitor_arp"] (diagnóstico del hallazgo de
+# E2c P0 F-S, 26/11/2026)
+MONITOR_ARP = {"activo": False, "obj": None, "res": None}
+# V-02: routers con la depuración de FRR activa ahora mismo (para desactivarla también si la ejecución aborta)
+DEBUG_FRR = {"estado": None}
 
 RAIZ = os.path.join(AQUI, "..", "data", "raw", "gns3")
 SONDA_MS = 10                    # T-sonda: fping -l -p 10 -D (§9.3)
@@ -116,6 +130,11 @@ ESCENARIOS = {
         "sondas": [H20_REF, {"host": "H10", "destinos": ["10.20.100.11"], "rol": "cruza la falla",
                              "cruza": {"p2p": ("D1A-R", "C1")}}],
         "enlace": ("C1", 1, "D1A-R", 1), "extremo": ("D1A-R", "eth1"), "evidencia": ("C1", "eth1"),
+        # V-02: vecino al otro lado de la falla y prefijo cuya ruta cambia, por router (ida H10→SRV1 en D1A-R y
+        # vuelta hacia la VLAN 10 en C1)
+        "v02": {"D1A-R": ("10.0.0.1", "10.20.100.0/24"), "C1": ("10.0.0.11", "10.10.10.0/24")},
+        "monitor_arp": {"router": "D1A-R", "vecino": "10.255.0.5", "dev": "eth1",
+                        "flujo": ("10.20.100.11", "10.10.10.11", "eth0.10")},
         # P2P que falla y caminos alternativos por el núcleo (D1A-R↔C2, D2A-R↔C1, D2A-R↔C2)
         "capturas": [("C1", "eth1", "C1-1-D1A-R1"), ("C2", "eth1", "C2-1-D1A-R2"),
                      ("C1", "eth2", "C1-2-D2A-R1"), ("C2", "eth2", "C2-2-D2A-R2")],
@@ -126,6 +145,7 @@ ESCENARIOS = {
         "tipo": "nodos", "metodos": {"F-P"},
         "sondas": [dict(H20_REF, cruza={"nodo_l3": "D1A-R", "capa2": True})],
         "nodos": ["D1A-R", "D1A-SW"], "evidencia": ("AA2", "eth0"),
+        "v02": {"C1": ("10.0.0.11", "10.10.20.0/24"), "C2": ("10.0.0.11", "10.10.20.0/24")},
         # uplink de AA2 hacia D1A-SW (lado AA2), alternativo, Po desde D2A-SW y P2P D1A-R↔C1 desde C1
         "capturas": [("AA2", "eth0", "AA2-0-D1A-SW5"), ("AA2", "eth1", "AA2-1-D2A-SW4"),
                      ("D2A-SW", "eth1", "D2A-SW1-D1A-SW1"), ("D2A-SW", "eth2", "D2A-SW2-D1A-SW2"),
@@ -607,6 +627,12 @@ def cerrar(sondas, vmstat, iperf, caps, pid, hosts=()):
         captura_ns.parar(nombre_aux)
     if MONITOR["obj"]:
         MONITOR["res"], MONITOR["obj"] = MONITOR["obj"].parar(), None
+    if MONITOR_ARP["obj"]:
+        MONITOR_ARP["res"], MONITOR_ARP["obj"] = MONITOR_ARP["obj"].parar(), None
+    if DEBUG_FRR["estado"]:                 # la ejecución abortó con la depuración activa
+        v02.activar(lambda r, c: a.sh(pid, r, c), [r for r in DEBUG_FRR["estado"] if a.vivo(pid, r)], False,
+                    _en_paralelo)
+        DEBUG_FRR["estado"] = None
 
 
 # --- inyección y restauración por tipo de escenario -------------------------------------------------------------
@@ -840,6 +866,11 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
         for nodo, ifc in ml["macs"]:
             macs[a.sh(pid, nodo, "cat /sys/class/net/%s/address" % ifc).strip()] = "%s-%s" % (nodo, ifc)
         MONITOR["obj"] = monitor_l2.MonitorL2({n: a.contenedor(pid, n) for n in ml["switches"]}, macs)
+    if MONITOR_ARP["activo"] and esc.get("monitor_arp"):
+        ma = esc["monitor_arp"]
+        MONITOR_ARP["obj"] = monitor_arp.MonitorARP(a.contenedor(pid, ma["router"]), ma["router"], ma["vecino"],
+                                                    ma["dev"], ma["flujo"])
+        MONITOR_ARP["obj"].start()
     # 5. espera; se mide el tráfico normal por puerto (sonda incluida) como base del vigía de bucles
     leer = lambda: a.Vigilante.rx(type("V", (), {"pid": pid})())
     vbase = rst.Vigia(leer, umbral=float("inf"))
@@ -864,6 +895,11 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
         meta["verificacion_final"] = {"inicio_ms": ms(ti), "duracion_ms": ms(time.time()) - ms(ti), "pass": ok}
         rec, metodo_rest = None, "sin restauración (E0, sin falla)"
     else:
+        # 5b. V-02: depuración de FRR solo durante la ventana de la falla (de justo antes de inyectar al final de 7)
+        r_v02 = [r for r in esc["routers"] if a.vivo(pid, r)] if esc.get("v02") else []
+        if r_v02:
+            DEBUG_FRR["estado"] = v02.activar(lambda r, c: a.sh(pid, r, c), r_v02, True, _en_paralelo)
+            meta["v02"] = {"depuracion": v02.DEBUG, "activacion": DEBUG_FRR["estado"]}
         # 6. inyección y t0
         t0, t0_fin, det = inyectar(pid, esc, metodo)
         meta["t0_orden_ms"], meta["t0_orden"] = ms(t0), hora(t0)
@@ -878,6 +914,14 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
         time.sleep(max(0, ESPERA_FALLA_S - (time.time() - t0)))
         vfalla.parar()
         base_falla = vfalla.maximos
+        if DEBUG_FRR["estado"]:
+            # solo los routers vivos (en E3, D1A-R está detenido; al rearrancar carga configs/frr, sin depuración)
+            est = {r: x for r, x in DEBUG_FRR["estado"].items() if a.vivo(pid, r)}
+            meta["v02"]["no_recogidos_detenidos"] = sorted(set(DEBUG_FRR["estado"]) - set(est))
+            meta["v02"]["desactivacion"] = v02.activar(lambda r, c: a.sh(pid, r, c), list(est), False, _en_paralelo)
+            DEBUG_FRR["estado"] = None
+            meta["v02"]["logs"] = {r: os.path.relpath(x, dir_run) for r, x in
+                                   v02.recoger(lambda r, c: a.sh(pid, r, c), est, os.path.join(dir_run, "frr")).items()}
         meta["vigia_base_falla_tramas_s"] = {k: round(v, 1) for k, v in base_falla.items()}
         # 8. estado posterior
         volcar_estado(pid, esc, os.path.join(dir_run, "estado-post"))
@@ -950,6 +994,26 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
             nombre_ev = [c for c in caps if c.endswith("-entrada.pcap")][0]
             ev = t0_evidencia(dir_run, nombre_ev, t0, t0_fin, t_rest)
         registrar_t0(meta, ev, tout)
+        t_ref = (meta["t0_evidencia_ms"] or meta["t0_orden_ms"]) / 1000
+        if meta.get("v02", {}).get("logs"):
+            from rafaga_acceso import leer_pcap
+            an = v02.analizar({r: os.path.join(dir_run, x) for r, x in meta["v02"]["logs"].items()},
+                              [os.path.join(dir_run, "capturas", c) for c in caps], leer_pcap, t_ref, esc["v02"],
+                              ESPERA_FALLA_S)
+            json.dump(an, open(os.path.join(dir_run, "v02.json"), "w"), indent=1, ensure_ascii=False)
+            meta["v02"]["referencia"] = meta["referencia_descomposicion"]
+            meta["v02"]["t_det_ms"] = an["t_det_ms"]
+            meta["v02"]["por_router"] = {r: {k: v.get(k) for k in ("vecino", "prefijo", "t_det_ms", "t_spf_ms", "t_fib_ms",
+                                                                    "t_ruta_ms", "ruta_por", "evento_det")} for r, v in an["routers"].items()
+                                         if r in esc["v02"]}
+            meta["anclaje"] = {"desfase_ms": an["desfase_ms"]["mediana"], "detalle": an["desfase_ms"],
+                               "criterio": "primer LSU enviado tras t0 por router e interfaz: t(captura) − t(log)",
+                               "archivo": "v02.json"}
+        if MONITOR_ARP["res"]:
+            json.dump(MONITOR_ARP["res"], open(os.path.join(dir_run, "monitor-arp.json"), "w"), indent=1,
+                      ensure_ascii=False)
+            meta["monitor_arp"] = resumir_arp(MONITOR_ARP["res"], t_ref, tout, esc)
+            MONITOR_ARP["res"] = None
     meta["vigia_base_tramas_s"] = {k: round(v, 1) for k, v in base.items()}
     meta["fin"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     ruta = os.path.join(dir_run, "meta.json")
@@ -971,6 +1035,26 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
                 cpu_rec, CPU_MAX_RECUPERACION)
         json.dump(meta, open(ruta, "w"), indent=1, ensure_ascii=False)
     return json.load(open(ruta))
+
+
+def resumir_arp(res, t_ref, tout, esc):
+    """Cambios del vecino ARP y del camino elegido respecto de t0 (t0_evidencia si existe), frente al fin del corte de
+    la sonda que cruza la falla."""
+    cambios = [{"t_respecto_t0_ms": round((c["t"] - t_ref) * 1000), "vecino": c["vecino_estado"], "camino": c["camino"]}
+               for c in res["cambios"]]
+    cruza = next((x for x in esc["sondas"] if x.get("cruza")), esc["sondas"][0])
+    f = tout["%s→%s" % (cruza["host"], cruza["destinos"][0])]["falla"]
+    tr = f["tramos_con_perdida"][0] if f["tramos_con_perdida"] else None
+    fin_corte = round(tr["inicio_ms"] + tr["t_out_respuestas_ms"] - t_ref * 1000) if tr else None
+    tras = [c for c in cambios if c["t_respecto_t0_ms"] >= 0]
+    fallo = next((c for c in tras if c["vecino"] in ("FAILED", "INCOMPLETE")), None)
+    via0 = cambios[0]["camino"] if cambios else None
+    cambio_camino = next((c for c in tras if c["camino"] != via0), None)
+    return {"archivo": "monitor-arp.json", "lecturas_por_s": res["lecturas_por_s"], "cambios": cambios,
+            "fin_del_corte_respecto_t0_ms": fin_corte,
+            "vecino_fallido_respecto_t0_ms": fallo["t_respecto_t0_ms"] if fallo else None,
+            "cambio_de_camino_respecto_t0_ms": cambio_camino["t_respecto_t0_ms"] if cambio_camino else None,
+            "nota": "resolución de 0,5 s (periodo del registro)"}
 
 
 def resumen(d, meta):
@@ -996,6 +1080,7 @@ def main():
     nombre_esc, perfil, metodo, n = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
     fondo = float(sys.argv[sys.argv.index("--fondo-mbps") + 1]) if "--fondo-mbps" in sys.argv else None
     MONITOR["activo"] = "--monitor-l2" in sys.argv
+    MONITOR_ARP["activo"] = "--monitor-arp" in sys.argv
     if nombre_esc not in ESCENARIOS:
         sys.exit("Escenario %s aún no implementado en este borrador (solo: %s)" % (nombre_esc, ", ".join(ESCENARIOS)))
     if perfil not in PERFILES:

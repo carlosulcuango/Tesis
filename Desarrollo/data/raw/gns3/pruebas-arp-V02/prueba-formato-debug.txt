@@ -1,0 +1,130 @@
+OSPF Event debugging is off
+OSPF NSM debugging is off
+OSPF packet Link State Update debugging is off
+Zebra RIB debugging is off
+===== GNS3.D1A-R.1daff63f-1e91-4b04-a461-b4fb86ed4314
+2026/11/26 13:21:33.974 ZEBRA: [SAPXX-HP5B5][EC 4043309108] Extended Error: failed to retrieve link settings
+2026/11/26 13:21:33.974 ZEBRA: [WVJCK-PPMGD][EC 4043309093] generic-netlink-cmd (NS 0) error: Not supported, type=(23), seq=436, pid=136
+2026/11/26 13:21:33.974 OSPF: [NVYPS-W41RF] ospf_if_update: interface dummy9 vrf default(0) ospf vrf default vrf_id 0 router_id 10.0.0.11
+2026/11/26 13:21:33.975 OSPF: [NVYPS-W41RF] ospf_if_update: interface dummy9 vrf default(0) ospf vrf default vrf_id 0 router_id 10.0.0.11
+2026/11/26 13:21:33.976 ZEBRA: [SAPXX-HP5B5][EC 4043309108] Extended Error: failed to retrieve link settings
+2026/11/26 13:21:33.976 ZEBRA: [WVJCK-PPMGD][EC 4043309093] generic-netlink-cmd (NS 0) error: Not supported, type=(23), seq=442, pid=136
+2026/11/26 13:21:33.976 OSPF: [NVYPS-W41RF] ospf_if_update: interface dummy9 vrf default(0) ospf vrf default vrf_id 0 router_id 10.0.0.11
+2026/11/26 13:21:33.976 OSPF: [NVYPS-W41RF] ospf_if_update: interface dummy9 vrf default(0) ospf vrf default vrf_id 0 router_id 10.0.0.11
+2026/11/26 13:21:33.987 ZEBRA: [SJ6HS-F486Q] process_subq_early_route_add: (default:?):10.99.99.1/32: Inserting route rn 0x7267d94fe330, re 0x7267d95f6ab0 (connected/IPv4/unicast) existing 0x0, same_count 0
+2026/11/26 13:21:33.987 ZEBRA: [SJ6HS-F486Q] process_subq_early_route_add: (default:?):10.99.99.1/32 (MRIB): Inserting route rn 0x7267d94fe510, re 0x7267d95f6b20 (connected/IPv4/multicast) existing 0x0, same_count 0
+2026/11/26 13:21:33.987 ZEBRA: [SJ6HS-F486Q] process_subq_early_route_add: (default:254):10.99.99.1/32: Inserting route rn 0x7267d94fe330, re 0x7267d95f6b90 (local/IPv4/unicast) existing 0x0, same_count 0
+2026/11/26 13:21:33.987 ZEBRA: [SJ6HS-F486Q] process_subq_early_route_add: (default:254):10.99.99.1/32 (MRIB): Inserting route rn 0x7267d94fe510, re 0x7267d95f6c00 (local/IPv4/multicast) existing 0x0, same_count 0
+2026/11/26 13:21:33.987 ZEBRA: [SJ6HS-F486Q] process_subq_early_route_add: (default:254):fe80::/64: Inserting route rn 0x7267d94fd920, re 0x7267d95f6c70 (connected/IPv6/unicast) existing 0x0, same_count 0
+2026/11/26 13:21:33.987 ZEBRA: [SJ6HS-F486Q] process_subq_early_route_add: (default:254):fe80::/64 (MRIB): Inserting route rn 0x7267d94fd9e0, re 0x7267d95f6ce0 (connected/IPv6/multicast) existing 0x0, same_count 0
+2026/11/26 13:21:33.987 ZEBRA: [ZFRN1-EZNJZ] default(0:254):10.99.99.1/32: Adding route rn 0x7267d94fe330, re 0x7267d95f6ab0 (connected)
+2026/11/26 13:21:33.987 ZEBRA: [ZFRN1-EZNJZ] default(0:254):10.99.99.1/32: Adding route rn 0x7267d94fe510, re 0x7267d95f6b20 (connected)
+2026/11/26 13:21:33.987 ZEBRA: [N0FHW-P3C0S] default(0:254):10.99.99.1/32 update_from_ctx()
+2026/11/26 13:21:33.987 ZEBRA: [HKQXC-4STSK] default(0:254):10.99.99.1/32 update_from_ctx(): rib nhg matched, changed 'true'
+2026/11/26 13:21:33.987 ZEBRA: [Z1MP1-RFGJA] (0:254):10.99.99.1/32(0): Redist update re 0x7267d95f6ab0 (connected), old 0x0 (None)
+2026/11/26 13:21:33.987 ZEBRA: [N0FHW-P3C0S] default(0:254):10.99.99.1/32 update_from_ctx()
+2026/11/26 13:21:33.987 ZEBRA: [HKQXC-4STSK] default(0:254):10.99.99.1/32 update_from_ctx(): rib nhg matched, changed 'false'
+2026/11/26 13:21:33.987 ZEBRA: [Z1MP1-RFGJA] (0:254):10.99.99.1/32(0): Redist update re 0x7267d95f6b20 (connected), old 0x0 (None)
+2026/11/26 13:21:33.987 ZEBRA: [N0FHW-P3C0S] default(0:254):fe80::/64 update_from_ctx()
+2026/11/26 13:21:33.987 ZEBRA: [HKQXC-4STSK] default(0:254):fe80::/64 update_from_ctx(): rib nhg matched, changed 'false'
+2026/11/26 13:21:33.987 ZEBRA: [Z1MP1-RFGJA] (0:254):fe80::/64(0): Redist update re 0x7267d95f80c0 (connected), old 0x0 (None)
+2026/11/26 13:21:33.987 ZEBRA: [SG5CT-CM7FG] Redist update filter prefix fe80::/64
+2026/11/26 13:21:33.987 ZEBRA: [N0FHW-P3C0S] default(0:254):fe80::/64 update_from_ctx()
+2026/11/26 13:21:33.987 ZEBRA: [HKQXC-4STSK] default(0:254):fe80::/64 update_from_ctx(): rib nhg matched, changed 'false'
+2026/11/26 13:21:33.987 ZEBRA: [Z1MP1-RFGJA] (0:254):fe80::/64(0): Redist update re 0x7267d95f8130 (connected), old 0x0 (None)
+2026/11/26 13:21:33.987 ZEBRA: [SG5CT-CM7FG] Redist update filter prefix fe80::/64
+2026/11/26 13:21:33.995 OSPF: [NVYPS-W41RF] ospf_if_update: interface dummy9 vrf default(0) ospf vrf default vrf_id 0 router_id 10.0.0.11
+2026/11/26 13:21:33.996 OSPF: [J2D52-DZJJX] ospf_ifp_sock_init: ifp dummy9, oii 0x76fbc5959a90, fd 25
+2026/11/26 13:21:33.996 OSPF: [Y6C8B-E12XX] ospf_if_new: ospf interface dummy9 vrf default id 0 created
+2026/11/26 13:21:33.996 OSPF: [XE530-NZCA3] interface 10.99.99.1 [10] join AllSPFRouters Multicast group.
+2026/11/26 13:21:33.996 OSPF: [VDQHW-ZV0Y7] ospf_check_abr_status: Start
+2026/11/26 13:21:33.996 OSPF: [PZHXS-BVS5A] ospf_check_abr_status: looked through areas
+2026/11/26 13:21:33.996 OSPF: [TZ9WD-ZDBWM] ospf_check_abr_status: bb_configured: 1
+2026/11/26 13:21:33.996 OSPF: [Q8HWM-6RJH5] ospf_check_abr_status: bb_act_attached: 1
+2026/11/26 13:21:33.996 OSPF: [M4CMD-9SG7G] ospf_check_abr_status: areas_configured: 1
+2026/11/26 13:21:33.996 OSPF: [VM876-MPCW2] ospf_check_abr_status: areas_act_attached: 1
+2026/11/26 13:21:33.996 OSPF: [QKXMK-JYGQ4] [router-LSA]: (router-LSA area update)
+2026/11/26 13:21:33.996 OSPF: [W161F-1GN7D] counting fully adjacent virtual neighbors in area 0.0.0.0
+2026/11/26 13:21:33.996 OSPF: [YE8ZF-TCR6A] there are 0 of them
+2026/11/26 13:21:33.996 OSPF: [T49CC-ZS33K] ospf_lsa_maxage_delete: lsa Type1,id(10.0.0.11),ar(10.0.0.11) is not found in maxage db.
+2026/11/26 13:21:33.996 OSPF: [PX5CC-Z46XW] SPF: calculation timer scheduled
+2026/11/26 13:21:33.996 OSPF: [WGFTV-3KM3B] SPF: calculation timer delay = 0 msec
+2026/11/26 13:21:33.996 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int lo:10.0.0.11 (default), INBR((null)), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 0
+2026/11/26 13:21:33.996 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth1:10.255.0.6 (default), INBR((null)), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 0
+2026/11/26 13:21:33.996 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.1 via eth1:10.255.0.6 (default), state: Full
+2026/11/26 13:21:33.996 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.11 via eth1:10.255.0.6 (default), state: 2-Way
+2026/11/26 13:21:33.996 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth2:10.255.0.22 (default), INBR((null)), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 0
+2026/11/26 13:21:33.996 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.2 via eth2:10.255.0.22 (default), state: Full
+2026/11/26 13:21:33.996 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.11 via eth2:10.255.0.22 (default), state: 2-Way
+2026/11/26 13:21:33.996 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.10:10.10.10.2 (default), INBR((null)), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 0
+2026/11/26 13:21:33.996 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.11 via eth0.10:10.10.10.2 (default), state: 2-Way
+2026/11/26 13:21:33.996 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.20:10.10.20.2 (default), INBR((null)), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 0
+2026/11/26 13:21:33.996 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.11 via eth0.20:10.10.20.2 (default), state: 2-Way
+2026/11/26 13:21:33.996 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.30:10.10.30.2 (default), INBR((null)), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 0
+2026/11/26 13:21:33.996 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.11 via eth0.30:10.10.30.2 (default), state: 2-Way
+2026/11/26 13:21:33.996 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.40:10.10.40.2 (default), INBR((null)), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 0
+OSPF Event debugging is off
+OSPF NSM debugging is off
+OSPF packet Link State Update debugging is off
+Zebra RIB debugging is off
+===== GNS3.C1.1daff63f-1e91-4b04-a461-b4fb86ed4314
+2026/11/26 13:21:34.000 OSPF: [NVWQG-0MJEV] LSA[Type1:10.0.0.11]: 0x7f5718fd5640 new LSA created with Link State Update
+2026/11/26 13:21:34.000 OSPF: [GAG1P-PT9JG] default:LSA[Flooding]: start, NBR 10.0.0.11 (Full), cur(0x7f57191dcd90), New-LSA[Type1,id(10.0.0.11),ar(10.0.0.11)]
+2026/11/26 13:21:34.000 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int lo:10.0.0.1 (default), INBR(10.0.0.11), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 1
+2026/11/26 13:21:34.000 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0:10.255.0.1 (default), INBR(10.0.0.11), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 1
+2026/11/26 13:21:34.000 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.1 via eth0:10.255.0.1 (default), state: 2-Way
+2026/11/26 13:21:34.000 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.2 via eth0:10.255.0.1 (default), state: Full
+2026/11/26 13:21:34.000 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth1:10.255.0.5 (default), INBR(10.0.0.11), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 1
+2026/11/26 13:21:34.000 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.1 via eth1:10.255.0.5 (default), state: 2-Way
+2026/11/26 13:21:34.000 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.11 via eth1:10.255.0.5 (default), state: Full
+2026/11/26 13:21:34.000 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth2:10.255.0.9 (default), INBR(10.0.0.11), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 1
+2026/11/26 13:21:34.000 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.1 via eth2:10.255.0.9 (default), state: 2-Way
+2026/11/26 13:21:34.000 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth2:10.255.0.9 (default), state: Full
+2026/11/26 13:21:34.000 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth3:10.255.0.13 (default), INBR(10.0.0.11), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 1
+2026/11/26 13:21:34.000 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.1 via eth3:10.255.0.13 (default), state: 2-Way
+2026/11/26 13:21:34.000 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.21 via eth3:10.255.0.13 (default), state: Full
+2026/11/26 13:21:34.000 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth4:10.255.0.17 (default), INBR(10.0.0.11), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 1
+2026/11/26 13:21:34.000 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.1 via eth4:10.255.0.17 (default), state: 2-Way
+2026/11/26 13:21:34.000 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.22 via eth4:10.255.0.17 (default), state: Full
+2026/11/26 13:21:34.000 OSPF: [T49CC-ZS33K] ospf_lsa_maxage_delete: lsa Type1,id(10.0.0.11),ar(10.0.0.11) is not found in maxage db.
+2026/11/26 13:21:34.000 OSPF: [PX5CC-Z46XW] SPF: calculation timer scheduled
+2026/11/26 13:21:34.000 OSPF: [WGFTV-3KM3B] SPF: calculation timer delay = 0 msec
+2026/11/26 13:21:34.000 OSPF: [GYY50-X1B8K] ospf_ls_upd_send_queue_event start
+2026/11/26 13:21:34.000 OSPF: [K6178-QCVRR] listcount = 1, [eth0:10.255.0.1]dst 224.0.0.5
+2026/11/26 13:21:34.000 OSPF: [ND8AK-4ZR1N] ospf_make_ls_upd: Start
+2026/11/26 13:21:34.000 OSPF: [ZX14J-XCW80] ospf_make_ls_upd: List Iteration 0 LSA[Type1,id(10.0.0.11),ar(10.0.0.11)]
+2026/11/26 13:21:34.000 OSPF: [T65F2-7KT5F] ospf_make_ls_upd: Stop
+2026/11/26 13:21:34.000 OSPF: [SYCHD-MANYV] ospf_ls_upd_send_queue_event stop
+2026/11/26 13:21:34.000 OSPF: [GYY50-X1B8K] ospf_ls_upd_send_queue_event start
+2026/11/26 13:21:34.000 OSPF: [K6178-QCVRR] listcount = 1, [eth2:10.255.0.9]dst 224.0.0.5
+2026/11/26 13:21:34.000 OSPF: [ND8AK-4ZR1N] ospf_make_ls_upd: Start
+2026/11/26 13:21:34.000 OSPF: [ZX14J-XCW80] ospf_make_ls_upd: List Iteration 0 LSA[Type1,id(10.0.0.11),ar(10.0.0.11)]
+2026/11/26 13:21:34.000 OSPF: [T65F2-7KT5F] ospf_make_ls_upd: Stop
+2026/11/26 13:21:34.000 OSPF: [SYCHD-MANYV] ospf_ls_upd_send_queue_event stop
+2026/11/26 13:21:34.000 OSPF: [GYY50-X1B8K] ospf_ls_upd_send_queue_event start
+2026/11/26 13:21:34.000 OSPF: [K6178-QCVRR] listcount = 1, [eth3:10.255.0.13]dst 224.0.0.5
+2026/11/26 13:21:34.000 OSPF: [ND8AK-4ZR1N] ospf_make_ls_upd: Start
+2026/11/26 13:21:34.000 OSPF: [ZX14J-XCW80] ospf_make_ls_upd: List Iteration 0 LSA[Type1,id(10.0.0.11),ar(10.0.0.11)]
+2026/11/26 13:21:34.000 OSPF: [T65F2-7KT5F] ospf_make_ls_upd: Stop
+2026/11/26 13:21:34.000 OSPF: [SYCHD-MANYV] ospf_ls_upd_send_queue_event stop
+2026/11/26 13:21:34.000 OSPF: [GYY50-X1B8K] ospf_ls_upd_send_queue_event start
+2026/11/26 13:21:34.000 OSPF: [K6178-QCVRR] listcount = 1, [eth4:10.255.0.17]dst 224.0.0.5
+2026/11/26 13:21:34.000 OSPF: [ND8AK-4ZR1N] ospf_make_ls_upd: Start
+2026/11/26 13:21:34.000 OSPF: [ZX14J-XCW80] ospf_make_ls_upd: List Iteration 0 LSA[Type1,id(10.0.0.11),ar(10.0.0.11)]
+2026/11/26 13:21:34.000 OSPF: [T65F2-7KT5F] ospf_make_ls_upd: Stop
+2026/11/26 13:21:34.000 OSPF: [SYCHD-MANYV] ospf_ls_upd_send_queue_event stop
+2026/11/26 13:21:34.000 OSPF: [P43T9-HM2M6] SPF: Timer (SPF calculation expire)
+2026/11/26 13:21:34.000 OSPF: [S1FG7-WJ415] ospf_spf_calculate: Start: running Dijkstra for area 0.0.0.0
+2026/11/26 13:21:34.000 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.1
+2026/11/26 13:21:34.000 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.1
+2026/11/26 13:21:34.000 OSPF: [XV2ZE-KSNW9] Looking up Network LSA, ID: 10.255.0.2
+2026/11/26 13:21:34.000 OSPF: [S551W-V5G8F] found the LSA
+2026/11/26 13:21:34.001 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Network vertex 10.255.0.2
+2026/11/26 13:21:34.001 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/26 13:21:34.001 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.1  distance 0 flags 0
+2026/11/26 13:21:34.001 OSPF: [N0B64-84ZHN] W (dest)  : Network vertex 10.255.0.2  distance 0 flags 0
+2026/11/26 13:21:34.001 OSPF: [NXXE4-PQP43] V->W distance: 10
+2026/11/26 13:21:34.001 OSPF: [ZYVWC-X5FEN] ospf_nexthop_calculation: considering link type:2 link_id:10.255.0.2 link_data:10.255.0.1
+2026/11/26 13:21:34.001 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.1 as parent of 10.255.0.2
+2026/11/26 13:21:34.001 OSPF: [XV2ZE-KSNW9] Looking up Network LSA, ID: 10.255.0.6
+2026/11/26 13:21:34.001 OSPF: [S551W-V5G8F] found the LSA

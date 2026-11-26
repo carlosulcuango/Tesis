@@ -1,0 +1,4709 @@
+{
+ "router": "D1A-R",
+ "vecino": "10.255.0.5",
+ "dev": "eth1",
+ "flujo": {
+  "dst": "10.20.100.11",
+  "src": "10.10.10.11",
+  "iif": "eth0.10"
+ },
+ "periodo_s": 0.5,
+ "lecturas_por_s": 1.98,
+ "cambios": [
+  {
+   "t": 1795700073.721,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 18/18/18probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700095.489,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/40/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700100.544,
+   "vecino_estado": "PROBE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/45/0probes 1 PROBE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700103.579,
+   "vecino_estado": "PROBE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/48/3probes 3 PROBE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700104.085,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 0/48/0probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700147.073,
+   "vecino_estado": null,
+   "vecino_linea": null,
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700148.587,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 0/60/0probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700158.712,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/70/0probes 0 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700163.77,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700186.551,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 8/23/0probes 1 STALE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700188.573,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/25/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700193.639,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/30/5probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700194.148,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700216.913,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/23/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700221.97,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700245.213,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/23/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700250.264,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700273.513,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/23/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700278.569,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  }
+ ],
+ "lecturas": [
+  {
+   "t": 1795700073.721,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 18/18/18probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700074.233,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 18/18/18probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700074.738,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 19/19/19probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700075.246,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 19/19/19probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700075.753,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 20/20/20probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700076.258,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 20/20/20probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700076.765,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 21/21/21probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700077.27,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 21/21/21probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700077.777,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 22/22/22probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700078.282,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 22/22/22probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700078.793,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 23/23/23probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700079.298,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 23/23/23probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700079.805,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 24/24/24probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700080.311,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 24/24/24probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700080.818,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 25/25/25probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700081.324,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 25/25/25probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700081.831,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 26/26/26probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700082.336,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 26/26/26probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700082.844,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 27/27/27probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700083.35,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 27/27/27probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700083.856,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 28/28/28probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700084.364,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 28/28/28probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700084.87,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 29/29/29probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700085.375,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 29/29/29probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700085.881,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 30/30/30probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700086.387,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 30/30/30probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700086.893,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 31/31/31probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700087.398,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 31/31/31probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700087.904,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 32/32/32probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700088.41,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 32/32/32probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700088.916,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 33/33/33probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700089.421,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 33/33/33probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700089.926,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 34/34/34probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700090.432,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 34/34/34probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700090.937,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 35/35/35probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700091.445,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 35/35/35probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700091.95,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 36/36/36probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700092.455,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 37/37/37probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700092.96,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 37/37/37probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700093.466,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 38/38/38probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700093.972,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 38/38/38probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700094.479,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 39/39/39probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700094.984,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 39/39/39probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700095.489,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/40/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700095.994,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/40/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700096.5,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/41/1probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700097.006,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/41/1probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700097.511,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/42/2probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700098.018,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/42/2probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700098.522,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/43/3probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700099.027,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/43/3probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700099.533,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/44/4probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700100.039,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/44/4probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700100.544,
+   "vecino_estado": "PROBE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/45/0probes 1 PROBE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700101.05,
+   "vecino_estado": "PROBE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/45/0probes 1 PROBE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700101.557,
+   "vecino_estado": "PROBE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/46/1probes 2 PROBE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700102.062,
+   "vecino_estado": "PROBE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/46/1probes 2 PROBE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700102.567,
+   "vecino_estado": "PROBE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/47/2probes 3 PROBE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700103.073,
+   "vecino_estado": "PROBE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/47/2probes 3 PROBE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700103.579,
+   "vecino_estado": "PROBE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/48/3probes 3 PROBE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700104.085,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 0/48/0probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700104.591,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 1/49/1probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700105.096,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 1/49/1probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700105.603,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 2/50/2probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700106.107,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 2/50/2probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700106.613,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 3/51/3probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700107.117,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 3/51/3probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700107.622,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 4/52/4probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700108.128,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 4/52/4probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700108.635,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 5/53/5probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700109.14,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 5/53/5probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700109.645,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 6/54/6probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700110.15,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 6/54/6probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700110.655,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 7/55/7probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700111.16,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 7/55/7probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700111.667,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 8/56/8probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700112.172,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 8/56/8probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700112.676,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 9/57/9probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700113.182,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 9/57/9probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700113.687,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 10/58/10probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700114.193,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 10/58/10probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700114.698,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 11/59/11probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700115.204,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 11/59/11probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700115.71,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 12/60/12probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700116.215,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 12/60/12probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700116.721,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 13/61/13probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700117.227,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 13/61/13probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700117.732,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 14/62/14probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700118.237,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 14/62/14probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700118.742,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 15/63/15probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700119.247,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 15/63/15probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700119.752,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 16/64/16probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700120.257,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 16/64/16probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700120.763,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 17/65/17probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700121.268,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 17/65/17probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700121.774,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 18/66/18probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700122.278,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 18/66/18probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700122.784,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 19/67/19probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700123.29,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 19/67/19probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700123.795,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 20/68/20probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700124.302,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 20/68/20probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700124.806,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 21/69/21probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700125.312,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 21/69/21probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700125.817,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 22/70/22probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700126.325,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 22/70/22probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700126.829,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 23/71/23probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700127.335,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 23/71/23probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700127.84,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 24/72/24probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700128.346,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 24/72/24probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700128.851,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 25/73/25probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700129.357,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 25/73/25probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700129.863,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 26/74/26probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700130.367,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 26/74/26probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700130.872,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 27/75/27probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700131.377,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 27/75/27probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700131.883,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 28/76/28probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700132.388,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 28/76/28probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700132.894,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 29/77/29probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700133.398,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 29/77/29probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700133.903,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 30/78/30probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700134.408,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 30/78/30probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700134.915,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 31/79/31probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700135.42,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 31/79/31probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700135.926,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 32/80/32probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700136.434,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 32/80/32probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700136.939,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 33/81/33probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700137.445,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 33/81/33probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700137.952,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 34/82/34probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700138.459,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 34/83/34probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700138.964,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 35/83/35probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700139.471,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 35/84/35probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700139.979,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 36/84/36probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700140.484,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 36/85/36probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700140.991,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 37/85/37probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700141.498,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 37/86/37probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700142.003,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 38/86/38probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700142.509,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 38/87/38probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700143.015,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 39/87/39probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700143.52,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 39/88/39probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700144.026,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 40/88/40probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700144.535,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 40/89/40probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700145.043,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 41/89/41probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700145.549,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 41/90/41probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700146.058,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 42/90/42probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700146.564,
+   "vecino_estado": "FAILED",
+   "vecino_linea": "10.255.0.5  used 42/91/42probes 3 FAILED proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700147.073,
+   "vecino_estado": null,
+   "vecino_linea": null,
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700147.576,
+   "vecino_estado": null,
+   "vecino_linea": null,
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700148.082,
+   "vecino_estado": null,
+   "vecino_linea": null,
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700148.587,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 0/60/0probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700149.092,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 0/60/0probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700149.598,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 1/61/1probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700150.104,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 1/61/1probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700150.609,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 2/62/2probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700151.115,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 2/62/2probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700151.624,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 3/63/3probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700152.129,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 3/63/3probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700152.638,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 4/64/4probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700153.144,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 4/64/4probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700153.651,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 5/65/5probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700154.157,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 5/65/5probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700154.662,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 6/66/6probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700155.169,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 6/66/6probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700155.673,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 7/67/7probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700156.179,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 7/67/7probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700156.685,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 8/68/8probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700157.191,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 8/68/8probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700157.697,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 9/69/9probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700158.204,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 9/69/9probes 0 STALE",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700158.712,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/70/0probes 0 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700159.217,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/70/0probes 0 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700159.722,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/71/1probes 0 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700160.228,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/71/1probes 0 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700160.733,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/72/2probes 0 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700161.238,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/72/2probes 0 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700161.743,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/73/3probes 0 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700162.249,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/73/3probes 0 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700162.755,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/74/4probes 0 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700163.264,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/74/4probes 0 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700163.77,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700164.277,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700164.784,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/1/1probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700165.289,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/1/1probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700165.795,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/2/2probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700166.302,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/2/2probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700166.809,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/3/3probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700167.315,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/3/3probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700167.82,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/4/4probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700168.328,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/4/4probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700168.835,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/5/5probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700169.342,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/5/5probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700169.848,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/6/6probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700170.353,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/6/6probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700170.861,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/7/7probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700171.366,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/7/7probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700171.874,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/8/8probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700172.379,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/8/8probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700172.886,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/9/9probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700173.391,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 5/9/9probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700173.896,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 5/10/10probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700174.402,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 6/10/10probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700174.909,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 6/11/11probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700175.414,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 7/11/11probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700175.92,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 7/12/12probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700176.426,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 8/12/12probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700176.933,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 8/13/13probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700177.44,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 9/13/13probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700177.946,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 9/14/14probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700178.454,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/14/14probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700178.959,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/15/15probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700179.467,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/15/15probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700179.973,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/16/16probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700180.481,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/16/16probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700180.987,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/17/17probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700181.492,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/18/18probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700181.996,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/18/18probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700182.502,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/19/19probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700183.007,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/19/19probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700183.514,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 5/20/20probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700184.019,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 5/20/20probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700184.528,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 6/21/21probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700185.033,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 6/21/21probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700185.538,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 7/22/22probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700186.044,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 7/22/22probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700186.551,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 8/23/0probes 1 STALE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700187.056,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 8/23/0probes 1 STALE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700187.562,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 9/24/1probes 1 STALE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700188.068,
+   "vecino_estado": "STALE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  used 9/24/1probes 1 STALE proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700188.573,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/25/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700189.08,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/25/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700189.587,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/26/1probes 1 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700190.097,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/26/1probes 1 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700190.604,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/27/2probes 1 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700191.108,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/27/2probes 1 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700191.615,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/28/3probes 1 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700192.12,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/28/3probes 1 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700192.625,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/29/4probes 1 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700193.133,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/29/4probes 1 DELAY proto zebra",
+   "camino": "10.255.0.21 eth2",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700193.639,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/30/5probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700194.148,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700194.654,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700195.161,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/1/1probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700195.669,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/1/1probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700196.175,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/2/2probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700196.682,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/2/2probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700197.188,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/3/3probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700197.693,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/4/4probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700198.198,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/4/4probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700198.703,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 5/5/5probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700199.21,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 5/5/5probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700199.715,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 6/6/6probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700200.221,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 6/6/6probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700200.726,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 7/7/7probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700201.232,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 7/7/7probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700201.737,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 8/8/8probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700202.242,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 8/8/8probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700202.75,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 9/9/9probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700203.255,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 9/9/9probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700203.763,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 10/10/10probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700204.268,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 10/10/10probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700204.774,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 11/11/11probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700205.28,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 11/11/11probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700205.785,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 12/12/12probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700206.293,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 12/12/12probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700206.798,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 13/13/13probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700207.305,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 13/13/13probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700207.81,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 14/14/14probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700208.316,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 14/14/14probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700208.821,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 15/15/15probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700209.329,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 15/15/15probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700209.836,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 16/16/16probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700210.346,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 16/16/16probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700210.853,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 17/17/17probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700211.356,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 17/17/17probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700211.861,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 18/18/18probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700212.366,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 18/18/18probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700212.871,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 19/19/19probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700213.376,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 19/19/19probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700213.882,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 20/20/20probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700214.386,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 20/20/20probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700214.892,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 21/21/21probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700215.397,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 21/21/21probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700215.902,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 22/22/22probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700216.407,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 22/22/22probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700216.913,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/23/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700217.417,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/23/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700217.924,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/24/1probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700218.428,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/24/1probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700218.934,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/25/2probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700219.443,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/25/2probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700219.948,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/26/3probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700220.453,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/26/3probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700220.958,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/27/4probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700221.465,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/27/4probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700221.97,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700222.475,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700222.98,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/1/1probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700223.486,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/1/1probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700223.992,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/2/2probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700224.497,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/2/2probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700225.002,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/3/3probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700225.507,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/3/3probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700226.012,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/4/4probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700226.518,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/4/4probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700227.023,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 5/5/5probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700227.528,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 5/5/5probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700228.034,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 6/6/6probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700228.539,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 6/6/6probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700229.044,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 7/7/7probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700229.549,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 7/7/7probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700230.054,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 8/8/8probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700230.562,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 8/8/8probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700231.066,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 9/9/9probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700231.57,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 9/9/9probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700232.075,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 10/10/10probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700232.58,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 10/10/10probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700233.085,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 11/11/11probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700233.591,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 11/11/11probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700234.097,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 12/12/12probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700234.602,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 12/12/12probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700235.107,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 13/13/13probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700235.612,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 13/13/13probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700236.117,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 14/14/14probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700236.622,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 14/14/14probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700237.129,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 15/15/15probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700237.632,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 15/15/15probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700238.137,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 16/16/16probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700238.643,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 16/16/16probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700239.149,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 17/17/17probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700239.654,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 17/17/17probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700240.16,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 18/18/18probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700240.665,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 18/18/18probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700241.17,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 19/19/19probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700241.675,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 19/19/19probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700242.181,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 20/20/20probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700242.686,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 20/20/20probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700243.191,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 21/21/21probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700243.697,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 21/21/21probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700244.202,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 22/22/22probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700244.707,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 22/22/22probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700245.213,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/23/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700245.719,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/23/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700246.223,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/24/1probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700246.728,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/24/1probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700247.233,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/25/2probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700247.739,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/25/2probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700248.244,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/26/3probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700248.749,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/26/3probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700249.255,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/27/4probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700249.759,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/27/4probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700250.264,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700250.769,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700251.274,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/1/1probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700251.78,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/1/1probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700252.286,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/2/2probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700252.791,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 2/2/2probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700253.296,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/3/3probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700253.802,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 3/3/3probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700254.307,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/4/4probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700254.812,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 4/4/4probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700255.317,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 5/5/5probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700255.822,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 5/5/5probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700256.327,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 6/6/6probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700256.833,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 6/6/6probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700257.338,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 7/7/7probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700257.843,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 7/7/7probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700258.349,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 8/8/8probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700258.854,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 8/8/8probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700259.36,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 9/9/9probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700259.865,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 9/9/9probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700260.37,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 10/10/10probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700260.875,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 10/10/10probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700261.38,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 11/11/11probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700261.885,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 11/11/11probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700262.39,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 12/12/12probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700262.896,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 12/12/12probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700263.401,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 13/13/13probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700263.907,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 13/13/13probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700264.413,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 14/14/14probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700264.919,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 14/14/14probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700265.424,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 15/15/15probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700265.929,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 15/15/15probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700266.434,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 16/16/16probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700266.94,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 16/16/16probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700267.445,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 17/17/17probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700267.95,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 17/17/17probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700268.456,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 18/18/18probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700268.963,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 18/18/18probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700269.469,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 19/19/19probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700269.974,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 19/19/19probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700270.48,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 20/20/20probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700270.985,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 20/20/20probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700271.49,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 21/21/21probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700271.996,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 21/21/21probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700272.502,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 22/22/22probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700273.008,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 22/22/22probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700273.513,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/23/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700274.018,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/24/0probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700274.524,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/24/1probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700275.031,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/25/1probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700275.535,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/25/2probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700276.04,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/26/2probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700276.545,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/26/3probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700277.052,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/27/3probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700277.559,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/27/4probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700278.064,
+   "vecino_estado": "DELAY",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/28/5probes 1 DELAY proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700278.569,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700279.074,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 0/0/0probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  },
+  {
+   "t": 1795700279.589,
+   "vecino_estado": "REACHABLE",
+   "vecino_linea": "10.255.0.5 lladdr 02:42:f5:d5:67:01  ref 1 used 1/1/1probes 1 REACHABLE proto zebra",
+   "camino": "10.255.0.5 eth1",
+   "nexthops": [
+    "id 62 via 10.255.0.5 dev eth1 scope link proto zebra",
+    "id 63 via 10.255.0.21 dev eth2 scope link proto zebra",
+    "id 64 group 62/63 proto zebra"
+   ]
+  }
+ ]
+}

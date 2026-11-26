@@ -1,0 +1,999 @@
+{
+ "escenario": "E2c",
+ "descripcion": "Caída del enlace L3 de distribución D1A↔C1 (lado de capa 3)",
+ "perfil": "P0",
+ "metodo": "F-S",
+ "run": "run-02",
+ "inicio": "2026-11-26T08:27:49-0500",
+ "unidades": "ms",
+ "computadora": {
+  "hostname": "carlos-Pro",
+  "placa": "ASUSTeK COMPUTER INC. P8H61-M LX R2.0",
+  "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+  "nucleo": "7.0.0-44-generic"
+ },
+ "versiones": {
+  "gns3server": "2.2.61",
+  "docker": "Docker version 29.10.0, build fdd4b8e",
+  "imagenes": {
+   "quay.io/frrouting/frr:10.7.1": "sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+   "campus-ovs:1.0": "sha256:231600b07c497ac570454168bb58dbbfe8266a4bdafd4452ebb1686e652292d5",
+   "campus-host:1.0": "sha256:048fea983dcf41da04aff48ba03e1a2126c2cad47ef2e2ac1c9caaab6a734ea2"
+  }
+ },
+ "commit": "6785b007464e0b70893199cd3215929b5503ea31",
+ "arbol_modificado": true,
+ "parametros": {
+  "sonda": "fping -l -p 10 -t 1000 -D, un proceso por destino",
+  "sondas": [
+   {
+    "host": "H20",
+    "destinos": [
+     "10.20.100.11",
+     "10.10.20.1"
+    ],
+    "rol": "referencia"
+   },
+   {
+    "host": "H10",
+    "destinos": [
+     "10.20.100.11"
+    ],
+    "rol": "cruza la falla"
+   }
+  ],
+  "fondo": "sin tráfico de fondo: el 30 % de la capacidad escalada depende de D-06/D-10 (pendiente)",
+  "espera_pre_s": 10,
+  "espera_falla_s": 60,
+  "recuperacion_min_s": 60,
+  "fib_multipath_hash_policy": {
+   "D1A-R": "0",
+   "D2A-R": "0",
+   "C1": "0",
+   "C2": "0"
+  },
+  "enlace": "C11-D1A-R1",
+  "extremo_inyeccion": "ninguno: suspend link actúa sobre el enlace (los dos extremos conservan la portadora, V-01)"
+ },
+ "anclaje": {
+  "desfase_ms": 3.58,
+  "detalle": {
+   "pares": 7,
+   "mediana": 3.58,
+   "min": 2.873,
+   "max": 3.752
+  },
+  "criterio": "primer LSU enviado tras t0 por router e interfaz: t(captura) − t(log)",
+  "archivo": "v02.json"
+ },
+ "sondas_previas_eliminadas": true,
+ "temporizadores": {
+  "perfil": "P0",
+  "esperados": {
+   "ospf_hello_ms": 10000,
+   "ospf_dead_s": 40,
+   "spf_throttle_ms": null,
+   "vrrp_anuncio_ms": 1000,
+   "vrrp_preempt": true,
+   "lacp_rate": "fast",
+   "rstp_hello_s": 2
+  },
+  "lectura": {
+   "D1A-R": {
+    "ospf": {
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ],
+    "vrrp": {
+     "10": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Master"
+     },
+     "20": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Master"
+     },
+     "30": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Master"
+     },
+     "40": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Master"
+     }
+    }
+   },
+   "D2B-R": {
+    "ospf": {
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ],
+    "vrrp": {
+     "100": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Backup"
+     }
+    }
+   },
+   "D2A-R": {
+    "ospf": {
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ],
+    "vrrp": {
+     "10": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Backup"
+     },
+     "20": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Backup"
+     },
+     "30": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Backup"
+     },
+     "40": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Backup"
+     }
+    }
+   },
+   "D1B-R": {
+    "ospf": {
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ],
+    "vrrp": {
+     "100": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Master"
+     }
+    }
+   },
+   "C2": {
+    "ospf": {
+     "eth0": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth3": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth4": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ]
+   },
+   "C1": {
+    "ospf": {
+     "eth0": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth3": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth4": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ]
+   },
+   "AA2": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {}
+   },
+   "AA3": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {}
+   },
+   "AB1": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {}
+   },
+   "D2A-SW": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {
+     "po1": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     }
+    }
+   },
+   "AA1": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {
+     "po1": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     }
+    }
+   },
+   "D1B-SW": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {
+     "po1": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     }
+    }
+   },
+   "D2B-SW": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {
+     "po1": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     }
+    }
+   },
+   "D1A-SW": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {
+     "po1": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     },
+     "po2": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     }
+    }
+   }
+  },
+  "discrepancias": [],
+  "texto": "temporizadores-pre/<nodo>.txt",
+  "aplicacion_del_perfil": null
+ },
+ "cruce_de_la_falla": [
+  {
+   "host": "H10",
+   "requisito": {
+    "p2p": [
+     "D1A-R",
+     "C1"
+    ]
+   },
+   "caminos": {
+    "10.20.100.11": {
+     "ida": [
+      {
+       "router": "D1A-R",
+       "orden": "ip route get 10.20.100.11 from 10.10.10.11 iif eth0.10",
+       "salida": "10.20.100.11 from 10.10.10.11 via 10.255.0.5 dev eth1 ",
+       "dev": "eth1",
+       "siguiente": "C1"
+      },
+      {
+       "router": "C1",
+       "orden": "ip route get 10.20.100.11 from 10.10.10.11 iif eth1",
+       "salida": "10.20.100.11 from 10.10.10.11 via 10.255.0.14 dev eth3 ",
+       "dev": "eth3",
+       "siguiente": "D1B-R"
+      },
+      {
+       "router": "D1B-R",
+       "orden": "ip route get 10.20.100.11 from 10.10.10.11 iif eth1",
+       "salida": "10.20.100.11 from 10.10.10.11 dev vrrp4-100 ",
+       "dev": "vrrp4-100",
+       "siguiente": "conectado"
+      }
+     ],
+     "vuelta": [
+      {
+       "router": "D1B-R",
+       "orden": "ip route get 10.10.10.11 from 10.20.100.11 iif eth0.100",
+       "salida": "10.10.10.11 from 10.20.100.11 via 10.255.0.13 dev eth1 ",
+       "dev": "eth1",
+       "siguiente": "C1"
+      },
+      {
+       "router": "C1",
+       "orden": "ip route get 10.10.10.11 from 10.20.100.11 iif eth3",
+       "salida": "10.10.10.11 from 10.20.100.11 via 10.255.0.10 dev eth2 ",
+       "dev": "eth2",
+       "siguiente": "D2A-R"
+      },
+      {
+       "router": "D2A-R",
+       "orden": "ip route get 10.10.10.11 from 10.20.100.11 iif eth1",
+       "salida": "10.10.10.11 from 10.20.100.11 dev eth0.10 ",
+       "dev": "eth0.10",
+       "siguiente": "conectado"
+      }
+     ]
+    }
+   },
+   "cruza": true,
+   "motivos": [
+    "P2P D1A-R-C1 en el camino L3: True"
+   ]
+  }
+ ],
+ "v02": {
+  "depuracion": [
+   "debug ospf event",
+   "debug ospf nsm",
+   "debug ospf packet ls-update send",
+   "debug zebra rib"
+  ],
+  "activacion": {
+   "C2": {
+    "t_ms": 1795699752839,
+    "offset": 14943,
+    "errores": []
+   },
+   "C1": {
+    "t_ms": 1795699752858,
+    "offset": 121719,
+    "errores": []
+   },
+   "D2A-R": {
+    "t_ms": 1795699752877,
+    "offset": 389918,
+    "errores": []
+   },
+   "D1A-R": {
+    "t_ms": 1795699752903,
+    "offset": 601505,
+    "errores": []
+   }
+  },
+  "no_recogidos_detenidos": [],
+  "desactivacion": {
+   "C2": {
+    "t_ms": 1795699813373,
+    "offset": null,
+    "errores": []
+   },
+   "C1": {
+    "t_ms": 1795699813403,
+    "offset": null,
+    "errores": []
+   },
+   "D1A-R": {
+    "t_ms": 1795699813408,
+    "offset": null,
+    "errores": []
+   },
+   "D2A-R": {
+    "t_ms": 1795699813419,
+    "offset": null,
+    "errores": []
+   }
+  },
+  "logs": {
+   "C2": "frr/C2.log",
+   "C1": "frr/C1.log",
+   "D2A-R": "frr/D2A-R.log",
+   "D1A-R": "frr/D1A-R.log"
+  },
+  "referencia": "t0_evidencia",
+  "t_det_ms": 32400,
+  "por_router": {
+   "C1": {
+    "vecino": "10.0.0.11",
+    "prefijo": "10.10.10.0/24",
+    "t_det_ms": 34910,
+    "t_spf_ms": 3,
+    "t_fib_ms": null,
+    "t_ruta_ms": 32420,
+    "ruta_por": "LSU de otro router (antes de la detección propia)",
+    "evento_det": "NSM[eth1:10.255.0.5:10.0.0.11:default]: Full (InactivityTimer)"
+   },
+   "D1A-R": {
+    "vecino": "10.0.0.1",
+    "prefijo": "10.20.100.0/24",
+    "t_det_ms": 32400,
+    "t_spf_ms": 2,
+    "t_fib_ms": 32413,
+    "t_ruta_ms": 32413,
+    "ruta_por": "detección propia",
+    "evento_det": "NSM[eth1:10.255.0.6:10.0.0.1:default]: Full (InactivityTimer)"
+   }
+  },
+  "reanalisis": "26/11/2026: v02.json y por_router recalculados con el criterio de t_ruta_ms (primer cambio de ruta tras t0), mismos logs y capturas"
+ },
+ "t0_orden_ms": 1795699752903,
+ "t0_orden": "2026-11-26T08:29:12.903",
+ "inyeccion": {
+  "orden": "suspend link C11-D1A-R1 (API GNS3)",
+  "duracion_orden_ms": 83
+ },
+ "vigia_base_falla_tramas_s": {
+  "D1A-SW.eth0": 104.9,
+  "D1A-SW.eth1": 203.3,
+  "D1A-SW.eth2": 0.9,
+  "D1A-SW.eth3": 102.5,
+  "D1A-SW.eth4": 1.9,
+  "D1A-SW.eth5": 202.3,
+  "D1A-SW.eth6": 0.0,
+  "D1A-SW.eth7": 0.0,
+  "D2A-SW.eth0": 202.3,
+  "D2A-SW.eth1": 5.7,
+  "D2A-SW.eth2": 0.9,
+  "D2A-SW.eth3": 0.0,
+  "D2A-SW.eth4": 0.0,
+  "D2A-SW.eth5": 0.0,
+  "D2A-SW.eth6": 0.0,
+  "D2A-SW.eth7": 0.0,
+  "D1B-SW.eth0": 101.5,
+  "D1B-SW.eth1": 101.9,
+  "D1B-SW.eth2": 1.9,
+  "D1B-SW.eth3": 200.8,
+  "D1B-SW.eth4": 0.0,
+  "D1B-SW.eth5": 0.0,
+  "D1B-SW.eth6": 0.0,
+  "D1B-SW.eth7": 0.0,
+  "D2B-SW.eth0": 100.2,
+  "D2B-SW.eth1": 3.8,
+  "D2B-SW.eth2": 1.8,
+  "D2B-SW.eth3": 0.0,
+  "D2B-SW.eth4": 0.0,
+  "D2B-SW.eth5": 0.0,
+  "D2B-SW.eth6": 0.0,
+  "D2B-SW.eth7": 0.0,
+  "AA1.eth0": 109.7,
+  "AA1.eth1": 0.9,
+  "AA1.eth2": 7.6,
+  "AA1.eth3": 100.6,
+  "AA1.eth4": 0.0,
+  "AA1.eth5": 0.0,
+  "AA1.eth6": 0.0,
+  "AA1.eth7": 0.0,
+  "AA2.eth0": 205.9,
+  "AA2.eth1": 8.3,
+  "AA2.eth2": 200.4,
+  "AA2.eth3": 0.0,
+  "AA2.eth4": 0.0,
+  "AA2.eth5": 0.0,
+  "AA2.eth6": 0.0,
+  "AA2.eth7": 0.0,
+  "AA3.eth0": 8.5,
+  "AA3.eth1": 7.6,
+  "AA3.eth2": 0.0,
+  "AA3.eth3": 0.0,
+  "AA3.eth4": 0.0,
+  "AA3.eth5": 0.0,
+  "AA3.eth6": 0.0,
+  "AA3.eth7": 0.0,
+  "AB1.eth0": 200.8,
+  "AB1.eth1": 2.8,
+  "AB1.eth2": 198.6,
+  "AB1.eth3": 0.9,
+  "AB1.eth4": 0.0,
+  "AB1.eth5": 0.0,
+  "AB1.eth6": 0.0,
+  "AB1.eth7": 0.0
+ },
+ "vigia_base_restauracion": "máximo por puerto de la base previa y de los últimos 10 s de la falla",
+ "t_restauracion_ms": 1795699815165,
+ "restauracion_completa_ms": 1795699817044,
+ "duracion_orden_restauracion_ms": 1879,
+ "verificacion_recuperacion": {
+  "espera_minima_s": 60,
+  "intentos": [
+   {
+    "inicio_ms": 1795699877765,
+    "fin_ms": 1795699945953,
+    "duracion_ms": 68188,
+    "inicio_respecto_restauracion_ms": 62600,
+    "pass": true
+   }
+  ],
+  "pass": true,
+  "nota": "la duración real del corte en la recuperación está en t_out_preliminar"
+ },
+ "temporizadores_fin": {
+  "discrepancias": [],
+  "texto": "temporizadores-fin/<nodo>.txt",
+  "leido": "2026-11-26T08:32:30.713"
+ },
+ "capturas": [
+  "E2c_P0_F-S_run-02_C1-1-D1A-R1.pcap",
+  "E2c_P0_F-S_run-02_C1-2-D2A-R1.pcap",
+  "E2c_P0_F-S_run-02_C1-eth1-entrada.pcap",
+  "E2c_P0_F-S_run-02_C2-1-D1A-R2.pcap",
+  "E2c_P0_F-S_run-02_C2-2-D2A-R2.pcap"
+ ],
+ "cpu": {
+  "muestras": 204,
+  "media_%": 46.1,
+  "max_%": 77,
+  "supera_85_%": false,
+  "antes": {
+   "muestras": 11,
+   "media_%": 58.8,
+   "max_%": 72
+  },
+  "falla": {
+   "muestras": 64,
+   "media_%": 41.3,
+   "max_%": 77
+  },
+  "recuperacion": {
+   "muestras": 130,
+   "media_%": 48.0,
+   "max_%": 71
+  }
+ },
+ "t_out_preliminar": {
+  "H20→10.20.100.11": {
+   "host": "H20",
+   "destino": "10.20.100.11",
+   "rol": "referencia",
+   "respuestas": 20214,
+   "sondas_por_s": 99.2,
+   "rtt_antes_de_la_falla": {
+    "respuestas": 991,
+    "mediana_ms": 5.03,
+    "media_ms": 5.659,
+    "p95_ms": 9.14,
+    "p99_ms": 15.5,
+    "max_ms": 22.6,
+    "min_ms": 3.37
+   },
+   "rtt_falla": {
+    "respuestas": 6178,
+    "mediana_ms": 4.81,
+    "media_ms": 5.041,
+    "p95_ms": 6.79,
+    "p99_ms": 8.52,
+    "max_ms": 26.2,
+    "min_ms": 3.3
+   },
+   "falla": {
+    "t_out_ms": 0,
+    "t_out_respuestas_ms": 0,
+    "t_out_inicio_respecto_ref_ms": null,
+    "mayor_tramo_ms": 0,
+    "mayor_tramo_inicio_respecto_ref_ms": null,
+    "perdidas_totales": 0,
+    "tramos_con_perdida": [],
+    "t_out_inicio_respecto_t0_evidencia_ms": null
+   },
+   "recuperacion": {
+    "criterio": "tramo más largo entre la restauración y el verde",
+    "ventana_ms": 130788,
+    "t_out_ms": 0,
+    "t_out_respuestas_ms": 0,
+    "t_out_inicio_respecto_ref_ms": null,
+    "perdidas_totales": 0,
+    "tramos_con_perdida": []
+   }
+  },
+  "H20→10.10.20.1": {
+   "host": "H20",
+   "destino": "10.10.20.1",
+   "rol": "referencia",
+   "respuestas": 20212,
+   "sondas_por_s": 99.2,
+   "rtt_antes_de_la_falla": {
+    "respuestas": 990,
+    "mediana_ms": 1.875,
+    "media_ms": 2.194,
+    "p95_ms": 4.02,
+    "p99_ms": 6.39,
+    "max_ms": 9.12,
+    "min_ms": 0.907
+   },
+   "rtt_falla": {
+    "respuestas": 6177,
+    "mediana_ms": 1.86,
+    "media_ms": 1.975,
+    "p95_ms": 2.79,
+    "p99_ms": 3.88,
+    "max_ms": 10.5,
+    "min_ms": 0.866
+   },
+   "falla": {
+    "t_out_ms": 0,
+    "t_out_respuestas_ms": 0,
+    "t_out_inicio_respecto_ref_ms": null,
+    "mayor_tramo_ms": 0,
+    "mayor_tramo_inicio_respecto_ref_ms": null,
+    "perdidas_totales": 0,
+    "tramos_con_perdida": [],
+    "t_out_inicio_respecto_t0_evidencia_ms": null
+   },
+   "recuperacion": {
+    "criterio": "tramo más largo entre la restauración y el verde",
+    "ventana_ms": 130788,
+    "t_out_ms": 0,
+    "t_out_respuestas_ms": 0,
+    "t_out_inicio_respecto_ref_ms": null,
+    "perdidas_totales": 0,
+    "tramos_con_perdida": []
+   }
+  },
+  "H10→10.20.100.11": {
+   "host": "H10",
+   "destino": "10.20.100.11",
+   "rol": "cruza la falla",
+   "respuestas": 17006,
+   "sondas_por_s": 83.4,
+   "rtt_antes_de_la_falla": {
+    "respuestas": 990,
+    "mediana_ms": 4.74,
+    "media_ms": 5.314,
+    "p95_ms": 8.66,
+    "p99_ms": 14.6,
+    "max_ms": 25.8,
+    "min_ms": 3.31
+   },
+   "rtt_falla": {
+    "respuestas": 2961,
+    "mediana_ms": 4.07,
+    "media_ms": 4.517,
+    "p95_ms": 6.77,
+    "p99_ms": 9.72,
+    "max_ms": 26.3,
+    "min_ms": 3.28
+   },
+   "falla": {
+    "t_out_ms": 32110,
+    "t_out_respuestas_ms": 32414,
+    "t_out_inicio_respecto_ref_ms": 19,
+    "mayor_tramo_ms": 32110,
+    "mayor_tramo_inicio_respecto_ref_ms": 19,
+    "perdidas_totales": 3211,
+    "tramos_con_perdida": [
+     {
+      "inicio_ms": 1795699752922,
+      "perdidas": 3211,
+      "t_out_sondas_ms": 32110,
+      "t_out_respuestas_ms": 32414,
+      "inicio_respecto_ref_ms": 19,
+      "inicio_respecto_t0_evidencia_ms": 4
+     }
+    ],
+    "t_out_inicio_respecto_t0_evidencia_ms": 4
+   },
+   "recuperacion": {
+    "criterio": "tramo más largo entre la restauración y el verde",
+    "ventana_ms": 130788,
+    "t_out_ms": 0,
+    "t_out_respuestas_ms": 0,
+    "t_out_inicio_respecto_ref_ms": null,
+    "perdidas_totales": 0,
+    "tramos_con_perdida": []
+   }
+  }
+ },
+ "t0_evidencia_ms": 1795699752918,
+ "t0_evidencia": "2026-11-26T08:29:12.918",
+ "latencia_orden_ms": 15,
+ "t0_evidencia_detalle": {
+  "t0_evidencia_ms": 1795699752918,
+  "t0_evidencia": "2026-11-26T08:29:12.918",
+  "mac_origen": "02:42:af:47:14:01",
+  "captura": "E2c_P0_F-S_run-02_C1-eth1-entrada.pcap",
+  "criterio": "última trama que entra por el extremo no inyectado del enlace que falla (tcpdump -Q in)"
+ },
+ "referencia_descomposicion": "t0_evidencia",
+ "monitor_arp": {
+  "archivo": "monitor-arp.json",
+  "lecturas_por_s": 1.98,
+  "cambios": [
+   {
+    "t_respecto_t0_ms": -10672,
+    "vecino": "DELAY",
+    "camino": "10.255.0.5 eth1"
+   },
+   {
+    "t_respecto_t0_ms": -5612,
+    "vecino": "REACHABLE",
+    "camino": "10.255.0.5 eth1"
+   },
+   {
+    "t_respecto_t0_ms": 32831,
+    "vecino": "REACHABLE",
+    "camino": "10.255.0.21 eth2"
+   },
+   {
+    "t_respecto_t0_ms": 35357,
+    "vecino": "STALE",
+    "camino": "10.255.0.21 eth2"
+   },
+   {
+    "t_respecto_t0_ms": 62681,
+    "vecino": null,
+    "camino": "10.255.0.21 eth2"
+   },
+   {
+    "t_respecto_t0_ms": 64200,
+    "vecino": "STALE",
+    "camino": "10.255.0.21 eth2"
+   },
+   {
+    "t_respecto_t0_ms": 74316,
+    "vecino": "DELAY",
+    "camino": "10.255.0.21 eth2"
+   },
+   {
+    "t_respecto_t0_ms": 79383,
+    "vecino": "REACHABLE",
+    "camino": "10.255.0.21 eth2"
+   },
+   {
+    "t_respecto_t0_ms": 109251,
+    "vecino": "REACHABLE",
+    "camino": "10.255.0.5 eth1"
+   },
+   {
+    "t_respecto_t0_ms": 117348,
+    "vecino": "DELAY",
+    "camino": "10.255.0.5 eth1"
+   },
+   {
+    "t_respecto_t0_ms": 122412,
+    "vecino": "REACHABLE",
+    "camino": "10.255.0.5 eth1"
+   },
+   {
+    "t_respecto_t0_ms": 162344,
+    "vecino": "DELAY",
+    "camino": "10.255.0.5 eth1"
+   },
+   {
+    "t_respecto_t0_ms": 167401,
+    "vecino": "REACHABLE",
+    "camino": "10.255.0.5 eth1"
+   }
+  ],
+  "fin_del_corte_respecto_t0_ms": 32418,
+  "vecino_fallido_respecto_t0_ms": null,
+  "cambio_de_camino_respecto_t0_ms": 32831,
+  "nota": "resolución de 0,5 s (periodo del registro)"
+ },
+ "vigia_base_tramas_s": {
+  "D1A-SW.eth0": 106.8,
+  "D1A-SW.eth1": 208.9,
+  "D1A-SW.eth2": 1.9,
+  "D1A-SW.eth3": 104.9,
+  "D1A-SW.eth4": 0.9,
+  "D1A-SW.eth5": 207.0,
+  "D1A-SW.eth6": 0.0,
+  "D1A-SW.eth7": 0.0,
+  "D2A-SW.eth0": 206.0,
+  "D2A-SW.eth1": 10.3,
+  "D2A-SW.eth2": 0.9,
+  "D2A-SW.eth3": 0.9,
+  "D2A-SW.eth4": 0.0,
+  "D2A-SW.eth5": 0.0,
+  "D2A-SW.eth6": 0.0,
+  "D2A-SW.eth7": 0.0,
+  "D1B-SW.eth0": 101.5,
+  "D1B-SW.eth1": 102.5,
+  "D1B-SW.eth2": 0.9,
+  "D1B-SW.eth3": 202.1,
+  "D1B-SW.eth4": 0.0,
+  "D1B-SW.eth5": 0.0,
+  "D1B-SW.eth6": 0.0,
+  "D1B-SW.eth7": 0.0,
+  "D2B-SW.eth0": 100.6,
+  "D2B-SW.eth1": 3.7,
+  "D2B-SW.eth2": 0.9,
+  "D2B-SW.eth3": 0.0,
+  "D2B-SW.eth4": 0.0,
+  "D2B-SW.eth5": 0.0,
+  "D2B-SW.eth6": 0.0,
+  "D2B-SW.eth7": 0.0,
+  "AA1.eth0": 106.8,
+  "AA1.eth1": 0.9,
+  "AA1.eth2": 8.1,
+  "AA1.eth3": 100.6,
+  "AA1.eth4": 0.0,
+  "AA1.eth5": 0.0,
+  "AA1.eth6": 0.0,
+  "AA1.eth7": 0.0,
+  "AA2.eth0": 207.3,
+  "AA2.eth1": 8.1,
+  "AA2.eth2": 200.1,
+  "AA2.eth3": 0.0,
+  "AA2.eth4": 0.0,
+  "AA2.eth5": 0.0,
+  "AA2.eth6": 0.0,
+  "AA2.eth7": 0.0,
+  "AA3.eth0": 10.3,
+  "AA3.eth1": 10.3,
+  "AA3.eth2": 0.0,
+  "AA3.eth3": 0.0,
+  "AA3.eth4": 0.0,
+  "AA3.eth5": 0.0,
+  "AA3.eth6": 0.0,
+  "AA3.eth7": 0.0,
+  "AB1.eth0": 202.3,
+  "AB1.eth1": 2.8,
+  "AB1.eth2": 199.8,
+  "AB1.eth3": 0.0,
+  "AB1.eth4": 0.0,
+  "AB1.eth5": 0.0,
+  "AB1.eth6": 0.0,
+  "AB1.eth7": 0.0
+ },
+ "fin": "2026-11-26T08:32:31-0500",
+ "restauracion": {
+  "metodo": "evento de portadora (ip link down/up en ambos extremos: router)",
+  "detalle": {
+   "enlaces": [
+    "C11-D1A-R1"
+   ],
+   "interfaces": {
+    "C1": [
+     "eth1"
+    ],
+    "D1A-R": [
+     "eth1"
+    ]
+   },
+   "tipo_extremo": {
+    "C1": "router",
+    "D1A-R": "router"
+   },
+   "t": {
+    "abajo": 1795699815.1646113,
+    "reactivar": 1795699816.3244715,
+    "arriba": 1795699816.9249165
+   }
+  },
+  "vigilancia": {
+   "umbral_bucle_tramas_s": 200,
+   "umbral_sobre_base": true,
+   "bucle_detectado": false,
+   "primer_exceso": null,
+   "pico": [
+    1795699835.01,
+    209.1,
+    "AA2.eth0"
+   ],
+   "muestras": 58
+  }
+ },
+ "bucle_en_restauracion": false,
+ "fase_recuperacion_valida": true,
+ "recuperacion_valida": true,
+ "recuperacion_no_valida_motivos": []
+}
