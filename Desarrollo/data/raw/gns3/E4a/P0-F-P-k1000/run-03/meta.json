@@ -1,0 +1,1701 @@
+{
+ "escenario": "E4a",
+ "descripcion": "Desalineación raíz/FHRP: raíz RSTP en D2A-SW (prioridad 0), maestro VRRP en D1A-R",
+ "perfil": "P0",
+ "metodo": "F-P",
+ "run": "run-03",
+ "inicio": "2026-11-26T12:50:57-0500",
+ "unidades": "ms",
+ "computadora": {
+  "hostname": "carlos-Pro",
+  "placa": "ASUSTeK COMPUTER INC. P8H61-M LX R2.0",
+  "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+  "nucleo": "7.0.0-44-generic"
+ },
+ "versiones": {
+  "gns3server": "2.2.61",
+  "docker": "Docker version 29.10.0, build fdd4b8e",
+  "imagenes": {
+   "quay.io/frrouting/frr:10.7.1": "sha256:e995beaa50fdc9edb35eadcfefa29b7f062cc06f2b812613789b68fa541554d2",
+   "campus-ovs:1.0": "sha256:231600b07c497ac570454168bb58dbbfe8266a4bdafd4452ebb1686e652292d5",
+   "campus-host:1.0": "sha256:048fea983dcf41da04aff48ba03e1a2126c2cad47ef2e2ac1c9caaab6a734ea2"
+  }
+ },
+ "commit": "4e08f698357df3131fbcf2e9230eeda0043d3a7a",
+ "arbol_modificado": true,
+ "parametros": {
+  "fondo_hosts": [
+   "H10",
+   "H20",
+   "H30",
+   "H40"
+  ],
+  "sonda": "fping -l -p 10 -t 1000 -D, un proceso por destino",
+  "sondas": [
+   {
+    "host": "H20",
+    "destinos": [
+     "10.20.100.11",
+     "10.10.20.1"
+    ],
+    "rol": "referencia"
+   }
+  ],
+  "fondo": "T-fondo: 0.3 Mbit/s en total, repartidos entre H10, H20, H30, H40 (0.075 Mbit/s cada uno), iperf3 TCP pausado (-l 1448 --fq-rate) hacia SRV2",
+  "espera_pre_s": 10,
+  "espera_falla_s": 60,
+  "recuperacion_min_s": 60,
+  "fib_multipath_hash_policy": {
+   "D1A-R": "0",
+   "D2A-R": "0",
+   "C1": "0",
+   "C2": "0"
+  },
+  "enlace": "D1A-SW5-AA20"
+ },
+ "conformado": {
+  "k": 1000,
+  "cola_ms": 100,
+  "aplicacion_ok": true,
+  "enlaces": [
+   {
+    "nivel": "distribucion-distribucion",
+    "nodo": "D1A-SW",
+    "interfaz": "po1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D2A-SW"
+   },
+   {
+    "nivel": "distribucion-distribucion",
+    "nodo": "D2A-SW",
+    "interfaz": "po1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D1A-SW"
+   },
+   {
+    "nivel": "distribucion-distribucion",
+    "nodo": "D1B-SW",
+    "interfaz": "po1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D2B-SW"
+   },
+   {
+    "nivel": "distribucion-distribucion",
+    "nodo": "D2B-SW",
+    "interfaz": "po1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D1B-SW"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D1A-SW",
+    "interfaz": "po2",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 2000000,
+    "limite_bytes": 25000,
+    "hacia": "AA1"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA1",
+    "interfaz": "po1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 2000000,
+    "limite_bytes": 25000,
+    "hacia": "D1A-SW"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D2A-SW",
+    "interfaz": "eth3",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "AA1"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA1",
+    "interfaz": "eth2",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "D2A-SW"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D1A-SW",
+    "interfaz": "eth5",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "AA2"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA2",
+    "interfaz": "eth0",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "D1A-SW"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D2A-SW",
+    "interfaz": "eth4",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "AA2"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA2",
+    "interfaz": "eth1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "D2A-SW"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D1A-SW",
+    "interfaz": "eth6",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "AA3"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA3",
+    "interfaz": "eth0",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "D1A-SW"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D2A-SW",
+    "interfaz": "eth5",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "AA3"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA3",
+    "interfaz": "eth1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "D2A-SW"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D1B-SW",
+    "interfaz": "eth3",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "AB1"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AB1",
+    "interfaz": "eth0",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "D1B-SW"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D2B-SW",
+    "interfaz": "eth3",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "AB1"
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AB1",
+    "interfaz": "eth1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_bytes": 12500,
+    "hacia": "D2B-SW"
+   },
+   {
+    "nivel": "nucleo-nucleo",
+    "nodo": "C1",
+    "interfaz": "eth0",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "C2"
+   },
+   {
+    "nivel": "nucleo-nucleo",
+    "nodo": "C2",
+    "interfaz": "eth0",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "C1"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C1",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D1A-R"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D1A-R",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "C1"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C1",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D2A-R"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D2A-R",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "C1"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C1",
+    "interfaz": "eth3",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D1B-R"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D1B-R",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "C1"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C1",
+    "interfaz": "eth4",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D2B-R"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D2B-R",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "C1"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C2",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D1A-R"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D1A-R",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "C2"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C2",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D2A-R"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D2A-R",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "C2"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C2",
+    "interfaz": "eth3",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D1B-R"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D1B-R",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "C2"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C2",
+    "interfaz": "eth4",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "D2B-R"
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D2B-R",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_bytes": 125000,
+    "hacia": "C2"
+   }
+  ],
+  "archivo_aplicacion": "../conformado-aplicar.json",
+  "contadores_pre": {
+   "D1A-SW:po1": [
+    9604,
+    0
+   ],
+   "D2A-SW:po1": [
+    34381,
+    0
+   ],
+   "D1B-SW:po1": [
+    580,
+    0
+   ],
+   "D2B-SW:po1": [
+    22627,
+    0
+   ],
+   "D1A-SW:po2": [
+    4922,
+    0
+   ],
+   "AA1:po1": [
+    2987,
+    0
+   ],
+   "D2A-SW:eth3": [
+    5681,
+    2
+   ],
+   "AA1:eth2": [
+    1073,
+    10
+   ],
+   "D1A-SW:eth5": [
+    33180,
+    40
+   ],
+   "AA2:eth0": [
+    30309,
+    0
+   ],
+   "D2A-SW:eth4": [
+    17242,
+    0
+   ],
+   "AA2:eth1": [
+    15983,
+    0
+   ],
+   "D1A-SW:eth6": [
+    4706,
+    34
+   ],
+   "AA3:eth0": [
+    1641,
+    0
+   ],
+   "D2A-SW:eth5": [
+    4512,
+    8
+   ],
+   "AA3:eth1": [
+    1471,
+    0
+   ],
+   "D1B-SW:eth3": [
+    27520,
+    144
+   ],
+   "AB1:eth0": [
+    26954,
+    0
+   ],
+   "D2B-SW:eth3": [
+    570,
+    0
+   ],
+   "AB1:eth1": [
+    2,
+    0
+   ],
+   "C1:eth0": [
+    38,
+    0
+   ],
+   "C2:eth0": [
+    38,
+    0
+   ],
+   "C1:eth1": [
+    50,
+    0
+   ],
+   "D1A-R:eth1": [
+    22570,
+    0
+   ],
+   "C1:eth2": [
+    4343,
+    0
+   ],
+   "D2A-R:eth1": [
+    152,
+    0
+   ],
+   "C1:eth3": [
+    153,
+    0
+   ],
+   "D1B-R:eth1": [
+    4344,
+    0
+   ],
+   "C1:eth4": [
+    22565,
+    0
+   ],
+   "D2B-R:eth1": [
+    45,
+    0
+   ],
+   "C2:eth1": [
+    47,
+    0
+   ],
+   "D1A-R:eth2": [
+    4348,
+    0
+   ],
+   "C2:eth2": [
+    22620,
+    0
+   ],
+   "D2A-R:eth2": [
+    136,
+    0
+   ],
+   "C2:eth3": [
+    4365,
+    0
+   ],
+   "D1B-R:eth2": [
+    22636,
+    0
+   ],
+   "C2:eth4": [
+    128,
+    0
+   ],
+   "D2B-R:eth2": [
+    40,
+    0
+   ]
+  },
+  "lectura_post_ok": true,
+  "descartes_en_la_ejecucion": {},
+  "enviados_en_la_ejecucion": {
+   "D1A-SW:po1": 7334,
+   "D2A-SW:po1": 33158,
+   "D1B-SW:po1": 346,
+   "D2B-SW:po1": 22813,
+   "D1A-SW:po2": 3097,
+   "AA1:po1": 2116,
+   "D2A-SW:eth3": 5173,
+   "AA1:eth2": 857,
+   "D1A-SW:eth5": 31976,
+   "AA2:eth0": 31169,
+   "D2A-SW:eth4": 15498,
+   "AA2:eth1": 12999,
+   "D1A-SW:eth6": 2100,
+   "AA3:eth0": 1032,
+   "D2A-SW:eth5": 2800,
+   "AA3:eth1": 430,
+   "D1B-SW:eth3": 27445,
+   "AB1:eth0": 27107,
+   "D2B-SW:eth3": 336,
+   "AB1:eth1": 0,
+   "C1:eth0": 23,
+   "C2:eth0": 23,
+   "C1:eth1": 28,
+   "D1A-R:eth1": 22761,
+   "C1:eth2": 4291,
+   "D2A-R:eth1": 61,
+   "C1:eth3": 65,
+   "D1B-R:eth1": 4294,
+   "C1:eth4": 22765,
+   "D2B-R:eth1": 29,
+   "C2:eth1": 29,
+   "D1A-R:eth2": 4261,
+   "C2:eth2": 22837,
+   "D2A-R:eth2": 103,
+   "C2:eth3": 4270,
+   "D1B-R:eth2": 22838,
+   "C2:eth4": 95,
+   "D2B-R:eth2": 24
+  }
+ },
+ "anclaje": {
+  "desfase_ms": null,
+  "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"
+ },
+ "sondas_previas_eliminadas": true,
+ "temporizadores": {
+  "perfil": "P0",
+  "esperados": {
+   "ospf_hello_ms": 10000,
+   "ospf_dead_s": 40,
+   "spf_throttle_ms": null,
+   "vrrp_anuncio_ms": 1000,
+   "vrrp_preempt": true,
+   "lacp_rate": "fast",
+   "rstp_hello_s": 2
+  },
+  "lectura": {
+   "D1B-R": {
+    "ospf": {
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ],
+    "vrrp": {
+     "100": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Master"
+     }
+    }
+   },
+   "D1A-R": {
+    "ospf": {
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ],
+    "vrrp": {
+     "10": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Master"
+     },
+     "20": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Master"
+     },
+     "30": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Master"
+     },
+     "40": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Master"
+     }
+    }
+   },
+   "D2B-R": {
+    "ospf": {
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ],
+    "vrrp": {
+     "100": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Backup"
+     }
+    }
+   },
+   "D2A-R": {
+    "ospf": {
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ],
+    "vrrp": {
+     "10": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Backup"
+     },
+     "20": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Backup"
+     },
+     "30": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Backup"
+     },
+     "40": {
+      "anuncio_ms": 1000,
+      "preempt": true,
+      "estado_v4": "Backup"
+     }
+    }
+   },
+   "C1": {
+    "ospf": {
+     "eth0": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth3": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth4": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ]
+   },
+   "C2": {
+    "ospf": {
+     "eth0": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth1": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth2": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth3": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     },
+     "eth4": {
+      "hello_ms": 10000,
+      "dead_s": 40
+     }
+    },
+    "spf_throttle_ms": [
+     0,
+     50,
+     5000
+    ]
+   },
+   "AB1": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {}
+   },
+   "AA3": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {}
+   },
+   "AA2": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {}
+   },
+   "D2B-SW": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {
+     "po1": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     }
+    }
+   },
+   "D2A-SW": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {
+     "po1": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     }
+    }
+   },
+   "AA1": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {
+     "po1": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     }
+    }
+   },
+   "D1B-SW": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {
+     "po1": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     }
+    }
+   },
+   "D1A-SW": {
+    "rstp_hello_s": [
+     2
+    ],
+    "lacp": {
+     "po1": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     },
+     "po2": {
+      "rate": "fast",
+      "actor_timeout_corto": [
+       true,
+       true
+      ],
+      "socio_timeout_corto": [
+       true,
+       true
+      ]
+     }
+    }
+   }
+  },
+  "discrepancias": [],
+  "texto": "temporizadores-pre/<nodo>.txt",
+  "aplicacion_del_perfil": null
+ },
+ "cruce_de_la_falla": [
+  {
+   "host": "H20",
+   "requisito": {
+    "capa2": true
+   },
+   "caminos": {
+    "10.20.100.11": {
+     "ida": [
+      {
+       "router": "D1A-R",
+       "orden": "ip route get 10.20.100.11 from 10.10.20.11 iif eth0.20",
+       "salida": "10.20.100.11 from 10.10.20.11 via 10.255.0.5 dev eth1 ",
+       "dev": "eth1",
+       "siguiente": "C1"
+      },
+      {
+       "router": "C1",
+       "orden": "ip route get 10.20.100.11 from 10.10.20.11 iif eth1",
+       "salida": "10.20.100.11 from 10.10.20.11 via 10.255.0.18 dev eth4 ",
+       "dev": "eth4",
+       "siguiente": "D2B-R"
+      },
+      {
+       "router": "D2B-R",
+       "orden": "ip route get 10.20.100.11 from 10.10.20.11 iif eth1",
+       "salida": "10.20.100.11 from 10.10.20.11 dev eth0.100 ",
+       "dev": "eth0.100",
+       "siguiente": "conectado"
+      }
+     ],
+     "vuelta": [
+      {
+       "router": "D1B-R",
+       "orden": "ip route get 10.10.20.11 from 10.20.100.11 iif eth0.100",
+       "salida": "10.10.20.11 from 10.20.100.11 via 10.255.0.29 dev eth2 ",
+       "dev": "eth2",
+       "siguiente": "C2"
+      },
+      {
+       "router": "C2",
+       "orden": "ip route get 10.10.20.11 from 10.20.100.11 iif eth3",
+       "salida": "10.10.20.11 from 10.20.100.11 via 10.255.0.26 dev eth2 ",
+       "dev": "eth2",
+       "siguiente": "D2A-R"
+      },
+      {
+       "router": "D2A-R",
+       "orden": "ip route get 10.10.20.11 from 10.20.100.11 iif eth2",
+       "salida": "10.10.20.11 from 10.20.100.11 dev eth0.20 ",
+       "dev": "eth0.20",
+       "siguiente": "conectado"
+      }
+     ]
+    }
+   },
+   "cruza": true,
+   "motivos": [
+    "puerto raíz de AA2 (eth0) hacia ('D1A-SW', 5): True"
+   ],
+   "capa2": {
+    "switch_acceso": "AA2",
+    "puerto_raiz": "eth0",
+    "vecino": [
+     "D1A-SW",
+     5
+    ]
+   }
+  }
+ ],
+ "instantaneas": {
+  "inicio_antes": {
+   "t_ms": 1795715533135,
+   "po": {
+    "D1A-SW.po1": {
+     "rx_bytes": 6132014,
+     "rx_paq": 35871,
+     "tx_bytes": 1196064,
+     "tx_paq": 12329
+    },
+    "D2A-SW.po1": {
+     "rx_bytes": 1179047,
+     "rx_paq": 12022,
+     "tx_bytes": 6146010,
+     "tx_paq": 36118
+    }
+   }
+  },
+  "t0": {
+   "t_ms": 1795715543171,
+   "po": {
+    "D1A-SW.po1": {
+     "rx_bytes": 6254176,
+     "rx_paq": 37148,
+     "tx_bytes": 1201017,
+     "tx_paq": 12398
+    },
+    "D2A-SW.po1": {
+     "rx_bytes": 1184000,
+     "rx_paq": 12091,
+     "tx_bytes": 6268172,
+     "tx_paq": 37395
+    }
+   },
+   "raiz": {
+    "AA1": false,
+    "AA2": false,
+    "AA3": false,
+    "D1A-SW": true,
+    "D2A-SW": false
+   },
+   "puerto_raiz": {
+    "AA1": "po1",
+    "AA2": "eth0",
+    "AA3": "eth0",
+    "D1A-SW": null,
+    "D2A-SW": "po1"
+   },
+   "fdb": {
+    "AA2": {
+     "VMAC-VRRP-20/20": "eth0",
+     "H20/20": "eth2"
+    },
+    "D1A-SW": {
+     "H20/20": "eth5",
+     "VMAC-VRRP-20/20": "eth0"
+    },
+    "D2A-SW": {
+     "H20/20": "po1",
+     "VMAC-VRRP-20/20": "po1"
+    }
+   }
+  },
+  "fin_falla": {
+   "t_ms": 1795715603893,
+   "po": {
+    "D1A-SW.po1": {
+     "rx_bytes": 9843743,
+     "rx_paq": 50853,
+     "tx_bytes": 1832919,
+     "tx_paq": 18694
+    },
+    "D2A-SW.po1": {
+     "rx_bytes": 1815902,
+     "rx_paq": 18387,
+     "tx_bytes": 9857739,
+     "tx_paq": 51100
+    }
+   },
+   "raiz": {
+    "AA1": false,
+    "AA2": false,
+    "AA3": false,
+    "D1A-SW": false,
+    "D2A-SW": true
+   },
+   "puerto_raiz": {
+    "AA1": "eth2",
+    "AA2": "eth1",
+    "AA3": "eth1",
+    "D1A-SW": "po1",
+    "D2A-SW": null
+   },
+   "fdb": {
+    "AA2": {
+     "VMAC-VRRP-20/20": "eth1",
+     "H20/20": "eth2"
+    },
+    "D1A-SW": {
+     "VMAC-VRRP-20/20": "eth0",
+     "H20/20": "po1"
+    },
+    "D2A-SW": {
+     "VMAC-VRRP-20/20": "po1",
+     "H20/20": "eth4"
+    }
+   }
+  },
+  "restauracion": {
+   "t_ms": 1795715606526,
+   "po": {
+    "D1A-SW.po1": {
+     "rx_bytes": 10000813,
+     "rx_paq": 51449,
+     "tx_bytes": 1860885,
+     "tx_paq": 18973
+    },
+    "D2A-SW.po1": {
+     "rx_bytes": 1843868,
+     "rx_paq": 18666,
+     "tx_bytes": 10014809,
+     "tx_paq": 51696
+    }
+   }
+  },
+  "fin_recuperacion_minima": {
+   "t_ms": 1795715678719,
+   "po": {
+    "D1A-SW.po1": {
+     "rx_bytes": 10907088,
+     "rx_paq": 60509,
+     "tx_bytes": 1908955,
+     "tx_paq": 19587
+    },
+    "D2A-SW.po1": {
+     "rx_bytes": 1891938,
+     "rx_paq": 19280,
+     "tx_bytes": 10921084,
+     "tx_paq": 60756
+    }
+   }
+  }
+ },
+ "t0_orden_ms": 1795715543856,
+ "t0_orden": "2026-11-26T12:52:23.856",
+ "inyeccion": {
+  "orden": "ovs-vsctl set bridge br0 other_config:rstp-priority=4096 en D2A-SW (antes 8192)",
+  "duracion_orden_ms": 64
+ },
+ "vigia_base_falla_tramas_s": {
+  "D1A-SW.eth0": 107.7,
+  "D1A-SW.eth1": 229.3,
+  "D1A-SW.eth2": 2.0,
+  "D1A-SW.eth3": 2.0,
+  "D1A-SW.eth4": 2.0,
+  "D1A-SW.eth5": 0.0,
+  "D1A-SW.eth6": 0.0,
+  "D1A-SW.eth7": 0.0,
+  "D2A-SW.eth0": 131.6,
+  "D2A-SW.eth1": 109.7,
+  "D2A-SW.eth2": 2.0,
+  "D2A-SW.eth3": 16.0,
+  "D2A-SW.eth4": 207.3,
+  "D2A-SW.eth5": 8.0,
+  "D2A-SW.eth6": 0.0,
+  "D2A-SW.eth7": 0.0,
+  "D1B-SW.eth0": 23.9,
+  "D1B-SW.eth1": 109.7,
+  "D1B-SW.eth2": 2.0,
+  "D1B-SW.eth3": 129.6,
+  "D1B-SW.eth4": 0.0,
+  "D1B-SW.eth5": 0.0,
+  "D1B-SW.eth6": 0.0,
+  "D1B-SW.eth7": 0.0,
+  "D2B-SW.eth0": 107.7,
+  "D2B-SW.eth1": 6.0,
+  "D2B-SW.eth2": 2.0,
+  "D2B-SW.eth3": 0.0,
+  "D2B-SW.eth4": 0.0,
+  "D2B-SW.eth5": 0.0,
+  "D2B-SW.eth6": 0.0,
+  "D2B-SW.eth7": 0.0,
+  "AA1.eth0": 10.0,
+  "AA1.eth1": 2.0,
+  "AA1.eth2": 23.9,
+  "AA1.eth3": 10.0,
+  "AA1.eth4": 8.0,
+  "AA1.eth5": 0.0,
+  "AA1.eth6": 0.0,
+  "AA1.eth7": 0.0,
+  "AA2.eth0": 8.0,
+  "AA2.eth1": 215.3,
+  "AA2.eth2": 207.4,
+  "AA2.eth3": 0.0,
+  "AA2.eth4": 0.0,
+  "AA2.eth5": 0.0,
+  "AA2.eth6": 0.0,
+  "AA2.eth7": 0.0,
+  "AA3.eth0": 8.0,
+  "AA3.eth1": 16.0,
+  "AA3.eth2": 8.0,
+  "AA3.eth3": 0.0,
+  "AA3.eth4": 0.0,
+  "AA3.eth5": 0.0,
+  "AA3.eth6": 0.0,
+  "AA3.eth7": 0.0,
+  "AB1.eth0": 129.6,
+  "AB1.eth1": 4.0,
+  "AB1.eth2": 101.7,
+  "AB1.eth3": 27.9,
+  "AB1.eth4": 0.0,
+  "AB1.eth5": 0.0,
+  "AB1.eth6": 0.0,
+  "AB1.eth7": 0.0
+ },
+ "vigia_base_restauracion": "máximo por puerto de la base previa y de los últimos 10 s de la falla",
+ "t_restauracion_ms": 1795715606527,
+ "restauracion_completa_ms": 1795715618719,
+ "duracion_orden_restauracion_ms": 12192,
+ "verificacion_recuperacion": {
+  "espera_minima_s": 60,
+  "intentos": [
+   {
+    "inicio_ms": 1795715678784,
+    "fin_ms": 1795715746714,
+    "duracion_ms": 67930,
+    "inicio_respecto_restauracion_ms": 72257,
+    "pass": true
+   }
+  ],
+  "pass": true,
+  "nota": "la duración real del corte en la recuperación está en t_out_preliminar"
+ },
+ "temporizadores_fin": {
+  "discrepancias": [],
+  "texto": "temporizadores-fin/<nodo>.txt",
+  "leido": "2026-11-26T12:55:51.265"
+ },
+ "capturas": [
+  "E4a_P0_F-P_run-03_AA2-0-D1A-SW5.pcap",
+  "E4a_P0_F-P_run-03_AA2-1-D2A-SW4.pcap",
+  "E4a_P0_F-P_run-03_D1A-SW1-D2A-SW1.pcap",
+  "E4a_P0_F-P_run-03_D1A-SW2-D2A-SW2.pcap"
+ ],
+ "monitor_l2": {
+  "archivo": "monitor-l2.json",
+  "lecturas_por_s": {
+   "AA2": 9.4,
+   "D1A-SW": 9.4,
+   "D2A-SW": 9.4
+  }
+ },
+ "cpu": {
+  "muestras": 216,
+  "media_%": 32.4,
+  "max_%": 65,
+  "supera_85_%": false,
+  "antes": {
+   "muestras": 11,
+   "media_%": 32.6,
+   "max_%": 45
+  },
+  "falla": {
+   "muestras": 64,
+   "media_%": 33.9,
+   "max_%": 65
+  },
+  "recuperacion": {
+   "muestras": 140,
+   "media_%": 31.8,
+   "max_%": 56
+  }
+ },
+ "t_out_preliminar": {
+  "H20→10.20.100.11": {
+   "host": "H20",
+   "destino": "10.20.100.11",
+   "rol": "referencia",
+   "respuestas": 21262,
+   "sondas_por_s": 98.8,
+   "rtt_antes_de_la_falla": {
+    "respuestas": 993,
+    "mediana_ms": 3.69,
+    "media_ms": 4.193,
+    "p95_ms": 8.06,
+    "p99_ms": 11.0,
+    "max_ms": 14.4,
+    "min_ms": 2.56
+   },
+   "rtt_falla": {
+    "respuestas": 6271,
+    "mediana_ms": 3.73,
+    "media_ms": 4.505,
+    "p95_ms": 8.89,
+    "p99_ms": 17.9,
+    "max_ms": 51.6,
+    "min_ms": 2.5
+   },
+   "falla": {
+    "t_out_ms": 0,
+    "t_out_respuestas_ms": 0,
+    "t_out_inicio_respecto_ref_ms": null,
+    "mayor_tramo_ms": 0,
+    "mayor_tramo_inicio_respecto_ref_ms": null,
+    "perdidas_totales": 0,
+    "tramos_con_perdida": []
+   },
+   "recuperacion": {
+    "criterio": "tramo más largo entre la restauración y el verde",
+    "ventana_ms": 140187,
+    "t_out_ms": 1000,
+    "t_out_respuestas_ms": 1030,
+    "t_out_inicio_respecto_ref_ms": 16734,
+    "perdidas_totales": 140,
+    "tramos_con_perdida": [
+     {
+      "inicio_ms": 1795715606798,
+      "perdidas": 1,
+      "t_out_sondas_ms": 10,
+      "t_out_respuestas_ms": 21,
+      "inicio_respecto_ref_ms": 271
+     },
+     {
+      "inicio_ms": 1795715622263,
+      "perdidas": 39,
+      "t_out_sondas_ms": 390,
+      "t_out_respuestas_ms": 405,
+      "inicio_respecto_ref_ms": 15736
+     },
+     {
+      "inicio_ms": 1795715623261,
+      "perdidas": 100,
+      "t_out_sondas_ms": 1000,
+      "t_out_respuestas_ms": 1030,
+      "inicio_respecto_ref_ms": 16734
+     }
+    ]
+   }
+  },
+  "H20→10.10.20.1": {
+   "host": "H20",
+   "destino": "10.10.20.1",
+   "rol": "referencia",
+   "respuestas": 21359,
+   "sondas_por_s": 99.3,
+   "rtt_antes_de_la_falla": {
+    "respuestas": 992,
+    "mediana_ms": 1.41,
+    "media_ms": 1.508,
+    "p95_ms": 2.14,
+    "p99_ms": 2.68,
+    "max_ms": 5.58,
+    "min_ms": 0.968
+   },
+   "rtt_falla": {
+    "respuestas": 6271,
+    "mediana_ms": 1.98,
+    "media_ms": 2.121,
+    "p95_ms": 2.95,
+    "p99_ms": 4.34,
+    "max_ms": 17.8,
+    "min_ms": 1.11
+   },
+   "falla": {
+    "t_out_ms": 0,
+    "t_out_respuestas_ms": 0,
+    "t_out_inicio_respecto_ref_ms": null,
+    "mayor_tramo_ms": 0,
+    "mayor_tramo_inicio_respecto_ref_ms": null,
+    "perdidas_totales": 0,
+    "tramos_con_perdida": []
+   },
+   "recuperacion": {
+    "criterio": "tramo más largo entre la restauración y el verde",
+    "ventana_ms": 140187,
+    "t_out_ms": 380,
+    "t_out_respuestas_ms": 393,
+    "t_out_inicio_respecto_ref_ms": 15743,
+    "perdidas_totales": 40,
+    "tramos_con_perdida": [
+     {
+      "inicio_ms": 1795715622270,
+      "perdidas": 38,
+      "t_out_sondas_ms": 380,
+      "t_out_respuestas_ms": 393,
+      "inicio_respecto_ref_ms": 15743
+     },
+     {
+      "inicio_ms": 1795715623258,
+      "perdidas": 2,
+      "t_out_sondas_ms": 20,
+      "t_out_respuestas_ms": 30,
+      "inicio_respecto_ref_ms": 16731
+     }
+    ]
+   }
+  }
+ },
+ "fondo": {
+  "total_mbit_s": 0.3,
+  "por_host_mbit_s": 0.075,
+  "destino": "SRV2 (10.20.100.12)",
+  "por_host": {
+   "H10": {
+    "intervalos": 213,
+    "error": null,
+    "mbit_s_media_intervalos": 0.0751,
+    "cwnd_bytes": {
+     "media": 14480,
+     "max": 14480,
+     "min": 14480
+    },
+    "rtt_tcp_ms": {
+     "media": 4.29,
+     "max": 11.14
+    },
+    "retransmisiones_intervalos": 0
+   },
+   "H20": {
+    "intervalos": 214,
+    "error": "interrupt - the client has terminated by signal Terminated(15)",
+    "mbit_s_media_intervalos": 0.0751,
+    "cwnd_bytes": {
+     "media": 14480,
+     "max": 14480,
+     "min": 14480
+    },
+    "rtt_tcp_ms": {
+     "media": 3.52,
+     "max": 4.41
+    },
+    "retransmisiones_intervalos": 0,
+    "goodput_mbit_s": 0.0,
+    "retransmisiones": 3
+   },
+   "H30": {
+    "intervalos": 213,
+    "error": null,
+    "mbit_s_media_intervalos": 0.0751,
+    "cwnd_bytes": {
+     "media": 14480,
+     "max": 14480,
+     "min": 14480
+    },
+    "rtt_tcp_ms": {
+     "media": 3.61,
+     "max": 5.54
+    },
+    "retransmisiones_intervalos": 0
+   },
+   "H40": {
+    "intervalos": 214,
+    "error": null,
+    "mbit_s_media_intervalos": 0.0751,
+    "cwnd_bytes": {
+     "media": 14480,
+     "max": 14480,
+     "min": 14480
+    },
+    "rtt_tcp_ms": {
+     "media": 3.62,
+     "max": 5.32
+    },
+    "retransmisiones_intervalos": 0
+   }
+  },
+  "goodput_total_mbit_s": 0.3004,
+  "retransmisiones_total": 0,
+  "ventana": "de t0 a t0 + 60 s (fase de falla)",
+  "nota": "provisional: se reemplazará por G/k por host con los datos del Tema 1"
+ },
+ "e4a": {
+  "raiz_antes": [
+   "D1A-SW"
+  ],
+  "raiz_en_la_falla": [
+   "D2A-SW"
+  ],
+  "puerto_raiz_antes": {
+   "AA1": "po1",
+   "AA2": "eth0",
+   "AA3": "eth0",
+   "D1A-SW": null,
+   "D2A-SW": "po1"
+  },
+  "puerto_raiz_en_la_falla": {
+   "AA1": "eth2",
+   "AA2": "eth1",
+   "AA3": "eth1",
+   "D1A-SW": "po1",
+   "D2A-SW": null
+  },
+  "fdb_antes": {
+   "AA2": {
+    "VMAC-VRRP-20/20": "eth0",
+    "H20/20": "eth2"
+   },
+   "D1A-SW": {
+    "H20/20": "eth5",
+    "VMAC-VRRP-20/20": "eth0"
+   },
+   "D2A-SW": {
+    "H20/20": "po1",
+    "VMAC-VRRP-20/20": "po1"
+   }
+  },
+  "fdb_en_la_falla": {
+   "AA2": {
+    "VMAC-VRRP-20/20": "eth1",
+    "H20/20": "eth2"
+   },
+   "D1A-SW": {
+    "VMAC-VRRP-20/20": "eth0",
+    "H20/20": "po1"
+   },
+   "D2A-SW": {
+    "VMAC-VRRP-20/20": "po1",
+    "H20/20": "eth4"
+   }
+  },
+  "carga_po_antes": {
+   "segundos": 10.0,
+   "D1A-SW.po1": {
+    "rx": {
+     "mbit_s": 0.0974,
+     "paq_s": 127.2
+    },
+    "tx": {
+     "mbit_s": 0.0039,
+     "paq_s": 6.9
+    }
+   },
+   "D2A-SW.po1": {
+    "rx": {
+     "mbit_s": 0.0039,
+     "paq_s": 6.9
+    },
+    "tx": {
+     "mbit_s": 0.0974,
+     "paq_s": 127.2
+    }
+   }
+  },
+  "carga_po_falla": {
+   "segundos": 60.7,
+   "D1A-SW.po1": {
+    "rx": {
+     "mbit_s": 0.4729,
+     "paq_s": 225.7
+    },
+    "tx": {
+     "mbit_s": 0.0833,
+     "paq_s": 103.7
+    }
+   },
+   "D2A-SW.po1": {
+    "rx": {
+     "mbit_s": 0.0833,
+     "paq_s": 103.7
+    },
+    "tx": {
+     "mbit_s": 0.4729,
+     "paq_s": 225.7
+    }
+   }
+  },
+  "carga_po_recuperacion": {
+   "segundos": 72.2,
+   "D1A-SW.po1": {
+    "rx": {
+     "mbit_s": 0.1004,
+     "paq_s": 125.5
+    },
+    "tx": {
+     "mbit_s": 0.0053,
+     "paq_s": 8.5
+    }
+   },
+   "D2A-SW.po1": {
+    "rx": {
+     "mbit_s": 0.0053,
+     "paq_s": 8.5
+    },
+    "tx": {
+     "mbit_s": 0.1004,
+     "paq_s": 125.5
+    }
+   }
+  },
+  "nota": "carga del Po: contadores de /proc/<pid>/net/dev del bond po1 (rx/tx de cada extremo)"
+ },
+ "t0_evidencia_ms": null,
+ "t0_evidencia": null,
+ "latencia_orden_ms": null,
+ "t0_evidencia_detalle": null,
+ "referencia_descomposicion": "t0_orden (no hay evidencia en la captura)",
+ "vigia_base_tramas_s": {
+  "D1A-SW.eth0": 107.7,
+  "D1A-SW.eth1": 129.6,
+  "D1A-SW.eth2": 2.0,
+  "D1A-SW.eth3": 16.0,
+  "D1A-SW.eth4": 2.0,
+  "D1A-SW.eth5": 209.3,
+  "D1A-SW.eth6": 8.0,
+  "D1A-SW.eth7": 0.0,
+  "D2A-SW.eth0": 129.6,
+  "D2A-SW.eth1": 12.0,
+  "D2A-SW.eth2": 2.0,
+  "D2A-SW.eth3": 0.0,
+  "D2A-SW.eth4": 0.0,
+  "D2A-SW.eth5": 0.0,
+  "D2A-SW.eth6": 0.0,
+  "D2A-SW.eth7": 0.0,
+  "D1B-SW.eth0": 23.9,
+  "D1B-SW.eth1": 109.6,
+  "D1B-SW.eth2": 2.0,
+  "D1B-SW.eth3": 129.6,
+  "D1B-SW.eth4": 0.0,
+  "D1B-SW.eth5": 0.0,
+  "D1B-SW.eth6": 0.0,
+  "D1B-SW.eth7": 0.0,
+  "D2B-SW.eth0": 109.6,
+  "D2B-SW.eth1": 6.0,
+  "D2B-SW.eth2": 2.0,
+  "D2B-SW.eth3": 0.0,
+  "D2B-SW.eth4": 0.0,
+  "D2B-SW.eth5": 0.0,
+  "D2B-SW.eth6": 0.0,
+  "D2B-SW.eth7": 0.0,
+  "AA1.eth0": 23.9,
+  "AA1.eth1": 2.0,
+  "AA1.eth2": 12.0,
+  "AA1.eth3": 8.0,
+  "AA1.eth4": 8.0,
+  "AA1.eth5": 0.0,
+  "AA1.eth6": 0.0,
+  "AA1.eth7": 0.0,
+  "AA2.eth0": 215.3,
+  "AA2.eth1": 10.0,
+  "AA2.eth2": 209.3,
+  "AA2.eth3": 0.0,
+  "AA2.eth4": 0.0,
+  "AA2.eth5": 0.0,
+  "AA2.eth6": 0.0,
+  "AA2.eth7": 0.0,
+  "AA3.eth0": 16.0,
+  "AA3.eth1": 10.0,
+  "AA3.eth2": 8.0,
+  "AA3.eth3": 0.0,
+  "AA3.eth4": 0.0,
+  "AA3.eth5": 0.0,
+  "AA3.eth6": 0.0,
+  "AA3.eth7": 0.0,
+  "AB1.eth0": 131.6,
+  "AB1.eth1": 2.0,
+  "AB1.eth2": 101.7,
+  "AB1.eth3": 27.9,
+  "AB1.eth4": 0.0,
+  "AB1.eth5": 0.0,
+  "AB1.eth6": 0.0,
+  "AB1.eth7": 0.0
+ },
+ "fin": "2026-11-26T12:55:52-0500",
+ "restauracion": {
+  "metodo": "prioridad RSTP en 3 pasos: D1A-SW=0 → D2A-SW=8192 → D1A-SW=4096",
+  "detalle": {
+   "pasos": [
+    {
+     "t_ms": 1795715606527,
+     "nodo": "D1A-SW",
+     "prioridad": 0,
+     "orden": "ovs-vsctl set bridge br0 other_config:rstp-priority=0"
+    },
+    {
+     "t_ms": 1795715612589,
+     "nodo": "D2A-SW",
+     "prioridad": 8192,
+     "orden": "ovs-vsctl set bridge br0 other_config:rstp-priority=8192"
+    },
+    {
+     "t_ms": 1795715618654,
+     "nodo": "D1A-SW",
+     "prioridad": 4096,
+     "orden": "ovs-vsctl set bridge br0 other_config:rstp-priority=4096"
+    }
+   ]
+  },
+  "vigilancia": {
+   "umbral_bucle_tramas_s": 200,
+   "umbral_sobre_base": true,
+   "bucle_detectado": false,
+   "primer_exceso": null,
+   "pico": [
+    1795715607.53,
+    215.4,
+    "AA2.eth0"
+   ],
+   "muestras": 144
+  }
+ },
+ "bucle_en_restauracion": false,
+ "fase_recuperacion_valida": true,
+ "recuperacion_valida": true,
+ "recuperacion_no_valida_motivos": []
+}

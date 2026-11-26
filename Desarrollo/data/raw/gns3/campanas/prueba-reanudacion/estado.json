@@ -1,0 +1,143 @@
+{
+ "archivo": "/home/carlos/TESIS/Desarrollo/scripts/campanas/prueba-reanudacion.txt",
+ "inicio": "2026-11-26T12:56:42",
+ "ejecuciones": [
+  {
+   "clave": "E2b P0 F-P --k 1000 --fondo",
+   "hueco": 1,
+   "intento": 1,
+   "inicio": "2026-11-26T12:56:42",
+   "orden": "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py E2b P0 F-P 1 --k 1000 --fondo",
+   "fin": "2026-11-26T13:01:29",
+   "codigo_salida": 0,
+   "salida": "data/raw/gns3/campanas/prueba-reanudacion/salida-E2b_P0_F-P_--k_1000_--fondo-h1-i1-1795715802.log",
+   "run": "E2b/P0-F-P-k1000/run-02",
+   "cpu_fases_max": {
+    "antes": 46,
+    "falla": 58,
+    "recuperacion": 57
+   },
+   "valida": true,
+   "motivos": [],
+   "cpu_max_%": 58,
+   "verificar_ok": true,
+   "estado": "valida"
+  },
+  {
+   "clave": "E2b P0 F-P --k 1000 --fondo",
+   "hueco": 2,
+   "intento": 1,
+   "inicio": "2026-11-26T13:01:29",
+   "orden": "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py E2b P0 F-P 1 --k 1000 --fondo",
+   "carpetas_marcadas": [
+    "E2b/P0-F-P-k1000/run-03"
+   ],
+   "estado": "interrumpida",
+   "fin": "2026-11-26T13:03:32"
+  },
+  {
+   "clave": "E2b P0 F-P --k 1000 --fondo",
+   "hueco": 2,
+   "intento": 1,
+   "inicio": "2026-11-26T13:03:32",
+   "orden": "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py E2b P0 F-P 1 --k 1000 --fondo",
+   "fin": "2026-11-26T13:08:20",
+   "codigo_salida": 0,
+   "salida": "data/raw/gns3/campanas/prueba-reanudacion/salida-E2b_P0_F-P_--k_1000_--fondo-h2-i1-1795716212.log",
+   "run": "E2b/P0-F-P-k1000/run-04",
+   "cpu_fases_max": {
+    "antes": 36,
+    "falla": 59,
+    "recuperacion": 55
+   },
+   "valida": true,
+   "motivos": [],
+   "cpu_max_%": 59,
+   "verificar_ok": true,
+   "estado": "valida"
+  },
+  {
+   "clave": "E2c P0 F-P --k 1000 --fondo",
+   "hueco": 1,
+   "intento": 1,
+   "inicio": "2026-11-26T13:08:20",
+   "orden": "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py E2c P0 F-P 1 --k 1000 --fondo",
+   "fin": "2026-11-26T13:09:37",
+   "codigo_salida": 1,
+   "salida": "data/raw/gns3/campanas/prueba-reanudacion/salida-E2c_P0_F-P_--k_1000_--fondo-h1-i1-1795716500.log",
+   "run": "/home/carlos/TESIS/Desarrollo/scripts/../data/raw/gns3/E2c/P0-F-P-k1000/run-02",
+   "cpu_fases_max": {},
+   "valida": false,
+   "motivos": [
+    "run_escenario.py salió con 1",
+    "abortada: la sonda no cruza el elemento que falla: H10: P2P D1A-R-C1 en el camino L3: False"
+   ],
+   "cpu_max_%": null,
+   "verificar_ok": true,
+   "estado": "no valida"
+  },
+  {
+   "clave": "E2c P0 F-P --k 1000 --fondo",
+   "hueco": 1,
+   "intento": 2,
+   "inicio": "2026-11-26T13:09:37",
+   "orden": "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py E2c P0 F-P 1 --k 1000 --fondo",
+   "fin": "2026-11-26T13:10:54",
+   "codigo_salida": 1,
+   "salida": "data/raw/gns3/campanas/prueba-reanudacion/salida-E2c_P0_F-P_--k_1000_--fondo-h1-i2-1795716577.log",
+   "run": "/home/carlos/TESIS/Desarrollo/scripts/../data/raw/gns3/E2c/P0-F-P-k1000/run-03",
+   "cpu_fases_max": {},
+   "valida": false,
+   "motivos": [
+    "run_escenario.py salió con 1",
+    "abortada: la sonda no cruza el elemento que falla: H10: P2P D1A-R-C1 en el camino L3: False"
+   ],
+   "cpu_max_%": null,
+   "verificar_ok": true,
+   "estado": "no valida"
+  },
+  {
+   "clave": "E2c P0 F-P --k 1000 --fondo",
+   "hueco": 2,
+   "intento": 1,
+   "inicio": "2026-11-26T13:10:54",
+   "orden": "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py E2c P0 F-P 1 --k 1000 --fondo",
+   "fin": "2026-11-26T13:12:11",
+   "codigo_salida": 1,
+   "salida": "data/raw/gns3/campanas/prueba-reanudacion/salida-E2c_P0_F-P_--k_1000_--fondo-h2-i1-1795716654.log",
+   "run": "/home/carlos/TESIS/Desarrollo/scripts/../data/raw/gns3/E2c/P0-F-P-k1000/run-04",
+   "cpu_fases_max": {},
+   "valida": false,
+   "motivos": [
+    "run_escenario.py salió con 1",
+    "abortada: la sonda no cruza el elemento que falla: H10: P2P D1A-R-C1 en el camino L3: False"
+   ],
+   "cpu_max_%": null,
+   "verificar_ok": true,
+   "estado": "no valida"
+  },
+  {
+   "clave": "E2c P0 F-P --k 1000 --fondo",
+   "hueco": 2,
+   "intento": 2,
+   "inicio": "2026-11-26T13:12:11",
+   "orden": "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py E2c P0 F-P 1 --k 1000 --fondo",
+   "fin": "2026-11-26T13:13:29",
+   "codigo_salida": 1,
+   "salida": "data/raw/gns3/campanas/prueba-reanudacion/salida-E2c_P0_F-P_--k_1000_--fondo-h2-i2-1795716731.log",
+   "run": "/home/carlos/TESIS/Desarrollo/scripts/../data/raw/gns3/E2c/P0-F-P-k1000/run-05",
+   "cpu_fases_max": {},
+   "valida": false,
+   "motivos": [
+    "run_escenario.py salió con 1",
+    "abortada: la sonda no cruza el elemento que falla: H10: P2P D1A-R-C1 en el camino L3: False"
+   ],
+   "cpu_max_%": null,
+   "verificar_ok": true,
+   "estado": "no valida"
+  }
+ ],
+ "en_curso": null,
+ "detenida": null,
+ "fin": "2026-11-26T13:13:29"
+}

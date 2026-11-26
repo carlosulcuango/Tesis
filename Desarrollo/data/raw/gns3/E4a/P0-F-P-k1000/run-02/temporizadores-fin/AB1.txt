@@ -1,0 +1,24 @@
+### ovs-appctl rstp/show br0
+---- br0 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   ae:2d:51:b0:38:45
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       eth0
+  root-path-cost  4
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   72:6e:81:5a:2f:4c
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  eth3       Designated Forwarding 2000     128.4
+  eth0       Root       Forwarding 4        128.1
+  eth2       Designated Forwarding 2000     128.2
+  eth1       Alternate  Discarding 4        128.3

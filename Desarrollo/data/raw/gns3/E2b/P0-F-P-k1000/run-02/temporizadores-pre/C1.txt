@@ -1,0 +1,125 @@
+### show ip ospf interface eth0
+eth0 is up
+  ifindex 5788, MTU 1500 bytes, BW 10000 Mbit <UP,LOWER_UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.255.0.1/30, Broadcast 10.255.0.3, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 10.0.0.1, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State Backup, Priority 1
+  Designated Router (ID) 10.0.0.2 Interface Address 10.255.0.2/30
+  Backup Designated Router (ID) 10.0.0.1, Interface Address 10.255.0.1
+  Multicast group memberships: OSPFAllRouters OSPFDesignatedRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 4.803s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+  Graceful Restart hello delay: 10s
+  LSA retransmissions: 2
+
+### show ip ospf interface eth1
+eth1 is up
+  ifindex 5789, MTU 1500 bytes, BW 10000 Mbit <UP,LOWER_UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.255.0.5/30, Broadcast 10.255.0.7, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 10.0.0.1, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State Backup, Priority 1
+  Designated Router (ID) 10.0.0.11 Interface Address 10.255.0.6/30
+  Backup Designated Router (ID) 10.0.0.1, Interface Address 10.255.0.5
+  Multicast group memberships: OSPFAllRouters OSPFDesignatedRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 4.666s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+  Graceful Restart hello delay: 10s
+  LSA retransmissions: 2
+
+### show ip ospf interface eth2
+eth2 is up
+  ifindex 5790, MTU 1500 bytes, BW 10000 Mbit <UP,LOWER_UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.255.0.9/30, Broadcast 10.255.0.11, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 10.0.0.1, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 10.0.0.1 Interface Address 10.255.0.9/30
+  Backup Designated Router (ID) 10.0.0.12, Interface Address 10.255.0.10
+  Multicast group memberships: OSPFAllRouters OSPFDesignatedRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 4.519s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+  Graceful Restart hello delay: 10s
+  LSA retransmissions: 1
+
+### show ip ospf interface eth3
+eth3 is up
+  ifindex 5791, MTU 1500 bytes, BW 10000 Mbit <UP,LOWER_UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.255.0.13/30, Broadcast 10.255.0.15, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 10.0.0.1, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 10.0.0.1 Interface Address 10.255.0.13/30
+  Backup Designated Router (ID) 10.0.0.21, Interface Address 10.255.0.14
+  Saved Network-LSA sequence number 0x80000002
+  Multicast group memberships: OSPFAllRouters OSPFDesignatedRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 4.395s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+  Graceful Restart hello delay: 10s
+  LSA retransmissions: 1
+
+### show ip ospf interface eth4
+eth4 is up
+  ifindex 5792, MTU 1500 bytes, BW 10000 Mbit <UP,LOWER_UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.255.0.17/30, Broadcast 10.255.0.19, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 10.0.0.1, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State DR, Priority 1
+  Designated Router (ID) 10.0.0.1 Interface Address 10.255.0.17/30
+  Backup Designated Router (ID) 10.0.0.22, Interface Address 10.255.0.18
+  Saved Network-LSA sequence number 0x80000002
+  Multicast group memberships: OSPFAllRouters OSPFDesignatedRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 4.231s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+  Graceful Restart hello delay: 10s
+  LSA retransmissions: 1
+
+### show ip ospf
+OSPF Routing Process, Router ID: 10.0.0.1
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 2
+ SPF algorithm last executed 17m37s ago
+ Last SPF duration 133 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ Number of external LSA 0. Checksum Sum 0x00000000
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 1
+ Area ID: 0.0.0.0 (Backbone)
+   Number of interfaces in this area: Total: 6, Active: 6
+   Number of fully adjacent neighbors in this area: 5
+   Area has no authentication
+   SPF algorithm executed 28 times
+   Number of LSA 15
+   Number of router LSA 6. Checksum Sum 0x00038f6d
+   Number of network LSA 9. Checksum Sum 0x00052f4c
+   Number of summary LSA 0. Checksum Sum 0x00000000
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+### show running-config (temporizadores)
+interface eth0
+interface eth1
+interface eth2
+interface eth3
+interface eth4
+interface lo

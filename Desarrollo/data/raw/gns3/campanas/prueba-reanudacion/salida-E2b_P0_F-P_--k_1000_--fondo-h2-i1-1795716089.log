@@ -1,0 +1,20 @@
+conformado k = 1:1000 aplicado y leído de vuelta (38 extremos)
+RF-04 PASS
+RF-05 PASS
+RF-06 PASS
+RF-02 PASS
+RF-07 PASS
+ABORTADA: KeyboardInterrupt()
+conformado retirado: sin htb en ningún extremo
+Traceback (most recent call last):
+  File "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py", line 1478, in <module>
+    main()
+    ~~~~^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py", line 1448, in main
+    meta = ejecucion(pid, nombre_esc, perfil, metodo, d, fondo)
+  File "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py", line 955, in ejecucion
+    return _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas, f_fping, vmstat, f_cpu)
+  File "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py", line 1049, in _ejecucion_medida
+    time.sleep(max(0, ESPERA_FALLA_S - ESPERA_PRE_S - (time.time() - t0)))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

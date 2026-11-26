@@ -88,3 +88,12 @@ Al subir la prioridad de D2A‑SW de 0 a 8192, D2A‑SW anuncia ya a +0,6 s su n
   - (c) aceptar el bucle como hallazgo y dejar la recuperación marcada como no válida.
 - **E4a, n = 1:** repetir para confirmar el conteo a infinito y el corte de 26 s.
 - **Corte de 26,4 s tras el bucle:** comprobarlo con las tablas MAC (`--monitor-l2`).
+
+## Decisión del usuario (26/11/2026)
+
+- La ejecución `E4a/P0-F-P-k1000/run-01` (inyección con D2A‑SW a 0 y restauración en un solo paso) **queda como hallazgo documentado y no se repite**:
+  - conteo a infinito de RSTP al empeorar la prioridad de la raíz;
+  - bucle transitorio;
+  - corte de 26,4 s;
+  - BPDU en `bpdu-restauracion.txt`.
+- La restauración pasa a la **opción b**: ver `../E4a-opcion-b/resultado.md`.

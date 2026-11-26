@@ -137,20 +137,30 @@ ESCENARIOS = {
         "estado": ["AA2", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A,
     },
     "E4a": {
-        # §9.2: la raíz RSTP pasa a D2A-SW por prioridad y el maestro VRRP sigue en D1A-R. ELECCIÓN: prioridad 0 en
-        # D2A-SW (D1A-SW tiene 4096); se restaura a la de modelo.py (8192). Camino esperado de H20 hacia su puerta
-        # de enlace: AA2 → D2A-SW → Po D2A-SW–D1A-SW → D1A-SW → D1A-R. Antes de inyectar, la sonda debe ir por el
-        # uplink preferido (AA2 eth0 → D1A-SW).
+        # §9.2: la raíz RSTP pasa a D2A-SW por prioridad y el maestro VRRP sigue en D1A-R. Camino esperado de H20
+        # hacia su puerta de enlace: AA2 → D2A-SW → Po D2A-SW–D1A-SW → D1A-SW → D1A-R. Antes de inyectar, la sonda
+        # debe ir por el uplink preferido (AA2 eth0 → D1A-SW).
+        # Restauración, opción b (decisión del usuario, 26/11/2026): primero D1A-SW a una prioridad mejor que la de
+        # D2A-SW, luego D2A-SW a 8192 y al final D1A-SW a su prioridad base. Devolver la raíz empeorando su
+        # prioridad (run-01, D2A-SW 0 → 8192 siendo raíz) produjo un conteo a infinito de RSTP y un bucle.
+        # ELECCIÓN: inyección con D2A-SW a 4096 (empata con D1A-SW y gana por MAC: 96:f2:f0:fc:e8:4d <
+        # f2:ef:36:93:03:42), para que D1A-SW pueda ponerse por delante con 0. Con D2A-SW a 0 (run-01) no hay
+        # prioridad mejor y el desempate por MAC favorece a D2A-SW.
         "descripcion": "Desalineación raíz/FHRP: raíz RSTP en D2A-SW (prioridad 0), maestro VRRP en D1A-R",
         "tipo": "raiz", "metodos": {"F-P"},
         "sondas": [dict(H20_REF, cruza={"capa2": True})],
-        "enlace": ("D1A-SW", 5, "AA2", 0), "nueva_raiz": ("D2A-SW", 0),
+        "enlace": ("D1A-SW", 5, "AA2", 0), "nueva_raiz": ("D2A-SW", 4096),
+        "restauracion_raiz": [("D1A-SW", 0), ("D2A-SW", None), ("D1A-SW", None)], "pausa_pasos_s": 6,
         "instantaneas": {"po": [("D1A-SW", "po1"), ("D2A-SW", "po1")], "accesos": ["AA1", "AA2", "AA3"],
                          "fdb": ["AA2", "D2A-SW", "D1A-SW"],
                          "macs": {"00:00:5e:00:01:14": "VMAC-VRRP-20", "H20": None}},
         "capturas": [("AA2", "eth0", "AA2-0-D1A-SW5"), ("AA2", "eth1", "AA2-1-D2A-SW4"),
                      ("D1A-SW", "eth1", "D1A-SW1-D2A-SW1"), ("D1A-SW", "eth2", "D1A-SW2-D2A-SW2")],
         "estado": ["AA1", "AA2", "AA3", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A,
+        # --monitor-l2: los tres switches del camino de H20 (cada uno añade un bucle de 10 lecturas/s)
+        "monitor_l2": {"switches": ["AA2", "D1A-SW", "D2A-SW"],
+                       "macs": [("H20", "eth0"), ("SRV1", "eth0"), ("D1A-R", "eth0"), ("D2A-R", "eth0")],
+                       "mac_fija": {"00:00:5e:00:01:14": "VMAC-VRRP-20"}},
     },
     "E2b": {
         # ELECCIÓN: la falla se inyecta en el extremo del acceso (AA2 eth0), que pierde la portadora; D1A-SW solo
@@ -173,8 +183,11 @@ ESCENARIOS = {
         "descripcion": "Caída del enlace L3 de distribución D1A↔C1 (lado de capa 3)",
         "tipo": "interfaz_frr", "metodos": {"F-P", "F-S"},
         # H20→SRV1 va por C2 (hash ECMP de capa 3); H10→SRV1 sale por D1A↔C1 (prueba del 25/11/2026)
-        "sondas": [H20_REF, {"host": "H10", "destinos": ["10.20.100.11"], "rol": "cruza la falla",
-                             "cruza": {"p2p": ("D1A-R", "C1")}}],
+        # «candidatos» (26/11/2026): el ECMP de D1A-R depende del orden de los miembros del grupo de nexthops, que
+        # cambia con el orden en que suben las adyacencias en cada arranque (62/63 con C1 primero; 60/64 con C2
+        # primero): H10→SRV1 deja de cruzar D1A-R↔C1 en algunos arranques. Se usa el primer candidato que cruce.
+        "sondas": [H20_REF, {"host": "H10", "candidatos": ["H10", "H30", "H40"], "destinos": ["10.20.100.11"],
+                             "rol": "cruza la falla", "cruza": {"p2p": ("D1A-R", "C1")}}],
         "enlace": ("C1", 1, "D1A-R", 1), "extremo": ("D1A-R", "eth1"), "evidencia": ("C1", "eth1"),
         # V-02: vecino al otro lado de la falla y prefijo cuya ruta cambia, por router (ida H10→SRV1 en D1A-R y
         # vuelta hacia la VLAN 10 en C1)
@@ -704,8 +717,8 @@ def estado_base(pid, esc, metodo):
     elif tipo == "interfaz_frr":
         a.sh(pid, esc["extremo"][0], "ip link set %s up" % esc["extremo"][1])
     elif tipo == "raiz":
-        n, _ = esc["nueva_raiz"]
-        a.sh(pid, n, "ovs-vsctl set bridge br0 other_config:rstp-priority=%d" % m.RSTP_PRIORIDAD[n])
+        for n in {esc["nueva_raiz"][0]} | {x for x, _ in esc.get("restauracion_raiz", [])}:
+            a.sh(pid, n, "ovs-vsctl set bridge br0 other_config:rstp-priority=%d" % m.RSTP_PRIORIDAD[n])
     elif tipo == "nodos":
         parados = [n for n in esc["nodos"] if not a.vivo(pid, n)]
         if parados:
@@ -817,10 +830,18 @@ def restaurar(pid, esc, metodo):
     if tipo == "nodos":
         return restaurar_nodos(pid, esc["nodos"]), "arranque por etapas de %s" % " y ".join(esc["nodos"])
     if tipo == "raiz":
-        n, _ = esc["nueva_raiz"]
-        orden = "ovs-vsctl set bridge br0 other_config:rstp-priority=%d" % m.RSTP_PRIORIDAD[n]
-        a.sh(pid, n, orden)
-        return {"orden": "%s en %s" % (orden, n)}, "prioridad RSTP de %s a la de modelo.py" % n
+        pasos = esc.get("restauracion_raiz") or [(esc["nueva_raiz"][0], None)]
+        reg = {"pasos": []}
+        for i, (n, prio) in enumerate(pasos):
+            if i:
+                time.sleep(esc.get("pausa_pasos_s", 0))
+            prio = m.RSTP_PRIORIDAD[n] if prio is None else prio
+            orden = "ovs-vsctl set bridge br0 other_config:rstp-priority=%d" % prio
+            t = time.time()
+            a.sh(pid, n, orden)
+            reg["pasos"].append({"t_ms": ms(t), "nodo": n, "prioridad": prio, "orden": orden})
+        return reg, "prioridad RSTP en %d pasos: %s" % (len(pasos), " → ".join("%s=%d" % (x["nodo"], x["prioridad"])
+                                                                              for x in reg["pasos"]))
     if metodo == "F-S":
         bonds_de = lambda n: m.SWITCHES[n]["bonds"] if n in m.SWITCHES else {}
         # decisión del usuario (26/11/2026): los extremos router también hacen el evento de portadora (E2c)
@@ -874,7 +895,8 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
                        "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"}
 
     # 1. estado base (incluye eliminar sondas o iperf3 que hayan quedado de una ejecución anterior)
-    for h in sorted(set(hosts) | set(FONDO_HOSTS if fondo_mbps else [])):
+    candidatos = {h for x in esc["sondas"] for h in x.get("candidatos", [])}
+    for h in sorted(set(hosts) | candidatos | set(FONDO_HOSTS if fondo_mbps else [])):
         parar_sondas(pid, h)
     meta["sondas_previas_eliminadas"] = True
     estado_base(pid, esc, metodo)
@@ -895,7 +917,24 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
         json.dump(meta, open(os.path.join(dir_run, "meta.json"), "w"), indent=1, ensure_ascii=False)
         raise SystemExit("%s: %s: %s" % (dir_run, meta["abortada"], meta["temporizadores"]["discrepancias"]))
     # 2b. la sonda que debe cruzar la falla la cruza (ip route get … from <origen> y puerto raíz); si no, se aborta
-    meta["cruce_de_la_falla"] = [comprobar_cruce(pid, esc, x) for x in esc["sondas"] if x.get("cruza")]
+    # sondas con «candidatos»: la primera cuyo camino cruce la falla (el host elegido queda en meta.json)
+    esc = dict(esc, sondas=[dict(x) for x in esc["sondas"]])
+    cruces = []
+    for x in esc["sondas"]:
+        if not x.get("cruza"):
+            continue
+        probados = []
+        for h in x.get("candidatos", [x["host"]]):
+            x["host"] = h
+            c = comprobar_cruce(pid, esc, x)
+            probados.append(c)
+            if c["cruza"]:
+                break
+        if len(probados) > 1 or x.get("candidatos"):
+            c["candidatos_probados"] = [{"host": y["host"], "cruza": y["cruza"]} for y in probados]
+        cruces.append(c)
+    meta["cruce_de_la_falla"] = cruces
+    meta["parametros"]["sondas"] = [{"host": x["host"], "destinos": x["destinos"], "rol": x["rol"]} for x in esc["sondas"]]
     malos = [c for c in meta["cruce_de_la_falla"] if not c["cruza"]]
     if malos:
         meta["abortada"] = "la sonda no cruza el elemento que falla: %s" % "; ".join(

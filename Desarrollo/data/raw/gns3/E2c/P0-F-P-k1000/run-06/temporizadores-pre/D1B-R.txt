@@ -1,0 +1,115 @@
+### show ip ospf interface eth1
+eth1 is up
+  ifindex 5837, MTU 1500 bytes, BW 10000 Mbit <UP,LOWER_UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.255.0.14/30, Broadcast 10.255.0.15, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 10.0.0.21, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State Backup, Priority 1
+  Designated Router (ID) 10.0.0.1 Interface Address 10.255.0.13/30
+  Backup Designated Router (ID) 10.0.0.21, Interface Address 10.255.0.14
+  Multicast group memberships: OSPFAllRouters OSPFDesignatedRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 3.883s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+  Graceful Restart hello delay: 10s
+  LSA retransmissions: 0
+
+### show ip ospf interface eth2
+eth2 is up
+  ifindex 5838, MTU 1500 bytes, BW 10000 Mbit <UP,LOWER_UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.255.0.30/30, Broadcast 10.255.0.31, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 10.0.0.21, Network Type BROADCAST, Cost: 10
+  Transmit Delay is 1 sec, State Backup, Priority 1
+  Designated Router (ID) 10.0.0.2 Interface Address 10.255.0.29/30
+  Backup Designated Router (ID) 10.0.0.21, Interface Address 10.255.0.30
+  Multicast group memberships: OSPFAllRouters OSPFDesignatedRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 3.755s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+  Graceful Restart hello delay: 10s
+  LSA retransmissions: 0
+
+### show ip ospf
+OSPF Routing Process, Router ID: 10.0.0.21
+ Supports only single TOS (TOS0) routes
+ This implementation conforms to RFC2328
+ RFC1583Compatibility flag is disabled
+ OpaqueCapability flag is disabled
+ Initial SPF scheduling delay 0 millisec(s)
+ Minimum hold time between consecutive SPFs 50 millisec(s)
+ Maximum hold time between consecutive SPFs 5000 millisec(s)
+ Hold time multiplier is currently 1
+ SPF algorithm last executed 35m32s ago
+ Last SPF duration 138 usecs
+ SPF timer is inactive
+ LSA minimum interval 5000 msecs
+ LSA minimum arrival 1000 msecs
+ Write Multiplier set to 20 
+ Refresh timer 10 secs
+ Maximum multiple paths(ECMP) supported 64
+ Administrative distance 110
+ Number of external LSA 0. Checksum Sum 0x00000000
+ Number of opaque AS LSA 0. Checksum Sum 0x00000000
+ Number of areas attached to this router: 1
+ Area ID: 0.0.0.0 (Backbone)
+   Number of interfaces in this area: Total: 4, Active: 4
+   Number of fully adjacent neighbors in this area: 2
+   Area has no authentication
+   SPF algorithm executed 20 times
+   Number of LSA 15
+   Number of router LSA 6. Checksum Sum 0x00038373
+   Number of network LSA 9. Checksum Sum 0x00051d55
+   Number of summary LSA 0. Checksum Sum 0x00000000
+   Number of ASBR summary LSA 0. Checksum Sum 0x00000000
+   Number of NSSA LSA 0. Checksum Sum 0x00000000
+   Number of opaque link LSA 0. Checksum Sum 0x00000000
+   Number of opaque area LSA 0. Checksum Sum 0x00000000
+
+### show vrrp
+Virtual Router ID                       100                 
+ Protocol Version                        3                   
+ Autoconfigured                          No                  
+ Shutdown                                No                  
+ Interface                               eth0.100            
+ VRRP interface (v4)                     vrrp4-100           
+ VRRP interface (v6)                     None                
+ Primary IP (v4)                         10.20.100.2         
+ Primary IP (v6)                         ::                  
+ Virtual MAC (v4)                        00:00:5e:00:01:64   
+ Virtual MAC (v6)                        00:00:5e:00:02:64   
+ Status (v4)                             Master              
+ Status (v6)                             Initialize          
+ Priority                                110                 
+ Effective Priority (v4)                 110                 
+ Effective Priority (v6)                 110                 
+ Preempt Mode                            Yes                 
+ Accept Mode                             Yes                 
+ Checksum with IPv4 Pseudoheader         Yes                 
+ Advertisement Interval                  1000 ms             
+ Master Advertisement Interval (v4) Rx   1000 ms (stale)     
+ Master Advertisement Interval (v6) Rx   0 ms (stale)        
+ Advertisements Tx (v4)                  2162                
+ Advertisements Tx (v6)                  0                   
+ Advertisements Rx (v4)                  2                   
+ Advertisements Rx (v6)                  0                   
+ Gratuitous ARP Tx (v4)                  1                   
+ Neigh. Adverts Tx (v6)                  0                   
+ State transitions (v4)                  2                   
+ State transitions (v6)                  0                   
+ Skew Time (v4)                          570 ms              
+ Skew Time (v6)                          0 ms                
+ Master Down Interval (v4)               3570 ms             
+ Master Down Interval (v6)               0 ms                
+ IPv4 Addresses                          1                   
+ ..................................      10.20.100.1         
+ IPv6 Addresses                          0
+
+### show running-config (temporizadores)
+interface eth0.100
+ vrrp 100 version 3
+ vrrp 100 priority 110
+ vrrp 100 ip 10.20.100.1
+interface eth1
+interface eth2
+interface lo

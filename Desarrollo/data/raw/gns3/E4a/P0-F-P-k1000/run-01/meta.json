@@ -2152,5 +2152,6 @@
   "bucle",
   "CPU"
  ],
- "recuperacion_no_valida_detalle": "CPU máxima de 87 % en la recuperación (> 85 %, R-04)"
+ "recuperacion_no_valida_detalle": "CPU máxima de 87 % en la recuperación (> 85 %, R-04)",
+ "nota_revision": "26/11/2026: hallazgo documentado (conteo a infinito de RSTP al devolver la raíz empeorando la prioridad de D2A-SW de 0 a 8192; E4a-pruebas/resultado.md y bpdu-restauracion.txt). Decisión del usuario: no se repite. Inyección con prioridad 0 y restauración en un paso; las ejecuciones siguientes usan 4096 y la restauración en tres pasos (opción b)."
 }
