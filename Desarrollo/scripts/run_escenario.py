@@ -1,4 +1,4 @@
-"""Orquestación de un escenario GNS3 (SPEC §12.2). BORRADOR del 25/11/2026: E0, E2b, E2c y E3, perfil P0.
+"""Orquestación de un escenario GNS3 (SPEC §12.2). BORRADOR del 25/11/2026: E0, E2b, E2c y E3; perfiles P0 y P1.
 
 Uso (desde Desarrollo/, con el campus arrancado por etapas):
     python3 scripts/run_escenario.py <Exx> <perfil> <método> <n> [--fondo-mbps X] [--monitor-l2] [--dir-base D]
@@ -19,8 +19,18 @@ Escenarios (§9.2) y métodos:
     E3  pérdida de D1A completo (D1A-R y D1A-SW). F-P: detener los dos nodos desde la API de GNS3, a la vez.
         Restauración: arranque por etapas de D1A (enlaces de D1A-SW suspendidos, configuración, verificación y
         reconexión con evento de portadora), como en arranque_por_etapas.py.
+    F-S (E2b, E2c): suspend link (API GNS3) del enlace del escenario; se restaura con restauracion.py (evento de
+        portadora en los extremos de switch; en E2c, entre routers, restauracion.py solo reactiva el enlace).
+Perfiles (§4.4): P1 se aplica a los seis routers en paralelo antes de las ejecuciones (OSPF hello/dead 1/4 en las
+interfaces P2P y timers throttle spf 0 50 1000) y, al terminar o si se aborta, el modelo vuelve a P0 (sin
+temporizadores explícitos). VRRP (1 s, preempt), LACP (fast) y RSTP (hello 2 s) valen lo mismo en P0 y P1: no se
+cambian, se leen. En cada ejecución, antes de inyectar y al final, se leen de vuelta todos los temporizadores en cada
+nodo (show ip ospf interface, show ip ospf, show vrrp, /proc/net/bonding, ovs-appctl rstp/show) y van a meta.json
+(«temporizadores»); si no coinciden con el perfil, se aborta. En E3 con P1, el router rearrancado carga configs/frr
+(P0) y el perfil se le reaplica en cuanto vtysh responde.
 Cada ejecución queda en data/raw/gns3/<Exx>/<perfil>-<método>/run-NN/ (§10.4):
     meta.json · fping-<destino>.log · cpu.log · capturas/*.pcap · estado-pre/ · estado-post/ · estado-recuperacion/
+    temporizadores-pre/ · temporizadores-fin/
 Capturas: tcpdump en el espacio de red del nodo (scripts/captura_ns.py, reloj del sistema), no uBridge (R-14). Se
 captura en el extremo del enlace que NO recibe la inyección. t0_evidencia (§10.1) sale de una captura adicional solo
 de entrada (tcpdump -Q in) en ese extremo: la última trama que entra es la última que cruzó el enlace desde el lado de
@@ -122,7 +132,171 @@ ESCENARIOS = {
         "estado": ["AA2", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A + NUCLEO,
     },
 }
-PERFILES = {"P0"}            # P1 (OSPF 1/4) pendiente: falta el mecanismo de cambio de perfil
+# --- perfiles de temporizadores (§4.4) -----------------------------------------------------------------------------
+# Valores esperados de cada perfil. En P0 los temporizadores OSPF y el SPF throttle son «por defecto»: no se
+# configuran (la lectura debe dar los valores por defecto de FRR 10.7.1: hello 10 s, dead 40 s, SPF 0/50/5000 ms).
+# VRRP, LACP y RSTP valen lo mismo en P0 y P1 (§4.4): VRRP 1 s con preempt (vrrpd no tiene retardo de preempt: es
+# inmediato, 0 s); LACP fast (bond del núcleo, fijado al crearlo en campus-bonds.sh); RSTP por defecto (hello 2 s; OVS
+# 2.17 no expone el hello en other_config, así que no es configurable). Lo que no coincide y no se puede aplicar en
+# caliente aborta la ejecución: no se aproxima (§4.4).
+SPF_DEFECTO_FRR = [0, 50, 5000]
+PERFILES_T = {
+    "P0": {"ospf_hello_ms": 10000, "ospf_dead_s": 40, "spf_throttle_ms": None, "vrrp_anuncio_ms": m.VRRP_ANUNCIO_MS,
+           "vrrp_preempt": True, "lacp_rate": "fast", "rstp_hello_s": 2},
+    "P1": {"ospf_hello_ms": 1000, "ospf_dead_s": 4, "spf_throttle_ms": [0, 50, 1000], "vrrp_anuncio_ms": 1000,
+           "vrrp_preempt": True, "lacp_rate": "fast", "rstp_hello_s": 2},
+}
+PERFILES = set(PERFILES_T)
+# interfaces OSPF no pasivas (las P2P de §4.3): las únicas que forman adyacencias y llevan los temporizadores
+IF_OSPF = {r: sorted("eth%d" % i for (n, i) in m.p2p_direcciones() if n == r) for r in m.LOOPBACK}
+# perfil en vigor en el modelo: lo usa la restauración de E3 para reaplicarlo a los routers que rearranca
+PERFIL_ACTIVO = {"perfil": "P0"}
+APLICACION_PERFIL = {"reg": None}     # registro de aplicar_perfil() de esta invocación (va a cada meta.json)
+
+
+def _en_paralelo(f, nodos_):
+    res, hilos = {}, []
+    for n in nodos_:
+        hilos.append(threading.Thread(target=lambda n=n: res.__setitem__(n, f(n))))
+        hilos[-1].start()
+    for h in hilos:
+        h.join()
+    return res
+
+
+def leer_temporizadores(pid, destino=None):
+    """Lee de vuelta, nodo a nodo, los temporizadores de §4.4: OSPF (show ip ospf interface json y show ip ospf json),
+    VRRP (show vrrp json), LACP (/proc/net/bonding: rate del actor y bit de timeout corto del actor y del socio por
+    miembro) y RSTP (ovs-appctl rstp/show br0). Con «destino», guarda también la salida en texto de cada nodo."""
+    def router(r):
+        out, txt = {"ospf": {}}, []
+        js = json.loads(a.sh(pid, r, "vtysh -c 'show ip ospf interface json'") or "{}").get("interfaces", {})
+        for ifc in IF_OSPF[r]:
+            d = js.get(ifc, {})
+            out["ospf"][ifc] = {"hello_ms": d.get("timerMsecs"), "dead_s": d.get("timerDeadSecs")}
+        g_ = json.loads(a.sh(pid, r, "vtysh -c 'show ip ospf json'") or "{}")
+        out["spf_throttle_ms"] = [g_.get("spfScheduleDelayMsecs"), g_.get("holdtimeMinMsecs"), g_.get("holdtimeMaxMsecs")]
+        for cmd in ["show ip ospf interface %s" % i for i in IF_OSPF[r]] + ["show ip ospf"]:
+            txt.append("### %s\n%s\n" % (cmd, a.sh(pid, r, "vtysh -c '%s'" % cmd)))
+        if r in m.DIST_R:
+            out["vrrp"] = {str(v["vrid"]): {"anuncio_ms": v.get("advertisementInterval"), "preempt": v.get("preemptMode"),
+                                            "estado_v4": v.get("v4", {}).get("status")}
+                           for v in json.loads(a.sh(pid, r, "vtysh -c 'show vrrp json'") or "[]")}
+            txt.append("### show vrrp\n%s\n" % a.sh(pid, r, "vtysh -c 'show vrrp'"))
+        txt.append("### show running-config (temporizadores)\n%s\n" % a.sh(
+            pid, r, "vtysh -c 'show running-config' | grep -E 'interface|hello|dead|throttle|vrrp' || true"))
+        return out, "\n".join(txt)
+
+    def switch(n):
+        rstp = a.sh(pid, n, "ovs-appctl rstp/show br0")
+        hello = re.findall(r"stp-hello-time\s+(\d+)s", rstp)     # Root ID y Bridge ID
+        out, txt = {"rstp_hello_s": sorted({int(x) for x in hello}), "lacp": {}}, ["### ovs-appctl rstp/show br0\n" + rstp]
+        for b in sorted(m.SWITCHES[n]["bonds"]):
+            t = a.sh(pid, n, "cat /proc/net/bonding/%s" % b)
+            txt.append("### /proc/net/bonding/%s\n%s" % (b, t))
+            rate = re.search(r"LACP rate: (\w+)", t)
+            # por miembro: «details actor lacp pdu» y «details partner lacp pdu», con su «port state» (bit 0x02 =
+            # LACP_Timeout corto, IEEE 802.1AX): el del socio confirma la tasa rápida en el otro extremo
+            act = [int(x) for x in re.findall(r"details actor lacp pdu:.*?port state: (\d+)", t, re.S)]
+            soc = [int(x) for x in re.findall(r"details partner lacp pdu:.*?port state: (\d+)", t, re.S)]
+            out["lacp"][b] = {"rate": rate.group(1) if rate else None,
+                              "actor_timeout_corto": [bool(x & 2) for x in act],
+                              "socio_timeout_corto": [bool(x & 2) for x in soc]}
+        return out, "\n\n".join(txt)
+
+    res = _en_paralelo(router, list(m.LOOPBACK))
+    res.update(_en_paralelo(switch, list(m.SWITCHES)))
+    if destino:
+        os.makedirs(destino, exist_ok=True)
+        for n, (_, txt) in res.items():
+            with open(os.path.join(destino, n + ".txt"), "w") as f:
+                f.write(txt)
+    return {n: v for n, (v, _) in res.items()}
+
+
+def comparar_temporizadores(lectura, perfil):
+    """Lista de discrepancias entre la lectura y los valores esperados del perfil (vacía = el perfil está en vigor)."""
+    p, mal = PERFILES_T[perfil], []
+    spf = p["spf_throttle_ms"] or SPF_DEFECTO_FRR
+    for n, v in sorted(lectura.items()):
+        if n in m.LOOPBACK:
+            for ifc, o in v["ospf"].items():
+                if (o["hello_ms"], o["dead_s"]) != (p["ospf_hello_ms"], p["ospf_dead_s"]):
+                    mal.append("%s %s: OSPF hello %s ms / dead %s s (esperado %d / %d)" % (
+                        n, ifc, o["hello_ms"], o["dead_s"], p["ospf_hello_ms"], p["ospf_dead_s"]))
+            if v["spf_throttle_ms"] != spf:
+                mal.append("%s: SPF throttle %s (esperado %s)" % (n, v["spf_throttle_ms"], spf))
+            for vrid, x in v.get("vrrp", {}).items():
+                if (x["anuncio_ms"], x["preempt"]) != (p["vrrp_anuncio_ms"], p["vrrp_preempt"]):
+                    mal.append("%s VRRP %s: anuncio %s ms, preempt %s" % (n, vrid, x["anuncio_ms"], x["preempt"]))
+        else:
+            if v["rstp_hello_s"] != [p["rstp_hello_s"]]:
+                mal.append("%s: RSTP hello %s s (esperado %d)" % (n, v["rstp_hello_s"], p["rstp_hello_s"]))
+            for b, x in v["lacp"].items():
+                if x["rate"] != p["lacp_rate"] or not all(x["actor_timeout_corto"]) or not all(x["socio_timeout_corto"]):
+                    mal.append("%s %s: LACP %s" % (n, b, x))
+    return mal
+
+
+def ordenes_perfil(r, perfil):
+    """Órdenes vtysh que dejan el router r en el perfil (solo OSPF: VRRP, LACP y RSTP son iguales en P0 y P1)."""
+    p, c = PERFILES_T[perfil], ["configure terminal"]
+    for ifc in IF_OSPF[r]:
+        c.append("interface %s" % ifc)
+        if perfil == "P0":           # por defecto: se quita la configuración explícita
+            c += ["no ip ospf hello-interval", "no ip ospf dead-interval"]
+        else:
+            c += ["ip ospf hello-interval %d" % (p["ospf_hello_ms"] // 1000), "ip ospf dead-interval %d" % p["ospf_dead_s"]]
+        c.append("exit")
+    c.append("router ospf")
+    c.append("no timers throttle spf" if p["spf_throttle_ms"] is None else
+             "timers throttle spf %d %d %d" % tuple(p["spf_throttle_ms"]))
+    c += ["exit", "end"]
+    return c
+
+
+def aplicar_perfil_router(pid, r, perfil):
+    c = ordenes_perfil(r, perfil)
+    sal = a.sh(pid, r, "vtysh " + " ".join("-c '%s'" % x for x in c))
+    return {"ordenes": c, "salida": sal}
+
+
+def aplicar_perfil(pid, perfil, destino=None):
+    """Aplica el perfil (§4.4) a los seis routers a la vez (los temporizadores OSPF deben coincidir en los dos
+    extremos: en serie, las adyacencias caerían por hello mismatch), espera las 18 adyacencias Full y lee de vuelta
+    todos los temporizadores. Lo que no coincide tras aplicarlo aborta. Devuelve el registro para meta.json."""
+    reg = {"perfil": perfil, "inicio": hora(time.time())}
+    antes = leer_temporizadores(pid)
+    no_ospf = [x for x in comparar_temporizadores(antes, perfil) if "OSPF" not in x and "SPF" not in x]
+    if no_ospf:
+        # VRRP, LACP y RSTP no se cambian entre perfiles; si no están en su valor, algo va mal en el modelo
+        raise SystemExit("temporizadores fuera de %s que este script no cambia: %s" % (perfil, "; ".join(no_ospf)))
+    t = time.time()
+    reg["aplicacion"] = _en_paralelo(lambda r: aplicar_perfil_router(pid, r, perfil), list(m.LOOPBACK))
+    reg["aplicado_ms"] = ms(t)
+    # avisos benignos de vtysh (FRR 10 con mgmtd): una orden que no cambia nada; la lectura de vuelta decide
+    benigno = ("% Configuration applied with notes:", "No changes found to be committed!")
+    errores = {r: x["salida"] for r, x in reg["aplicacion"].items()
+               if [l for l in x["salida"].splitlines() if l.strip() and l.strip() not in benigno]}
+    if errores:
+        raise SystemExit("vtysh rechazó órdenes del perfil %s: %s" % (perfil, errores))
+    # FRR reinicia las adyacencias al cambiar hello/dead (prueba del 26/11/2026: justo después de aplicar aún se ven
+    # las 18 antiguas en Full). Se espera el dead del perfil nuevo + 5 s y luego 18 Full durante 10 s seguidos.
+    time.sleep(PERFILES_T[perfil]["ospf_dead_s"] + 5)
+    seguidas = 0
+    while seguidas < 10 and time.time() - t < 180:
+        seguidas = seguidas + 1 if a.ospf_full(pid) == 18 else 0
+        time.sleep(1)
+    reg["ospf_full"], reg["s_hasta_18_full"] = a.ospf_full(pid), round(time.time() - t, 1)
+    reg["criterio_convergencia"] = "dead del perfil + 5 s y 18 adyacencias Full en 10 lecturas seguidas (1 s)"
+    reg["lectura"] = leer_temporizadores(pid, destino)
+    reg["discrepancias"] = comparar_temporizadores(reg["lectura"], perfil)
+    reg["fin"] = hora(time.time())
+    if reg["discrepancias"] or reg["ospf_full"] < 18:
+        raise SystemExit("perfil %s no queda en vigor: %s; OSPF Full %d/18" % (
+            perfil, "; ".join(reg["discrepancias"]), reg["ospf_full"]))
+    PERFIL_ACTIVO["perfil"] = perfil
+    return reg
 
 
 def ms(t):
@@ -506,6 +680,11 @@ def restaurar_nodos(pid, nodos):
             a.arrancar_router(pid, r)
             a.aplicar_frr(pid, r)
             reg["pasos"].append([ms(time.time()), "%s arrancado y configurado" % r])
+            if PERFIL_ACTIVO["perfil"] != "P0":
+                # aplicar_frr carga configs/frr (P0): el perfil en vigor se reaplica en cuanto vtysh responde
+                x = aplicar_perfil_router(pid, r, PERFIL_ACTIVO["perfil"])
+                reg.setdefault("perfil_reaplicado", {})[r] = dict(x, ms=ms(time.time()))
+                reg["pasos"].append([ms(time.time()), "%s: perfil %s reaplicado" % (r, PERFIL_ACTIVO["perfil"])])
         for n in sw:
             a.nodo(pid, n, "start")
             a.esperar_eth(pid, n)
@@ -543,6 +722,11 @@ def restaurar(pid, esc, metodo):
         bonds_de = lambda n: m.SWITCHES[n]["bonds"] if n in m.SWITCHES else {}
         rec = rst.restaurar_con_portadora([esc["enlace"]], lambda x, si: a.suspender(pid, x, si),
                                           lambda n, c: a.sh(pid, n, c), bonds_de, lambda n: n in m.SWITCHES)
+        if not rec["interfaces"]:
+            # restauracion.py solo baja y sube interfaces de switches (R-13 es un problema de RSTP): en un enlace
+            # entre routers (E2c) la restauración se reduce a reactivar el enlace, sin evento de portadora
+            rec["nota"] = "enlace sin extremos de switch: solo se reactiva (restauracion.py no toca routers)"
+            return rec, "reactivar el enlace (restauracion.py; sin evento de portadora: extremos FRR)"
         return rec, "evento de portadora (ip link down/up en ambos extremos)"
     n_ext, if_ext = esc["extremo"]
     orden = ("ovs-ofctl mod-port br0 %s up" if tipo == "puerto_ovs" else "ip link set %s up") % if_ext
@@ -571,7 +755,8 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
     if esc.get("enlace"):
         meta["parametros"]["enlace"] = "%s%d-%s%d" % esc["enlace"]
     if esc.get("extremo"):
-        meta["parametros"]["extremo_inyeccion"] = "%s %s" % esc["extremo"]
+        meta["parametros"]["extremo_inyeccion"] = ("%s %s" % esc["extremo"]) if metodo != "F-S" else (
+            "ninguno: suspend link actúa sobre el enlace (los dos extremos conservan la portadora, V-01)")
     if esc.get("nodos"):
         meta["parametros"]["nodos"] = esc["nodos"]
     meta["anclaje"] = {"desfase_ms": None,
@@ -588,6 +773,16 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
         json.dump(meta, open(os.path.join(dir_run, "meta.json"), "w"), indent=1, ensure_ascii=False)
         raise SystemExit("%s: verificar.py FAIL; ejecución abortada" % dir_run)
     volcar_estado(pid, esc, os.path.join(dir_run, "estado-pre"))
+    # 2a. temporizadores de §4.4 leídos de vuelta en cada nodo; si no son los del perfil, se aborta
+    lect = leer_temporizadores(pid, os.path.join(dir_run, "temporizadores-pre"))
+    meta["temporizadores"] = {"perfil": perfil, "esperados": PERFILES_T[perfil], "lectura": lect,
+                              "discrepancias": comparar_temporizadores(lect, perfil),
+                              "texto": "temporizadores-pre/<nodo>.txt",
+                              "aplicacion_del_perfil": APLICACION_PERFIL.get("reg")}
+    if meta["temporizadores"]["discrepancias"]:
+        meta["abortada"] = "temporizadores fuera del perfil %s" % perfil
+        json.dump(meta, open(os.path.join(dir_run, "meta.json"), "w"), indent=1, ensure_ascii=False)
+        raise SystemExit("%s: %s: %s" % (dir_run, meta["abortada"], meta["temporizadores"]["discrepancias"]))
     # 2b. la sonda que debe cruzar la falla la cruza (ip route get … from <origen> y puerto raíz); si no, se aborta
     meta["cruce_de_la_falla"] = [comprobar_cruce(pid, esc, x) for x in esc["sondas"] if x.get("cruza")]
     malos = [c for c in meta["cruce_de_la_falla"] if not c["cruza"]]
@@ -711,6 +906,12 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
                                              "nota": "la duración real del corte en la recuperación está en t_out_preliminar"}
     # 10. cierre
     cerrar(sondas, vmstat, iperf, caps, pid, hosts)
+    # el perfil sigue en vigor al final (en E3 se reaplica a los routers rearrancados). Se lee con vmstat ya parado:
+    # la lectura (14 nodos en paralelo) llevó la CPU al 97 % y caía en la última muestra de la recuperación (E2b P1
+    # F-P run-01, 26/11/2026)
+    lect = leer_temporizadores(pid, os.path.join(dir_run, "temporizadores-fin"))
+    meta["temporizadores_fin"] = {"discrepancias": comparar_temporizadores(lect, meta["perfil"]),
+                                  "texto": "temporizadores-fin/<nodo>.txt", "leido": hora(time.time())}
     for f in f_fping:
         f.close()
     f_cpu.close()
@@ -809,10 +1010,37 @@ def main():
     base = os.path.join(RAIZ, nombre_esc, "%s-%s" % (perfil, "base" if esc["tipo"] == "base" else metodo))
     if "--dir-base" in sys.argv:
         base = os.path.abspath(sys.argv[sys.argv.index("--dir-base") + 1])
-    for _ in range(n):
-        d = siguiente_run(base)
-        meta = ejecucion(pid, nombre_esc, perfil, metodo, d, fondo)
-        print(resumen(d, meta), flush=True)
+    d = None
+    try:
+        if perfil != "P0":
+            # el modelo arranca siempre en P0 (configs/frr); el perfil se aplica antes de las ejecuciones
+            APLICACION_PERFIL["reg"] = aplicar_perfil(pid, perfil)
+            print("perfil %s aplicado y leído de vuelta: OSPF Full %d/18 a los %s s" % (
+                perfil, APLICACION_PERFIL["reg"]["ospf_full"], APLICACION_PERFIL["reg"]["s_hasta_18_full"]), flush=True)
+        for _ in range(n):
+            d = siguiente_run(base)
+            meta = ejecucion(pid, nombre_esc, perfil, metodo, d, fondo)
+            print(resumen(d, meta), flush=True)
+    except BaseException as e:
+        # se muestra antes de volver a P0, para que un fallo de la vuelta no lo oculte
+        print("ABORTADA: %r" % (e,), file=sys.stderr, flush=True)
+        raise
+    finally:
+        if perfil != "P0":
+            # al terminar (también si se aborta) el modelo vuelve a P0, leído de vuelta
+            ret = aplicar_perfil(pid, "P0")
+            ret = {k: ret[k] for k in ("inicio", "fin", "aplicado_ms", "ospf_full", "s_hasta_18_full", "discrepancias",
+                                       "lectura")}
+            print("vuelta a P0: discrepancias %s; OSPF Full %d/18" % (ret["discrepancias"] or "ninguna",
+                                                                     ret["ospf_full"]), flush=True)
+            ruta = os.path.join(d, "meta.json") if d else None
+            if ruta and os.path.exists(ruta):
+                mt = json.load(open(ruta))
+                mt["retorno_a_P0"] = ret
+                json.dump(mt, open(ruta, "w"), indent=1, ensure_ascii=False)
+            elif d:
+                os.makedirs(d, exist_ok=True)
+                json.dump(ret, open(os.path.join(d, "retorno-a-P0.json"), "w"), indent=1, ensure_ascii=False)
 
 
 if __name__ == "__main__":
