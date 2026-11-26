@@ -1,0 +1,43 @@
+{
+ "segundos": 60,
+ "rondas_por_s": {
+  "docker exec, 0,5 s": 1.07,
+  "docker exec, 1 s": 0.7,
+  "/proc, 0,5 s": 1.98,
+  "/proc, 1 s": 1.0
+ },
+ "cpu": {
+  "sin vigía": {
+   "muestras": 58,
+   "media_%": 3.8,
+   "max_%": 10
+  },
+  "docker exec, 0,5 s": {
+   "muestras": 58,
+   "media_%": 19.4,
+   "max_%": 27
+  },
+  "docker exec, 1 s": {
+   "muestras": 58,
+   "media_%": 13.7,
+   "max_%": 20
+  },
+  "/proc, 0,5 s": {
+   "muestras": 58,
+   "media_%": 3.7,
+   "max_%": 10
+  },
+  "/proc, 1 s": {
+   "muestras": 58,
+   "media_%": 3.4,
+   "max_%": 5
+  }
+ },
+ "ahorro_pts_media": {
+  "sin vigía": 15.6,
+  "docker exec, 0,5 s": 0.0,
+  "docker exec, 1 s": 5.7,
+  "/proc, 0,5 s": 15.7,
+  "/proc, 1 s": 16.0
+ }
+}

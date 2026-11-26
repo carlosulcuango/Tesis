@@ -28,6 +28,34 @@ ACCESO = [n for n in OVS if not n.endswith("-SW")]
 L2_SW = [(a, ia, b, ib) for a, ia, b, ib in m.L2 if a in OVS and b in OVS]
 
 
+_PID = {}      # contenedor -> (pid, starttime): se vuelve a resolver si el proceso cambia (stop + start del nodo)
+
+
+def _net_dev(cont):
+    """Contenido de /proc/<pid>/net/dev del contenedor (su espacio de red), o None si no está en marcha."""
+    for intento in (1, 2):
+        pid_st = _PID.get(cont)
+        if pid_st:
+            try:
+                st = open("/proc/%d/stat" % pid_st[0]).read().rsplit(")", 1)[1].split()[19]
+                if st == pid_st[1]:
+                    return open("/proc/%d/net/dev" % pid_st[0]).read()
+            except (OSError, IndexError):
+                pass
+        if intento == 2:
+            return None
+        r = subprocess.run(["docker", "inspect", "-f", "{{.State.Pid}}", cont], capture_output=True, text=True)
+        pid = int(r.stdout.strip() or 0) if r.returncode == 0 else 0
+        if not pid:
+            _PID.pop(cont, None)
+            return None
+        try:
+            _PID[cont] = (pid, open("/proc/%d/stat" % pid).read().rsplit(")", 1)[1].split()[19])
+        except OSError:
+            return None
+    return None
+
+
 class Vigilante(threading.Thread):
     def __init__(self, pid, log):
         super().__init__(daemon=True)
@@ -35,6 +63,24 @@ class Vigilante(threading.Thread):
         self.max = 0.0
 
     def rx(self):
+        """rx_packets de las interfaces eth* de cada OVS, leídos de /proc/<pid>/net/dev del contenedor desde la
+        computadora: una lectura de archivo por OVS y ronda, sin docker exec (26/11/2026; el método anterior,
+        rx_docker, lanzaba un docker exec por OVS y ronda). Un OVS detenido o rearrancándose se omite en esa ronda,
+        como antes."""
+        out = {}
+        for n in OVS:
+            txt = _net_dev(contenedor(self.pid, n))
+            for line in (txt or "").split("\n")[2:]:
+                if ":" not in line:
+                    continue
+                nombre, datos = line.split(":", 1)
+                nombre, c = nombre.strip(), datos.split()
+                if nombre.startswith("eth") and len(c) > 1 and c[1].isdigit():
+                    out[n + "." + nombre] = int(c[1])
+        return out
+
+    def rx_docker(self):
+        """Método anterior (hasta el 26/11/2026): un docker exec por OVS y ronda. Se conserva para comparar."""
         out = {}
         for n in OVS:
             r = subprocess.run(["docker", "exec", contenedor(self.pid, n), "sh", "-c",

@@ -21,6 +21,12 @@ T_spf y T_fib por router (meta.json «v02», v02.json).
 Escenarios (§9.2) y métodos:
     E0  línea base, sin falla: 60 s de medición (pérdidas sueltas de fondo, RTT, estados). Método «-» (se acepta F-P
         y se ignora). Carpeta <perfil>-base.
+    E1a saturación del uplink activo de AA2 (AA2 eth0 → D1A-SW): durante la ventana de 60 s, 1 flujo UDP al 120 % de la
+        capacidad conformada y 2 flujos TCP de H20 a SRV1 (T-sat, §9.3; iperf3 --json-stream). Requiere --k. Carpeta
+        <perfil>-carga-k<K>. meta.json «e1a»: goodput, cwnd y RTT TCP, pérdida UDP y descartes de la cola saturada.
+    --k K: conformado del modelo a 1:K (scripts/conformado.py, cola de ~100 ms) antes de las ejecuciones; se retira
+        al terminar. meta.json «conformado»: enlaces, contadores y descartes por cola en la ejecución.
+    --fondo-mbps X: T-fondo, iperf3 TCP pausado (-l 1448 --fq-rate X) de H20 a SRV1.
     E2b caída del uplink de acceso AA2↔D1A. F-P: ovs-ofctl mod-port br0 eth0 down en AA2. F-S: suspend link.
     E2c caída del P2P D1A↔C1. F-P: ip link set eth1 down en D1A-R. F-S: suspend link.
     E3  pérdida de D1A completo (D1A-R y D1A-SW). F-P: detener los dos nodos desde la API de GNS3, a la vez.
@@ -71,12 +77,16 @@ import captura_ns  # noqa: E402
 import monitor_l2  # noqa: E402
 import monitor_arp  # noqa: E402
 import v02_anclaje as v02  # noqa: E402
+import conformado as conf  # noqa: E402
 
 # --monitor-l2: RSTP y tabla MAC cada 0,1 s en esc["monitor_l2"] (diagnóstico, no forma parte del flujo §12.2)
 MONITOR = {"activo": False, "obj": None, "res": None}
 # --monitor-arp: vecino ARP, nexthops y camino elegido cada 0,5 s en esc["monitor_arp"] (diagnóstico del hallazgo de
 # E2c P0 F-S, 26/11/2026)
 MONITOR_ARP = {"activo": False, "obj": None, "res": None}
+# --k K: conformado del modelo con el factor de escala 1:K (conformado.py), aplicado antes de las ejecuciones y retirado
+# al terminar (decisión del usuario del 26/11/2026: k = 1:1000 provisional, cola de ~100 ms)
+CONFORMADO = {"k": None, "cola_ms": 100, "reg": None}
 # V-02: routers con la depuración de FRR activa ahora mismo (para desactivarla también si la ejecución aborta)
 DEBUG_FRR = {"estado": None}
 
@@ -105,6 +115,18 @@ ESCENARIOS = {
         "tipo": "base", "metodos": {"-"}, "sondas": [H20_REF],
         "capturas": [("D1A-SW", "eth5", "D1A-SW5-AA20"), ("D1A-SW", "eth1", "D1A-SW1-D2A-SW1")],
         "estado": ["AA2", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A + NUCLEO,
+    },
+    "E1a": {
+        # §9.2 y §9.3 (T-sat): UDP al 120 % de la capacidad del uplink activo de AA2 + 2 flujos TCP concurrentes, de
+        # H20 (el host de AA2) hacia SRV1. Requiere --k: la capacidad sale del conformado. ELECCIÓN: los tres flujos
+        # van a SRV1 (puertos 5201-5203) y duran la ventana de 60 s; la sonda H20 mide el RTT bajo carga.
+        "descripcion": "Saturación del uplink activo de AA2 (AA2 eth0 → D1A-SW): UDP al 120 % y 2 flujos TCP",
+        "tipo": "saturacion", "metodos": {"-"},
+        "sondas": [dict(H20_REF, cruza={"capa2": True})],
+        "enlace": ("D1A-SW", 5, "AA2", 0), "saturado": ("AA2", "eth0"),
+        "carga": {"cliente": "H20", "servidor": "SRV1", "destino": "10.20.100.11", "udp_factor": 1.2, "tcp_flujos": 2},
+        "capturas": [("D1A-SW", "eth5", "D1A-SW5-AA20"), ("AA2", "eth0", "AA2-0-D1A-SW5")],
+        "estado": ["AA2", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A,
     },
     "E2b": {
         # ELECCIÓN: la falla se inyecta en el extremo del acceso (AA2 eth0), que pierde la portadora; D1A-SW solo
@@ -771,7 +793,8 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
     hosts = [x["host"] for x in esc["sondas"]]
     meta["parametros"] = {"sonda": "fping -l -p %d -t %d -D, un proceso por destino" % (SONDA_MS, SONDA_TIMEOUT_MS),
                           "sondas": [{"host": x["host"], "destinos": x["destinos"], "rol": x["rol"]} for x in esc["sondas"]],
-                          "fondo": ("iperf3 TCP %s Mbit/s" % fondo_mbps) if fondo_mbps else
+                          "fondo": ("iperf3 TCP %s Mbit/s, -l 1448 --fq-rate (pausado), H20 → SRV1" % fondo_mbps)
+                                   if fondo_mbps else
                                    "sin tráfico de fondo: el 30 % de la capacidad escalada depende de D-06/D-10 (pendiente)",
                           "espera_pre_s": ESPERA_PRE_S, "espera_falla_s": ESPERA_FALLA_S,
                           "recuperacion_min_s": RECUPERACION_MIN_S,
@@ -784,6 +807,12 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
             "ninguno: suspend link actúa sobre el enlace (los dos extremos conservan la portadora, V-01)")
     if esc.get("nodos"):
         meta["parametros"]["nodos"] = esc["nodos"]
+    if CONFORMADO["k"]:
+        r_ = CONFORMADO["reg"]
+        meta["conformado"] = {"k": CONFORMADO["k"], "cola_ms": CONFORMADO["cola_ms"], "aplicacion_ok": r_["ok"],
+                              "enlaces": [{x: e[x] for x in ("nivel", "nodo", "interfaz", "mecanismo", "tasa_bit_s",
+                                                              "limite_paq", "hacia")} for e in r_["extremos"]],
+                              "archivo_aplicacion": "../conformado-aplicar.json"}
     meta["anclaje"] = {"desfase_ms": None,
                        "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"}
 
@@ -816,6 +845,10 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
             "%s: %s" % (c["host"], ", ".join(c["motivos"])) for c in malos)
         json.dump(meta, open(os.path.join(dir_run, "meta.json"), "w"), indent=1, ensure_ascii=False)
         raise SystemExit("%s: %s; ejecución abortada" % (dir_run, meta["abortada"]))
+    if CONFORMADO["k"]:
+        # contadores de las colas conformadas antes de la medición, con vmstat aún parado: la lectura (64 docker exec
+        # en paralelo) llevó la CPU al 100 % justo antes de la fase «antes» (E0 run-01/02 k1000, 26/11/2026)
+        meta["conformado"]["contadores_pre"] = conf.contadores(conf.leer(pid, CONFORMADO["k"], CONFORMADO["cola_ms"]))
     # 3. capturas (tcpdump en el espacio de red del nodo) y sonda
     caps = {}
     pref = "%s_%s_%s_%s_" % (nombre_esc, perfil, meta["metodo"].replace(" ", "-"), meta["run"])
@@ -855,10 +888,19 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
     # 4. tráfico de fondo (desde la sonda de referencia)
     iperf = None
     if fondo_mbps:
-        a.sh(pid, "SRV1", "iperf3 -s -D")
+        # --json-stream: un JSON por intervalo, también si iperf3 se termina antes de tiempo (con -J solo se escribe
+        # al final y, al matarlo en el cierre, el archivo quedaba vacío)
+        a.sh(pid, "SRV1", "iperf3 -s -D -p 5200")
+        dur = ESPERA_PRE_S + ESPERA_FALLA_S + 5 if esc["tipo"] in ("base", "saturacion") else 300
+        # TCP pausado (E0 k = 1:1000, 26/11/2026): con -b solo, iperf3 escribe bloques de 128 KB y salen en ráfagas
+        # de ~86 tramas hacia una cola de 8 (100 ms a 1 Mbit/s): 1418 descartes en AA2 eth0 y sondas perdidas. Con
+        # -l 1448 (un segmento por escritura) y --fq-rate (SO_MAX_PACING_RATE: el núcleo espacia los segmentos)
+        # el flujo sale a la tasa media.
+        bps = int(round(fondo_mbps * 1e6))
         iperf = subprocess.Popen(["docker", "exec", a.contenedor(pid, hosts[0]), "iperf3", "-c", "10.20.100.11",
-                                  "-b", "%sM" % fondo_mbps, "-t", "300", "-i", "1", "-J"],
-                                 stdout=open(os.path.join(dir_run, "iperf3-%s.json" % hosts[0]), "w"),
+                                  "-p", "5200", "-b", str(bps), "-l", "1448", "--fq-rate", str(bps), "-t", str(dur),
+                                  "-i", "1", "--json-stream", "--forceflush"],
+                                 stdout=open(os.path.join(dir_run, "iperf3-fondo-%s.jsonl" % hosts[0]), "w"),
                                  stderr=subprocess.DEVNULL)
     if MONITOR["activo"] and esc.get("monitor_l2"):
         ml = esc["monitor_l2"]
@@ -878,14 +920,27 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
     time.sleep(ESPERA_PRE_S)
     vbase.parar()
     base = vbase.maximos
-    base_sin_falla = esc["tipo"] == "base"
+    base_sin_falla = esc["tipo"] in ("base", "saturacion")
     if base_sin_falla:
-        # E0: ventana de medición de 60 s sin falla, con el vigía de bucles en marcha
-        vig = rst.Vigia(leer, base=base)
+        # E0: ventana de medición de 60 s sin falla, con el vigía de bucles en marcha. E1a: la misma ventana con la
+        # carga T-sat (UDP al 120 % del uplink + 2 TCP), que empieza en t0 y dura la ventana
+        umbral = rst.UMBRAL_BUCLE
+        if esc["tipo"] == "saturacion" and CONFORMADO["k"]:
+            # la carga legítima de E1a sube las tramas/s por puerto: se suma al umbral el doble de lo que ofrece
+            # (UDP al 120 % + TCP hasta la capacidad), en tramas de 1514 B. Sigue por debajo de los bucles medidos
+            # (688-24755 tramas/s, R-13)
+            cap = next(e["tasa_bit_s"] for e in conf.enlaces(CONFORMADO["k"], CONFORMADO["cola_ms"])
+                       if (e["nodo"], e["interfaz"]) == esc["saturado"])
+            umbral += round(2 * (esc["carga"]["udp_factor"] + 1) * cap / (8 * 1514))
+            meta["vigia_umbral_tramas_s"] = {"umbral": umbral, "motivo": "UMBRAL_BUCLE + 2 × carga ofrecida de E1a"}
+        vig = rst.Vigia(leer, base=base, umbral=umbral)
         vig.start()
+        carga = iniciar_carga(pid, esc, dir_run) if esc["tipo"] == "saturacion" else None
         t0 = time.time()
         meta["ventana_inicio_ms"], meta["ventana_inicio"] = ms(t0), hora(t0)
         time.sleep(ESPERA_FALLA_S)
+        if carga:
+            meta["carga"] = esperar_carga(carga)
         t_fin = time.time()
         meta["ventana_fin_ms"] = ms(t_fin)
         vg = vig.parar()
@@ -963,8 +1018,19 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
         json.dump(MONITOR["res"], open(os.path.join(dir_run, "monitor-l2.json"), "w"), indent=1, ensure_ascii=False)
         meta["monitor_l2"] = {"archivo": "monitor-l2.json", "lecturas_por_s": MONITOR["res"]["lecturas_por_s"]}
         MONITOR["res"] = None
+    if CONFORMADO["k"]:
+        # tras parar vmstat: contadores de las colas al final y descartes durante la ejecución
+        lect = conf.leer(pid, CONFORMADO["k"], CONFORMADO["cola_ms"])
+        post = conf.contadores(lect)
+        pre = meta["conformado"]["contadores_pre"]
+        meta["conformado"]["lectura_post_ok"] = lect["ok"]
+        meta["conformado"]["descartes_en_la_ejecucion"] = {
+            k_: post[k_][1] - pre[k_][1] for k_ in post if pre.get(k_) and None not in (post[k_][1], pre[k_][1])
+            and post[k_][1] - pre[k_][1] > 0}
+        meta["conformado"]["enviados_en_la_ejecucion"] = {
+            k_: post[k_][0] - pre[k_][0] for k_ in post if pre.get(k_) and None not in (post[k_][0], pre[k_][0])}
     if base_sin_falla:
-        fases = {"ventana": (t0, t_fin)}
+        fases = {"antes": (t0 - ESPERA_PRE_S, t0), ("carga" if esc["tipo"] == "saturacion" else "ventana"): (t0, t_fin)}
     else:
         verde = next((v for v in verifs if v["pass"]), None)
         fin_rec = (verde["fin_ms"] / 1000) if verde else time.time()
@@ -981,6 +1047,7 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
                            "sondas_por_s": round(len(resp) / dur, 1) if dur else None}
             if base_sin_falla:
                 tout[clave]["ventana_base"] = resumir_base(resp, t0, t_fin)
+                tout[clave]["rtt_antes"] = rtt(r3, t0 - ESPERA_PRE_S, t0)
                 tout[clave]["rtt_ventana"] = rtt(r3, t0, t_fin)
             else:
                 tout[clave]["rtt_antes_de_la_falla"] = rtt(r3, t0 - ESPERA_PRE_S, t0)
@@ -988,6 +1055,17 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
                 tout[clave]["falla"] = resumir_tout(resp, t0, ESPERA_FALLA_S)
                 tout[clave]["recuperacion"] = resumir_recuperacion(resp, t_rest, fin_rec)
     meta["t_out_preliminar"] = tout
+    if fondo_mbps:
+        meta["fondo"] = resumir_iperf_stream(os.path.join(dir_run, "iperf3-fondo-%s.jsonl" % hosts[0]), t0,
+                                             t_fin if base_sin_falla else t0 + ESPERA_FALLA_S)
+    if esc["tipo"] == "saturacion":
+        sat = esc["saturado"]
+        clave = "%s:%s" % sat
+        meta["e1a"] = {"enlace_saturado": "%s %s (salida)" % sat,
+                       "capacidad_bit_s": meta["carga"]["capacidad_bit_s"],
+                       "descartes_cola_saturada": meta.get("conformado", {}).get("descartes_en_la_ejecucion", {}).get(clave, 0),
+                       "enviados_cola_saturada": meta.get("conformado", {}).get("enviados_en_la_ejecucion", {}).get(clave),
+                       "flujos": {f: resumir_iperf_stream(x["archivo"], t0, t_fin) for f, x in meta["carga"]["flujos"].items()}}
     if not base_sin_falla:
         ev = None
         if esc.get("evidencia"):
@@ -1037,6 +1115,87 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
     return json.load(open(ruta))
 
 
+def iniciar_carga(pid, esc, dir_run):
+    """E1a (T-sat, §9.3): servidores iperf3 en el destino y, a la vez, 1 flujo UDP al udp_factor de la capacidad del
+    enlace saturado y N flujos TCP desde el cliente, con --json-stream, durante la ventana (ESPERA_FALLA_S)."""
+    c = esc["carga"]
+    if not CONFORMADO["k"]:
+        raise SystemExit("E1a necesita --k: la capacidad del uplink sale del conformado")
+    sat = next(e for e in conf.enlaces(CONFORMADO["k"], CONFORMADO["cola_ms"])
+               if (e["nodo"], e["interfaz"]) == esc["saturado"])
+    cap = sat["tasa_bit_s"]
+    puertos = list(range(5201, 5202 + c["tcp_flujos"]))
+    a.sh(pid, c["servidor"], "pkill -x iperf3; " + "; ".join("iperf3 -s -D -p %d" % p_ for p_ in puertos))
+    time.sleep(1)
+    flujos = {}
+    for i, p_ in enumerate(puertos):
+        nombre = "udp" if i == 0 else "tcp%d" % i
+        args = ["-c", c["destino"], "-p", str(p_), "-t", str(ESPERA_FALLA_S), "-i", "1", "--json-stream", "--forceflush"]
+        if i == 0:
+            args += ["-u", "-b", "%d" % round(c["udp_factor"] * cap)]
+        ruta = os.path.join(dir_run, "iperf3-%s-%s.jsonl" % (c["cliente"], nombre))
+        flujos[nombre] = {"orden": "iperf3 " + " ".join(args), "archivo": ruta,
+                          "proc": subprocess.Popen(["docker", "exec", a.contenedor(pid, c["cliente"]), "iperf3"] + args,
+                                                   stdout=open(ruta, "w"), stderr=subprocess.STDOUT)}
+    return {"capacidad_bit_s": cap, "udp_bit_s": round(c["udp_factor"] * cap), "flujos": flujos,
+            "servidor": c["servidor"], "pid": pid, "inicio_ms": ms(time.time())}
+
+
+def esperar_carga(carga):
+    for x in carga["flujos"].values():
+        try:
+            x["proc"].wait(timeout=30)
+        except subprocess.TimeoutExpired:
+            x["proc"].kill()
+        x["codigo_salida"] = x.pop("proc").returncode
+    a.sh(carga.pop("pid"), carga["servidor"], "pkill -x iperf3; true")
+    carga["fin_ms"] = ms(time.time())
+    return carga
+
+
+def resumir_iperf_stream(ruta, desde, hasta):
+    """Goodput, retransmisiones, cwnd y RTT TCP, o pérdida y jitter UDP, de un iperf3 --json-stream: el resumen final
+    («end») si existe y la media de los intervalos dentro de [desde, hasta]."""
+    if not os.path.exists(ruta):
+        return {"error": "sin archivo"}
+    ev, ini = [], None
+    for linea in open(ruta, errors="replace"):
+        try:
+            ev.append(json.loads(linea))
+        except ValueError:
+            continue
+    for e in ev:
+        if e.get("event") == "start":
+            ini = e["data"].get("timestamp", {}).get("timesecs")
+    ints = [e["data"] for e in ev if e.get("event") == "interval"]
+    fin = next((e["data"] for e in ev if e.get("event") == "end"), None)
+    err = next((e["data"] for e in ev if e.get("event") == "error"), None)
+    out = {"intervalos": len(ints), "error": err}
+    if ini:
+        ints = [x for x in ints if desde - 1 <= ini + x["sum"]["end"] <= hasta + 1]
+    if ints:
+        bps = [x["sum"]["bits_per_second"] for x in ints]
+        out["mbit_s_media_intervalos"] = round(statistics.mean(bps) / 1e6, 4)
+        st = [s_ for x in ints for s_ in x.get("streams", [])]
+        if st and "snd_cwnd" in st[0]:
+            out["cwnd_bytes"] = {"media": round(statistics.mean(s_["snd_cwnd"] for s_ in st)),
+                                 "max": max(s_["snd_cwnd"] for s_ in st), "min": min(s_["snd_cwnd"] for s_ in st)}
+            out["rtt_tcp_ms"] = {"media": round(statistics.mean(s_["rtt"] for s_ in st) / 1000, 2),
+                                 "max": round(max(s_["rtt"] for s_ in st) / 1000, 2)}
+            out["retransmisiones_intervalos"] = sum(s_.get("retransmits", 0) for s_ in st)
+    if fin:
+        if "sum_received" in fin and "sum_sent" in fin and "lost_percent" not in fin.get("sum", {}):
+            out["goodput_mbit_s"] = round(fin["sum_received"]["bits_per_second"] / 1e6, 4)
+            out["retransmisiones"] = fin["sum_sent"].get("retransmits")
+        else:
+            s_ = fin.get("sum", {})
+            out["udp"] = {"enviado_mbit_s": round(fin.get("sum_sent", s_).get("bits_per_second", 0) / 1e6, 4),
+                          "recibido_mbit_s": round(fin.get("sum_received", s_).get("bits_per_second", 0) / 1e6, 4),
+                          "perdida_%": round(s_.get("lost_percent", 0), 2), "perdidos": s_.get("lost_packets"),
+                          "paquetes": s_.get("packets"), "jitter_ms": round(s_.get("jitter_ms", 0), 3)}
+    return out
+
+
 def resumir_arp(res, t_ref, tout, esc):
     """Cambios del vecino ARP y del camino elegido respecto de t0 (t0_evidencia si existe), frente al fin del corte de
     la sonda que cruza la falla."""
@@ -1059,6 +1218,15 @@ def resumir_arp(res, t_ref, tout, esc):
 
 def resumen(d, meta):
     t = meta["t_out_preliminar"]
+    if meta["escenario"] == "E1a":
+        e, h = meta["e1a"], t["H20→10.20.100.11"]
+        return ("%s: UDP %s | TCP %s | descartes en la cola %s | RTT H20→SRV1 mediana antes/carga %s/%s ms | "
+                "pérdidas de sonda %s | verde %s | CPU máx antes/carga %s/%s %%" % (
+                    os.path.relpath(d, RAIZ), e["flujos"]["udp"].get("udp"),
+                    {f: e["flujos"][f].get("goodput_mbit_s") for f in e["flujos"] if f != "udp"},
+                    e["descartes_cola_saturada"], (h["rtt_antes"] or {}).get("mediana_ms"),
+                    (h["rtt_ventana"] or {}).get("mediana_ms"), h["ventana_base"]["perdidas_totales"],
+                    meta["verificacion_final"]["pass"], meta["cpu"]["antes"]["max_%"], meta["cpu"]["carga"]["max_%"]))
     if meta["escenario"] == "E0":
         return "%s: pérdidas en 60 s sin falla %s | mayor tramo (ms) %s | RTT mediana (ms) %s | verde %s | CPU máx %s %%" % (
             os.path.relpath(d, RAIZ), {k: v["ventana_base"]["perdidas_totales"] for k, v in t.items()},
@@ -1086,16 +1254,28 @@ def main():
     if perfil not in PERFILES:
         sys.exit("Perfil %s aún no implementado (solo: %s)" % (perfil, ", ".join(sorted(PERFILES))))
     esc = ESCENARIOS[nombre_esc]
-    if esc["tipo"] == "base":
+    if esc["tipo"] in ("base", "saturacion"):
         metodo = "-"
+    if "--k" in sys.argv:
+        CONFORMADO["k"] = int(sys.argv[sys.argv.index("--k") + 1])
     if metodo not in esc["metodos"]:
         sys.exit("Método %s no válido en %s (%s)" % (metodo, nombre_esc, ", ".join(sorted(esc["metodos"]))))
     pid = a.proyecto()
-    base = os.path.join(RAIZ, nombre_esc, "%s-%s" % (perfil, "base" if esc["tipo"] == "base" else metodo))
+    sufijo = {"base": "base", "saturacion": "carga"}.get(esc["tipo"], metodo)
+    base = os.path.join(RAIZ, nombre_esc, "%s-%s%s" % (perfil, sufijo, "-k%d" % CONFORMADO["k"] if CONFORMADO["k"] else ""))
     if "--dir-base" in sys.argv:
         base = os.path.abspath(sys.argv[sys.argv.index("--dir-base") + 1])
     d = None
     try:
+        if CONFORMADO["k"]:
+            CONFORMADO["reg"] = conf.aplicar(pid, CONFORMADO["k"], CONFORMADO["cola_ms"])
+            os.makedirs(base, exist_ok=True)
+            json.dump(CONFORMADO["reg"], open(os.path.join(base, "conformado-aplicar.json"), "w"), indent=1,
+                      ensure_ascii=False)
+            if not CONFORMADO["reg"]["ok"]:
+                raise SystemExit("el conformado k = 1:%d no quedó como se esperaba (conformado-aplicar.json)" % CONFORMADO["k"])
+            print("conformado k = 1:%d aplicado y leído de vuelta (%d extremos)" % (
+                CONFORMADO["k"], len(CONFORMADO["reg"]["extremos"])), flush=True)
         if perfil != "P0":
             # el modelo arranca siempre en P0 (configs/frr); el perfil se aplica antes de las ejecuciones
             APLICACION_PERFIL["reg"] = aplicar_perfil(pid, perfil)
@@ -1110,6 +1290,11 @@ def main():
         print("ABORTADA: %r" % (e,), file=sys.stderr, flush=True)
         raise
     finally:
+        if CONFORMADO["k"] and CONFORMADO["reg"] is not None:
+            ret = conf.retirar(pid, CONFORMADO["k"], CONFORMADO["cola_ms"])
+            json.dump(ret, open(os.path.join(base, "conformado-retirar.json"), "w"), indent=1, ensure_ascii=False)
+            print("conformado retirado: %s" % ("sin htb en ningún extremo" if ret["ok"] else "QUEDA htb: ver json"),
+                  flush=True)
         if perfil != "P0":
             # al terminar (también si se aborta) el modelo vuelve a P0, leído de vuelta
             ret = aplicar_perfil(pid, "P0")

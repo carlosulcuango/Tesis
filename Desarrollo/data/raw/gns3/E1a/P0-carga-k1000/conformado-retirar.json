@@ -1,0 +1,357 @@
+{
+ "extremos": [
+  {
+   "nodo": "D1A-SW",
+   "interfaz": "po2",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc noqueue 0: root refcnt 2"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "AA1",
+   "interfaz": "po1",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc noqueue 0: root refcnt 2"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D2A-SW",
+   "interfaz": "eth3",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "AA1",
+   "interfaz": "eth2",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D1A-SW",
+   "interfaz": "eth5",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "AA2",
+   "interfaz": "eth0",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D2A-SW",
+   "interfaz": "eth4",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "AA2",
+   "interfaz": "eth1",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D1A-SW",
+   "interfaz": "eth6",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "AA3",
+   "interfaz": "eth0",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D2A-SW",
+   "interfaz": "eth5",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "AA3",
+   "interfaz": "eth1",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D1B-SW",
+   "interfaz": "eth3",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "AB1",
+   "interfaz": "eth0",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D2B-SW",
+   "interfaz": "eth3",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "AB1",
+   "interfaz": "eth1",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "C1",
+   "interfaz": "eth1",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D1A-R",
+   "interfaz": "eth1",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "C1",
+   "interfaz": "eth2",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D2A-R",
+   "interfaz": "eth1",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "C1",
+   "interfaz": "eth3",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D1B-R",
+   "interfaz": "eth1",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "C1",
+   "interfaz": "eth4",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D2B-R",
+   "interfaz": "eth1",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "C2",
+   "interfaz": "eth1",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D1A-R",
+   "interfaz": "eth2",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "C2",
+   "interfaz": "eth2",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D2A-R",
+   "interfaz": "eth2",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "C2",
+   "interfaz": "eth3",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D1B-R",
+   "interfaz": "eth2",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "C2",
+   "interfaz": "eth4",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  },
+  {
+   "nodo": "D2B-R",
+   "interfaz": "eth2",
+   "salida": [
+    ""
+   ],
+   "qdisc": [
+    "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+   ],
+   "sin_htb": true
+  }
+ ],
+ "ok": true
+}

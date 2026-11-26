@@ -1,0 +1,2252 @@
+{
+ "k": 1000,
+ "aplicacion": {
+  "k": 1000,
+  "cola_ms": 100,
+  "extremos": [
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D1A-SW",
+    "interfaz": "po2",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 2000000,
+    "limite_paq": 17,
+    "hacia": "AA1",
+    "miembros": 2,
+    "ordenes": [
+     "ovs-vsctl -- set port po2 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=2000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=2000000 other-config:max-rate=2000000",
+     "tc qdisc replace dev po2 parent 1:1 handle 10: pfifo limit 17"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA1",
+    "interfaz": "po1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 2000000,
+    "limite_paq": 17,
+    "hacia": "D1A-SW",
+    "miembros": 2,
+    "ordenes": [
+     "ovs-vsctl -- set port po1 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=2000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=2000000 other-config:max-rate=2000000",
+     "tc qdisc replace dev po1 parent 1:1 handle 10: pfifo limit 17"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D2A-SW",
+    "interfaz": "eth3",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "AA1",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth3 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth3 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA1",
+    "interfaz": "eth2",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "D2A-SW",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth2 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth2 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D1A-SW",
+    "interfaz": "eth5",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "AA2",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth5 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth5 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA2",
+    "interfaz": "eth0",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "D1A-SW",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth0 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth0 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D2A-SW",
+    "interfaz": "eth4",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "AA2",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth4 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth4 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA2",
+    "interfaz": "eth1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "D2A-SW",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth1 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth1 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D1A-SW",
+    "interfaz": "eth6",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "AA3",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth6 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth6 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA3",
+    "interfaz": "eth0",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "D1A-SW",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth0 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth0 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D2A-SW",
+    "interfaz": "eth5",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "AA3",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth5 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth5 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AA3",
+    "interfaz": "eth1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "D2A-SW",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth1 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth1 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D1B-SW",
+    "interfaz": "eth3",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "AB1",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth3 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth3 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AB1",
+    "interfaz": "eth0",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "D1B-SW",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth0 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth0 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "D2B-SW",
+    "interfaz": "eth3",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "AB1",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth3 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth3 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "acceso-distribucion",
+    "nodo": "AB1",
+    "interfaz": "eth1",
+    "mecanismo": "ovs linux-htb",
+    "tasa_bit_s": 1000000,
+    "limite_paq": 8,
+    "hacia": "D2B-SW",
+    "miembros": 1,
+    "ordenes": [
+     "ovs-vsctl -- set port eth1 qos=@q -- --id=@q create qos type=linux-htb other-config:max-rate=1000000 queues:0=@q0 -- --id=@q0 create queue other-config:min-rate=1000000 other-config:max-rate=1000000",
+     "tc qdisc replace dev eth1 parent 1:1 handle 10: pfifo limit 8"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C1",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "D1A-R",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth1 root handle 1: htb default 10",
+     "tc class add dev eth1 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth1 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D1A-R",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "C1",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth1 root handle 1: htb default 10",
+     "tc class add dev eth1 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth1 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C1",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "D2A-R",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth2 root handle 1: htb default 10",
+     "tc class add dev eth2 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth2 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D2A-R",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "C1",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth1 root handle 1: htb default 10",
+     "tc class add dev eth1 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth1 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C1",
+    "interfaz": "eth3",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "D1B-R",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth3 root handle 1: htb default 10",
+     "tc class add dev eth3 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth3 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D1B-R",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "C1",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth1 root handle 1: htb default 10",
+     "tc class add dev eth1 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth1 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C1",
+    "interfaz": "eth4",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "D2B-R",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth4 root handle 1: htb default 10",
+     "tc class add dev eth4 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth4 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D2B-R",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "C1",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth1 root handle 1: htb default 10",
+     "tc class add dev eth1 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth1 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C2",
+    "interfaz": "eth1",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "D1A-R",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth1 root handle 1: htb default 10",
+     "tc class add dev eth1 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth1 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D1A-R",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "C2",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth2 root handle 1: htb default 10",
+     "tc class add dev eth2 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth2 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C2",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "D2A-R",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth2 root handle 1: htb default 10",
+     "tc class add dev eth2 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth2 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D2A-R",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "C2",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth2 root handle 1: htb default 10",
+     "tc class add dev eth2 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth2 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C2",
+    "interfaz": "eth3",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "D1B-R",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth3 root handle 1: htb default 10",
+     "tc class add dev eth3 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth3 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D1B-R",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "C2",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth2 root handle 1: htb default 10",
+     "tc class add dev eth2 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth2 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "C2",
+    "interfaz": "eth4",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "D2B-R",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth4 root handle 1: htb default 10",
+     "tc class add dev eth4 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth4 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   },
+   {
+    "nivel": "distribucion-nucleo",
+    "nodo": "D2B-R",
+    "interfaz": "eth2",
+    "mecanismo": "tc htb",
+    "tasa_bit_s": 10000000,
+    "limite_paq": 83,
+    "hacia": "C2",
+    "miembros": 1,
+    "ordenes": [
+     "tc qdisc replace dev eth2 root handle 1: htb default 10",
+     "tc class add dev eth2 parent 1: classid 1:10 htb rate 10000000bit ceil 10000000bit quantum 1514",
+     "tc qdisc add dev eth2 parent 1:10 handle 10: pfifo limit 83"
+    ],
+    "errores": []
+   }
+  ],
+  "lectura": {
+   "extremos": [
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "D1A-SW",
+     "interfaz": "po2",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 2000000,
+     "limite_paq": 17,
+     "hacia": "AA1",
+     "miembros": 2,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 17 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "2Mbit",
+        "ceil": "2Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "2Mbit",
+        "ceil": "2Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "2Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 17,
+       "enviados_paq": 4,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 17 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 253 bytes 5 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 17p\n Sent 200 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 25000 rate 2Mbit ceil 2Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 506 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 10 borrowed: 0 giants: 0\n tokens: 94000 ctokens: 94000\n\nclass htb 1:fffe root rate 2Mbit ceil 2Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 506 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 90000 ctokens: 90000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "AA1",
+     "interfaz": "po1",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 2000000,
+     "limite_paq": 17,
+     "hacia": "D1A-SW",
+     "miembros": 2,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 17 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "2Mbit",
+        "ceil": "2Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "2Mbit",
+        "ceil": "2Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "2Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 17,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 17 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 17p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 25000 rate 2Mbit ceil 2Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 97750 ctokens: 97750\n\nclass htb 1:fffe root rate 2Mbit ceil 2Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 93750 ctokens: 93750",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "D2A-SW",
+     "interfaz": "eth3",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "AA1",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 5,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 253 bytes 5 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 253 bytes 5 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 9 borrowed: 0 giants: 0\n tokens: 170136 ctokens: 170136\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 162136 ctokens: 162136",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "AA1",
+     "interfaz": "eth2",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "D2A-SW",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 195500 ctokens: 195500\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 187500 ctokens: 187500",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "D1A-SW",
+     "interfaz": "eth5",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "AA2",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 200 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 9 borrowed: 0 giants: 0\n tokens: 188000 ctokens: 188000\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 180000 ctokens: 180000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "AA2",
+     "interfaz": "eth0",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "D1A-SW",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 195500 ctokens: 195500\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 187500 ctokens: 187500",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "D2A-SW",
+     "interfaz": "eth4",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "AA2",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 9,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 9 borrowed: 0 giants: 0\n tokens: 165717 ctokens: 165717\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 157717 ctokens: 157717",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "AA2",
+     "interfaz": "eth1",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "D2A-SW",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 195500 ctokens: 195500\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 187500 ctokens: 187500",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "D1A-SW",
+     "interfaz": "eth6",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "AA3",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 5,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 253 bytes 5 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 9 borrowed: 0 giants: 0\n tokens: 188000 ctokens: 188000\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 180000 ctokens: 180000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "AA3",
+     "interfaz": "eth0",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "D1A-SW",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 195500 ctokens: 195500\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 187500 ctokens: 187500",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "D2A-SW",
+     "interfaz": "eth5",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "AA3",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 4,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 200 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 9 borrowed: 0 giants: 0\n tokens: 173242 ctokens: 173242\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 165242 ctokens: 165242",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "AA3",
+     "interfaz": "eth1",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "D2A-SW",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 195500 ctokens: 195500\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 187500 ctokens: 187500",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "D1B-SW",
+     "interfaz": "eth3",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "AB1",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 1,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 103 bytes 2 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 50 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 153 bytes 3 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 3 borrowed: 0 giants: 0\n tokens: 188000 ctokens: 188000\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 153 bytes 3 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 180000 ctokens: 180000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "AB1",
+     "interfaz": "eth0",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "D1B-SW",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 195500 ctokens: 195500\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 187500 ctokens: 187500",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "D2B-SW",
+     "interfaz": "eth3",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "AB1",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 1,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 50 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 50 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 50 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 1 borrowed: 0 giants: 0\n tokens: 188000 ctokens: 188000\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 50 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 180000 ctokens: 180000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "acceso-distribucion",
+     "nodo": "AB1",
+     "interfaz": "eth1",
+     "mecanismo": "ovs linux-htb",
+     "tasa_bit_s": 1000000,
+     "limite_paq": 8,
+     "hacia": "D2B-SW",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:1",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1564b/1mpu",
+        "cburst": "1564b/1mpu"
+       },
+       {
+        "clase": "1:fffe",
+        "rate": "1Mbit",
+        "ceil": "1Mbit",
+        "burst": "1500b/1mpu",
+        "cburst": "1500b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:1",
+       "rate": "1Mbit",
+       "burst": "1564b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:1",
+       "limite": 8,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:1 limit 8p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 195500 ctokens: 195500\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 187500 ctokens: 187500",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "C1",
+     "interfaz": "eth1",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "D1A-R",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "D1A-R",
+     "interfaz": "eth1",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "C1",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "C1",
+     "interfaz": "eth2",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "D2A-R",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "D2A-R",
+     "interfaz": "eth1",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "C1",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 1 borrowed: 0 giants: 0\n tokens: 18975 ctokens: 18975",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "C1",
+     "interfaz": "eth3",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "D1B-R",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "D1B-R",
+     "interfaz": "eth1",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "C1",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 1 borrowed: 0 giants: 0\n tokens: 18975 ctokens: 18975",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "C1",
+     "interfaz": "eth4",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "D2B-R",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "D2B-R",
+     "interfaz": "eth1",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "C1",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "C2",
+     "interfaz": "eth1",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "D1A-R",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "D1A-R",
+     "interfaz": "eth2",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "C2",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "C2",
+     "interfaz": "eth2",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "D2A-R",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "D2A-R",
+     "interfaz": "eth2",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "C2",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 1,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 1 borrowed: 0 giants: 0\n tokens: 18975 ctokens: 18975",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "C2",
+     "interfaz": "eth3",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "D1B-R",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "D1B-R",
+     "interfaz": "eth2",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "C2",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 1 borrowed: 0 giants: 0\n tokens: 18975 ctokens: 18975",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "C2",
+     "interfaz": "eth4",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "D2B-R",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    },
+    {
+     "nivel": "distribucion-nucleo",
+     "nodo": "D2B-R",
+     "interfaz": "eth2",
+     "mecanismo": "tc htb",
+     "tasa_bit_s": 10000000,
+     "limite_paq": 83,
+     "hacia": "C2",
+     "miembros": 1,
+     "lectura": {
+      "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
+      "clases": [
+       {
+        "clase": "1:10",
+        "rate": "10Mbit",
+        "ceil": "10Mbit",
+        "burst": "1600b/1mpu",
+        "cburst": "1600b/1mpu"
+       }
+      ],
+      "hoja": {
+       "clase": "1:10",
+       "rate": "10Mbit",
+       "burst": "1600b/1mpu"
+      },
+      "pfifo": {
+       "padre": "1:10",
+       "limite": 83,
+       "enviados_paq": 0,
+       "descartes": 0
+      },
+      "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 83p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+      "ok": true
+     }
+    }
+   ],
+   "ok": true
+  },
+  "ok": true
+ },
+ "pruebas": [
+  {
+   "prueba": "AA2-eth0_udp",
+   "orden": "iperf3 -c 10.10.20.2 -t 30 -J -u -b 1.2M",
+   "inicio_ms": 1795706132335,
+   "fin_ms": 1795706162494,
+   "resultado": {
+    "mbit_s_enviado": 1.2,
+    "mbit_s_recibido": 1.0,
+    "perdida_%": 18.951,
+    "perdidos": 589,
+    "paquetes": 3108,
+    "jitter_ms": 3.479,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 1.2,
+   "cola": "AA2 eth0",
+   "tasa_bit_s": 1000000,
+   "limite_paq": 8,
+   "descartes_pfifo": 594,
+   "enviados_pfifo": 2536,
+   "cpu": {
+    "muestras": 29,
+    "media_%": 8.8,
+    "max_%": 11
+   },
+   "mbit_s_en_tramas": 1.029
+  },
+  {
+   "prueba": "AA2-eth0_tcp",
+   "orden": "iperf3 -c 10.10.20.2 -t 30 -J",
+   "inicio_ms": 1795706162680,
+   "fin_ms": 1795706193128,
+   "resultado": {
+    "mbit_s_recibido": 0.9,
+    "mbit_s_enviado": 1.0,
+    "retransmisiones": 60
+   },
+   "tasa_ofrecida_mbit_s": null,
+   "cola": "AA2 eth0",
+   "tasa_bit_s": 1000000,
+   "limite_paq": 8,
+   "descartes_pfifo": 118,
+   "enviados_pfifo": 2521,
+   "cpu": {
+    "muestras": 30,
+    "media_%": 9.8,
+    "max_%": 20
+   },
+   "mbit_s_en_tramas": 0.941
+  },
+  {
+   "prueba": "D1A-SW-eth5_udp",
+   "orden": "iperf3 -c 10.10.20.2 -t 30 -J -u -b 1.2M -R",
+   "inicio_ms": 1795706195225,
+   "fin_ms": 1795706225498,
+   "resultado": {
+    "mbit_s_enviado": 1.2,
+    "mbit_s_recibido": 0.9,
+    "perdida_%": 22.869,
+    "perdidos": 711,
+    "paquetes": 3109,
+    "jitter_ms": 3.53,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 1.2,
+   "cola": "D1A-SW eth5",
+   "tasa_bit_s": 1000000,
+   "limite_paq": 8,
+   "descartes_pfifo": 588,
+   "enviados_pfifo": 2437,
+   "cpu": {
+    "muestras": 29,
+    "media_%": 17.4,
+    "max_%": 22
+   },
+   "mbit_s_en_tramas": 0.926
+  },
+  {
+   "prueba": "D1A-SW-eth5_tcp",
+   "orden": "iperf3 -c 10.10.20.2 -t 30 -J -R",
+   "inicio_ms": 1795706225684,
+   "fin_ms": 1795706255968,
+   "resultado": {
+    "mbit_s_recibido": 0.9,
+    "mbit_s_enviado": 0.9,
+    "retransmisiones": 81
+   },
+   "tasa_ofrecida_mbit_s": null,
+   "cola": "D1A-SW eth5",
+   "tasa_bit_s": 1000000,
+   "limite_paq": 8,
+   "descartes_pfifo": 200,
+   "enviados_pfifo": 2568,
+   "cpu": {
+    "muestras": 29,
+    "media_%": 10.2,
+    "max_%": 12
+   },
+   "mbit_s_en_tramas": 0.941
+  },
+  {
+   "prueba": "AA1-po1_udp",
+   "orden": "iperf3 -c 10.10.10.2 -t 30 -J -u -b 2.4M",
+   "inicio_ms": 1795706258055,
+   "fin_ms": 1795706288223,
+   "resultado": {
+    "mbit_s_enviado": 2.4,
+    "mbit_s_recibido": 1.9,
+    "perdida_%": 18.951,
+    "perdidos": 1178,
+    "paquetes": 6216,
+    "jitter_ms": 1.81,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 2.4,
+   "cola": "AA1 po1",
+   "tasa_bit_s": 2000000,
+   "limite_paq": 17,
+   "descartes_pfifo": 1178,
+   "enviados_pfifo": 5055,
+   "cpu": {
+    "muestras": 29,
+    "media_%": 14.2,
+    "max_%": 19
+   },
+   "mbit_s_en_tramas": 1.955
+  },
+  {
+   "prueba": "AA1-po1_tcp",
+   "orden": "iperf3 -c 10.10.10.2 -t 30 -J",
+   "inicio_ms": 1795706288414,
+   "fin_ms": 1795706318579,
+   "resultado": {
+    "mbit_s_recibido": 1.9,
+    "mbit_s_enviado": 1.9,
+    "retransmisiones": 40
+   },
+   "tasa_ofrecida_mbit_s": null,
+   "cola": "AA1 po1",
+   "tasa_bit_s": 2000000,
+   "limite_paq": 17,
+   "descartes_pfifo": 74,
+   "enviados_pfifo": 4980,
+   "cpu": {
+    "muestras": 29,
+    "media_%": 15.6,
+    "max_%": 18
+   },
+   "mbit_s_en_tramas": 1.987
+  }
+ ],
+ "retirada": {
+  "extremos": [
+   {
+    "nodo": "D1A-SW",
+    "interfaz": "po2",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc noqueue 0: root refcnt 2"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "AA1",
+    "interfaz": "po1",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc noqueue 0: root refcnt 2"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D2A-SW",
+    "interfaz": "eth3",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "AA1",
+    "interfaz": "eth2",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D1A-SW",
+    "interfaz": "eth5",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "AA2",
+    "interfaz": "eth0",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D2A-SW",
+    "interfaz": "eth4",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "AA2",
+    "interfaz": "eth1",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D1A-SW",
+    "interfaz": "eth6",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "AA3",
+    "interfaz": "eth0",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D2A-SW",
+    "interfaz": "eth5",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "AA3",
+    "interfaz": "eth1",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D1B-SW",
+    "interfaz": "eth3",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "AB1",
+    "interfaz": "eth0",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D2B-SW",
+    "interfaz": "eth3",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "AB1",
+    "interfaz": "eth1",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "C1",
+    "interfaz": "eth1",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D1A-R",
+    "interfaz": "eth1",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "C1",
+    "interfaz": "eth2",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D2A-R",
+    "interfaz": "eth1",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "C1",
+    "interfaz": "eth3",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D1B-R",
+    "interfaz": "eth1",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "C1",
+    "interfaz": "eth4",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D2B-R",
+    "interfaz": "eth1",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "C2",
+    "interfaz": "eth1",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D1A-R",
+    "interfaz": "eth2",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "C2",
+    "interfaz": "eth2",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D2A-R",
+    "interfaz": "eth2",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "C2",
+    "interfaz": "eth3",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D1B-R",
+    "interfaz": "eth2",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "C2",
+    "interfaz": "eth4",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   },
+   {
+    "nodo": "D2B-R",
+    "interfaz": "eth2",
+    "salida": [
+     ""
+    ],
+    "qdisc": [
+     "qdisc fq_codel 0: root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+    ],
+    "sin_htb": true
+   }
+  ],
+  "ok": true
+ }
+}
