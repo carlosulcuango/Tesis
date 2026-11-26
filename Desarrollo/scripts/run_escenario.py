@@ -1,7 +1,7 @@
 """Orquestación de un escenario GNS3 (SPEC §12.2). BORRADOR del 25/11/2026: E0, E2b, E2c y E3; perfiles P0 y P1.
 
 Uso (desde Desarrollo/, con el campus arrancado por etapas):
-    python3 scripts/run_escenario.py <Exx> <perfil> <método> <n> [--fondo-mbps X] [--monitor-l2] [--monitor-arp] [--dir-base D]
+    python3 scripts/run_escenario.py <Exx> <perfil> <método> <n> [--k K] [--fondo | --fondo-mbps X] [--monitor-l2] [--monitor-arp] [--dir-base D]
     ej.: python3 scripts/run_escenario.py E2b P0 F-P 2       ·  python3 scripts/run_escenario.py E0 P0 - 1
 Sondas: fping -l -p 10 -t 1000 -D, un proceso por destino. H20 (referencia) en todos los escenarios y, además, el host
 cuyo flujo atraviesa el elemento que falla (E2c: H10→SRV1). Antes de cada ejecución se comprueba con
@@ -26,7 +26,9 @@ Escenarios (§9.2) y métodos:
         <perfil>-carga-k<K>. meta.json «e1a»: goodput, cwnd y RTT TCP, pérdida UDP y descartes de la cola saturada.
     --k K: conformado del modelo a 1:K (scripts/conformado.py, cola de ~100 ms) antes de las ejecuciones; se retira
         al terminar. meta.json «conformado»: enlaces, contadores y descartes por cola en la ejecución.
-    --fondo-mbps X: T-fondo, iperf3 TCP pausado (-l 1448 --fq-rate X) de H20 a SRV1.
+    --fondo: T-fondo automático = 30 % del enlace más cargado (bajada a AB1, 1 Gbit/s/k; requiere --k), repartido
+        entre H10, H20, H30 y H40 hacia SRV2 (iperf3 TCP pausado, -l 1448 --fq-rate). --fondo-mbps X: el total a mano.
+        Provisional hasta tener G/k por host del Tema 1.
     E2b caída del uplink de acceso AA2↔D1A. F-P: ovs-ofctl mod-port br0 eth0 down en AA2. F-S: suspend link.
     E2c caída del P2P D1A↔C1. F-P: ip link set eth1 down en D1A-R. F-S: suspend link.
     E3  pérdida de D1A completo (D1A-R y D1A-SW). F-P: detener los dos nodos desde la API de GNS3, a la vez.
@@ -84,6 +86,12 @@ MONITOR = {"activo": False, "obj": None, "res": None}
 # --monitor-arp: vecino ARP, nexthops y camino elegido cada 0,5 s en esc["monitor_arp"] (diagnóstico del hallazgo de
 # E2c P0 F-S, 26/11/2026)
 MONITOR_ARP = {"activo": False, "obj": None, "res": None}
+# T-fondo (§9.3, decisión del usuario del 26/11/2026): FONDO_FRACCION del enlace más cargado por el fondo, en total,
+# repartido entre los hosts de usuario. Todos los flujos van al bloque B, así que el enlace más cargado es la bajada
+# hacia AB1 (acceso-distribución, 1 Gbit/s/k). Servidor SRV2 (puertos 5300+): SRV1 recibe las sondas y la carga de E1a.
+FONDO_FRACCION = 0.3
+FONDO_HOSTS = ["H10", "H20", "H30", "H40"]
+FONDO_SERVIDOR, FONDO_DESTINO = "SRV2", "10.20.100.12"
 # --k K: conformado del modelo con el factor de escala 1:K (conformado.py), aplicado antes de las ejecuciones y retirado
 # al terminar (decisión del usuario del 26/11/2026: k = 1:1000 provisional, cola de ~100 ms)
 CONFORMADO = {"k": None, "cola_ms": 100, "reg": None}
@@ -643,8 +651,11 @@ def cerrar(sondas, vmstat, iperf, caps, pid, hosts=()):
     if vmstat:
         vmstat.kill()
     if iperf:
-        iperf.kill()
-        a.sh(pid, "SRV1", "pkill iperf3")
+        for x in iperf:
+            x.kill()
+        a.sh(pid, FONDO_SERVIDOR, "pkill -x iperf3; true")
+        for h in FONDO_HOSTS:
+            a.sh(pid, h, "pkill -x iperf3; true")
     for nombre_aux in caps.values():
         captura_ns.parar(nombre_aux)
     if MONITOR["obj"]:
@@ -729,6 +740,11 @@ def restaurar_nodos(pid, nodos):
             a.arrancar_router(pid, r)
             a.aplicar_frr(pid, r)
             reg["pasos"].append([ms(time.time()), "%s arrancado y configurado" % r])
+            if CONFORMADO["k"]:
+                # el rearranque pierde el tc de sus interfaces: se reaplica el conformado del router
+                x = conf.aplicar(pid, CONFORMADO["k"], CONFORMADO["cola_ms"], nodos=[r])
+                reg.setdefault("conformado_reaplicado", {})[r] = {"ok": x["ok"], "ms": ms(time.time())}
+                reg["pasos"].append([ms(time.time()), "%s: conformado reaplicado (%s)" % (r, x["ok"])])
             if PERFIL_ACTIVO["perfil"] != "P0":
                 # aplicar_frr carga configs/frr (P0): el perfil en vigor se reaplica en cuanto vtysh responde
                 x = aplicar_perfil_router(pid, r, PERFIL_ACTIVO["perfil"])
@@ -745,6 +761,11 @@ def restaurar_nodos(pid, nodos):
             a.verificar_cfg(pid, n)
             a.comprobar(vig)
             reg["pasos"].append([ms(time.time()), "%s configurado, reiniciado y verificado (aislado)" % n])
+            if CONFORMADO["k"]:
+                # aplicar_ovs rehace los puertos de br0 y se pierden sus QoS: se reaplican antes de reconectar
+                x = conf.aplicar(pid, CONFORMADO["k"], CONFORMADO["cola_ms"], nodos=[n])
+                reg.setdefault("conformado_reaplicado", {})[n] = {"ok": x["ok"], "ms": ms(time.time())}
+                reg["pasos"].append([ms(time.time()), "%s: conformado reaplicado (%s)" % (n, x["ok"])])
         po = [lk for lk in lks if lk[0] in a.DIST and lk[2] in a.DIST]
         reg["reconexion_po"] = a.reconectar(pid, po)
         a.comprobar(vig)
@@ -791,9 +812,12 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
             "run": os.path.basename(dir_run), "inicio": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "unidades": "ms"}
     meta.update(entorno())
     hosts = [x["host"] for x in esc["sondas"]]
-    meta["parametros"] = {"sonda": "fping -l -p %d -t %d -D, un proceso por destino" % (SONDA_MS, SONDA_TIMEOUT_MS),
+    meta["parametros"] = {"fondo_hosts": FONDO_HOSTS if fondo_mbps else [], "sonda": "fping -l -p %d -t %d -D, un proceso por destino" % (SONDA_MS, SONDA_TIMEOUT_MS),
                           "sondas": [{"host": x["host"], "destinos": x["destinos"], "rol": x["rol"]} for x in esc["sondas"]],
-                          "fondo": ("iperf3 TCP %s Mbit/s, -l 1448 --fq-rate (pausado), H20 → SRV1" % fondo_mbps)
+                          "fondo": ("T-fondo: %s Mbit/s en total, repartidos entre %s (%s Mbit/s cada uno), iperf3 TCP "
+                                    "pausado (-l 1448 --fq-rate) hacia %s" % (fondo_mbps, ", ".join(FONDO_HOSTS),
+                                                                            round(fondo_mbps / len(FONDO_HOSTS), 4),
+                                                                            FONDO_SERVIDOR))
                                    if fondo_mbps else
                                    "sin tráfico de fondo: el 30 % de la capacidad escalada depende de D-06/D-10 (pendiente)",
                           "espera_pre_s": ESPERA_PRE_S, "espera_falla_s": ESPERA_FALLA_S,
@@ -811,13 +835,13 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
         r_ = CONFORMADO["reg"]
         meta["conformado"] = {"k": CONFORMADO["k"], "cola_ms": CONFORMADO["cola_ms"], "aplicacion_ok": r_["ok"],
                               "enlaces": [{x: e[x] for x in ("nivel", "nodo", "interfaz", "mecanismo", "tasa_bit_s",
-                                                              "limite_paq", "hacia")} for e in r_["extremos"]],
+                                                              "limite_bytes", "hacia")} for e in r_["extremos"]],
                               "archivo_aplicacion": "../conformado-aplicar.json"}
     meta["anclaje"] = {"desfase_ms": None,
                        "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"}
 
     # 1. estado base (incluye eliminar sondas o iperf3 que hayan quedado de una ejecución anterior)
-    for h in hosts:
+    for h in sorted(set(hosts) | set(FONDO_HOSTS if fondo_mbps else [])):
         parar_sondas(pid, h)
     meta["sondas_previas_eliminadas"] = True
     estado_base(pid, esc, metodo)
@@ -886,22 +910,28 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
 def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas, f_fping, vmstat, f_cpu):
     hosts = [x["host"] for x in esc["sondas"]]
     # 4. tráfico de fondo (desde la sonda de referencia)
-    iperf = None
+    iperf = []
     if fondo_mbps:
+        # T-fondo (decisión del usuario, 26/11/2026): el total no supera el 30 % del enlace más cargado y se reparte
+        # a partes iguales entre los hosts de usuario (FONDO_HOSTS → FONDO_SERVIDOR). PROVISIONAL: se reemplazará por
+        # G_mod = G/k por host cuando lleguen los datos del Tema 1 (§8.1, §8.2.2, D-10, D-12).
         # --json-stream: un JSON por intervalo, también si iperf3 se termina antes de tiempo (con -J solo se escribe
         # al final y, al matarlo en el cierre, el archivo quedaba vacío)
-        a.sh(pid, "SRV1", "iperf3 -s -D -p 5200")
-        dur = ESPERA_PRE_S + ESPERA_FALLA_S + 5 if esc["tipo"] in ("base", "saturacion") else 300
+        a.sh(pid, FONDO_SERVIDOR, "pkill -x iperf3; " + "; ".join(
+            "iperf3 -s -D -p %d" % (5300 + i) for i in range(len(FONDO_HOSTS))))
+        time.sleep(1)
+        dur = ESPERA_PRE_S + ESPERA_FALLA_S + 5 if esc["tipo"] in ("base", "saturacion") else 600
         # TCP pausado (E0 k = 1:1000, 26/11/2026): con -b solo, iperf3 escribe bloques de 128 KB y salen en ráfagas
-        # de ~86 tramas hacia una cola de 8 (100 ms a 1 Mbit/s): 1418 descartes en AA2 eth0 y sondas perdidas. Con
+        # de ~86 tramas hacia una cola de 100 ms a 1 Mbit/s: 1418 descartes en AA2 eth0 y sondas perdidas. Con
         # -l 1448 (un segmento por escritura) y --fq-rate (SO_MAX_PACING_RATE: el núcleo espacia los segmentos)
         # el flujo sale a la tasa media.
-        bps = int(round(fondo_mbps * 1e6))
-        iperf = subprocess.Popen(["docker", "exec", a.contenedor(pid, hosts[0]), "iperf3", "-c", "10.20.100.11",
-                                  "-p", "5200", "-b", str(bps), "-l", "1448", "--fq-rate", str(bps), "-t", str(dur),
-                                  "-i", "1", "--json-stream", "--forceflush"],
-                                 stdout=open(os.path.join(dir_run, "iperf3-fondo-%s.jsonl" % hosts[0]), "w"),
-                                 stderr=subprocess.DEVNULL)
+        bps = int(round(fondo_mbps * 1e6 / len(FONDO_HOSTS)))
+        for i, h in enumerate(FONDO_HOSTS):
+            iperf.append(subprocess.Popen(
+                ["docker", "exec", a.contenedor(pid, h), "iperf3", "-c", FONDO_DESTINO, "-p", str(5300 + i),
+                 "-b", str(bps), "-l", "1448", "--fq-rate", str(bps), "-t", str(dur), "-i", "1", "--json-stream",
+                 "--forceflush"],
+                stdout=open(os.path.join(dir_run, "iperf3-fondo-%s.jsonl" % h), "w"), stderr=subprocess.DEVNULL))
     if MONITOR["activo"] and esc.get("monitor_l2"):
         ml = esc["monitor_l2"]
         macs = dict(ml["mac_fija"])
@@ -1056,8 +1086,16 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
                 tout[clave]["recuperacion"] = resumir_recuperacion(resp, t_rest, fin_rec)
     meta["t_out_preliminar"] = tout
     if fondo_mbps:
-        meta["fondo"] = resumir_iperf_stream(os.path.join(dir_run, "iperf3-fondo-%s.jsonl" % hosts[0]), t0,
-                                             t_fin if base_sin_falla else t0 + ESPERA_FALLA_S)
+        fin_f = t_fin if base_sin_falla else t0 + ESPERA_FALLA_S
+        por_host = {h: resumir_iperf_stream(os.path.join(dir_run, "iperf3-fondo-%s.jsonl" % h), t0, fin_f)
+                    for h in FONDO_HOSTS}
+        meta["fondo"] = {"total_mbit_s": fondo_mbps, "por_host_mbit_s": round(fondo_mbps / len(FONDO_HOSTS), 4),
+                         "destino": "%s (%s)" % (FONDO_SERVIDOR, FONDO_DESTINO), "por_host": por_host,
+                         "goodput_total_mbit_s": round(sum(x.get("mbit_s_media_intervalos") or 0
+                                                           for x in por_host.values()), 4),
+                         "retransmisiones_total": sum(x.get("retransmisiones_intervalos") or 0 for x in por_host.values()),
+                         "ventana": "de t0 a %s" % ("t_fin" if base_sin_falla else "t0 + 60 s (fase de falla)"),
+                         "nota": "provisional: se reemplazará por G/k por host con los datos del Tema 1"}
     if esc["tipo"] == "saturacion":
         sat = esc["saturado"]
         clave = "%s:%s" % sat
@@ -1247,6 +1285,12 @@ def main():
         sys.exit(__doc__)
     nombre_esc, perfil, metodo, n = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
     fondo = float(sys.argv[sys.argv.index("--fondo-mbps") + 1]) if "--fondo-mbps" in sys.argv else None
+    if "--fondo" in sys.argv:
+        # automático: el 30 % del enlace más cargado (la bajada a AB1, acceso-distribución) con el k del conformado
+        if "--k" not in sys.argv:
+            sys.exit("--fondo necesita --k (la capacidad del enlace más cargado sale del conformado)")
+        fondo = round(FONDO_FRACCION * conf.NIVELES_GBIT["acceso-distribucion"] * 1e3 /
+                      int(sys.argv[sys.argv.index("--k") + 1]), 6)
     MONITOR["activo"] = "--monitor-l2" in sys.argv
     MONITOR_ARP["activo"] = "--monitor-arp" in sys.argv
     if nombre_esc not in ESCENARIOS:

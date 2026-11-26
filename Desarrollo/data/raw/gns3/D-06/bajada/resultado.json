@@ -1,0 +1,212 @@
+{
+ "prueba": {
+  "prueba": "bajada_udp",
+  "orden": "iperf3 -c 10.10.20.2 -t 20 -J -u -b 1.2M -R",
+  "inicio_ms": 1795709530086,
+  "fin_ms": 1795709550249,
+  "resultado": {
+   "mbit_s_enviado": 1.2,
+   "mbit_s_recibido": 1.0,
+   "perdida_%": 18.91,
+   "perdidos": 392,
+   "paquetes": 2073,
+   "jitter_ms": 3.622,
+   "longitud_B": 1448
+  },
+  "tasa_ofrecida_mbit_s": 1.2
+ },
+ "diferencias": {
+  "D1A-R tc -s qdisc show dev eth0": [
+   [
+    "fq_codel",
+    2169,
+    0
+   ]
+  ],
+  "D1A-R eth0": {
+   "RX": {
+    "paquetes": 28,
+    "errores": 0,
+    "descartes": 0
+   },
+   "TX": {
+    "paquetes": 2169,
+    "errores": 0,
+    "descartes": 0
+   }
+  },
+  "D1A-R eth0.20": {
+   "RX": {
+    "paquetes": 17,
+    "errores": 0,
+    "descartes": 0
+   },
+   "TX": {
+    "paquetes": 2110,
+    "errores": 0,
+    "descartes": 0
+   }
+  },
+  "D1A-R Udp": {
+   "InDatagrams": 1,
+   "OutDatagrams": 2074
+  },
+  "D1A-SW ovs": {
+   "LOCAL": {
+    "rx": 51,
+    "rx_drop": 0,
+    "tx": 86,
+    "tx_drop": 0,
+    "tx_errs": 0
+   },
+   "7": {
+    "rx": 41,
+    "rx_drop": 0,
+    "tx": 135,
+    "tx_drop": 0,
+    "tx_errs": 0
+   },
+   "8": {
+    "rx": 2173,
+    "rx_drop": 0,
+    "tx": 28,
+    "tx_drop": 0,
+    "tx_errs": 0
+   },
+   "6": {
+    "rx": 40,
+    "rx_drop": 0,
+    "tx": 137,
+    "tx_drop": 0,
+    "tx_errs": 0
+   },
+   "10": {
+    "rx": 0,
+    "rx_drop": 0,
+    "tx": 96,
+    "tx_drop": 0,
+    "tx_errs": 0
+   },
+   "9": {
+    "rx": 17,
+    "rx_drop": 0,
+    "tx": 1790,
+    "tx_drop": 0,
+    "tx_errs": 0
+   }
+  },
+  "D1A-SW eth0": {
+   "RX": {
+    "paquetes": 2173,
+    "errores": 0,
+    "descartes": 0
+   },
+   "TX": {
+    "paquetes": 28,
+    "errores": 0,
+    "descartes": 0
+   }
+  },
+  "D1A-SW eth5": {
+   "RX": {
+    "paquetes": 17,
+    "errores": 0,
+    "descartes": 0
+   },
+   "TX": {
+    "paquetes": 1790,
+    "errores": 0,
+    "descartes": 0
+   }
+  },
+  "D1A-SW tc -s qdisc show dev eth5": [
+   [
+    "htb",
+    1790,
+    395
+   ],
+   [
+    "bfifo",
+    1790,
+    395
+   ]
+  ],
+  "AA2 ovs": {
+   "1": {
+    "rx": 1790,
+    "rx_drop": 0,
+    "tx": 17,
+    "tx_drop": 0,
+    "tx_errs": 0
+   },
+   "LOCAL": {
+    "rx": 11,
+    "rx_drop": 0,
+    "tx": 86,
+    "tx_drop": 0,
+    "tx_errs": 0
+   },
+   "2": {
+    "rx": 96,
+    "rx_drop": 0,
+    "tx": 0,
+    "tx_drop": 0,
+    "tx_errs": 0
+   },
+   "3": {
+    "rx": 17,
+    "rx_drop": 0,
+    "tx": 1727,
+    "tx_drop": 0,
+    "tx_errs": 0
+   }
+  },
+  "AA2 eth0": {
+   "RX": {
+    "paquetes": 1790,
+    "errores": 0,
+    "descartes": 0
+   },
+   "TX": {
+    "paquetes": 17,
+    "errores": 0,
+    "descartes": 0
+   }
+  },
+  "AA2 eth2": {
+   "RX": {
+    "paquetes": 17,
+    "errores": 0,
+    "descartes": 0
+   },
+   "TX": {
+    "paquetes": 1727,
+    "errores": 0,
+    "descartes": 0
+   }
+  },
+  "AA2 tc -s qdisc show dev eth2": [
+   [
+    "fq_codel",
+    1727,
+    0
+   ]
+  ],
+  "H20 eth0": {
+   "RX": {
+    "paquetes": 1727,
+    "errores": 0,
+    "descartes": 0
+   },
+   "TX": {
+    "paquetes": 17,
+    "errores": 0,
+    "descartes": 0
+   }
+  },
+  "H20 Udp": {
+   "InDatagrams": 1673,
+   "OutDatagrams": 1
+  }
+ }
+}

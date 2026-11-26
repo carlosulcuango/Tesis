@@ -119,3 +119,16 @@ Parámetros:
 - **Valores de conformado:** confirmar `pfifo limit` (100 paquetes) y el criterio de «máximo estable».
 - **Colas en OVS:** queda sin probar el conformado de los enlaces entre switches (cola `linux-htb` de OVS, §8.2).
 - **Detalle de iperf3 en los routers:** el servidor necesita `-B <IP>`. Sin él, el servidor UDP responde con otro origen: en D1A‑R, la IP virtual de la macvlan VRRP. Ya está resuelto en el script.
+
+## Actualización del 26/11/2026: supuestos del conformado (decisiones del usuario)
+
+Detalle y validación en `validacion.md` y en `confirmacion/resultado.md`.
+
+- **k = 1:1000, provisional:**
+  - acceso‑distribución: 1 Mbit/s (el bond de 2 miembros de AA1, 2 Mbit/s);
+  - distribución‑núcleo: 10 Mbit/s;
+  - **C1–C2 y los Po entre distribuciones: 10 Mbit/s** (el Po entero).
+- **Cola:** FIFO de descarte por cola (*drop‑tail*) **`bfifo` de 100 ms en bytes**: 12 500 B a 1 Mbit/s, 25 000 B a 2 Mbit/s y 125 000 B a 10 Mbit/s.
+- **SUPUESTO:** el **troncal interno Dx‑SW–Dx‑R** (el interior de un mismo nodo de distribución) y los **puertos de host** quedan **sin conformar**.
+- **T‑fondo:** el total es como mucho el 30 % del enlace más cargado por el fondo (la bajada a AB1, 0,3 Mbit/s) y se reparte entre H10, H20, H30 y H40 hacia SRV2. **Provisional:** se reemplazará por G/k por host cuando lleguen los datos del Tema 1.
+- **Máximo estable:** se acepta el criterio de pérdida ≤ 0,1 %, ≥ 95 % de lo ofrecido recibido y CPU ≤ 85 %.

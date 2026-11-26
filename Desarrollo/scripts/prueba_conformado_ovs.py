@@ -5,7 +5,7 @@ Aplica el conformado completo (conformado.py), mide con iperf3 (30 s; UDP al 120
     AA2 eth0 → D1A-SW (1 Mbit/s):      H20 → D1A-R 10.10.20.2
     D1A-SW eth5 → AA2 (1 Mbit/s):      D1A-R 10.10.20.2 → H20 (iperf3 -R)
     AA1 po1 → D1A-SW po2 (bond, 2 Mbit/s):  H10 → D1A-R 10.10.10.2
-registra los descartes de la pfifo de cada cola antes y después de cada prueba, y retira el conformado.
+registra los descartes de la bfifo de cada cola antes y después de cada prueba, y retira el conformado.
 """
 import json
 import os
@@ -42,13 +42,13 @@ try:
         s = pc.Servidor(pid, srv, ip)
         try:
             for tipo in ("udp", "tcp"):
-                antes = conf.leer_extremo(pid, e)["pfifo"]
+                antes = conf.leer_extremo(pid, e)["fifo"]
                 x = pc.prueba(pid, salida, "%s_%s" % (nombre, tipo), cli, ip, udp=(tipo == "udp"),
                               tasa=round(1.2 * tasa / 1e6, 3) if tipo == "udp" else None, extra=extra)
-                despues = conf.leer_extremo(pid, e)["pfifo"]
-                x.update({"cola": "%s %s" % (nodo, ifc), "tasa_bit_s": tasa, "limite_paq": e["limite_paq"],
-                          "descartes_pfifo": despues["descartes"] - antes["descartes"],
-                          "enviados_pfifo": despues["enviados_paq"] - antes["enviados_paq"]})
+                despues = conf.leer_extremo(pid, e)["fifo"]
+                x.update({"cola": "%s %s" % (nodo, ifc), "tasa_bit_s": tasa, "limite_bytes": e["limite_bytes"],
+                          "descartes_fifo": despues["descartes"] - antes["descartes"],
+                          "enviados_fifo": despues["enviados_paq"] - antes["enviados_paq"]})
                 res["pruebas"].append(x)
         finally:
             s.parar()
@@ -65,6 +65,6 @@ json.dump(res, open(os.path.join(salida, "resultado.json"), "w"), indent=1, ensu
 for x in res["pruebas"]:
     print(x["prueba"], x["cola"], "tasa", x["tasa_bit_s"], "| recibido", x["resultado"].get("mbit_s_recibido"),
           "Mbit/s (tramas %s)" % x["mbit_s_en_tramas"], "| pérdida", x["resultado"].get("perdida_%"),
-          "| retx", x["resultado"].get("retransmisiones"), "| descartes pfifo", x["descartes_pfifo"],
+          "| retx", x["resultado"].get("retransmisiones"), "| descartes bfifo", x["descartes_fifo"],
           "| CPU máx", x["cpu"]["max_%"])
 print("retirado:", res["retirada"]["ok"])
