@@ -11,7 +11,8 @@ contenedores dan «UTC+0000»), con milisegundos:
     envío de LSU:   «listcount = N, [eth2:10.255.0.9]dst 224.0.0.5»
     SPF:            «SPF: Timer (SPF calculation expire)» … «SPF Processing Time(usecs): N»
     zebra:          «default(0:254):10.20.100.0/24: Adding route …» (o Deleting/update_from_ctx)
-    vecino caído:   líneas de NSM con «InactivityTimer» (debug ospf nsm)
+    vecino caído:   líneas de NSM con «InactivityTimer» (dead) o «KillNbr» (la interfaz pierde la portadora:
+                    «NSM[eth1:10.255.0.6:10.0.0.1:default]: Full (KillNbr)», E2c F-P del 26/11/2026)
 Anclaje (RNF-04): para cada router e interfaz, el primer LSU enviado tras t0 en el log frente al primer LSU con esa
 IP de origen en las capturas (tcpdump en la red del nodo, reloj de la computadora). desfase = t_captura − t_log.
 Descomposición (§10.1), con marcas del log del MISMO nodo y t0 = t0_evidencia:
@@ -113,8 +114,8 @@ def analizar(logs, rutas_pcap, leer_pcap, t0, vecinos, ventana_s=60):
                                            "nota": "ese LSU no está en ninguna captura (interfaz no capturada)"})
         if r in vecinos:
             rid, pref = vecinos[r]
-            det = next(((t, msg) for t, d, msg in ev if d == "OSPF" and t >= t0 and "InactivityTimer" in msg
-                        and rid in msg), None)
+            det = next(((t, msg) for t, d, msg in ev if d == "OSPF" and t >= t0 and msg.startswith("NSM[")
+                        and ("InactivityTimer" in msg or "KillNbr" in msg) and rid in msg), None)
             reg["vecino"], reg["prefijo"] = rid, pref
             if det:
                 td = det[0]
@@ -125,6 +126,7 @@ def analizar(logs, rutas_pcap, leer_pcap, t0, vecinos, ventana_s=60):
                 rib = next(((t, msg) for t, d, msg in ev if d == "ZEBRA" and t >= t0 and (pref + ":") in msg), None)
                 reg.update({
                     "t_det_ms": round((td - t0) * 1000), "evento_det": det[1][:200],
+                    "causa_det": "portadora (KillNbr)" if "KillNbr" in det[1] else "dead (InactivityTimer)",
                     "t_spf_ms": round((spf_fin[0] - td) * 1000) if spf_fin else None,
                     "evento_spf": spf_fin[1][:200] if spf_fin else None,
                     "t_ruta_ms": round((rib[0] - t0) * 1000) if rib else None,
@@ -135,7 +137,7 @@ def analizar(logs, rutas_pcap, leer_pcap, t0, vecinos, ventana_s=60):
                 reg["t_fib_ms"] = reg["t_ruta_ms"] if rib and rib[0] >= td else None
             else:
                 reg["t_det_ms"] = None
-                reg["nota"] = "sin línea de NSM con InactivityTimer y %s en la ventana" % rid
+                reg["nota"] = "sin línea de NSM con InactivityTimer o KillNbr y %s en la ventana" % rid
         res["routers"][r] = reg
     des = [x["desfase_ms"] for x in res["anclaje"] if x["desfase_ms"] is not None]
     res["desfase_ms"] = {"pares": len(des), "mediana": statistics.median(des) if des else None,

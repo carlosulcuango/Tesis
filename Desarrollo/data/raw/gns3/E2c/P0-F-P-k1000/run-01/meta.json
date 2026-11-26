@@ -1063,12 +1063,13 @@
    "D1A-R": "frr/D1A-R.log"
   },
   "referencia": "t0_evidencia",
-  "t_det_ms": 34492,
+  "t_det_ms": 9,
   "por_router": {
    "C1": {
     "vecino": "10.0.0.11",
     "prefijo": "10.10.10.0/24",
     "t_det_ms": 34492,
+    "causa_det": "dead (InactivityTimer)",
     "t_spf_ms": 4,
     "t_fib_ms": null,
     "t_ruta_ms": 35,
@@ -1078,14 +1079,16 @@
    "D1A-R": {
     "vecino": "10.0.0.1",
     "prefijo": "10.20.100.0/24",
-    "t_det_ms": null,
-    "t_spf_ms": null,
-    "t_fib_ms": null,
-    "t_ruta_ms": null,
-    "ruta_por": null,
-    "evento_det": null
+    "t_det_ms": 9,
+    "causa_det": "portadora (KillNbr)",
+    "t_spf_ms": 6,
+    "t_fib_ms": 21,
+    "t_ruta_ms": 21,
+    "ruta_por": "detección propia",
+    "evento_det": "NSM[eth1:10.255.0.6:10.0.0.1:default]: Full (KillNbr)"
    }
-  }
+  },
+  "reanalisis": "26/11/2026: recalculado con la detección por portadora (KillNbr), mismos logs y capturas"
  },
  "t0_orden_ms": 1795710135096,
  "t0_orden": "2026-11-26T11:22:15.096",

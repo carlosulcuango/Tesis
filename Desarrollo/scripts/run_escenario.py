@@ -136,6 +136,22 @@ ESCENARIOS = {
         "capturas": [("D1A-SW", "eth5", "D1A-SW5-AA20"), ("AA2", "eth0", "AA2-0-D1A-SW5")],
         "estado": ["AA2", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A,
     },
+    "E4a": {
+        # §9.2: la raíz RSTP pasa a D2A-SW por prioridad y el maestro VRRP sigue en D1A-R. ELECCIÓN: prioridad 0 en
+        # D2A-SW (D1A-SW tiene 4096); se restaura a la de modelo.py (8192). Camino esperado de H20 hacia su puerta
+        # de enlace: AA2 → D2A-SW → Po D2A-SW–D1A-SW → D1A-SW → D1A-R. Antes de inyectar, la sonda debe ir por el
+        # uplink preferido (AA2 eth0 → D1A-SW).
+        "descripcion": "Desalineación raíz/FHRP: raíz RSTP en D2A-SW (prioridad 0), maestro VRRP en D1A-R",
+        "tipo": "raiz", "metodos": {"F-P"},
+        "sondas": [dict(H20_REF, cruza={"capa2": True})],
+        "enlace": ("D1A-SW", 5, "AA2", 0), "nueva_raiz": ("D2A-SW", 0),
+        "instantaneas": {"po": [("D1A-SW", "po1"), ("D2A-SW", "po1")], "accesos": ["AA1", "AA2", "AA3"],
+                         "fdb": ["AA2", "D2A-SW", "D1A-SW"],
+                         "macs": {"00:00:5e:00:01:14": "VMAC-VRRP-20", "H20": None}},
+        "capturas": [("AA2", "eth0", "AA2-0-D1A-SW5"), ("AA2", "eth1", "AA2-1-D2A-SW4"),
+                     ("D1A-SW", "eth1", "D1A-SW1-D2A-SW1"), ("D1A-SW", "eth2", "D1A-SW2-D2A-SW2")],
+        "estado": ["AA1", "AA2", "AA3", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A,
+    },
     "E2b": {
         # ELECCIÓN: la falla se inyecta en el extremo del acceso (AA2 eth0), que pierde la portadora; D1A-SW solo
         # puede detectarla por temporizadores (DV-07).
@@ -179,7 +195,10 @@ ESCENARIOS = {
         # uplink de AA2 hacia D1A-SW (lado AA2), alternativo, Po desde D2A-SW y P2P D1A-R↔C1 desde C1
         "capturas": [("AA2", "eth0", "AA2-0-D1A-SW5"), ("AA2", "eth1", "AA2-1-D2A-SW4"),
                      ("D2A-SW", "eth1", "D2A-SW1-D1A-SW1"), ("D2A-SW", "eth2", "D2A-SW2-D1A-SW2"),
-                     ("C1", "eth1", "C1-1-D1A-R1")],
+                     ("C1", "eth1", "C1-1-D1A-R1"),
+                     # V-02: C2 hacia D2A-R (vivo), donde salen los LSU de C2 tras detectar la caída de D1A-R; sin ella
+                     # el anclaje no tenía pares en E3 (26/11/2026)
+                     ("C2", "eth2", "C2-2-D2A-R2")],
         "estado": ["AA2", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A + NUCLEO,
     },
 }
@@ -684,6 +703,9 @@ def estado_base(pid, esc, metodo):
         a.sh(pid, esc["extremo"][0], "ovs-ofctl mod-port br0 %s up" % esc["extremo"][1])
     elif tipo == "interfaz_frr":
         a.sh(pid, esc["extremo"][0], "ip link set %s up" % esc["extremo"][1])
+    elif tipo == "raiz":
+        n, _ = esc["nueva_raiz"]
+        a.sh(pid, n, "ovs-vsctl set bridge br0 other_config:rstp-priority=%d" % m.RSTP_PRIORIDAD[n])
     elif tipo == "nodos":
         parados = [n for n in esc["nodos"] if not a.vivo(pid, n)]
         if parados:
@@ -711,6 +733,12 @@ def inyectar(pid, esc, metodo):
             h.join()
         return t0, time.time(), {"orden": "stop de %s (API GNS3, en paralelo)" % " y ".join(esc["nodos"]),
                                  "duracion_por_nodo_ms": dur}
+    if tipo == "raiz":
+        n, prio = esc["nueva_raiz"]
+        orden = "ovs-vsctl set bridge br0 other_config:rstp-priority=%d" % prio
+        t0 = time.time()
+        a.sh(pid, n, orden)
+        return t0, time.time(), {"orden": "%s en %s (antes %d)" % (orden, n, m.RSTP_PRIORIDAD[n])}
     n_ext, if_ext = esc["extremo"]
     if metodo == "F-S":
         t0 = time.time()
@@ -788,6 +816,11 @@ def restaurar(pid, esc, metodo):
     tipo = esc["tipo"]
     if tipo == "nodos":
         return restaurar_nodos(pid, esc["nodos"]), "arranque por etapas de %s" % " y ".join(esc["nodos"])
+    if tipo == "raiz":
+        n, _ = esc["nueva_raiz"]
+        orden = "ovs-vsctl set bridge br0 other_config:rstp-priority=%d" % m.RSTP_PRIORIDAD[n]
+        a.sh(pid, n, orden)
+        return {"orden": "%s en %s" % (orden, n)}, "prioridad RSTP de %s a la de modelo.py" % n
     if metodo == "F-S":
         bonds_de = lambda n: m.SWITCHES[n]["bonds"] if n in m.SWITCHES else {}
         # decisión del usuario (26/11/2026): los extremos router también hacen el evento de portadora (E2c)
@@ -945,6 +978,7 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
         MONITOR_ARP["obj"].start()
     # 5. espera; se mide el tráfico normal por puerto (sonda incluida) como base del vigía de bucles
     leer = lambda: a.Vigilante.rx(type("V", (), {"pid": pid})())
+    instantanea(pid, esc, meta, "inicio_antes")
     vbase = rst.Vigia(leer, umbral=float("inf"))
     vbase.start()
     time.sleep(ESPERA_PRE_S)
@@ -985,6 +1019,7 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
         if r_v02:
             DEBUG_FRR["estado"] = v02.activar(lambda r, c: a.sh(pid, r, c), r_v02, True, _en_paralelo)
             meta["v02"] = {"depuracion": v02.DEBUG, "activacion": DEBUG_FRR["estado"]}
+        instantanea(pid, esc, meta, "t0", completa=True)
         # 6. inyección y t0
         t0, t0_fin, det = inyectar(pid, esc, metodo)
         meta["t0_orden_ms"], meta["t0_orden"] = ms(t0), hora(t0)
@@ -1008,6 +1043,7 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
             meta["v02"]["logs"] = {r: os.path.relpath(x, dir_run) for r, x in
                                    v02.recoger(lambda r, c: a.sh(pid, r, c), est, os.path.join(dir_run, "frr")).items()}
         meta["vigia_base_falla_tramas_s"] = {k: round(v, 1) for k, v in base_falla.items()}
+        instantanea(pid, esc, meta, "fin_falla", completa=True)
         # 8. estado posterior
         volcar_estado(pid, esc, os.path.join(dir_run, "estado-post"))
         # 9. restauración y recuperación; base del vigía = máximo por puerto antes de la falla y al final de la falla
@@ -1015,6 +1051,7 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
         meta["vigia_base_restauracion"] = "máximo por puerto de la base previa y de los últimos 10 s de la falla"
         vig = rst.Vigia(leer, base=base_rest)
         vig.start()
+        instantanea(pid, esc, meta, "restauracion")
         t_rest = time.time()
         rec, metodo_rest = restaurar(pid, esc, metodo)
         t_listo = time.time()
@@ -1022,6 +1059,7 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
         meta["restauracion_completa_ms"] = ms(t_listo)
         meta["duracion_orden_restauracion_ms"] = ms(t_listo) - ms(t_rest)
         time.sleep(RECUPERACION_MIN_S)
+        instantanea(pid, esc, meta, "fin_recuperacion_minima")
         vg = vig.parar()
         verifs = []
         while len(verifs) < 3 and not (verifs and verifs[-1]["pass"]):
@@ -1096,6 +1134,18 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
                          "retransmisiones_total": sum(x.get("retransmisiones_intervalos") or 0 for x in por_host.values()),
                          "ventana": "de t0 a %s" % ("t_fin" if base_sin_falla else "t0 + 60 s (fase de falla)"),
                          "nota": "provisional: se reemplazará por G/k por host con los datos del Tema 1"}
+    if esc["tipo"] == "raiz":
+        ins = meta.get("instantaneas", {})
+        t0i, ffi = ins.get("t0", {}), ins.get("fin_falla", {})
+        meta["e4a"] = {
+            "raiz_antes": [n for n, v in t0i.get("raiz", {}).items() if v],
+            "raiz_en_la_falla": [n for n, v in ffi.get("raiz", {}).items() if v],
+            "puerto_raiz_antes": t0i.get("puerto_raiz"), "puerto_raiz_en_la_falla": ffi.get("puerto_raiz"),
+            "fdb_antes": t0i.get("fdb"), "fdb_en_la_falla": ffi.get("fdb"),
+            "carga_po_antes": carga_po(ins, "inicio_antes", "t0"),
+            "carga_po_falla": carga_po(ins, "t0", "fin_falla"),
+            "carga_po_recuperacion": carga_po(ins, "restauracion", "fin_recuperacion_minima"),
+            "nota": "carga del Po: contadores de /proc/<pid>/net/dev del bond po1 (rx/tx de cada extremo)"}
     if esc["tipo"] == "saturacion":
         sat = esc["saturado"]
         clave = "%s:%s" % sat
@@ -1119,8 +1169,8 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
             json.dump(an, open(os.path.join(dir_run, "v02.json"), "w"), indent=1, ensure_ascii=False)
             meta["v02"]["referencia"] = meta["referencia_descomposicion"]
             meta["v02"]["t_det_ms"] = an["t_det_ms"]
-            meta["v02"]["por_router"] = {r: {k: v.get(k) for k in ("vecino", "prefijo", "t_det_ms", "t_spf_ms", "t_fib_ms",
-                                                                    "t_ruta_ms", "ruta_por", "evento_det")} for r, v in an["routers"].items()
+            meta["v02"]["por_router"] = {r: {k: v.get(k) for k in ("vecino", "prefijo", "t_det_ms", "causa_det", "t_spf_ms",
+                                                                    "t_fib_ms", "t_ruta_ms", "ruta_por", "evento_det")} for r, v in an["routers"].items()
                                          if r in esc["v02"]}
             meta["anclaje"] = {"desfase_ms": an["desfase_ms"]["mediana"], "detalle": an["desfase_ms"],
                                "criterio": "primer LSU enviado tras t0 por router e interfaz: t(captura) − t(log)",
@@ -1151,6 +1201,56 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
                 cpu_rec, CPU_MAX_RECUPERACION)
         json.dump(meta, open(ruta, "w"), indent=1, ensure_ascii=False)
     return json.load(open(ruta))
+
+
+def contadores_po(pid, pares):
+    """Bytes y paquetes rx/tx de puertos (p. ej. po1) leídos de /proc/<pid>/net/dev del contenedor (sin docker exec)."""
+    out = {}
+    for n, ifc in pares:
+        for linea in (a._net_dev(a.contenedor(pid, n)) or "").split("\n")[2:]:
+            if ":" in linea and linea.split(":")[0].strip() == ifc:
+                c = linea.split(":", 1)[1].split()
+                out["%s.%s" % (n, ifc)] = {"rx_bytes": int(c[0]), "rx_paq": int(c[1]), "tx_bytes": int(c[8]),
+                                           "tx_paq": int(c[9])}
+    return out
+
+
+def instantanea(pid, esc, meta, nombre, completa=False):
+    """E4a: contadores del Po en cada frontera de fase y, si completa, puerto raíz de cada acceso, raíz de cada
+    switch y puerto por el que cada switch aprende la MAC virtual y la de H20 (fdb/show)."""
+    ins = esc.get("instantaneas")
+    if not ins:
+        return
+    x = {"t_ms": ms(time.time()), "po": contadores_po(pid, ins["po"])}
+    if completa:
+        macs = {k: v for k, v in ins["macs"].items() if v}
+        for h in [k for k, v in ins["macs"].items() if v is None]:
+            macs[a.sh(pid, h, "cat /sys/class/net/eth0/address").strip().lower()] = h
+        x["raiz"], x["puerto_raiz"], x["fdb"] = {}, {}, {}
+        for n in sorted(set(ins["accesos"]) | set(ins["fdb"]) | {esc["nueva_raiz"][0], "D1A-SW"}):
+            rstp = a.sh(pid, n, "ovs-appctl rstp/show br0")
+            x["raiz"][n] = "This bridge is the root" in rstp
+            x["puerto_raiz"][n] = next((l.split()[0] for l in rstp.splitlines() if len(l.split()) > 2
+                                        and l.split()[1] == "Root"), None)
+            if n in ins["fdb"]:
+                fdb = a.sh(pid, n, "ovs-appctl fdb/show br0")
+                pto = {num: nom for num, nom in re.findall(r"^\s*(\d+)\((\S+)\):",
+                                                          a.sh(pid, n, "ovs-ofctl show br0"), re.M)}
+                x["fdb"][n] = {macs[c[2].lower()] + "/" + c[1]: pto.get(c[0], c[0]) for c in
+                               (l.split() for l in fdb.splitlines()) if len(c) >= 4 and c[2].lower() in macs}
+    meta.setdefault("instantaneas", {})[nombre] = x
+
+
+def carga_po(ins, desde, hasta):
+    """Mbit/s y paq/s por sentido en cada puerto del Po entre dos instantáneas."""
+    a_, b_ = ins.get(desde), ins.get(hasta)
+    if not (a_ and b_):
+        return None
+    dt = (b_["t_ms"] - a_["t_ms"]) / 1000
+    return {"segundos": round(dt, 1), **{p: {s_: {"mbit_s": round((b_["po"][p][s_ + "_bytes"] - a_["po"][p][s_ + "_bytes"]) * 8
+                                                                 / dt / 1e6, 4),
+                                                  "paq_s": round((b_["po"][p][s_ + "_paq"] - a_["po"][p][s_ + "_paq"]) / dt, 1)}
+                                             for s_ in ("rx", "tx")} for p in a_["po"] if p in b_["po"]}}
 
 
 def iniciar_carga(pid, esc, dir_run):

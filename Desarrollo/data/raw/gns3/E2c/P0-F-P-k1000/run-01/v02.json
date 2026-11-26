@@ -7,6 +7,7 @@
    "prefijo": "10.10.10.0/24",
    "t_det_ms": 34492,
    "evento_det": "NSM[eth1:10.255.0.5:10.0.0.11:default]: Full (InactivityTimer)",
+   "causa_det": "dead (InactivityTimer)",
    "t_spf_ms": 4,
    "evento_spf": "SPF Processing Time(usecs): 2394",
    "t_ruta_ms": 35,
@@ -21,8 +22,15 @@
    "lineas_en_ventana": 1216,
    "vecino": "10.0.0.1",
    "prefijo": "10.20.100.0/24",
-   "t_det_ms": null,
-   "nota": "sin línea de NSM con InactivityTimer y 10.0.0.1 en la ventana"
+   "t_det_ms": 9,
+   "evento_det": "NSM[eth1:10.255.0.6:10.0.0.1:default]: Full (KillNbr)",
+   "causa_det": "portadora (KillNbr)",
+   "t_spf_ms": 6,
+   "evento_spf": "SPF Processing Time(usecs): 5416",
+   "t_ruta_ms": 21,
+   "evento_ruta": "process_subq_early_route_add: (default:254):10.20.100.0/24: Inserting route rn 0x751ef4325650, re 0x751ef3ff12a0 (ospf/IPv4/unicast) existing 0x751ef3fef6d0, same_count 1",
+   "ruta_por": "detección propia",
+   "t_fib_ms": 21
   },
   "D2A-R": {
    "lineas_en_ventana": 2164
@@ -153,5 +161,5 @@
   "min": 3.322,
   "max": 6.408
  },
- "t_det_ms": 34492
+ "t_det_ms": 9
 }
