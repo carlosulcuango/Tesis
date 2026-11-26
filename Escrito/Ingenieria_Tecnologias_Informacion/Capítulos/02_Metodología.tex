@@ -574,7 +574,7 @@ La Tabla~\ref{tab:protocolos_capa} ordena los protocolos del modelo por capa y l
     \hline
     \Ri Enlace & \Ri Ethernet; 802.1Q \cite{ieee8021q2022}; RSTP \cite{ieee8021d2004}; LACP \cite{ieee8021ax2020}; ARP & \Ri Acceso y parte de capa 2 de la distribución \tabularnewline
     \hline
-    \Ri Física & \Ri Enlaces virtuales de cada entorno a escala 1:100; aquí se inyectan las fallas & \Ri Todos los enlaces \tabularnewline
+    \Ri Física & \Ri Enlaces virtuales de cada entorno a escala 1:1000; aquí se inyectan las fallas & \Ri Todos los enlaces \tabularnewline
     \hline
   \end{tabular}
   }
@@ -788,7 +788,7 @@ Los modelos se parametrizan con los valores medidos desde el extremo cliente que
 La traslación al modelo GNS3 sigue cinco reglas:
 
 \begin{enumerate}
-  \item \textbf{Escala de capacidad.} El plano de datos emulado no sostiene tasas de gigabit de forma estable, por lo que se aplica un factor de escala de 1:100, provisional hasta la prueba de capacidad de la semana 6 (D-06): el enlace entre acceso y distribución pasa de 1~Gbit/s a 10~Mbit/s y el enlace entre distribución y núcleo, de 10~Gbit/s a 100~Mbit/s. Así se preserva la relación de sobresuscripción entre capas, que es la magnitud relevante para la congestión. Las capacidades y tasas medidas se dividen por el mismo factor; las magnitudes temporales no se escalan.
+  \item \textbf{Escala de capacidad.} El plano de datos emulado no sostiene tasas de gigabit de forma estable, y en la computadora de ejecución el límite es la CPU, por lo que la prueba de capacidad fijó un factor de escala de 1:1000 (D-06): el enlace entre acceso y distribución pasa de 1~Gbit/s a 1~Mbit/s y los enlaces entre distribución y núcleo, de 10~Gbit/s a 10~Mbit/s. Cada enlace se limita con una cola FIFO de descarte por cola dimensionada en 100~ms a su tasa, para que el retardo en cola no crezca con el factor de escala. Así se preserva la relación de sobresuscripción entre capas, que es la magnitud relevante para la congestión. Las capacidades y tasas medidas se dividen por el mismo factor; las magnitudes temporales no se escalan.
   \item \textbf{Uso del \textit{goodput}.} El \textit{goodput} medido desde el cliente refleja el cuello de botella de todo el camino, que puede ser el acceso inalámbrico o el proveedor de internet, y no la capacidad de los enlaces del campus. Por eso no se usa para dimensionar enlaces, sino como carga ofrecida por cada host en el tráfico de fondo y en E0 (D-12).
   \item \textbf{Conformado de enlaces.} En los enlaces con extremo FRRouting se usa el conformador de tráfico de Linux (\texttt{tc}) en la salida, con una sola clase y cola FIFO de descarte por cola fijada de forma explícita. En los enlaces entre conmutadores se usa una cola de salida de una sola clase en Open vSwitch, con la capacidad escalada como tasa máxima. No se usa vigilancia de tráfico a la entrada, porque descarta sin encolar y no reproduciría el crecimiento de la cola ni el aumento del RTT que mide la saturación.
   \item \textbf{Retardo y pérdida.} Los filtros de enlace de GNS3 se aplican en el enlace del núcleo hacia el bloque B, de modo que el RTT entre un host y un servidor reproduzca los valores medidos. La pérdida solo se aplica en la validación de E0, no en los escenarios de convergencia.
@@ -877,7 +877,7 @@ El catálogo cubre los cuatro escenarios de la propuesta (saturación de enlace 
 
 Cada escenario de falla se ejecuta con los perfiles P0 y P1 y con dos métodos de inyección, siempre que el entorno lo permita. La falla con pérdida de portadora (F-P) se provoca desactivando la interfaz, bajando el puerto en Open vSwitch o deteniendo el nodo; en Packet Tracer, con \texttt{shutdown}, retirando el cable o, en E3, apagando el equipo. Según la verificación V-01, en GNS3 la portadora solo se pierde en el extremo donde se inyecta la falla, y el vecino la detecta por temporizadores (DV-07). La falla silenciosa (F-S) se provoca suspendiendo el enlace desde la API de GNS3; solo se detecta por temporizadores y no es reproducible en Packet Tracer. Al restaurarla, las interfaces de ambos extremos se bajan y se vuelven a subir, como al reconectar un cable; sin ese evento de portadora, los dos conmutadores podían quedar reenviando a la vez y formar un bucle transitorio. La recuperación incluye entonces el retorno del árbol al camino de menor coste, que en las pruebas produjo un segundo corte de 0,5 a 1,5~s y se mide como parte de esa fase. En un ensayo de V-03, desactivar la interfaz de VLAN del equipo activo HSRP no produjo en Packet Tracer una conmutación limpia; el ensayo se repetirá, esa forma de inyección no se usa en E3 y su comportamiento se registra como hallazgo.
 
-El tráfico de prueba sigue tres perfiles. La sonda envía 100 paquetes por segundo con fping hacia el servidor y hacia la puerta de enlace virtual desde un host de referencia y, cuando su flujo no atraviesa el elemento que falla, también desde un host cuyo flujo sí lo atraviesa; antes de cada ejecución se comprueba el camino de la sonda y, si no cruza la falla, la ejecución se aborta. Las respuestas que tardan más que el periodo de la sonda se registran como retardo y no como pérdida. El tráfico de fondo es un flujo TCP de iperf3 por host al 30~\% de la capacidad escalada. La saturación combina un flujo UDP de iperf3 a 1,2 veces la capacidad con dos flujos TCP de 60~s. En Packet Tracer se usan el PDU complejo periódico como sonda y el generador de tráfico del simulador. La Tabla~\ref{tab:matriz_ejecucion} muestra el número de ejecuciones.
+El tráfico de prueba sigue tres perfiles. La sonda envía 100 paquetes por segundo con fping hacia el servidor y hacia la puerta de enlace virtual desde un host de referencia y, cuando su flujo no atraviesa el elemento que falla, también desde un host cuyo flujo sí lo atraviesa; antes de cada ejecución se comprueba el camino de la sonda y, si no cruza la falla, la ejecución se aborta. Las respuestas que tardan más que el periodo de la sonda se registran como retardo y no como pérdida. El tráfico de fondo son flujos TCP de iperf3 repartidos entre los hosts, que en total no superan el 30~\% del enlace más cargado. La saturación combina un flujo UDP de iperf3 a 1,2 veces la capacidad con dos flujos TCP de 60~s. En Packet Tracer se usan el PDU complejo periódico como sonda y el generador de tráfico del simulador. La Tabla~\ref{tab:matriz_ejecucion} muestra el número de ejecuciones.
 
 \begin{table}[htbp]
   \centering
@@ -947,7 +947,7 @@ La Tabla~\ref{tab:decisiones} recoge las decisiones de diseño y su estado a la 
     \hline
     \Ri D-05 & \Ri Solo IPv4 en la línea base & \Ri Propuesta & \Ri Doble pila como extensión \tabularnewline
     \hline
-    \Ri D-06 & \Ri Factor de escala de capacidad 1:100 & \Ri Provisional & \Ri 1:10, si la computadora lo soporta \tabularnewline
+    \Ri D-06 & \Ri Factor de escala de capacidad 1:1000 & \Ri Propuesta & \Ri 1:100, descartado por la CPU \tabularnewline
     \hline
     \Ri D-07 & \Ri Versiones exactas de todas las herramientas & \Ri Parcial: GNS3 2.2.61, Docker 29.10.0, FRRouting 10.7.1, Packet Tracer 9.0.1 & \Ri --- \tabularnewline
     \hline
