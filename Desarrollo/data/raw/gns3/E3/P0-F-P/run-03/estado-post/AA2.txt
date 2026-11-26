@@ -1,0 +1,64 @@
+### ovs-appctl rstp/show br0
+---- br0 ----
+Root ID:
+  stp-priority    8192
+  stp-system-id   96:f2:f0:fc:e8:4d
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       eth1
+  root-path-cost  4
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   76:05:17:1b:40:4e
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  eth0       Designated Forwarding 4        128.1
+  eth2       Designated Forwarding 2000     128.2
+  eth1       Root       Forwarding 4        128.3
+
+### ovs-ofctl dump-ports br0
+OFPST_PORT reply (xid=0x2): 4 ports
+  port  1: rx pkts=3145, bytes=269912, drop=2, errs=0, frame=0, over=0, crc=0
+           tx pkts=3294, bytes=319891, drop=0, errs=0, coll=0
+  port LOCAL: rx pkts=302, bytes=16306, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=1154, bytes=60364, drop=0, errs=0, coll=0
+  port  2: rx pkts=12460, bytes=1211072, drop=3, errs=0, frame=0, over=0, crc=0
+           tx pkts=11328, bytes=1152085, drop=0, errs=0, coll=0
+  port  3: rx pkts=14237, bytes=1393998, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=13833, bytes=1333016, drop=0, errs=0, coll=0
+
+### ovs-appctl fdb/show br0
+port  VLAN  MAC                Age
+    2    40  02:42:af:47:14:00  228
+    2   999  02:42:cb:c5:67:00  224
+    2    30  02:42:cb:c5:67:00  216
+    2   999  02:42:af:47:14:00  212
+    2    10  02:42:cb:c5:67:00  212
+    2    40  02:42:cb:c5:67:00  212
+    2    30  02:42:af:47:14:00  203
+    2    10  02:42:af:47:14:00  179
+    2    20  02:42:af:47:14:00  163
+    2   999  02:42:a9:08:78:01  158
+    2   999  02:42:b7:7e:da:01  146
+    2   999  02:42:44:df:73:05  142
+    2   999  02:42:89:8e:11:00  126
+    2   999  02:42:89:8e:11:01  113
+    2   999  02:42:c0:d8:25:00   89
+    2    10  02:42:9b:d5:0f:00   72
+LOCAL     0  76:05:17:1b:40:4e   68
+    2    30  02:42:69:fc:f4:00   68
+    2    20  02:42:cb:c5:67:00   61
+    2   999  02:42:c0:d8:25:02   48
+    2    40  02:42:20:30:33:00   40
+    2    20  00:00:5e:00:01:14    1
+    2    30  00:00:5e:00:01:1e    1
+    2    10  00:00:5e:00:01:0a    1
+    2    40  00:00:5e:00:01:28    1
+    3    20  02:42:92:e9:21:00    1
+
