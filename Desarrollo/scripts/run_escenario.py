@@ -92,6 +92,10 @@ MONITOR_ARP = {"activo": False, "obj": None, "res": None}
 FONDO_FRACCION = 0.3
 FONDO_HOSTS = ["H10", "H20", "H30", "H40"]
 FONDO_SERVIDOR, FONDO_DESTINO = "SRV2", "10.20.100.12"
+# --fondo-g: G_mod = G/k por host del Tema 1 (dados por el usuario el 26/11/2026; en el SPEC §8.1 aún figuran como
+# ⟨TBD⟩): subida 0,09 Mbit/s (host → SRV2) y bajada 0,13 Mbit/s (SRV2 → host, iperf3 -R), en cada host de usuario
+FONDO_G = {"subida_mbit_s": 0.09, "bajada_mbit_s": 0.13}
+FONDO_MODO = {"g": False}
 # --k K: conformado del modelo con el factor de escala 1:K (conformado.py), aplicado antes de las ejecuciones y retirado
 # al terminar (decisión del usuario del 26/11/2026: k = 1:1000 provisional, cola de ~100 ms)
 CONFORMADO = {"k": None, "cola_ms": 100, "reg": None}
@@ -150,7 +154,12 @@ ESCENARIOS = {
         "tipo": "raiz", "metodos": {"F-P"},
         "sondas": [dict(H20_REF, cruza={"capa2": True})],
         "enlace": ("D1A-SW", 5, "AA2", 0), "nueva_raiz": ("D2A-SW", 4096),
-        "restauracion_raiz": [("D1A-SW", 0), ("D2A-SW", None), ("D1A-SW", None)], "pausa_pasos_s": 6,
+        # Decisión del usuario (26/11/2026, 2.ª): la recuperación de E4a no se analiza (conteo a infinito de RSTP en
+        # OVS al devolver la raíz, también con la opción b). Para volver al estado base: prioridades base y
+        # reconexión por etapas con evento de portadora de todos los enlaces entre switches (como
+        # arranque_por_etapas.py); después, la verificación de siempre.
+        "restauracion_por_etapas": True, "recuperacion_analizada": False,
+        "motivo_recuperacion_no_analizada": "conteo a infinito RSTP en OVS",
         "instantaneas": {"po": [("D1A-SW", "po1"), ("D2A-SW", "po1")], "accesos": ["AA1", "AA2", "AA3"],
                          "fdb": ["AA2", "D2A-SW", "D1A-SW"],
                          "macs": {"00:00:5e:00:01:14": "VMAC-VRRP-20", "H20": None}},
@@ -524,11 +533,24 @@ def respuestas_fping(ruta, con_rtt=False):
 
 
 def rtt(resp_rtt, desde, hasta):
-    v = sorted(r for _, t, r in resp_rtt if desde <= t <= hasta)
+    """RTT de la ventana y, como J (§8.1 no fija el estimador; pendiente de confirmar con el Tema 1): variación entre
+    sondas consecutivas (IPDV, media de |RTT_i − RTT_i−1| en orden de secuencia), el J suavizado de RFC 3550
+    (J += (|D| − J)/16, media sobre la ventana), la desviación típica y p95 − p50."""
+    orden = [(s_, r) for s_, t, r in resp_rtt if desde <= t <= hasta]
+    v = sorted(r for _, r in orden)
     if not v:
         return None
+    d = [abs(b - a_) for (sa, a_), (sb, b) in zip(orden, orden[1:]) if sb == sa + 1]
+    j, js = 0.0, []
+    for x in d:
+        j += (x - j) / 16
+        js.append(j)
     return {"respuestas": len(v), "mediana_ms": round(statistics.median(v), 3), "media_ms": round(statistics.mean(v), 3),
-            "p95_ms": v[int(0.95 * (len(v) - 1))], "p99_ms": v[int(0.99 * (len(v) - 1))], "max_ms": v[-1], "min_ms": v[0]}
+            "p95_ms": v[int(0.95 * (len(v) - 1))], "p99_ms": v[int(0.99 * (len(v) - 1))], "max_ms": v[-1], "min_ms": v[0],
+            "j_ipdv_media_ms": round(statistics.mean(d), 3) if d else None,
+            "j_rfc3550_media_ms": round(statistics.mean(js), 3) if js else None,
+            "desv_tipica_ms": round(statistics.pstdev(v), 3), "p95_menos_p50_ms": round(v[int(0.95 * (len(v) - 1))]
+                                                                                        - statistics.median(v), 3)}
 
 
 def perdidas(resp, desde, hasta):
@@ -824,11 +846,46 @@ def restaurar_nodos(pid, nodos):
     return reg
 
 
+def restaurar_l2_por_etapas(pid, esc):
+    """E4a: todos los enlaces entre switches suspendidos, prioridades RSTP base en los switches del escenario y
+    reconexión con evento de portadora como en arranque_por_etapas.py (primero los Po de distribución y después cada
+    acceso), con el Vigilante (corte de seguridad a 2000 tramas/s) en marcha."""
+    reg = {"pasos": []}
+    vig = a.Vigilante(pid, {"vigilante": []})
+    vig.start()
+    try:
+        for lk in a.L2_SW:
+            a.suspender(pid, lk, True)
+        reg["pasos"].append([ms(time.time()), "enlaces entre switches suspendidos: %d" % len(a.L2_SW)])
+        for n in {esc["nueva_raiz"][0], "D1A-SW"}:
+            a.sh(pid, n, "ovs-vsctl set bridge br0 other_config:rstp-priority=%d" % m.RSTP_PRIORIDAD[n])
+        reg["prioridades"] = {n: a.sh(pid, n, "ovs-vsctl get bridge br0 other_config:rstp-priority")
+                              for n in {esc["nueva_raiz"][0], "D1A-SW"}}
+        reg["pasos"].append([ms(time.time()), "prioridades base: %s" % reg["prioridades"]])
+        po = [lk for lk in a.L2_SW if lk[0] in a.DIST and lk[2] in a.DIST]
+        reg["reconexion_po"] = a.reconectar(pid, po)
+        a.comprobar(vig)
+        reg["pasos"].append([ms(time.time()), "Po reconectados"])
+        for n in a.ACCESO:
+            mios = [lk for lk in a.L2_SW if n in (lk[0], lk[2])]
+            reg.setdefault("reconexion_acceso", {})[n] = a.reconectar(pid, mios)
+            a.comprobar(vig)
+            reg["pasos"].append([ms(time.time()), "%s reconectado" % n])
+    finally:
+        vig.alto = True
+        vig.join(timeout=5)
+        reg["vigilante"] = {"pico_tramas_s": round(vig.max, 1), "disparado": vig.disparado}
+    return reg
+
+
 def restaurar(pid, esc, metodo):
     """Paso 9. Devuelve (detalle, descripción del método)."""
     tipo = esc["tipo"]
     if tipo == "nodos":
         return restaurar_nodos(pid, esc["nodos"]), "arranque por etapas de %s" % " y ".join(esc["nodos"])
+    if tipo == "raiz" and esc.get("restauracion_por_etapas"):
+        return restaurar_l2_por_etapas(pid, esc), ("prioridades base y reconexión por etapas con evento de portadora "
+                                                    "de los enlaces entre switches (arranque_por_etapas.py)")
     if tipo == "raiz":
         pasos = esc.get("restauracion_raiz") or [(esc["nueva_raiz"][0], None)]
         reg = {"pasos": []}
@@ -990,20 +1047,24 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
         # --json-stream: un JSON por intervalo, también si iperf3 se termina antes de tiempo (con -J solo se escribe
         # al final y, al matarlo en el cierre, el archivo quedaba vacío)
         a.sh(pid, FONDO_SERVIDOR, "pkill -x iperf3; " + "; ".join(
-            "iperf3 -s -D -p %d" % (5300 + i) for i in range(len(FONDO_HOSTS))))
+            "iperf3 -s -D -p %d" % (5300 + i) for i in range(2 * len(FONDO_HOSTS))))
         time.sleep(1)
         dur = ESPERA_PRE_S + ESPERA_FALLA_S + 5 if esc["tipo"] in ("base", "saturacion") else 600
         # TCP pausado (E0 k = 1:1000, 26/11/2026): con -b solo, iperf3 escribe bloques de 128 KB y salen en ráfagas
         # de ~86 tramas hacia una cola de 100 ms a 1 Mbit/s: 1418 descartes en AA2 eth0 y sondas perdidas. Con
         # -l 1448 (un segmento por escritura) y --fq-rate (SO_MAX_PACING_RATE: el núcleo espacia los segmentos)
         # el flujo sale a la tasa media.
-        bps = int(round(fondo_mbps * 1e6 / len(FONDO_HOSTS)))
-        for i, h in enumerate(FONDO_HOSTS):
+        flujos = ([(h, "subida", 5300 + i, int(round(FONDO_G["subida_mbit_s"] * 1e6)), []) for i, h in enumerate(FONDO_HOSTS)]
+                  + [(h, "bajada", 5300 + len(FONDO_HOSTS) + i, int(round(FONDO_G["bajada_mbit_s"] * 1e6)), ["-R"])
+                     for i, h in enumerate(FONDO_HOSTS)]) if FONDO_MODO["g"] else \
+            [(h, None, 5300 + i, int(round(fondo_mbps * 1e6 / len(FONDO_HOSTS))), []) for i, h in enumerate(FONDO_HOSTS)]
+        for h, sentido, puerto, bps, extra in flujos:
             iperf.append(subprocess.Popen(
-                ["docker", "exec", a.contenedor(pid, h), "iperf3", "-c", FONDO_DESTINO, "-p", str(5300 + i),
+                ["docker", "exec", a.contenedor(pid, h), "iperf3", "-c", FONDO_DESTINO, "-p", str(puerto),
                  "-b", str(bps), "-l", "1448", "--fq-rate", str(bps), "-t", str(dur), "-i", "1", "--json-stream",
-                 "--forceflush"],
-                stdout=open(os.path.join(dir_run, "iperf3-fondo-%s.jsonl" % h), "w"), stderr=subprocess.DEVNULL))
+                 "--forceflush"] + extra,
+                stdout=open(os.path.join(dir_run, "iperf3-fondo-%s%s.jsonl" % (h, "-" + sentido if sentido else "")), "w"),
+                stderr=subprocess.DEVNULL))
     if MONITOR["activo"] and esc.get("monitor_l2"):
         ml = esc["monitor_l2"]
         macs = dict(ml["mac_fija"])
@@ -1164,9 +1225,12 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
     meta["t_out_preliminar"] = tout
     if fondo_mbps:
         fin_f = t_fin if base_sin_falla else t0 + ESPERA_FALLA_S
-        por_host = {h: resumir_iperf_stream(os.path.join(dir_run, "iperf3-fondo-%s.jsonl" % h), t0, fin_f)
-                    for h in FONDO_HOSTS}
-        meta["fondo"] = {"total_mbit_s": fondo_mbps, "por_host_mbit_s": round(fondo_mbps / len(FONDO_HOSTS), 4),
+        sentidos = ["-subida", "-bajada"] if FONDO_MODO["g"] else [""]
+        por_host = {h + s_: resumir_iperf_stream(os.path.join(dir_run, "iperf3-fondo-%s%s.jsonl" % (h, s_)), t0, fin_f)
+                    for h in FONDO_HOSTS for s_ in sentidos}
+        meta["fondo"] = {"modo": "G/k del Tema 1 por host (subida y bajada)" if FONDO_MODO["g"] else "30 % repartido",
+                         "G_mod_mbit_s": FONDO_G if FONDO_MODO["g"] else None,
+                         "total_mbit_s": fondo_mbps, "por_host_mbit_s": round(fondo_mbps / len(FONDO_HOSTS), 4),
                          "destino": "%s (%s)" % (FONDO_SERVIDOR, FONDO_DESTINO), "por_host": por_host,
                          "goodput_total_mbit_s": round(sum(x.get("mbit_s_media_intervalos") or 0
                                                            for x in por_host.values()), 4),
@@ -1235,6 +1299,9 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
             motivos.append("CPU")
         meta["recuperacion_valida"] = not motivos
         meta["recuperacion_no_valida_motivos"] = motivos
+        if esc.get("recuperacion_analizada") is False:
+            meta["recuperacion_analizada"] = False
+            meta["recuperacion_no_analizada_motivo"] = esc["motivo_recuperacion_no_analizada"]
         if "CPU" in motivos:
             meta["recuperacion_no_valida_detalle"] = "CPU máxima de %d %% en la recuperación (> %d %%, R-04)" % (
                 cpu_rec, CPU_MAX_RECUPERACION)
@@ -1424,7 +1491,10 @@ def main():
         sys.exit(__doc__)
     nombre_esc, perfil, metodo, n = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
     fondo = float(sys.argv[sys.argv.index("--fondo-mbps") + 1]) if "--fondo-mbps" in sys.argv else None
-    if "--fondo" in sys.argv:
+    if "--fondo-g" in sys.argv:
+        FONDO_MODO["g"] = True
+        fondo = round(len(FONDO_HOSTS) * (FONDO_G["subida_mbit_s"] + FONDO_G["bajada_mbit_s"]), 6)
+    elif "--fondo" in sys.argv:
         # automático: el 30 % del enlace más cargado (la bajada a AB1, acceso-distribución) con el k del conformado
         if "--k" not in sys.argv:
             sys.exit("--fondo necesita --k (la capacidad del enlace más cargado sale del conformado)")

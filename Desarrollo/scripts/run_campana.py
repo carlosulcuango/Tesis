@@ -17,6 +17,10 @@ INTERRUMPIDA.txt) y se vuelve a lanzar desde cero.
 Validez (para repetir): la ejecución es válida si run_escenario.py termina bien, no se aborta, la verificación final
 da PASS, la CPU de la fase de falla (carga o ventana en E1a y E0) no supera el 85 % (R-04) y, en los escenarios con
 recuperación, recuperacion_valida es true (sin bucle ni CPU > 85 %). Si no es válida, se repite UNA vez y se sigue.
+Relanzamiento (decisión del usuario, 26/11/2026): si la campaña ya tenía ejecuciones, antes de seguir se ejecuta
+verificar.py; si falla (p. ej. D1A detenido tras cortar una E3), se rearranca el modelo con arranque_por_etapas.py
+(<estado>/arranque-<fecha>/) y se vuelve a verificar. Si sigue fallando, la campaña se detiene.
+E4a: si meta.json dice recuperacion_analizada = false, recuperacion_valida no cuenta para la validez.
 Parada: si verificar.py falla en dos ejecuciones seguidas (antes de inyectar o en la recuperación), la campaña se
 detiene y lo deja escrito en campana.log y estado.json.
 """
@@ -59,6 +63,7 @@ class Campana:
         self.dir = os.path.join(RAIZ, "campanas", self.nombre)
         os.makedirs(self.dir, exist_ok=True)
         self.ruta_estado = os.path.join(self.dir, "estado.json")
+        self.relanzada = os.path.exists(self.ruta_estado)
         self.estado = json.load(open(self.ruta_estado)) if os.path.exists(self.ruta_estado) else {
             "archivo": self.archivo, "inicio": hora(), "ejecuciones": [], "en_curso": None, "detenida": None}
         self.log = open(os.path.join(self.dir, "campana.log"), "a", buffering=1)
@@ -120,7 +125,7 @@ class Campana:
             if vf is not None and not vf.get("pass"):
                 verif_ok = False
                 motivos.append("verificar.py FAIL al final")
-            if meta.get("recuperacion_valida") is False:
+            if meta.get("recuperacion_valida") is False and meta.get("recuperacion_analizada", True):
                 motivos.append("recuperación no válida: %s" % ", ".join(meta.get("recuperacion_no_valida_motivos", [])))
         elif codigo == 0:
             motivos.append("sin meta.json")
@@ -154,6 +159,36 @@ class Campana:
                 marcadas.append(os.path.relpath(ruta, RAIZ))
         return marcadas
 
+    def verificar(self, nombre):
+        d = os.path.join(self.dir, "%s-%s" % (nombre, time.strftime("%Y%m%d-%H%M%S")))
+        r = subprocess.run([sys.executable, os.path.join(AQUI, "verificar.py"), d], cwd=DESARROLLO,
+                           capture_output=True, text=True)
+        return r.returncode == 0, os.path.relpath(d, DESARROLLO), " ".join(r.stdout.split())
+
+    def modelo_listo(self):
+        """Decisión del usuario (26/11/2026): al relanzar, si verificar.py falla, se rearranca el modelo con
+        arranque_por_etapas.py y se vuelve a verificar; si sigue fallando, la campaña se detiene."""
+        ok, d, txt = self.verificar("verificacion-al-relanzar")
+        self.escribir("relanzamiento: verificar.py %s (%s) [%s]" % ("PASS" if ok else "FAIL", d, txt))
+        if ok:
+            return True
+        d_arr = os.path.join(self.dir, "arranque-%s" % time.strftime("%Y%m%d-%H%M%S"))
+        self.escribir("rearranque del modelo con arranque_por_etapas.py (%s)" % os.path.relpath(d_arr, DESARROLLO))
+        with open(d_arr + ".log", "w") as f:
+            r = subprocess.run([sys.executable, os.path.join(AQUI, "arranque_por_etapas.py"), d_arr], cwd=DESARROLLO,
+                               stdout=f, stderr=subprocess.STDOUT)
+        ok, d, txt = self.verificar("verificacion-tras-rearranque")
+        self.escribir("rearranque terminado (código %d); verificar.py %s (%s) [%s]" % (
+            r.returncode, "PASS" if ok else "FAIL", d, txt))
+        self.estado.setdefault("rearranques", []).append({"hora": hora(), "arranque": os.path.relpath(d_arr, DESARROLLO),
+                                                         "codigo": r.returncode, "verificar_tras": ok})
+        if not ok:
+            self.estado["detenida"] = "%s: verificar.py FAIL también tras rearrancar el modelo" % hora()
+            self.guardar()
+            self.escribir("CAMPAÑA DETENIDA: verificar.py falla también tras rearrancar el modelo")
+        self.guardar()
+        return ok
+
     def correr(self):
         combs = leer_combinaciones(self.archivo)
         if self.estado.get("detenida"):
@@ -165,6 +200,10 @@ class Campana:
             comb = next((c for c in combs if c["clave"] == reg["clave"]), None)
             reg["carpetas_marcadas"] = self.marcar_carpeta_interrumpida(reg, comb) if comb else []
             self.interrumpida()
+        if self.relanzada:
+            # relanzamiento: el modelo puede haber quedado a medias (p. ej. D1A detenido tras cortar una E3)
+            if not self.modelo_listo():
+                return 3
         total = sum(c["n"] for c in combs)
         self.escribir("inicio o reanudación: %s (%d combinaciones, %d ejecuciones)" % (self.archivo, len(combs), total))
         fallos_verif = 0
