@@ -9,6 +9,8 @@ pueden acabar en Forwarding; al reactivarlo se forma un bucle transitorio (< 1 s
           no se usa en el análisis (analysis/meta_filtro.py).
 Si un extremo es miembro de un bond, se bajan TODOS los miembros de ese bond en ese switch: mientras quede uno
 activo, el bond conserva la portadora y RSTP no reinicia el puerto.
+Decisión del usuario (26/11/2026): en la restauración de F-S los extremos router (FRR) también hacen el evento de
+portadora (ip link set <if> down/up en ambos extremos), si quien llama pasa es_router; los hosts no se tocan.
 El módulo es independiente del proyecto: recibe funciones para suspender enlaces, ejecutar órdenes y leer contadores.
 """
 import json
@@ -46,15 +48,18 @@ def grupos(lks, bonds_de):
     return gs
 
 
-def restaurar_con_portadora(lks, suspender, sh, bonds_de, es_switch):
+def restaurar_con_portadora(lks, suspender, sh, bonds_de, es_switch, es_router=None):
     """Opción (a): interfaces abajo en ambos extremos -> reactivar enlaces -> interfaces arriba.
 
     suspender(lk, bool); sh(nodo, orden) -> str; bonds_de(nodo) -> {bond: [adaptadores]};
-    es_switch(nodo) -> bool (solo se tocan interfaces de switches; los hosts y routers no ejecutan RSTP).
-    Devuelve el registro de lo hecho, con marcas de tiempo.
+    es_switch(nodo) -> bool; es_router(nodo) -> bool (opcional). Se tocan las interfaces de los switches y, si se
+    pasa es_router, también las de los routers (decisión del 26/11/2026); los hosts nunca.
+    Devuelve el registro de lo hecho, con marcas de tiempo; «tipo_extremo» dice si cada nodo tocado es switch o router.
     """
-    ext = {n: sorted(i) for n, i in extremos(lks, bonds_de).items() if es_switch(n)}
-    reg = {"enlaces": ["%s%d-%s%d" % lk for lk in lks], "interfaces": ext, "t": {}}
+    es_router = es_router or (lambda n: False)
+    ext = {n: sorted(i) for n, i in extremos(lks, bonds_de).items() if es_switch(n) or es_router(n)}
+    reg = {"enlaces": ["%s%d-%s%d" % lk for lk in lks], "interfaces": ext,
+           "tipo_extremo": {n: "switch" if es_switch(n) else "router" for n in ext}, "t": {}}
     reg["t"]["abajo"] = time.time()
     for n, ifs in ext.items():
         sh(n, "; ".join("ip link set %s down" % i for i in ifs))

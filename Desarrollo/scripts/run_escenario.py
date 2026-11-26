@@ -20,7 +20,8 @@ Escenarios (§9.2) y métodos:
         Restauración: arranque por etapas de D1A (enlaces de D1A-SW suspendidos, configuración, verificación y
         reconexión con evento de portadora), como en arranque_por_etapas.py.
     F-S (E2b, E2c): suspend link (API GNS3) del enlace del escenario; se restaura con restauracion.py (evento de
-        portadora en los extremos de switch; en E2c, entre routers, restauracion.py solo reactiva el enlace).
+        portadora en ambos extremos, switches y también routers, decisión del 26/11/2026; meta.json:
+        restauracion.detalle.interfaces y tipo_extremo).
 Perfiles (§4.4): P1 se aplica a los seis routers en paralelo antes de las ejecuciones (OSPF hello/dead 1/4 en las
 interfaces P2P y timers throttle spf 0 50 1000) y, al terminar o si se aborta, el modelo vuelve a P0 (sin
 temporizadores explícitos). VRRP (1 s, preempt), LACP (fast) y RSTP (hello 2 s) valen lo mismo en P0 y P1: no se
@@ -720,14 +721,12 @@ def restaurar(pid, esc, metodo):
         return restaurar_nodos(pid, esc["nodos"]), "arranque por etapas de %s" % " y ".join(esc["nodos"])
     if metodo == "F-S":
         bonds_de = lambda n: m.SWITCHES[n]["bonds"] if n in m.SWITCHES else {}
+        # decisión del usuario (26/11/2026): los extremos router también hacen el evento de portadora (E2c)
         rec = rst.restaurar_con_portadora([esc["enlace"]], lambda x, si: a.suspender(pid, x, si),
-                                          lambda n, c: a.sh(pid, n, c), bonds_de, lambda n: n in m.SWITCHES)
-        if not rec["interfaces"]:
-            # restauracion.py solo baja y sube interfaces de switches (R-13 es un problema de RSTP): en un enlace
-            # entre routers (E2c) la restauración se reduce a reactivar el enlace, sin evento de portadora
-            rec["nota"] = "enlace sin extremos de switch: solo se reactiva (restauracion.py no toca routers)"
-            return rec, "reactivar el enlace (restauracion.py; sin evento de portadora: extremos FRR)"
-        return rec, "evento de portadora (ip link down/up en ambos extremos)"
+                                          lambda n, c: a.sh(pid, n, c), bonds_de, lambda n: n in m.SWITCHES,
+                                          es_router=lambda n: n in m.LOOPBACK)
+        tipos = sorted(set(rec["tipo_extremo"].values()))
+        return rec, "evento de portadora (ip link down/up en ambos extremos: %s)" % " y ".join(tipos)
     n_ext, if_ext = esc["extremo"]
     orden = ("ovs-ofctl mod-port br0 %s up" if tipo == "puerto_ovs" else "ip link set %s up") % if_ext
     a.sh(pid, n_ext, orden)

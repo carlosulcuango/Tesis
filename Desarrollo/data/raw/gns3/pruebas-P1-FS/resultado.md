@@ -68,12 +68,14 @@ Son pruebas del script, no una campaña. El SPEC no se modificó.
 
 El hello leído en P1 es de 2 s en los 8 switches. P1 solo cambia OSPF, que no interviene en E2b. El resultado es coherente con la causa descrita en §9.2: el corte termina con el segundo TC, un hello (2 s) después.
 
+**Decisión del usuario (26/11/2026).** El corte de la recuperación de E2b no varía entre P0 y P1 porque RSTP usa el mismo hello en los dos perfiles: 2 s, que no es configurable en OVS 2.17. El usuario reformula la predicción de §9.2 en el SPEC.
+
 **E2b P0 F‑S.** El corte es de 5830 ms, frente a 10 ms con F‑P. Sin pérdida de portadora, AA2 solo detecta la falla cuando caducan las BPDU (3 × hello = 6 s, menos la fase del último hello recibido). Después pasa el puerto alternativo a raíz. La recuperación vuelve a dar 1990 ms. Empieza a +3,4 s de la orden de restauración, porque el evento de portadora mantiene las interfaces 1 s abajo y 0,5 s más antes de subirlas, y después hay que esperar a que el puerto vuelva a ser raíz.
 
 **E2c P1 F‑S.** El corte es de 2990 ms en H10→SRV1, frente a 0 ms con P0 F‑P. Ahí D1A‑R pierde la portadora local; aquí no la pierde ningún extremo. El valor es coherente con un *dead* de 4 s: la detección cae entre 3 y 4 s después de t₀, según la fase del último hello. No se midió T_det, porque los logs no tienen `debug ospf event`. La recuperación no corta.
 
 ## Pendiente o a decidir
 
-- **Predicción de §9.2 sobre el hello de RSTP.** No se puede comprobar en GNS3 (OVS no deja cambiar el hello) ni con P1 tal como está definido. Hay que decidir si se retira o se reformula; el SPEC no se tocó.
-- **E2c F‑S.** `restauracion.py` solo baja y sube las interfaces de switches, así que en un enlace entre routers la restauración se reduce a reactivar el enlace, sin evento de portadora. `meta.json` lo registra (`restauracion.detalle.nota`). Hay que decidir si los extremos FRR también deben hacer el evento de portadora.
-- **Escenarios no probados.** E3 con P1 y E2c P0 F‑S (en P0 se espera una detección de hasta 40 s).
+- **Predicción de §9.2 sobre el hello de RSTP.** Resuelto: se reformula en el SPEC (ver la decisión del usuario más arriba).
+- **E2c F‑S.** En esta prueba `restauracion.py` solo bajaba y subía las interfaces de switches, así que en el enlace entre routers la restauración se redujo a reactivar el enlace (`restauracion.detalle.nota` en `E2c/P1-F-S/run-01`). Resuelto por decisión del usuario (26/11/2026): los routers también hacen el evento de portadora. La ejecución se repitió en `../pruebas-FS-routers/`.
+- **Escenarios no probados aquí.** E3 con P1 y E2c P0 F‑S: se probaron en `../pruebas-FS-routers/`.
