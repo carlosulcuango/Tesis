@@ -426,13 +426,17 @@ En PT, `shutdown` en la SVI del activo HSRP no produjo una conmutación limpia e
 
 **Hallazgo en E2b (GNS3, F‑P).** En la recuperación hay un corte de 1 990 ms hacia SRV1 en las cuatro ejecuciones de prueba. Empieza cuando el puerto raíz de AA2 vuelve al uplink preferido y termina con el segundo aviso de cambio de topología (TC) de RSTP, un hello (2 s) después, que es cuando D2A‑SW borra la entrada MAC antigua del host (`data/raw/gns3/E2b/corte-recuperacion/`). Se registra como hallazgo de GNS3; se clasificará como coincidencia o divergencia al comparar con PT. Predicción: con P1 el corte escala con el hello de RSTP.
 
+**Hallazgos de las pruebas de E2c y E3 (GNS3, P0, F‑P; `data/raw/gns3/pruebas-E0-E2c-E3/` y `pruebas-sondas/`).**
+- **E2c:** con la falla inyectada en D1A‑R, el corte es de 0 ms: D1A‑R pierde la portadora local y reencamina por C2 antes de la siguiente sonda. El resultado depende del extremo de inyección: en el lado de C1, D1A‑R no perdería la portadora (DV‑07) y dependería del *dead‑interval* de OSPF. El extremo de inyección se fija y se registra en `meta.json`.
+- **E3:** corte de 3,7 a 5,1 s. D2A‑R pasa a maestro VRRP a los +2,7 s, pero el corte termina cuando el puerto alternativo de AA2 pasa a raíz: AA2 no pierde la portadora al detenerse D1A‑SW y solo detecta la caída por la caducidad de las BPDU. En PT, apagar el equipo hace perder la portadora al vecino, así que se espera una divergencia cuantitativa con causa DV‑07.
+
 Cada escenario de falla se ejecuta en **P0 y P1** (perfiles de temporizadores) × **F‑P y F‑S**, siempre que el entorno lo permita.
 
 ### 9.3 Perfiles de tráfico sintético
 
 | ID | Uso | GNS3 | PT |
 |---|---|---|---|
-| T‑sonda | Medición de corte | `fping -l -p 10 -D` (100 pps) desde 1 host por VLAN hacia SRV1 y hacia el gateway virtual | PDU complejo periódico con el intervalo mínimo que admita PT (V‑03). `ping -t` envía una sonda por segundo y no sirve para medir en milisegundos |
+| T‑sonda | Medición de corte | `fping -l -p 10 -t 1000 -D` (100 pps) hacia SRV1 y hacia el gateway virtual desde H20 (referencia en todos los escenarios) y, si el flujo de H20 no cruza el elemento que falla, desde el host cuyo flujo sí lo cruza (E2c: H10). El `-t 1000` evita contar como perdidas las respuestas que tardan más que el periodo; se registran como RTT. Antes de cada ejecución se comprueba el camino en los dos sentidos (`ip route get <dst> from <src>` en cada router y puerto raíz del acceso), se guarda en `meta.json` y la ejecución se aborta si la sonda no cruza la falla | PDU complejo periódico con el intervalo mínimo que admita PT (V‑03). `ping -t` envía una sonda por segundo y no sirve para medir en milisegundos |
 | T‑fondo | Carga moderada | iperf3 TCP, 1 flujo por host, 30 % de la capacidad escalada | Traffic Generator, PDUs periódicos |
 | T‑sat | Saturación (E1) | iperf3 UDP `-b` = 1,2 × capacidad + 2 × iperf3 TCP `-t 60` | Traffic Generator a la tasa máxima permitida |
 
@@ -713,7 +717,7 @@ Desarrollo/
 | R‑01 | Recursos de la computadora insuficientes para todos los nodos | Baja | Alto | Todos los nodos en contenedores (D‑14): ≈ 278 MiB en reposo (V‑04); medir RAM y CPU con tráfico en la semana 6; si no alcanza, reducir el bloque B a un solo par |
 | R‑02 | Cambios de comportamiento entre versiones de las imágenes de FRRouting u OVS | Media | Medio | Imágenes fijadas por *digest* en D‑07 y sin actualizar durante el proyecto |
 | R‑03 | Valores de goodput/retardo del tema complementario no disponibles a tiempo | Media | Medio | Conjunto provisional declarado y sustitución posterior |
-| R‑04 | Inestabilidad temporal de la emulación (CPU saturada) que distorsiona las mediciones | Media | Alto | Escalado k, monitorizar la CPU de la computadora durante cada ejecución (registrar en `meta.json`), descartar ejecuciones con CPU > 85 % |
+| R‑04 | Inestabilidad temporal de la emulación (CPU saturada) que distorsiona las mediciones | Media | Alto | Escalado k, monitorizar la CPU de la computadora durante cada ejecución (registrar en `meta.json`), descartar ejecuciones con CPU > 85 %. La CPU se registra por fase (antes, falla, recuperación) con marca de tiempo: si la fase de falla supera el 85 %, la ejecución se descarta; si solo la supera la recuperación (por ejemplo, el rearranque de D1A en E3, 88–90 %), se marca `recuperacion_valida: false` con el motivo «CPU» y solo se excluye esa fase |
 | R‑05 | Packet Tracer no soporta algún protocolo o comportamiento | Alta | Bajo | Previsto: se registra como NR y es un resultado del análisis |
 | R‑06 | El volumen de ejecuciones excede las semanas 7–8 | Media | Medio | Automatización y orden de recorte definido en §9.4 |
 | R‑07 | Comportamiento RSTP/LACP de OVS distinto del de un switch físico | Media | Medio | Verificar el intercambio de BPDU y LACPDU con Wireshark frente a la norma; documentarlo como límite de la emulación |
@@ -797,3 +801,4 @@ Desarrollo/
 | §4.4, §5.4, §12.2, D‑03, R‑13 | VRRPv3 con `vrrpd` y *macvlan*, ampliación de AppArmor, ajustes `arp_ignore` e `ignore_routes_with_linkdown`, `verificar.py` | Cierre de D‑03 (25/11/2026) |
 | §9.2, §12.2, D‑13, R‑13 | Restauración de F‑S y reconexión en el arranque con evento de portadora, salvaguarda EL‑14 y segundo corte de recuperación por retorno RSTP | Validación del 25/11/2026 (`data/raw/gns3/portadora/`) |
 | §4.4, §7.1 (DV‑08), §9.2, §10.1, §10.2, §10.4, RNF‑04, R‑14 | Periodo LACP medido en GNS3 (1 040 ms); captura con `tcpdump` en la red de cada nodo; t₀ de orden y de evidencia; T_out en la recuperación; hallazgo del corte de 2 s en E2b; almacenamiento de capturas en *releases* con manifiesto SHA‑256 | Pruebas del borrador de `run_escenario.py` (25/11/2026) |
+| §9.2, §9.3, R‑04 | `fping -t 1000`, sonda por escenario con comprobación previa del camino, CPU por fase y recuperación no válida por CPU, hallazgos de E2c y E3 | Pruebas de E0, E2c y E3 (25/11/2026) |
