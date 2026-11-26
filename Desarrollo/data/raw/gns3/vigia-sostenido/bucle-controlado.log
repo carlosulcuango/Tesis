@@ -1,0 +1,5 @@
+AA3: eth0 y eth1 en un puente del núcleo sin STP (6604: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master lb0 state forwarding priority 32 cost 2 6605: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mt)
+bucle cortado: eth0 y eth1 fuera del puente (tiempo máximo)
+AA3 reconfigurado con configs/ovs/AA3.sh y verificado
+{"motivo_corte": "tiempo máximo", "deteccion_tras_inyeccion_s": null, "pico_respecto_inyeccion_s": 6.26}
+pico [1795725111.79, 1989.6, 'AA1.eth2'] | tramos > 500: [('AA1.eth1', -0.28, 0.5, 531.2), ('D1A-SW.eth6', 0.73, 2.51, 1322.0), ('D2A-SW.eth1', 0.73, 2.51, 1329.9), ('AA1.eth0', 0.73, 2.51, 1609.1), ('AA1.eth2', 0.73, 2.51, 1403.7), ('AA2.eth0', 0.73, 2.51, 1401.7), ('AA2.eth1', 0.73, 2.51, 1397.7), ('AA3.eth1', 0.73, 2.51, 1320.0)]

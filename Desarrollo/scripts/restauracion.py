@@ -19,6 +19,11 @@ import threading
 import time
 
 UMBRAL_BUCLE = 200      # tramas/s por puerto: base <= 15, bucles residuales medidos 688-24755
+# Criterio de cada etapa de reconexión (decisión del usuario, 26/11/2026): bucle solo si un puerto supera 500 tramas/s
+# de forma sostenida durante 3 s seguidos. Con tráfico de fondo, el vaciado de las tablas MAC al reconectar inunda
+# 343-416 tramas/s durante menos de 1 s y decae solo (E4a run-04/05, falso positivo con el umbral de 200).
+UMBRAL_BUCLE_ETAPA = 500
+SOSTENIDO_ETAPA_S = 3.0
 SEGUNDOS_BAJADO = 1.0   # tiempo con las interfaces abajo antes de reactivar el enlace
 
 
@@ -77,12 +82,17 @@ def restaurar_con_portadora(lks, suspender, sh, bonds_de, es_switch, es_router=N
 class Vigia(threading.Thread):
     """Opción (b): mide tramas/s por puerto durante la ventana de restauración."""
 
-    def __init__(self, leer_rx, periodo=0.5, umbral=UMBRAL_BUCLE, base=None):
+    def __init__(self, leer_rx, periodo=0.5, umbral=UMBRAL_BUCLE, base=None, sostenido_s=None):
         """base: {puerto: tramas/s normales} medidas antes (p. ej. con tráfico de sonda); el bucle se marca si
-        un puerto supera su base en más de «umbral». Sin base, el umbral es absoluto."""
+        un puerto supera su base en más de «umbral». Sin base, el umbral es absoluto.
+        sostenido_s: además, el exceso debe mantenerse en el mismo puerto durante sostenido_s segundos seguidos
+        (criterio de las etapas de reconexión). Se registran los tramos por encima del umbral (inicio, duración,
+        pico)."""
         super().__init__(daemon=True)
         self.leer_rx, self.periodo, self.umbral, self.base = leer_rx, periodo, umbral, base or {}
+        self.sostenido_s = sostenido_s
         self.alto, self.muestras, self.bucle, self.maximos = False, [], None, {}
+        self.encima, self.tramos = {}, []      # puerto -> [inicio, pico]; tramos cerrados por encima del umbral
 
     def run(self):
         x, tx = self.leer_rx(), time.time()
@@ -99,16 +109,31 @@ class Vigia(threading.Thread):
                 exceso = {k_: v_ - self.base.get(k_, 0.0) for k_, v_ in tasas.items()}
                 k = max(exceso, key=exceso.get)
                 self.muestras.append([round(ty, 2), round(tasas[k], 1), k])
-                if exceso[k] > self.umbral and self.bucle is None:
-                    self.bucle = {"t": round(ty, 2), "tramas_s": round(tasas[k], 1), "puerto": k,
-                                  "base_tramas_s": round(self.base.get(k, 0.0), 1)}
+                for p_, e_ in exceso.items():
+                    if e_ > self.umbral:
+                        tr = self.encima.setdefault(p_, [tx, 0.0])
+                        tr[1] = max(tr[1], tasas[p_])
+                        dur = ty - tr[0]
+                        if self.bucle is None and (self.sostenido_s is None or dur >= self.sostenido_s):
+                            self.bucle = {"t": round(ty, 2), "tramas_s": round(tasas[p_], 1), "puerto": p_,
+                                          "base_tramas_s": round(self.base.get(p_, 0.0), 1),
+                                          "sostenido_s": round(dur, 2)}
+                    elif p_ in self.encima:
+                        ini, pico = self.encima.pop(p_)
+                        self.tramos.append({"puerto": p_, "inicio": round(ini, 2), "duracion_s": round(tx - ini, 2),
+                                            "pico_tramas_s": round(pico, 1)})
             x, tx = y, ty
 
     def parar(self):
         self.alto = True
         self.join(timeout=5)
         pico = max(self.muestras, key=lambda m: m[1]) if self.muestras else None
+        ahora = time.time()
+        tramos = self.tramos + [{"puerto": p_, "inicio": round(i_, 2), "duracion_s": round(ahora - i_, 2),
+                                 "pico_tramas_s": round(pk, 1), "abierto": True} for p_, (i_, pk) in self.encima.items()]
         return {"umbral_bucle_tramas_s": self.umbral, "umbral_sobre_base": bool(self.base),
+                "sostenido_s": self.sostenido_s, "tramos_sobre_umbral": tramos,
+                "mayor_tramo_s": max((t["duracion_s"] for t in tramos), default=0.0),
                 "bucle_detectado": self.bucle is not None,
                 "primer_exceso": self.bucle, "pico": pico, "muestras": len(self.muestras)}
 
