@@ -1,0 +1,11 @@
+# Comprobación del cruce de la falla, sin ejecutar escenarios (2026-11-25 20:04:25)
+E2b H20: cruza=True | puerto raíz de AA2 (eth0) hacia ('D1A-SW', 5): True
+    10.20.100.11 ida: D1A-R(eth2) -> C2(eth4) -> D2B-R(eth0.100)
+    10.20.100.11 vuelta: D1B-R(eth2) -> C2(eth2) -> D2A-R(eth0.20)
+E2c H10: cruza=True | P2P D1A-R-C1 en el camino L3: True
+    10.20.100.11 ida: D1A-R(eth1) -> C1(eth3) -> D1B-R(vrrp4-100)
+    10.20.100.11 vuelta: D1B-R(eth1) -> C1(eth2) -> D2A-R(eth0.10)
+E3 H20: cruza=True | D1A-R en el camino L3: True; puerto raíz de AA2 (eth0) hacia ('D1A-SW', 5): True
+    10.20.100.11 ida: D1A-R(eth2) -> C2(eth4) -> D2B-R(eth0.100)
+    10.20.100.11 vuelta: D1B-R(eth2) -> C2(eth2) -> D2A-R(eth0.20)
+control negativo E2c con H20: cruza=False | P2P D1A-R-C1 en el camino L3: False

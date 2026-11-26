@@ -3,6 +3,12 @@
 Uso (desde Desarrollo/, con el campus arrancado por etapas):
     python3 scripts/run_escenario.py <Exx> <perfil> <método> <n> [--fondo-mbps X] [--monitor-l2] [--dir-base D]
     ej.: python3 scripts/run_escenario.py E2b P0 F-P 2       ·  python3 scripts/run_escenario.py E0 P0 - 1
+Sondas: fping -l -p 10 -t 1000 -D, un proceso por destino. H20 (referencia) en todos los escenarios y, además, el host
+cuyo flujo atraviesa el elemento que falla (E2c: H10→SRV1). Antes de cada ejecución se comprueba con
+ip route get <dst> from <src> en los routers del camino (y el puerto raíz del acceso en capa 2) que esa sonda cruza la
+falla; se guarda en meta.json («cruce_de_la_falla») y, si no la cruza, se aborta.
+Validez de la recuperación: recuperacion_valida = false si hay bucle (vigía) o si la CPU de la recuperación supera
+el 85 % (R-04, motivo «CPU»). La CPU de la fase de falla se acepta y se registra.
     --monitor-l2: registra RSTP y tabla MAC cada 0,1 s (diagnóstico; añade carga, no usar en las campañas)
     --dir-base D: carpeta donde se crean los run-NN (por defecto data/raw/gns3/<Exx>/<perfil>-<método>)
 Escenarios (§9.2) y métodos:
@@ -51,8 +57,17 @@ MONITOR = {"activo": False, "obj": None, "res": None}
 
 RAIZ = os.path.join(AQUI, "..", "data", "raw", "gns3")
 SONDA_MS = 10                    # T-sonda: fping -l -p 10 -D (§9.3)
+# Decisión del usuario (25/11/2026): -t 1000. Con -l y sin -t, fping 5.5 espera solo el periodo -p (10 ms) y una
+# respuesta más lenta cuenta como perdida (E0 run-01). El corte se sigue contando por sondas sin respuesta; las
+# respuestas tardías quedan como RTT.
+SONDA_TIMEOUT_MS = 1000
+CPU_MAX_RECUPERACION = 85        # R-04: si la recuperación lo supera, recuperacion_valida = false (motivo «CPU»)
 ESPERA_PRE_S, ESPERA_FALLA_S, RECUPERACION_MIN_S = 10, 60, 60
-SONDA = {"host": "H20", "destinos": ["10.20.100.11", "10.10.20.1"]}   # SRV1 y gateway virtual de la VLAN 20
+# Sondas (decisión del usuario, 25/11/2026): H20 es la referencia en todos los escenarios; además, cada escenario usa
+# el host cuyo flujo atraviesa el elemento que falla. «cruza»: esa sonda se comprueba antes de cada ejecución (camino
+# con ip route get … from <origen> y, en capa 2, el puerto raíz del acceso) y, si no cruza la falla, se aborta.
+H20_REF = {"host": "H20", "destinos": ["10.20.100.11", "10.10.20.1"], "rol": "referencia"}   # SRV1 y gateway VLAN 20
+SERVIDORES = {"10.20.100.11": "SRV1", "10.20.100.12": "SRV2"}
 ROUTERS_A = ["D1A-R", "D2A-R"]
 NUCLEO = ["C1", "C2"]
 
@@ -62,7 +77,7 @@ NUCLEO = ["C1", "C2"]
 ESCENARIOS = {
     "E0": {
         "descripcion": "Línea base sin falla: 60 s de medición (pérdidas sueltas de fondo, RTT, estados)",
-        "tipo": "base", "metodos": {"-"},
+        "tipo": "base", "metodos": {"-"}, "sondas": [H20_REF],
         "capturas": [("D1A-SW", "eth5", "D1A-SW5-AA20"), ("D1A-SW", "eth1", "D1A-SW1-D2A-SW1")],
         "estado": ["AA2", "D1A-SW", "D2A-SW"], "routers": ROUTERS_A + NUCLEO,
     },
@@ -71,6 +86,7 @@ ESCENARIOS = {
         # puede detectarla por temporizadores (DV-07).
         "descripcion": "Caída de uplink de acceso AA2↔D1A (lado de capa 2)",
         "tipo": "puerto_ovs", "metodos": {"F-P", "F-S"},
+        "sondas": [dict(H20_REF, cruza={"capa2": True})],     # H20 está detrás de AA2: su raíz va por el uplink
         "enlace": ("D1A-SW", 5, "AA2", 0), "extremo": ("AA2", "eth0"), "evidencia": ("D1A-SW", "eth5"),
         # uplink, alternativo y los dos miembros del Po D1A–D2A
         "capturas": [("D1A-SW", "eth5", "D1A-SW5-AA20"), ("D2A-SW", "eth4", "D2A-SW4-AA21"),
@@ -85,6 +101,9 @@ ESCENARIOS = {
         # ELECCIÓN (usuario, 25/11/2026): ip link set down en D1A; C1 solo lo detecta por OSPF (DV-07).
         "descripcion": "Caída del enlace L3 de distribución D1A↔C1 (lado de capa 3)",
         "tipo": "interfaz_frr", "metodos": {"F-P", "F-S"},
+        # H20→SRV1 va por C2 (hash ECMP de capa 3); H10→SRV1 sale por D1A↔C1 (prueba del 25/11/2026)
+        "sondas": [H20_REF, {"host": "H10", "destinos": ["10.20.100.11"], "rol": "cruza la falla",
+                             "cruza": {"p2p": ("D1A-R", "C1")}}],
         "enlace": ("C1", 1, "D1A-R", 1), "extremo": ("D1A-R", "eth1"), "evidencia": ("C1", "eth1"),
         # P2P que falla y caminos alternativos por el núcleo (D1A-R↔C2, D2A-R↔C1, D2A-R↔C2)
         "capturas": [("C1", "eth1", "C1-1-D1A-R1"), ("C2", "eth1", "C2-1-D1A-R2"),
@@ -94,6 +113,7 @@ ESCENARIOS = {
     "E3": {
         "descripcion": "Pérdida del nodo de distribución D1A completo (router y switch: raíz y maestro FHRP)",
         "tipo": "nodos", "metodos": {"F-P"},
+        "sondas": [dict(H20_REF, cruza={"nodo_l3": "D1A-R", "capa2": True})],
         "nodos": ["D1A-R", "D1A-SW"], "evidencia": ("AA2", "eth0"),
         # uplink de AA2 hacia D1A-SW (lado AA2), alternativo, Po desde D2A-SW y P2P D1A-R↔C1 desde C1
         "capturas": [("AA2", "eth0", "AA2-0-D1A-SW5"), ("AA2", "eth1", "AA2-1-D2A-SW4"),
@@ -144,6 +164,91 @@ def volcar_estado(pid, esc, destino):
             for dst, src, iif in (("10.20.100.11", "10.10.20.11", iif_ida), ("10.10.20.11", "10.20.100.11", "eth1")):
                 cmd = "ip route get %s from %s iif %s" % (dst, src, iif)
                 f.write("### %s\n%s\n" % (cmd, a.sh(pid, r, cmd)))
+
+
+def ip_p2p():
+    """Dirección P2P -> (router, interfaz), con el plan de §4.3 (modelo.P2P: enlace n -> 10.255.0.4n/30)."""
+    out = {}
+    for n, (x, ix, y, iy) in enumerate(m.P2P):
+        out["10.255.0.%d" % (4 * n + 1)] = (x, "eth%d" % ix)
+        out["10.255.0.%d" % (4 * n + 2)] = (y, "eth%d" % iy)
+    return out
+
+
+def host_ip(h):
+    v, i = m.HOSTS[h]
+    return "%s.%d" % (m.SUBRED[v][0], i)
+
+
+def gateway_de(h):
+    """Router maestro VRRP (prioridad 110, el .2 del bloque) e interfaz de entrada de la VLAN del host."""
+    v, _ = m.HOSTS[h]
+    acc = next(x if y == h else y for x, _, y, _ in m.L2 if h in (x, y))
+    bloque = m.SWITCHES[acc]["bloque"]
+    r = next(r for r, (b, o) in m.DIST_R.items() if b == bloque and m.VRRP_PRIORIDAD[o] == max(m.VRRP_PRIORIDAD.values()))
+    return r, "eth0.%d" % v, acc
+
+
+def camino(pid, origen_h, destino_ip):
+    """Saltos L3 de un flujo origen_h -> destino_ip con ip route get <dst> from <src> iif <ifc>, router a router
+    (el hash ECMP de capa 3 depende de origen y destino; sin «from» el router usa su propia dirección)."""
+    p2p = ip_p2p()
+    src = host_ip(origen_h)
+    r, iif, _ = gateway_de(origen_h)
+    saltos = []
+    for _ in range(8):
+        cmd = "ip route get %s from %s iif %s" % (destino_ip, src, iif)
+        sal = a.sh(pid, r, cmd).split("\n")[0]
+        via = re.search(r" via (\S+)", sal)
+        dev = re.search(r" dev (\S+)", sal)
+        sig = p2p.get(via.group(1)) if via else None
+        saltos.append({"router": r, "orden": cmd, "salida": sal, "dev": dev.group(1) if dev else None,
+                       "siguiente": sig[0] if sig else "conectado"})
+        if not sig:
+            break
+        r, iif = sig
+    return saltos
+
+
+def comprobar_cruce(pid, esc, sonda):
+    """Comprueba antes de cada ejecución que la sonda «cruza» atraviesa el elemento que falla. Devuelve el registro
+    para meta.json; si no cruza, aborta (decisión del usuario, 25/11/2026)."""
+    req = sonda.get("cruza")
+    reg = {"host": sonda["host"], "requisito": req, "caminos": {}, "cruza": True, "motivos": []}
+    for dst in sonda["destinos"]:
+        if dst in SERVIDORES:
+            reg["caminos"][dst] = {"ida": camino(pid, sonda["host"], dst),
+                                   "vuelta": camino(pid, SERVIDORES[dst], host_ip(sonda["host"]))}
+    pares = [(x["router"], x["siguiente"]) for c in reg["caminos"].values() for sentido in ("ida", "vuelta")
+             for x in c[sentido]]
+    routers = {x for par in pares for x in par}
+    if "p2p" in req:
+        u, v = req["p2p"]
+        ok = (u, v) in pares or (v, u) in pares
+        reg["motivos"].append("P2P %s-%s en el camino L3: %s" % (u, v, ok))
+        reg["cruza"] &= ok
+    if "nodo_l3" in req:
+        ok = req["nodo_l3"] in routers
+        reg["motivos"].append("%s en el camino L3: %s" % (req["nodo_l3"], ok))
+        reg["cruza"] &= ok
+    if req.get("capa2"):
+        # puerto raíz del switch de acceso del host: su vecino (modelo.L2) debe ser el elemento que falla
+        _, _, acc = gateway_de(sonda["host"])
+        rstp = a.sh(pid, acc, "ovs-appctl rstp/show br0")
+        raiz = next((l.split()[0] for l in rstp.splitlines() if len(l.split()) > 2 and l.split()[1] == "Root"), None)
+        ad = int(raiz[3:]) if raiz and raiz.startswith("eth") else None
+        vecino = next(((y, iy) if x == acc else (x, ix) for x, ix, y, iy in m.L2
+                       if (x == acc and ix == ad) or (y == acc and iy == ad)), None)
+        falla_l2 = set(esc.get("nodos", []))
+        if esc.get("enlace"):
+            e = esc["enlace"]
+            ok = vecino is not None and {(acc, ad), vecino} == {(e[0], e[1]), (e[2], e[3])}
+        else:
+            ok = vecino is not None and vecino[0] in falla_l2
+        reg["capa2"] = {"switch_acceso": acc, "puerto_raiz": raiz, "vecino": vecino}
+        reg["motivos"].append("puerto raíz de %s (%s) hacia %s: %s" % (acc, raiz, vecino, ok))
+        reg["cruza"] &= ok
+    return reg
 
 
 FPING = re.compile(r"^\[(\d+\.\d+)\]\s+\S+\s+:\s+\[(\d+)\],\s+\d+ bytes,\s+([\d.]+) ms")
@@ -263,15 +368,27 @@ def registrar_t0(meta, ev, resumen_falla):
                 if v["falla"]["tramos_con_perdida"] else None)
 
 
-def cpu(ruta):
-    vals = []
+def cpu(ruta, fases=None):
+    """CPU (us + sy) de vmstat -n -t 1. fases = {nombre: (desde_s, hasta_s)}: además, máximo y media por fase, con la
+    marca de tiempo de cada muestra (columnas de fecha y hora de vmstat -t, hora local, resolución de 1 s)."""
+    muestras = []
     with open(ruta) as f:
         for linea in f:
             c = linea.split()
             if len(c) >= 16 and c[0].isdigit():
-                vals.append(int(c[12]) + int(c[13]))      # us + sy
-    return {"muestras": len(vals), "media_%": round(sum(vals) / len(vals), 1) if vals else None,
-            "max_%": max(vals) if vals else None, "supera_85_%": bool(vals) and max(vals) > 85}
+                t = None
+                if re.fullmatch(r"\d{4}-\d\d-\d\d", c[-2]) and re.fullmatch(r"\d\d:\d\d:\d\d", c[-1]):
+                    t = time.mktime(time.strptime(c[-2] + " " + c[-1], "%Y-%m-%d %H:%M:%S"))
+                muestras.append((t, int(c[12]) + int(c[13])))      # us + sy
+    vals = [v for _, v in muestras]
+    out = {"muestras": len(vals), "media_%": round(sum(vals) / len(vals), 1) if vals else None,
+           "max_%": max(vals) if vals else None, "supera_85_%": bool(vals) and max(vals) > 85}
+    for nombre, (desde, hasta) in (fases or {}).items():
+        # una muestra con marca T cubre el segundo (T − 1, T]: entra si se solapa con la fase
+        v = [x for t, x in muestras if t is not None and desde < t <= hasta + 1]
+        out[nombre] = {"muestras": len(v), "media_%": round(sum(v) / len(v), 1) if v else None,
+                       "max_%": max(v) if v else None}
+    return out
 
 
 def version(cmd):
@@ -300,9 +417,9 @@ def parar_sondas(pid, host):
     a.sh(pid, host, "pkill -x fping; pkill -x iperf3; true")
 
 
-def cerrar(sondas, vmstat, iperf, caps, pid, host=None):
+def cerrar(sondas, vmstat, iperf, caps, pid, hosts=()):
     """Para sondas, vmstat, iperf3 y capturas. Se llama también si la ejecución aborta (sin procesos huérfanos)."""
-    if host:
+    for host in hosts:
         parar_sondas(pid, host)
     for x in sondas:
         x.kill()
@@ -442,8 +559,9 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
             "metodo": metodo if esc["tipo"] != "base" else "sin falla",
             "run": os.path.basename(dir_run), "inicio": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "unidades": "ms"}
     meta.update(entorno())
-    meta["parametros"] = {"sonda": "fping -l -p %d -D desde %s hacia %s" % (SONDA_MS, SONDA["host"],
-                                                                         " y ".join(SONDA["destinos"])),
+    hosts = [x["host"] for x in esc["sondas"]]
+    meta["parametros"] = {"sonda": "fping -l -p %d -t %d -D, un proceso por destino" % (SONDA_MS, SONDA_TIMEOUT_MS),
+                          "sondas": [{"host": x["host"], "destinos": x["destinos"], "rol": x["rol"]} for x in esc["sondas"]],
                           "fondo": ("iperf3 TCP %s Mbit/s" % fondo_mbps) if fondo_mbps else
                                    "sin tráfico de fondo: el 30 % de la capacidad escalada depende de D-06/D-10 (pendiente)",
                           "espera_pre_s": ESPERA_PRE_S, "espera_falla_s": ESPERA_FALLA_S,
@@ -460,7 +578,8 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
                        "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"}
 
     # 1. estado base (incluye eliminar sondas o iperf3 que hayan quedado de una ejecución anterior)
-    parar_sondas(pid, SONDA["host"])
+    for h in hosts:
+        parar_sondas(pid, h)
     meta["sondas_previas_eliminadas"] = True
     estado_base(pid, esc, metodo)
     # 2. verificación previa
@@ -469,6 +588,14 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
         json.dump(meta, open(os.path.join(dir_run, "meta.json"), "w"), indent=1, ensure_ascii=False)
         raise SystemExit("%s: verificar.py FAIL; ejecución abortada" % dir_run)
     volcar_estado(pid, esc, os.path.join(dir_run, "estado-pre"))
+    # 2b. la sonda que debe cruzar la falla la cruza (ip route get … from <origen> y puerto raíz); si no, se aborta
+    meta["cruce_de_la_falla"] = [comprobar_cruce(pid, esc, x) for x in esc["sondas"] if x.get("cruza")]
+    malos = [c for c in meta["cruce_de_la_falla"] if not c["cruza"]]
+    if malos:
+        meta["abortada"] = "la sonda no cruza el elemento que falla: %s" % "; ".join(
+            "%s: %s" % (c["host"], ", ".join(c["motivos"])) for c in malos)
+        json.dump(meta, open(os.path.join(dir_run, "meta.json"), "w"), indent=1, ensure_ascii=False)
+        raise SystemExit("%s: %s; ejecución abortada" % (dir_run, meta["abortada"]))
     # 3. capturas (tcpdump en el espacio de red del nodo) y sonda
     caps = {}
     pref = "%s_%s_%s_%s_" % (nombre_esc, perfil, meta["metodo"].replace(" ", "-"), meta["run"])
@@ -487,28 +614,31 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
     # un fping por destino: con varios destinos en un solo fping, el intervalo mínimo entre envíos (-i, 10 ms) se
     # reparte entre ellos y cada destino recibe 50 sondas/s en lugar de 100 (prueba del 25/11/2026)
     sondas, f_fping = [], []
-    for dst in SONDA["destinos"]:
-        f = open(os.path.join(dir_run, "fping-%s.log" % dst), "w")
-        f_fping.append(f)
-        sondas.append(subprocess.Popen(["docker", "exec", a.contenedor(pid, SONDA["host"]), "fping", "-l", "-p",
-                                        str(SONDA_MS), "-D", dst], stdout=f, stderr=subprocess.STDOUT))
+    for x in esc["sondas"]:
+        for dst in x["destinos"]:
+            f = open(os.path.join(dir_run, "fping-%s-%s.log" % (x["host"], dst)), "w")
+            f_fping.append(f)
+            sondas.append(subprocess.Popen(["docker", "exec", a.contenedor(pid, x["host"]), "fping", "-l", "-p",
+                                            str(SONDA_MS), "-t", str(SONDA_TIMEOUT_MS), "-D", dst],
+                                           stdout=f, stderr=subprocess.STDOUT))
     f_cpu = open(os.path.join(dir_run, "cpu.log"), "w")
-    vmstat = subprocess.Popen(["vmstat", "-n", "1"], stdout=f_cpu, stderr=subprocess.DEVNULL)
+    vmstat = subprocess.Popen(["vmstat", "-n", "-t", "1"], stdout=f_cpu, stderr=subprocess.DEVNULL)
     try:
         return _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas, f_fping, vmstat, f_cpu)
     except BaseException:
-        cerrar(sondas, vmstat, None, caps, pid, SONDA["host"])
+        cerrar(sondas, vmstat, None, caps, pid, hosts)
         raise
 
 
 def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas, f_fping, vmstat, f_cpu):
-    # 4. tráfico de fondo
+    hosts = [x["host"] for x in esc["sondas"]]
+    # 4. tráfico de fondo (desde la sonda de referencia)
     iperf = None
     if fondo_mbps:
         a.sh(pid, "SRV1", "iperf3 -s -D")
-        iperf = subprocess.Popen(["docker", "exec", a.contenedor(pid, SONDA["host"]), "iperf3", "-c", "10.20.100.11",
+        iperf = subprocess.Popen(["docker", "exec", a.contenedor(pid, hosts[0]), "iperf3", "-c", "10.20.100.11",
                                   "-b", "%sM" % fondo_mbps, "-t", "300", "-i", "1", "-J"],
-                                 stdout=open(os.path.join(dir_run, "iperf3-%s.json" % SONDA["host"]), "w"),
+                                 stdout=open(os.path.join(dir_run, "iperf3-%s.json" % hosts[0]), "w"),
                                  stderr=subprocess.DEVNULL)
     if MONITOR["activo"] and esc.get("monitor_l2"):
         ml = esc["monitor_l2"]
@@ -580,7 +710,7 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
                                              "pass": verifs[-1]["pass"],
                                              "nota": "la duración real del corte en la recuperación está en t_out_preliminar"}
     # 10. cierre
-    cerrar(sondas, vmstat, iperf, caps, pid, SONDA["host"])
+    cerrar(sondas, vmstat, iperf, caps, pid, hosts)
     for f in f_fping:
         f.close()
     f_cpu.close()
@@ -589,22 +719,30 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
         json.dump(MONITOR["res"], open(os.path.join(dir_run, "monitor-l2.json"), "w"), indent=1, ensure_ascii=False)
         meta["monitor_l2"] = {"archivo": "monitor-l2.json", "lecturas_por_s": MONITOR["res"]["lecturas_por_s"]}
         MONITOR["res"] = None
-    meta["cpu"] = cpu(os.path.join(dir_run, "cpu.log"))
+    if base_sin_falla:
+        fases = {"ventana": (t0, t_fin)}
+    else:
+        verde = next((v for v in verifs if v["pass"]), None)
+        fin_rec = (verde["fin_ms"] / 1000) if verde else time.time()
+        fases = {"antes": (t0 - ESPERA_PRE_S, t0), "falla": (t0, t_rest), "recuperacion": (t_rest, fin_rec)}
+    meta["cpu"] = cpu(os.path.join(dir_run, "cpu.log"), fases)
     tout = {}
-    for dst in SONDA["destinos"]:
-        r3 = respuestas_fping(os.path.join(dir_run, "fping-%s.log" % dst), con_rtt=True)
-        resp = [(s, t) for s, t, _ in r3]
-        dur = resp[-1][1] - resp[0][1] if len(resp) > 1 else 0
-        tout[dst] = {"respuestas": len(resp), "sondas_por_s": round(len(resp) / dur, 1) if dur else None}
-        if base_sin_falla:
-            tout[dst]["ventana_base"] = resumir_base(resp, t0, t_fin)
-            tout[dst]["rtt_ventana"] = rtt(r3, t0, t_fin)
-        else:
-            tout[dst]["rtt_antes_de_la_falla"] = rtt(r3, t0 - ESPERA_PRE_S, t0)
-            tout[dst]["falla"] = resumir_tout(resp, t0, ESPERA_FALLA_S)
-            verde = next((v for v in verifs if v["pass"]), None)
-            fin_rec = (verde["fin_ms"] / 1000) if verde else time.time()
-            tout[dst]["recuperacion"] = resumir_recuperacion(resp, t_rest, fin_rec)
+    for x in esc["sondas"]:
+        for dst in x["destinos"]:
+            clave = "%s→%s" % (x["host"], dst)
+            r3 = respuestas_fping(os.path.join(dir_run, "fping-%s-%s.log" % (x["host"], dst)), con_rtt=True)
+            resp = [(s_, t) for s_, t, _ in r3]
+            dur = resp[-1][1] - resp[0][1] if len(resp) > 1 else 0
+            tout[clave] = {"host": x["host"], "destino": dst, "rol": x["rol"], "respuestas": len(resp),
+                           "sondas_por_s": round(len(resp) / dur, 1) if dur else None}
+            if base_sin_falla:
+                tout[clave]["ventana_base"] = resumir_base(resp, t0, t_fin)
+                tout[clave]["rtt_ventana"] = rtt(r3, t0, t_fin)
+            else:
+                tout[clave]["rtt_antes_de_la_falla"] = rtt(r3, t0 - ESPERA_PRE_S, t0)
+                tout[clave]["rtt_falla"] = rtt(r3, t0, t_rest)
+                tout[clave]["falla"] = resumir_tout(resp, t0, ESPERA_FALLA_S)
+                tout[clave]["recuperacion"] = resumir_recuperacion(resp, t_rest, fin_rec)
     meta["t_out_preliminar"] = tout
     if not base_sin_falla:
         ev = None
@@ -616,7 +754,22 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
     meta["fin"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     ruta = os.path.join(dir_run, "meta.json")
     json.dump(meta, open(ruta, "w"), indent=1, ensure_ascii=False)
-    rst.marcar_meta(ruta, vg, rec, metodo_rest)           # añade la marca de bucle (EL-14)
+    meta = rst.marcar_meta(ruta, vg, rec, metodo_rest)    # añade la marca de bucle (EL-14)
+    if not base_sin_falla:
+        # validez de la recuperación (decisión del usuario, 25/11/2026): bucle (vigía) o CPU > 85 % (R-04) en la
+        # fase de recuperación. La CPU de la fase de falla se acepta y solo se registra.
+        motivos = []
+        if meta["bucle_en_restauracion"]:
+            motivos.append("bucle")
+        cpu_rec = meta["cpu"]["recuperacion"]["max_%"]
+        if cpu_rec is not None and cpu_rec > CPU_MAX_RECUPERACION:
+            motivos.append("CPU")
+        meta["recuperacion_valida"] = not motivos
+        meta["recuperacion_no_valida_motivos"] = motivos
+        if "CPU" in motivos:
+            meta["recuperacion_no_valida_detalle"] = "CPU máxima de %d %% en la recuperación (> %d %%, R-04)" % (
+                cpu_rec, CPU_MAX_RECUPERACION)
+        json.dump(meta, open(ruta, "w"), indent=1, ensure_ascii=False)
     return json.load(open(ruta))
 
 
@@ -629,11 +782,12 @@ def resumen(d, meta):
             {k: (v["rtt_ventana"] or {}).get("mediana_ms") for k, v in t.items()},
             meta["verificacion_final"]["pass"], meta["cpu"]["max_%"])
     return ("%s: T_out falla (ms) %s | recuperación %s | sondas/s %s | latencia orden %s ms | verde %s | CPU máx %s %% "
-            "| fase recuperación válida %s" % (
+            "| recuperación válida %s" % (
                 os.path.relpath(d, RAIZ), {k: v["falla"]["t_out_ms"] for k, v in t.items()},
                 {k: v["recuperacion"]["t_out_ms"] for k, v in t.items()}, {k: v["sondas_por_s"] for k, v in t.items()},
-                meta["latencia_orden_ms"], meta["verificacion_recuperacion"]["pass"], meta["cpu"]["max_%"],
-                meta["fase_recuperacion_valida"]))
+                meta["latencia_orden_ms"], meta["verificacion_recuperacion"]["pass"],
+                {k: meta["cpu"][k]["max_%"] for k in ("falla", "recuperacion")},
+                "%s %s" % (meta["recuperacion_valida"], meta["recuperacion_no_valida_motivos"] or "")))
 
 
 def main():

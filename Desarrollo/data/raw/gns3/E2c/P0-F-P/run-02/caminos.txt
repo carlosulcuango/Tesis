@@ -1,0 +1,13 @@
+# E2c/P0-F-P/run-02/: sondas ICMP de H10 (10.10.10.11) y H20 (10.10.20.11) hacia SRV1 por cada P2P; t0_evidencia 2026-11-25T20:09:43.821
+C1-1-D1A-R1.pcap         H10 ida antes/falla/después 1048/1/12707 | H20 ida antes/falla/después 0/0/0
+      H10: primera sonda por aquí tras t0_evidencia: +0.5 ms
+      H10: última sonda por aquí antes de t0_evidencia: -9.5 ms
+C1-2-D2A-R1.pcap         H10 ida antes/falla/después 0/0/0 | H20 ida antes/falla/después 0/0/0
+C2-1-D1A-R2.pcap         H10 ida antes/falla/después 0/6164/8 | H20 ida antes/falla/después 1050/6165/12795
+      H20: primera sonda por aquí tras t0_evidencia: +3.6 ms
+      H10: primera sonda por aquí tras t0_evidencia: +10.8 ms
+      H20: última sonda por aquí antes de t0_evidencia: -6.9 ms
+C2-2-D2A-R2.pcap         H10 ida antes/falla/después 0/0/0 | H20 ida antes/falla/después 0/0/0
+cruce comprobado antes de la ejecución: [('H10', True, ['P2P D1A-R-C1 en el camino L3: True'])]
+H10→SRV1: falla {'t_out_ms': 0, 'perdidas_totales': 0} | RTT antes 5.15 | RTT falla 4.15 máx 28.5
+CPU: {'antes': {'muestras': 11, 'media_%': 59.8, 'max_%': 63}, 'falla': {'muestras': 63, 'media_%': 46.3, 'max_%': 76}, 'recuperacion': {'muestras': 129, 'media_%': 51.2, 'max_%': 76}} | recuperación válida True
