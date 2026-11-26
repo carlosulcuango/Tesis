@@ -1,0 +1,482 @@
+{
+ "inicio": "2026-11-26T09:35:01-0500",
+ "duracion_s": 30,
+ "criterio_estable": "UDP: mayor tasa con pérdida <= 0.1 % y CPU máx <= 85 %",
+ "computadora": {
+  "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+  "nucleos": 4
+ },
+ "iperf3": "iperf 3.20 (cJSON 1.7.15)",
+ "tc_inicial": {
+  "D1A-R": "qdisc noqueue 0: dev lo root refcnt 2 \nqdisc fq_codel 0: dev eth0 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth1 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth2 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth3 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth4 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth5 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc noqueue 0: dev eth0.10 root refcnt 2 \nqdisc noqueue 0: dev eth0.20 root refcnt 2 \nqdisc noqueue 0: dev eth0.30 root refcnt 2 \nqdisc noqueue 0: dev eth0.40 root refcnt 2 \nqdisc noqueue 0: dev vrrp4-10 root refcnt 2 \nqdisc noqueue 0: dev vrrp4-20 root refcnt 2 \nqdisc noqueue 0: dev vrrp4-30 root refcnt 2 \nqdisc noqueue 0: dev vrrp4-40 root refcnt 2",
+  "C1": "qdisc noqueue 0: dev lo root refcnt 2 \nqdisc fq_codel 0: dev eth0 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth1 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth2 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth3 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth4 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth5 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+ },
+ "pruebas": [
+  {
+   "prueba": "distribucion-nucleo_bajo_udp_0.3",
+   "orden": "iperf3 -c 10.255.0.5 -t 15 -J -u -b 0.3M",
+   "inicio_ms": 1795703723881,
+   "fin_ms": 1795703739263,
+   "resultado": {
+    "mbit_s_enviado": 0.3,
+    "mbit_s_recibido": 0.3,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 389,
+    "jitter_ms": 0.011,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 0.3,
+   "cpu": {
+    "muestras": 15,
+    "media_%": 3.7,
+    "max_%": 5
+   }
+  },
+  {
+   "prueba": "distribucion-nucleo_bajo_udp_1",
+   "orden": "iperf3 -c 10.255.0.5 -t 15 -J -u -b 1M",
+   "inicio_ms": 1795703739265,
+   "fin_ms": 1795703754629,
+   "resultado": {
+    "mbit_s_enviado": 1.0,
+    "mbit_s_recibido": 1.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 1295,
+    "jitter_ms": 0.012,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 1,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 4.4,
+    "max_%": 5
+   }
+  },
+  {
+   "prueba": "distribucion-nucleo_bajo_udp_3",
+   "orden": "iperf3 -c 10.255.0.5 -t 15 -J -u -b 3M",
+   "inicio_ms": 1795703754631,
+   "fin_ms": 1795703769976,
+   "resultado": {
+    "mbit_s_enviado": 3.0,
+    "mbit_s_recibido": 3.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 3885,
+    "jitter_ms": 0.011,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 3,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 4.8,
+    "max_%": 6
+   }
+  },
+  {
+   "prueba": "distribucion-nucleo_bajo_udp_10",
+   "orden": "iperf3 -c 10.255.0.5 -t 15 -J -u -b 10M",
+   "inicio_ms": 1795703769978,
+   "fin_ms": 1795703785324,
+   "resultado": {
+    "mbit_s_enviado": 10.0,
+    "mbit_s_recibido": 10.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 12950,
+    "jitter_ms": 0.009,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 10,
+   "cpu": {
+    "muestras": 15,
+    "media_%": 6.7,
+    "max_%": 9
+   }
+  },
+  {
+   "prueba": "distribucion-nucleo_bajo_udp_30",
+   "orden": "iperf3 -c 10.255.0.5 -t 15 -J -u -b 30M",
+   "inicio_ms": 1795703785327,
+   "fin_ms": 1795703800675,
+   "resultado": {
+    "mbit_s_enviado": 30.0,
+    "mbit_s_recibido": 30.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 38848,
+    "jitter_ms": 0.008,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 30,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 9.1,
+    "max_%": 10
+   }
+  },
+  {
+   "prueba": "distribucion-nucleo_tcp",
+   "orden": "iperf3 -c 10.255.0.5 -t 30 -J",
+   "inicio_ms": 1795703800677,
+   "fin_ms": 1795703831021,
+   "resultado": {
+    "mbit_s_recibido": 1385.9,
+    "mbit_s_enviado": 1386.4,
+    "retransmisiones": 9283
+   },
+   "tasa_ofrecida_mbit_s": null,
+   "cpu": {
+    "muestras": 30,
+    "media_%": 81.8,
+    "max_%": 86
+   }
+  },
+  {
+   "prueba": "extremo-a-extremo_bajo_udp_0.3",
+   "orden": "iperf3 -c 10.20.100.11 -t 15 -J -u -b 0.3M",
+   "inicio_ms": 1795703832711,
+   "fin_ms": 1795703847800,
+   "resultado": {
+    "mbit_s_enviado": 0.3,
+    "mbit_s_recibido": 0.3,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 389,
+    "jitter_ms": 0.289,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 0.3,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 8.1,
+    "max_%": 10
+   }
+  },
+  {
+   "prueba": "extremo-a-extremo_bajo_udp_1",
+   "orden": "iperf3 -c 10.20.100.11 -t 15 -J -u -b 1M",
+   "inicio_ms": 1795703847802,
+   "fin_ms": 1795703862886,
+   "resultado": {
+    "mbit_s_enviado": 1.0,
+    "mbit_s_recibido": 1.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 1295,
+    "jitter_ms": 0.121,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 1,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 15.6,
+    "max_%": 16
+   }
+  },
+  {
+   "prueba": "extremo-a-extremo_bajo_udp_3",
+   "orden": "iperf3 -c 10.20.100.11 -t 15 -J -u -b 3M",
+   "inicio_ms": 1795703862888,
+   "fin_ms": 1795703877965,
+   "resultado": {
+    "mbit_s_enviado": 3.0,
+    "mbit_s_recibido": 3.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 3885,
+    "jitter_ms": 0.141,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 3,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 32.6,
+    "max_%": 35
+   }
+  },
+  {
+   "prueba": "extremo-a-extremo_bajo_udp_10",
+   "orden": "iperf3 -c 10.20.100.11 -t 15 -J -u -b 10M",
+   "inicio_ms": 1795703877967,
+   "fin_ms": 1795703893039,
+   "resultado": {
+    "mbit_s_enviado": 10.0,
+    "mbit_s_recibido": 10.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 12950,
+    "jitter_ms": 0.25,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 10,
+   "cpu": {
+    "muestras": 15,
+    "media_%": 62.7,
+    "max_%": 65
+   }
+  },
+  {
+   "prueba": "extremo-a-extremo_bajo_udp_30",
+   "orden": "iperf3 -c 10.20.100.11 -t 15 -J -u -b 30M",
+   "inicio_ms": 1795703893040,
+   "fin_ms": 1795703908116,
+   "resultado": {
+    "mbit_s_enviado": 30.0,
+    "mbit_s_recibido": 30.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 38850,
+    "jitter_ms": 0.434,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 30,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 95.6,
+    "max_%": 98
+   }
+  },
+  {
+   "prueba": "extremo-a-extremo_tcp",
+   "orden": "iperf3 -c 10.20.100.11 -t 30 -J",
+   "inicio_ms": 1795703908118,
+   "fin_ms": 1795703938220,
+   "resultado": {
+    "mbit_s_recibido": 87.2,
+    "mbit_s_enviado": 87.6,
+    "retransmisiones": 279
+   },
+   "tasa_ofrecida_mbit_s": null,
+   "cpu": {
+    "muestras": 29,
+    "media_%": 93.6,
+    "max_%": 95
+   }
+  }
+ ],
+ "tramos": {
+  "distribucion-nucleo": {
+   "enlaces": [
+    "D1A-R-C1 (medido)"
+   ],
+   "cliente": "D1A-R",
+   "servidor": "C1",
+   "destino": "10.255.0.5",
+   "tcp_mbit_s": 1385.9,
+   "tcp_cpu_max_%": 86,
+   "udp_max_sin_perdida_mbit_s": null,
+   "udp_max_estable_mbit_s": null,
+   "udp": [
+    {
+     "tasa": 0.3,
+     "recibido": 0.3,
+     "perdida_%": 0,
+     "cpu_media_%": 3.7,
+     "cpu_max_%": 5,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 1,
+     "recibido": 1.0,
+     "perdida_%": 0,
+     "cpu_media_%": 4.4,
+     "cpu_max_%": 5,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 3,
+     "recibido": 3.0,
+     "perdida_%": 0,
+     "cpu_media_%": 4.8,
+     "cpu_max_%": 6,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 10,
+     "recibido": 10.0,
+     "perdida_%": 0,
+     "cpu_media_%": 6.7,
+     "cpu_max_%": 9,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 30,
+     "recibido": 30.0,
+     "perdida_%": 0,
+     "cpu_media_%": 9.1,
+     "cpu_max_%": 10,
+     "duracion_s": "15"
+    }
+   ]
+  },
+  "extremo-a-extremo": {
+   "enlaces": [
+    "H20-AA2",
+    "AA2-D1A-SW",
+    "D1A-SW-D1A-R",
+    "D1A-R-C1/C2",
+    "C1/C2-D1B-R",
+    "D1B-R-D1B-SW",
+    "D1B-SW-AB1",
+    "AB1-SRV1"
+   ],
+   "cliente": "H20",
+   "servidor": "SRV1",
+   "destino": "10.20.100.11",
+   "tcp_mbit_s": 87.2,
+   "tcp_cpu_max_%": 95,
+   "udp_max_sin_perdida_mbit_s": null,
+   "udp_max_estable_mbit_s": null,
+   "udp": [
+    {
+     "tasa": 0.3,
+     "recibido": 0.3,
+     "perdida_%": 0,
+     "cpu_media_%": 8.1,
+     "cpu_max_%": 10,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 1,
+     "recibido": 1.0,
+     "perdida_%": 0,
+     "cpu_media_%": 15.6,
+     "cpu_max_%": 16,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 3,
+     "recibido": 3.0,
+     "perdida_%": 0,
+     "cpu_media_%": 32.6,
+     "cpu_max_%": 35,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 10,
+     "recibido": 10.0,
+     "perdida_%": 0,
+     "cpu_media_%": 62.7,
+     "cpu_max_%": 65,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 30,
+     "recibido": 30.0,
+     "perdida_%": 0,
+     "cpu_media_%": 95.6,
+     "cpu_max_%": 98,
+     "duracion_s": "15"
+    }
+   ]
+  }
+ },
+ "conformado": {
+  "router": "D1A-R",
+  "interfaz": "eth1",
+  "tasa_mbit_s": 100.0,
+  "pfifo_limit_paquetes": 100,
+  "ordenes": [
+   "tc qdisc replace dev eth1 root handle 1: htb default 10",
+   "tc class add dev eth1 parent 1: classid 1:10 htb rate 100mbit ceil 100mbit quantum 1514",
+   "tc qdisc add dev eth1 parent 1:10 handle 10: pfifo limit 100"
+  ],
+  "ruta_H10_C1lo_en_D1A-R": "10.0.0.1 from 10.10.10.11 via 10.255.0.5 dev eth1 \n    cache iif eth0.10",
+  "pruebas": [
+   {
+    "prueba": "conformado_tcp_D1A-R-C1",
+    "orden": "iperf3 -c 10.255.0.5 -t 30 -J",
+    "inicio_ms": 1795703940461,
+    "fin_ms": 1795703970870,
+    "resultado": {
+     "mbit_s_recibido": 95.6,
+     "mbit_s_enviado": 95.9,
+     "retransmisiones": 0
+    },
+    "tasa_ofrecida_mbit_s": null,
+    "cpu": {
+     "muestras": 29,
+     "media_%": 13.9,
+     "max_%": 15
+    }
+   },
+   {
+    "prueba": "conformado_udp_120_D1A-R-C1",
+    "orden": "iperf3 -c 10.255.0.5 -t 30 -J -u -b 120M",
+    "inicio_ms": 1795703970874,
+    "fin_ms": 1795704001232,
+    "resultado": {
+     "mbit_s_enviado": 97.2,
+     "mbit_s_recibido": 97.2,
+     "perdida_%": 0,
+     "perdidos": 0,
+     "paquetes": 251767,
+     "jitter_ms": 0.129,
+     "longitud_B": 1448
+    },
+    "tasa_ofrecida_mbit_s": 120,
+    "cpu": {
+     "muestras": 30,
+     "media_%": 15.3,
+     "max_%": 18
+    }
+   },
+   {
+    "prueba": "conformado_tcp_H10-C1lo",
+    "orden": "iperf3 -c 10.0.0.1 -t 30 -J",
+    "inicio_ms": 1795704003257,
+    "fin_ms": 1795704033350,
+    "resultado": {
+     "mbit_s_recibido": 95.6,
+     "mbit_s_enviado": 95.8,
+     "retransmisiones": 71
+    },
+    "tasa_ofrecida_mbit_s": null,
+    "cpu": {
+     "muestras": 29,
+     "media_%": 89.3,
+     "max_%": 92
+    }
+   },
+   {
+    "prueba": "conformado_udp_120_H10-C1lo",
+    "orden": "iperf3 -c 10.0.0.1 -t 30 -J -u -b 120M",
+    "inicio_ms": 1795704033353,
+    "fin_ms": 1795704063431,
+    "resultado": {
+     "mbit_s_enviado": 120.0,
+     "mbit_s_recibido": 97.2,
+     "perdida_%": 18.989,
+     "perdidos": 59014,
+     "paquetes": 310781,
+     "jitter_ms": 0.076,
+     "longitud_B": 1448
+    },
+    "tasa_ofrecida_mbit_s": 120,
+    "cpu": {
+     "muestras": 29,
+     "media_%": 76.3,
+     "max_%": 79
+    }
+   }
+  ],
+  "tc_aplicado": "### tc -s -d qdisc show dev eth1\nqdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 100p\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n\n### tc -s -d class show dev eth1\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 100Mbit ceil 100Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 2000 ctokens: 2000\n\n### ip link show eth1\n4837: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc htb state UNKNOWN mode DEFAULT group default qlen 1000\n    link/ether 02:42:af:47:14:01 brd ff:ff:ff:ff:ff:ff\n",
+  "tc_tras_las_pruebas": "### tc -s -d qdisc show dev eth1\nqdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 1500877074 bytes 999393 pkt (dropped 59085, overlimits 756936 requeues 0) \n backlog 0b 0p requeues 0\nqdisc pfifo 10: parent 1:10 limit 100p\n Sent 1500877074 bytes 999393 pkt (dropped 59085, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n\n### tc -s -d class show dev eth1\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 100Mbit ceil 100Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 1500877074 bytes 999393 pkt (dropped 59085, overlimits 756936 requeues 0) \n backlog 0b 0p requeues 0\n lended: 757030 borrowed: 0 giants: 0\n tokens: 1897 ctokens: 1897\n\n### ip link show eth1\n4837: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc htb state UNKNOWN mode DEFAULT group default qlen 1000\n    link/ether 02:42:af:47:14:01 brd ff:ff:ff:ff:ff:ff\n",
+  "qdisc_antes": [
+   "qdisc fq_codel 0: root"
+  ],
+  "qdisc_despues": [
+   "qdisc fq_codel 0: root"
+  ],
+  "restaurado_como_antes": true
+ },
+ "cpu_reposo": {
+  "muestras": 19,
+  "media_%": 3.5,
+  "max_%": 5
+ },
+ "fin": "2026-11-26T09:41:04-0500"
+}

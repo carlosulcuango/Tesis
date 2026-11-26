@@ -1,0 +1,458 @@
+top - 09:06:09 up 2 days,  1:06,  1 user,  load average: 1,04, 1,28, 1,03
+Tareas: 451 total,   1 ejecutar,  450 hibernar,    0 detener,    0 zombie
+%Cpu(s):  2,9 us,  1,3 sy,  0,0 ni, 95,8 id,  0,0 wa,  0,0 hi,  0,0 si,  0,0 st 
+MiB Mem :   7116,4 total,    677,0 libre,   4090,4 usado,   3664,3 búf/caché     
+MiB Intercambio:   4096,0 total,   3874,6 libre,    221,4 usado.   3026,0 dispon Mem 
+
+    PID USUARIO   PR  NI    VIRT    RES    SHR S  %CPU  %MEM     HORA+ ORDEN
+  60605 carlos    20   0 5750188 463768 111804 S   5,9   6,4  29:26.52 claude
+3714820 carlos    20   0   10976   6348   4208 R   2,0   0,1   0:00.05 top
+   1441 root      20   0 2557716  44848  15148 S   1,0   0,6   7:52.35 containerd
+   1648 root      20   0  542288 111012  77792 S   1,0   1,5  28:24.52 Xorg
+  60574 carlos    20   0  942924 139912 123672 S   1,0   1,9   7:40.70 konsole
+3615483 root      20   0   22476  13568   1876 S   1,0   0,2   0:03.65 ovs-vswitchd
+3618697 root      20   0   22384  13464   1872 S   1,0   0,2   0:02.80 ovs-vswitchd
+3622099 root      20   0   22380  13468   1872 S   1,0   0,2   0:02.63 ovs-vswitchd
+3625552 root      20   0   22492  13624   1904 S   1,0   0,2   0:03.11 ovs-vswitchd
+3636690 root      20   0   22396  13484   1856 S   1,0   0,2   0:02.89 ovs-vswitchd
+      1 root      20   0   26960  16788  10912 S   0,0   0,2   0:41.26 systemd
+      2 root      20   0       0      0      0 S   0,0   0,0   0:00.05 kthreadd
+      3 root      20   0       0      0      0 S   0,0   0,0   0:00.00 pool_workqueue_release
+      4 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-rcu_gp
+      5 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-sync_wq
+      6 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-kvfree_rcu_reclaim
+      7 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-slub_flushwq
+      8 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-netns
+     10 root       0 -20       0      0      0 I   0,0   0,0   0:23.88 kworker/0:0H-kblockd
+     13 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-mm_percpu_wq
+     14 root      20   0       0      0      0 S   0,0   0,0   0:07.00 ksoftirqd/0
+     15 root      20   0       0      0      0 I   0,0   0,0   1:53.04 rcu_preempt
+     16 root      20   0       0      0      0 S   0,0   0,0   0:00.00 rcu_exp_par_gp_kthread_worker/0
+     17 root      20   0       0      0      0 S   0,0   0,0   0:04.76 rcu_exp_gp_kthread_worker
+     18 root      rt   0       0      0      0 S   0,0   0,0   0:01.33 migration/0
+     19 root      20   0       0      0      0 S   0,0   0,0   0:00.00 kprobe-optimizer
+     20 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 idle_inject/0
+     21 root      20   0       0      0      0 S   0,0   0,0   0:00.00 cpuhp/0
+     22 root      20   0       0      0      0 S   0,0   0,0   0:00.00 cpuhp/1
+     23 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 idle_inject/1
+     24 root      rt   0       0      0      0 S   0,0   0,0   0:01.32 migration/1
+     25 root      20   0       0      0      0 S   0,0   0,0   0:06.57 ksoftirqd/1
+     27 root       0 -20       0      0      0 I   0,0   0,0   0:11.46 kworker/1:0H-kblockd
+     28 root      20   0       0      0      0 S   0,0   0,0   0:00.00 cpuhp/2
+     29 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 idle_inject/2
+     30 root      rt   0       0      0      0 S   0,0   0,0   0:01.31 migration/2
+     31 root      20   0       0      0      0 S   0,0   0,0   0:06.53 ksoftirqd/2
+     33 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/2:0H-kblockd
+     34 root      20   0       0      0      0 S   0,0   0,0   0:00.00 cpuhp/3
+     35 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 idle_inject/3
+     36 root      rt   0       0      0      0 S   0,0   0,0   0:01.31 migration/3
+     37 root      20   0       0      0      0 S   0,0   0,0   0:06.05 ksoftirqd/3
+     39 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/3:0H-kblockd
+     40 root      20   0       0      0      0 S   0,0   0,0   0:00.00 kdevtmpfs
+     41 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-inet_frag_wq
+     42 root      20   0       0      0      0 I   0,0   0,0   0:00.00 rcu_tasks_kthread
+     43 root      20   0       0      0      0 I   0,0   0,0   0:00.00 rcu_tasks_rude_kthread
+     45 root      20   0       0      0      0 S   0,0   0,0   0:00.00 kauditd
+     46 root      20   0       0      0      0 S   0,0   0,0   0:00.11 khungtaskd
+     48 root      20   0       0      0      0 S   0,0   0,0   0:00.00 oom_reaper
+     49 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-writeback
+     50 root      20   0       0      0      0 S   0,0   0,0   0:02.88 kcompactd0
+     51 root      25   5       0      0      0 S   0,0   0,0   0:00.00 ksmd
+     53 root      39  19       0      0      0 S   0,0   0,0   0:00.00 khugepaged
+     54 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-kblockd
+     55 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-blkcg_punt_bio
+     56 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-kintegrityd
+     57 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 irq/9-acpi
+     59 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-tpm_dev_wq
+     60 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-ata_sff
+     61 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-md_bitmap
+     62 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-md_llbitmap_io
+     63 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-md_llbitmap_unplug
+     64 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-edac-poller
+     65 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-devfreq_wq
+     66 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 watchdogd
+     67 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-quota_events_unbound
+     69 root      20   0       0      0      0 S   0,0   0,0   0:03.24 kswapd0
+     70 root      20   0       0      0      0 S   0,0   0,0   0:00.00 ecryptfs-kthread
+     71 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-kthrotld
+     72 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-acpi_thermal_pm
+     74 root      20   0       0      0      0 S   0,0   0,0   0:00.00 scsi_eh_0
+     75 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-scsi_tmf_0
+     76 root      20   0       0      0      0 S   0,0   0,0   0:00.00 scsi_eh_1
+     77 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-scsi_tmf_1
+     80 root      20   0       0      0      0 S   0,0   0,0   0:00.03 scsi_eh_2
+     81 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-scsi_tmf_2
+     82 root      20   0       0      0      0 S   0,0   0,0   0:00.04 scsi_eh_3
+     83 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-scsi_tmf_3
+     87 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-mld
+     88 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-ipv6_addrconf
+     89 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-kstrp
+     91 root       0 -20       0      0      0 I   0,0   0,0   0:51.72 kworker/u17:0-i915_flip
+    107 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-charger_manager
+    296 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/1:2H-kblockd
+    299 root       0 -20       0      0      0 I   0,0   0,0   0:05.78 kworker/2:1H-kblockd
+    301 root      20   0       0      0      0 S   0,0   0,0   0:00.00 scsi_eh_4
+    302 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-scsi_tmf_4
+    303 root      20   0       0      0      0 S   0,0   0,0   0:05.63 usb-storage
+    304 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-uas
+    320 root      20   0       0      0      0 S   0,0   0,0   0:06.26 jbd2/sda2-8
+    321 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-ext4-rsv-conversion
+    324 root       0 -20       0      0      0 I   0,0   0,0   0:05.90 kworker/3:1H-kblockd
+    377 root      19  -1  136820  95496  94348 S   0,0   1,3   0:12.18 systemd-journal
+    424 systemd+  20   0   16824   7144   6100 S   0,0   0,1   0:55.69 systemd-oomd
+    426 root      20   0   43072  14068   8648 S   0,0   0,2   0:13.82 systemd-udevd
+    427 systemd+  20   0   22972  14268  11600 S   0,0   0,2   0:05.02 systemd-resolve
+    432 root      -2   0       0      0      0 S   0,0   0,0   0:00.00 psimon
+    850 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-led_workqueue
+   1001 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-ttm
+   1003 avahi     20   0    6752   4608   4196 S   0,0   0,1   0:01.67 avahi-daemon
+   1004 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 card1-crtc0
+   1005 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 card1-crtc1
+   1006 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 card1-crtc2
+   1008 root      20   0    2888   1960   1840 S   0,0   0,0   0:00.03 chronyd-starter
+   1009 message+  20   0   14412   9160   4600 S   0,0   0,1   1:05.02 dbus-daemon
+   1017 root      20   0   46928  29472  14188 S   0,0   0,4   0:00.18 networkd-dispat
+   1025 polkitd   20   0  389404  15404   8960 S   0,0   0,2   0:05.25 polkitd
+   1034 root      20   0   10536   6084   4660 S   0,0   0,1   0:00.06 smartd
+   1036 root      20   0 2038340  35160  18024 S   0,0   0,5   0:13.62 snapd
+   1037 root      20   0  309352   8036   7244 S   0,0   0,1   0:02.93 accounts-daemon
+   1057 root      20   0  308116   7460   6736 S   0,0   0,1   0:00.06 switcheroo-cont
+   1085 root      20   0   18764   9616   8056 S   0,0   0,1   0:08.23 systemd-logind
+   1106 root      20   0   18060   8056   6816 S   0,0   0,1   0:02.30 systemd-machine
+   1117 root      20   0  386528   9780   9180 S   0,0   0,1   0:04.04 thermald
+   1128 root      20   0  544040  15252  11572 S   0,0   0,2   0:14.88 udisksd
+   1138 root      20   0   40244  15528  13576 S   0,0   0,2   0:00.02 virtlockd
+   1143 root      20   0   40248  15260  13312 S   0,0   0,2   0:00.06 virtlogd
+   1216 syslog    20   0  220608   6644   4404 S   0,0   0,1   0:04.73 rsyslogd
+   1239 avahi     20   0    6568   1616   1316 S   0,0   0,0   0:00.00 avahi-daemon
+   1296 _chrony   20   0   20424   7252   6448 S   0,0   0,1   0:00.31 chronyd
+   1301 _chrony   20   0   12476   3700   3016 S   0,0   0,1   0:00.00 chronyd
+   1321 root      20   0   17972   6128   5420 S   0,0   0,1   0:00.35 wpa_supplicant
+   1369 root      20   0  317952  12588  10252 S   0,0   0,2   0:02.53 ModemManager
+   1421 root      20   0  126144  31604  17412 S   0,0   0,4   0:00.14 unattended-upgr
+   1522 root      20   0 3719040 133188  56780 S   0,0   1,8  12:12.65 dockerd
+   1529 root      20   0    7144   3292   3044 S   0,0   0,0   0:00.13 cron
+   1531 root      20   0 1531748  25336  19744 S   0,0   0,3   0:13.88 libvirtd
+   1536 root      20   0  610628  44628  29792 S   0,0   0,6  16:08.38 anydesk
+   1553 root      20   0  166312  26232  24380 S   0,0   0,4   0:00.11 sddm
+   1667 libvirt+  20   0   10772   2780   2320 S   0,0   0,0   0:00.20 dnsmasq
+   1668 root      20   0   10744   1208    760 S   0,0   0,0   0:00.00 dnsmasq
+   1964 root      20   0  309660   8120   7368 S   0,0   0,1   0:00.05 power-profiles-
+   2100 rtkit     21   1   21872   3520   3304 S   0,0   0,0   0:01.17 rtkit-daemon
+   2526 root      20   0   89608  27956  24916 S   0,0   0,4   0:00.08 sddm-helper
+   2541 carlos    20   0   24276  15064  11056 S   0,0   0,2   0:25.88 systemd
+   2557 carlos    20   0   23484   3764   2092 S   0,0   0,1   0:00.00 (sd-pam)
+   2605 carlos    20   0   10480   7456   4560 S   0,0   0,1   0:21.59 dbus-daemon
+   2606 carlos     9 -11  111140  11960   7908 S   0,0   0,2   4:48.66 pipewire
+   2610 carlos    20   0  183684  10704   9452 S   0,0   0,1   0:00.21 gnome-keyring-d
+   2611 carlos    20   0    7560   4012   3768 S   0,0   0,1   0:00.04 mpris-proxy
+   2612 carlos     9 -11  488892  18156  13048 S   0,0   0,2   0:01.68 wireplumber
+   2613 carlos    20   0   84896   5368   4808 S   0,0   0,1   0:00.01 pipewire
+   2619 carlos     9 -11  189744  17456   8956 S   0,0   0,2   4:02.14 pipewire-pulse
+   2662 carlos    20   0  614792   7492   6844 S   0,0   0,1   0:00.13 xdg-document-po
+   2664 carlos    20   0  672432 113148 100088 S   0,0   1,6   0:01.04 ksecretd
+   2668 carlos    20   0  243928  43952  40516 S   0,0   0,6   0:00.13 startplasma-x11
+   2669 carlos    20   0  307612   6764   6284 S   0,0   0,1   0:00.00 xdg-permission-
+   2684 root      20   0    2792   2200   2084 S   0,0   0,0   0:00.00 fusermount3
+   2717 carlos    20   0 2669488 371456  49872 S   0,0   5,1  57:02.16 anydesk
+   2781 carlos    20   0  313388   7992   7476 S   0,0   0,1   0:00.02 gvfsd
+   2794 carlos    20   0  324888   7624   6856 S   0,0   0,1   0:00.00 gvfsd-fuse
+   2822 carlos    20   0  169620   7992   6684 S   0,0   0,1   0:41.85 gvfsd-metadata
+   2831 carlos    20   0    3768   2196   2140 S   0,0   0,0   0:00.00 bwrap
+   2832 carlos    20   0    3768   1288   1240 S   0,0   0,0   0:00.00 bwrap
+   2833 carlos    20   0  145336   6116   6012 S   0,0   0,1   0:00.00 glycin-image-rs
+   2933 carlos    20   0  381064   7848   7416 S   0,0   0,1   0:00.05 at-spi-bus-laun
+   2946 carlos    20   0    9012   5660   4628 S   0,0   0,1   0:05.83 dbus-daemon
+   3014 carlos    20   0  168832   8268   7476 S   0,0   0,1   0:04.67 at-spi2-registr
+   3122 carlos    20   0   10484   2448   2224 S   0,0   0,0   0:00.59 ssh-agent
+   3311 carlos    20   0  387360  11968   6224 S   0,0   0,2   2:37.12 ibus-daemon
+   3318 carlos    20   0  243248   7884   7432 S   0,0   0,1   0:00.00 ibus-dconf
+   3319 carlos    20   0  578280  37520  25968 S   0,0   0,5   0:38.40 ibus-ui-gtk3
+   3320 carlos    20   0  357944  35332  20496 S   0,0   0,5   0:39.06 ibus-extension-
+   3324 carlos    20   0  182604  13760  12748 S   0,0   0,2   0:00.07 ibus-x11
+   3330 carlos    20   0  308748   7724   7324 S   0,0   0,1   0:00.08 ibus-portal
+   3352 carlos    20   0  703428  20100  16008 S   0,0   0,3   0:06.39 xdg-desktop-por
+   3361 carlos    20   0  486620  25212  19736 S   0,0   0,3   0:00.66 xdg-desktop-por
+   3365 carlos    20   0  169424   8096   7412 S   0,0   0,1   0:01.88 ibus-engine-sim
+   3379 carlos    20   0  971432 127080 112824 S   0,0   1,7   0:06.47 xdg-desktop-por
+   3402 carlos    20   0   97560   7084   6440 S   0,0   0,1   0:00.00 gcr-ssh-agent
+   3405 carlos    20   0  275536  44684  38148 S   0,0   0,6   0:02.17 kglobalacceld
+   3406 carlos    20   0   10484   6556   5640 S   0,0   0,1   0:00.00 ssh-agent
+   3444 carlos    20   0  669820 103668 100176 S   0,0   1,4   0:04.19 ksmserver
+   3447 carlos    20   0 1587788 138492 115200 S   0,0   1,9   0:30.39 kded6
+   3448 carlos    20   0 1797148 199072 141876 S   0,0   2,7  17:33.54 kwin_x11
+   3475 carlos    20   0 2938308 340712 177180 S   0,0   4,7   2:18.25 plasmashell
+   3493 carlos    20   0  598408  46164  40616 S   0,0   0,6   0:00.91 kactivitymanage
+   3498 carlos    20   0  165352   6372   5836 S   0,0   0,1   0:00.00 dconf-service
+   3499 carlos    20   0  228476  25168  22820 S   0,0   0,3   0:00.84 gmenudbusmenupr
+   3500 carlos    20   0  666172 106424  95768 S   0,0   1,5   0:01.18 kaccess
+   3501 carlos    20   0 1361356 157888 128344 S   0,0   2,2   0:01.45 polkit-kde-auth
+   3502 carlos    20   0  631552  60360  52216 S   0,0   0,8   1:12.44 org_kde_powerde
+   3506 carlos    20   0  227724  25308  22960 S   0,0   0,3   0:00.86 xembedsniproxy
+   3560 root      20   0  319312  11556   9360 S   0,0   0,2   0:00.19 upowerd
+   3608 carlos    20   0  226288  24428  22192 S   0,0   0,3   0:00.83 kscreen_backend
+   3624 carlos    20   0    8444   4696   4308 S   0,0   0,1   0:00.00 xsettingsd
+   3634 carlos    20   0  455372  21056  18292 S   0,0   0,3   0:00.04 obexd
+   3644 carlos    20   0 1288532  39944  34064 S   0,0   0,5   0:00.15 evolution-sourc
+   3655 carlos    20   0  835168  57340  45160 S   0,0   0,8   0:00.74 evolution-alarm
+   3673 carlos    20   0  314864   8744   7992 S   0,0   0,1   0:00.01 agent
+   3678 carlos    20   0  763544 117196 104312 S   0,0   1,6   0:03.80 DiscoverNotifie
+   3733 carlos    20   0 1772436  49504  44476 S   0,0   0,7   0:36.79 anydesk
+   3737 carlos    20   0  303928   3924   3260 S   0,0   0,1   0:00.12 user-session-he
+   3758 carlos    20   0  467076  22004  21532 S   0,0   0,3   0:04.17 goa-daemon
+   3785 carlos    20   0  388192   8768   8584 S   0,0   0,1   0:07.18 goa-identity-se
+   3786 carlos    20   0  760884  28764  24716 S   0,0   0,4   0:04.31 evolution-addre
+   3873 carlos    20   0 1368884  24216  20584 S   0,0   0,3   0:04.40 evolution-calen
+   3996 carlos    20   0  811608  74236  55356 S   0,0   1,0   0:01.08 snapd-desktop-i
+   4165 carlos    20   0    3768   2284   2140 S   0,0   0,0   0:00.00 bwrap
+   4174 carlos    20   0    3768   1476   1244 S   0,0   0,0   0:00.00 bwrap
+   4197 carlos    20   0  145336   6376   5820 S   0,0   0,1   0:00.00 glycin-image-rs
+   4989 carlos    20   0  751504 109900  98852 S   0,0   1,5   0:01.06 kwalletd6
+  38822 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-ib-comp-wq
+  38823 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-ib-comp-unb-wq
+  38824 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-ib_mcast
+  38825 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-ib_nl_sa_wq
+  51726 root      20   0  501100  41472  36248 S   0,0   0,6   0:07.42 fwupd
+  51735 root      20   0   12872   6800   6272 S   0,0   0,1   0:00.09 bluetoothd
+  55763 carlos    20   0 2567964 207572 147740 S   0,0   2,8   0:10.01 krunner
+  56991 carlos    20   0 1963200  20380   8228 S   0,0   0,3   0:03.19 snap
+  60534 carlos    20   0  667476 109728  96860 S   0,0   1,5   0:00.82 baloorunner
+  60586 carlos    20   0    9088   5188   4068 S   0,0   0,1   0:00.03 bash
+  60627 carlos    20   0  544536  35348  15348 S   0,0   0,5   0:29.14 packet-tracer-m
+  85096 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-tls-strp
+ 243894 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/u17:2
+1041616 root     -51   0       0      0      0 S   0,0   0,0   0:00.00 irq/27-mei_me
+1041702 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/0:2H-kblockd
+1510571 carlos    20   0  236952  78648  18388 S   0,0   1,1   1:44.94 gns3server
+1510578 carlos    20   0   23120  14092   7388 S   0,0   0,2   0:00.04 python
+1510579 carlos    20   0   34280  23584  12352 S   0,0   0,3   0:00.08 python
+1987668 carlos    20   0  952792 157308 134308 S   0,0   2,2   0:02.06 konsole
+1987680 carlos    20   0    9088   5836   4208 S   0,0   0,1   0:00.03 bash
+3034295 root      20   0   29144  12772  10896 S   0,0   0,2   0:00.02 cupsd
+3034296 cups-br+  20   0  207920  22556  19032 S   0,0   0,3   0:00.74 cups-browsed
+3038959 root      -2   0       0      0      0 S   0,0   0,0   0:00.00 psimon
+3038979 root      20   0  624172  22872  19252 S   0,0   0,3   0:03.88 NetworkManager
+3344028 root      20   0       0      0      0 I   0,0   0,0   0:01.13 kworker/u16:1-po1
+3345289 root      20   0       0      0      0 I   0,0   0,0   0:00.60 kworker/3:0-events
+3349944 root      20   0       0      0      0 I   0,0   0,0   0:00.43 kworker/u16:8-flush-8:0
+3463474 root      20   0       0      0      0 I   0,0   0,0   0:00.41 kworker/1:1-events
+3541746 root      20   0       0      0      0 I   0,0   0,0   0:00.36 kworker/u16:7-po1
+3594913 root      20   0       0      0      0 I   0,0   0,0   0:00.33 kworker/0:0-events
+3594938 root      20   0       0      0      0 I   0,0   0,0   0:00.27 kworker/2:0-cgroup_release
+3597276 root      20   0       0      0      0 I   0,0   0,0   0:00.00 kworker/0:2-events
+3597311 root      20   0       0      0      0 I   0,0   0,0   0:00.10 kworker/1:2-events
+3597408 root      20   0       0      0      0 I   0,0   0,0   0:00.27 kworker/u16:2-po1
+3597505 root      20   0       0      0      0 I   0,0   0,0   0:00.00 kworker/3:1-events
+3598539 root      20   0       0      0      0 I   0,0   0,0   0:00.19 kworker/u16:4-events_power_efficient
+3598547 root      20   0 1333656  11496   7400 S   0,0   0,2   0:00.13 containerd-shim
+3598579 root      20   0     868    584    548 S   0,0   0,0   0:00.05 tini
+3598703 carlos    20   0  752212   4924   3772 S   0,0   0,1   0:00.10 ubridge
+3598730 carlos    20   0    6528   3024   2872 S   0,0   0,0   0:00.00 script
+3598731 carlos    20   0 1961424  32272  22580 S   0,0   0,4   0:00.05 docker
+3598778 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3598791 root      20   0    2464   1564   1496 S   0,0   0,0   0:00.00 busybox
+3598835 root      20   0    2552   1912   1444 S   0,0   0,0   0:00.00 docker-start
+3598844 root      20   0    5408   4240   3116 S   0,0   0,1   0:00.08 watchfrr
+3598854 syslog    20   0   10176   7884   2536 S   0,0   0,1   0:00.01 mgmtd
+3598898 syslog    20   0   11864   8136   3260 S   0,0   0,1   0:00.08 zebra
+3598914 syslog    20   0    9012   6272   2584 S   0,0   0,1   0:00.10 ospfd
+3598928 syslog    20   0    6444   4036   2132 S   0,0   0,1   0:00.02 staticd
+3600080 root      20   0       0      0      0 I   0,0   0,0   0:00.20 kworker/u16:6-po2
+3600125 root      20   0 1268304  11364   7400 S   0,0   0,2   0:00.13 containerd-shim
+3600149 root      20   0     868    548    508 S   0,0   0,0   0:00.05 tini
+3600207 carlos    20   0  621140   4808   3672 S   0,0   0,1   0:00.10 ubridge
+3600246 carlos    20   0    6528   2976   2824 S   0,0   0,0   0:00.00 script
+3600247 carlos    20   0 1961424  32120  22464 S   0,0   0,4   0:00.04 docker
+3600295 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3600324 root      20   0    2464   1556   1496 S   0,0   0,0   0:00.00 busybox
+3600394 root      20   0    2552   1968   1504 S   0,0   0,0   0:00.00 docker-start
+3600409 root      20   0    5408   4328   3204 S   0,0   0,1   0:00.08 watchfrr
+3600448 syslog    20   0   10176   7872   2520 S   0,0   0,1   0:00.02 mgmtd
+3600450 syslog    20   0   11864   8028   3156 S   0,0   0,1   0:00.08 zebra
+3600455 syslog    20   0    9008   6276   2596 S   0,0   0,1   0:00.11 ospfd
+3600458 syslog    20   0    6444   3988   2092 S   0,0   0,1   0:00.02 staticd
+3601716 root      20   0 1268048  11580   7528 S   0,0   0,2   0:00.16 containerd-shim
+3601740 root      20   0     868    584    548 S   0,0   0,0   0:00.04 tini
+3601801 carlos    20   0  260676   4484   3680 S   0,0   0,1   0:08.51 ubridge
+3601853 carlos    20   0    6528   3024   2868 S   0,0   0,0   0:00.00 script
+3601857 carlos    20   0 1961672  32348  22596 S   0,0   0,4   0:00.05 docker
+3601923 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3601936 root      20   0    2464   1560   1496 S   0,0   0,0   0:00.00 busybox
+3602034 root      20   0    2552   1976   1508 S   0,0   0,0   0:00.00 docker-start
+3602097 root      20   0    5408   4280   3156 S   0,0   0,1   0:00.08 watchfrr
+3602108 syslog    20   0   10180   7908   2548 S   0,0   0,1   0:00.02 mgmtd
+3602110 syslog    20   0   12172   8220   3232 S   0,0   0,1   0:00.10 zebra
+3602115 syslog    20   0    9012   6472   2788 S   0,0   0,1   0:00.06 ospfd
+3602118 syslog    20   0    6456   4056   2144 S   0,0   0,1   0:00.02 staticd
+3602121 syslog    20   0    7008   4604   2316 S   0,0   0,1   0:00.13 vrrpd
+3603379 root      20   0 1268304  11492   7528 S   0,0   0,2   0:00.14 containerd-shim
+3603404 root      20   0     868    500    460 S   0,0   0,0   0:00.04 tini
+3603490 carlos    20   0  260676   4496   3688 S   0,0   0,1   0:00.15 ubridge
+3603562 carlos    20   0    6528   3012   2860 S   0,0   0,0   0:00.00 script
+3603566 carlos    20   0 1888196  32408  22652 S   0,0   0,4   0:00.03 docker
+3603626 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3603636 root      20   0    2464   1560   1496 S   0,0   0,0   0:00.00 busybox
+3603695 root      20   0    2552   1984   1516 S   0,0   0,0   0:00.00 docker-start
+3603758 root      20   0    5408   4356   3232 S   0,0   0,1   0:00.09 watchfrr
+3603769 syslog    20   0   10180   8064   2708 S   0,0   0,1   0:00.01 mgmtd
+3603771 syslog    20   0   12168   8236   3252 S   0,0   0,1   0:00.10 zebra
+3603776 syslog    20   0    9008   6352   2672 S   0,0   0,1   0:00.06 ospfd
+3603779 syslog    20   0    6456   4084   2168 S   0,0   0,1   0:00.02 staticd
+3603782 syslog    20   0    7008   4672   2380 S   0,0   0,1   0:00.13 vrrpd
+3604978 root      20   0 1268560  11596   7528 S   0,0   0,2   0:00.15 containerd-shim
+3605003 root      20   0     868    556    516 S   0,0   0,0   0:00.05 tini
+3605134 carlos    20   0  260676   4528   3724 S   0,0   0,1   0:00.11 ubridge
+3605157 carlos    20   0    6528   3024   2872 S   0,0   0,0   0:00.00 script
+3605159 carlos    20   0 1887948  32004  22420 S   0,0   0,4   0:00.04 docker
+3605203 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3605225 root      20   0    2464   1564   1496 S   0,0   0,0   0:00.00 busybox
+3605269 root      20   0    2552   2016   1548 S   0,0   0,0   0:00.00 docker-start
+3605293 root      20   0    5408   4300   3180 S   0,0   0,1   0:00.09 watchfrr
+3605304 syslog    20   0   10168   7992   2656 S   0,0   0,1   0:00.02 mgmtd
+3605306 syslog    20   0   12120   8056   3156 S   0,0   0,1   0:00.08 zebra
+3605311 syslog    20   0    8992   6340   2700 S   0,0   0,1   0:00.07 ospfd
+3605314 syslog    20   0    6444   3964   2064 S   0,0   0,1   0:00.01 staticd
+3605317 syslog    20   0    6588   4224   2264 S   0,0   0,1   0:00.07 vrrpd
+3606540 root      20   0 1333912  11524   7464 S   0,0   0,2   0:00.14 containerd-shim
+3606565 root      20   0     868    576    540 S   0,0   0,0   0:00.05 tini
+3606695 carlos    20   0  260676   4528   3728 S   0,0   0,1   0:00.10 ubridge
+3606727 carlos    20   0    6528   2972   2820 S   0,0   0,0   0:00.00 script
+3606728 carlos    20   0 1961424  32248  22400 S   0,0   0,4   0:00.05 docker
+3606793 root      20   0    2464   1620   1564 S   0,0   0,0   0:00.00 busybox
+3606802 root      20   0    2464   1556   1496 S   0,0   0,0   0:00.00 busybox
+3606851 root      20   0    2552   2012   1548 S   0,0   0,0   0:00.00 docker-start
+3606875 root      20   0    5408   4264   3144 S   0,0   0,1   0:00.09 watchfrr
+3606886 syslog    20   0   10168   7916   2584 S   0,0   0,1   0:00.02 mgmtd
+3606923 syslog    20   0   12128   8148   3236 S   0,0   0,1   0:00.07 zebra
+3606943 syslog    20   0    8992   6224   2588 S   0,0   0,1   0:00.06 ospfd
+3606955 syslog    20   0    6444   3956   2056 S   0,0   0,1   0:00.02 staticd
+3606969 syslog    20   0    6588   4384   2364 S   0,0   0,1   0:00.07 vrrpd
+3611983 root      20   0 1268304  11864   7528 S   0,0   0,2   0:01.51 containerd-shim
+3612007 root      20   0    4560   4224   1708 S   0,0   0,1   0:00.06 bash
+3612067 carlos    20   0  195172   5036   3672 S   0,0   0,1   0:14.31 ubridge
+3612151 carlos    20   0    6528   2984   2828 S   0,0   0,0   0:00.00 script
+3612152 carlos    20   0 1887940  32376  22692 S   0,0   0,4   0:00.04 docker
+3612216 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3612228 root      20   0    2464   1556   1496 S   0,0   0,0   0:00.00 busybox
+3612350 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-po1
+3612376 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-po2
+3612395 root      20   0    8088   4824   3204 S   0,0   0,1   0:00.19 ovsdb-server
+3612397 root      20   0   22504  13592   1892 S   0,0   0,2   0:32.15 ovs-vswitchd
+3615051 root      20   0 1268560  12048   7592 S   0,0   0,2   0:01.42 containerd-shim
+3615074 root      20   0    4560   4208   1692 S   0,0   0,1   0:00.06 bash
+3615240 carlos    20   0  244316   4836   3604 S   0,0   0,1   0:00.40 ubridge
+3615306 carlos    20   0    6528   2972   2820 S   0,0   0,0   0:00.00 script
+3615307 carlos    20   0 1887940  31828  22328 S   0,0   0,4   0:00.04 docker
+3615351 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3615364 root      20   0    2464   1560   1496 S   0,0   0,0   0:00.00 busybox
+3615465 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-po1
+3615481 root      20   0    8088   4704   3084 S   0,0   0,1   0:00.19 ovsdb-server
+3618235 root      20   0 1268560  12072   7592 S   0,0   0,2   0:01.36 containerd-shim
+3618261 root      20   0    4560   4176   1660 S   0,0   0,1   0:00.06 bash
+3618479 carlos    20   0  145996   4664   3728 S   0,0   0,1   0:00.23 ubridge
+3618517 carlos    20   0    6528   3024   2872 S   0,0   0,0   0:00.00 script
+3618518 carlos    20   0 1887948  32120  22396 S   0,0   0,4   0:00.04 docker
+3618567 root      20   0    2464   1620   1564 S   0,0   0,0   0:00.00 busybox
+3618573 root      20   0    2464   1560   1496 S   0,0   0,0   0:00.00 busybox
+3618679 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-po1
+3618695 root      20   0    7920   4756   3216 S   0,0   0,1   0:00.14 ovsdb-server
+3621619 root      20   0 1334168  12000   7656 S   0,0   0,2   0:01.32 containerd-shim
+3621645 root      20   0    4560   4192   1668 S   0,0   0,1   0:00.06 bash
+3621750 carlos    20   0  211532   4588   3644 S   0,0   0,1   0:00.21 ubridge
+3621942 carlos    20   0    6528   2976   2820 S   0,0   0,0   0:00.00 script
+3621943 carlos    20   0 1887940  32044  22448 S   0,0   0,4   0:00.04 docker
+3621990 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3621998 root      20   0    2464   1560   1496 S   0,0   0,0   0:00.00 busybox
+3622081 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-po1
+3622097 root      20   0    7920   4512   2976 S   0,0   0,1   0:00.14 ovsdb-server
+3624999 root      20   0 1268304  11864   7592 S   0,0   0,2   0:01.15 containerd-shim
+3625026 root      20   0    4560   4220   1696 S   0,0   0,1   0:00.06 bash
+3625315 carlos    20   0  555604   4808   3680 S   0,0   0,1   0:00.26 ubridge
+3625360 carlos    20   0    6528   2896   2740 S   0,0   0,0   0:00.00 script
+3625361 carlos    20   0 1961680  32220  22488 S   0,0   0,4   0:00.04 docker
+3625422 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3625436 root      20   0    2464   1560   1496 S   0,0   0,0   0:00.00 busybox
+3625534 root       0 -20       0      0      0 I   0,0   0,0   0:00.00 kworker/R-po1
+3625550 root      20   0    7928   4628   3084 S   0,0   0,1   0:00.15 ovsdb-server
+3628571 root      20   0 1268560  11880   7592 S   0,0   0,2   0:01.11 containerd-shim
+3628596 root      20   0    4560   4224   1704 S   0,0   0,1   0:00.06 bash
+3628924 carlos    20   0  391748   4504   3680 S   0,0   0,1   0:14.10 ubridge
+3628953 root      20   0       0      0      0 I   0,0   0,0   0:00.00 kworker/2:2-events
+3628955 carlos    20   0    6528   3008   2852 S   0,0   0,0   0:00.00 script
+3628957 carlos    20   0 1961672  32128  22496 S   0,0   0,4   0:00.04 docker
+3629006 root      20   0    2464   1620   1564 S   0,0   0,0   0:00.00 busybox
+3629026 root      20   0    2464   1556   1496 S   0,0   0,0   0:00.00 busybox
+3629118 root      20   0    7920   4704   3164 S   0,0   0,1   0:00.11 ovsdb-server
+3629120 root      20   0   22440  13524   1852 S   0,0   0,2   0:27.30 ovs-vswitchd
+3632334 root      20   0 1268560  11932   7528 S   0,0   0,2   0:01.07 containerd-shim
+3632358 root      20   0    4560   4220   1696 S   0,0   0,1   0:00.06 bash
+3632425 carlos    20   0  391748   4552   3728 S   0,0   0,1   0:00.14 ubridge
+3632682 carlos    20   0    6528   2896   2740 S   0,0   0,0   0:00.00 script
+3632683 carlos    20   0 1888204  32384  22720 S   0,0   0,4   0:00.04 docker
+3632748 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3632780 root      20   0    2464   1556   1496 S   0,0   0,0   0:00.00 busybox
+3632928 root      20   0    7920   4620   3084 S   0,0   0,1   0:00.11 ovsdb-server
+3632930 root      20   0   22412  13468   1848 S   0,0   0,2   0:02.81 ovs-vswitchd
+3636055 root      20   0 1268304  11788   7464 S   0,0   0,2   0:01.00 containerd-shim
+3636087 root      20   0    4560   4184   1668 S   0,0   0,1   0:00.06 bash
+3636473 carlos    20   0  539212   4656   3672 S   0,0   0,1   0:00.16 ubridge
+3636513 carlos    20   0    6528   3008   2856 S   0,0   0,0   0:00.00 script
+3636515 carlos    20   0 1888204  31816  22216 S   0,0   0,4   0:00.04 docker
+3636565 root      20   0    2464   1620   1564 S   0,0   0,0   0:00.00 busybox
+3636580 root      20   0    2464   1560   1496 S   0,0   0,0   0:00.00 busybox
+3636688 root      20   0    7928   4552   3012 S   0,0   0,1   0:00.13 ovsdb-server
+3659321 carlos    20   0 1708068 218644 150756 S   0,0   3,0   0:01.73 kscreenlocker_g
+3692565 root      20   0       0      0      0 I   0,0   0,0   0:00.00 kworker/1:0-events
+3692574 root      20   0 1268304  11452   7528 S   0,0   0,2   0:00.07 containerd-shim
+3692598 root      20   0    1748   1132    924 S   0,0   0,0   0:00.03 sh
+3692772 carlos    20   0   96820   4188   3696 S   0,0   0,1   0:00.03 ubridge
+3692958 carlos    20   0    6528   3032   2876 S   0,0   0,0   0:00.00 script
+3692960 carlos    20   0 1887948  32928  22828 S   0,0   0,5   0:00.03 docker
+3693036 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3693054 root      20   0    2464   1564   1496 S   0,0   0,0   0:00.00 busybox
+3693073 root      20   0       0      0      0 I   0,0   0,0   0:00.00 kworker/0:1-events
+3694666 root      20   0       0      0      0 I   0,0   0,0   0:00.00 kworker/3:2-events
+3694695 root      20   0 1268560  11540   7464 S   0,0   0,2   0:00.09 containerd-shim
+3694719 root      20   0    1748   1192    992 S   0,0   0,0   0:00.03 sh
+3694984 carlos    20   0  162356   4236   3724 S   0,0   0,1   0:09.40 ubridge
+3695111 carlos    20   0    6528   3008   2856 S   0,0   0,0   0:00.00 script
+3695112 carlos    20   0 1887948  32568  22660 S   0,0   0,4   0:00.03 docker
+3695149 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3695170 root      20   0    2464   1560   1496 S   0,0   0,0   0:00.00 busybox
+3696819 root      20   0 1268304  11348   7400 S   0,0   0,2   0:00.07 containerd-shim
+3696843 root      20   0    1748   1092    888 S   0,0   0,0   0:00.03 sh
+3697193 carlos    20   0   96820   4208   3712 S   0,0   0,1   0:00.03 ubridge
+3697235 carlos    20   0    6528   3020   2868 S   0,0   0,0   0:00.00 script
+3697237 carlos    20   0 2027544  32516  22316 S   0,0   0,4   0:00.04 docker
+3697271 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3697290 root      20   0    2464   1560   1496 S   0,0   0,0   0:00.00 busybox
+3698945 root      20   0 1268304  11488   7528 S   0,0   0,2   0:00.08 containerd-shim
+3698972 root      20   0    1748   1204    996 S   0,0   0,0   0:00.03 sh
+3699359 carlos    20   0   96820   4160   3664 S   0,0   0,1   0:00.02 ubridge
+3699363 carlos    20   0    6528   3008   2856 S   0,0   0,0   0:00.00 script
+3699365 carlos    20   0 1887940  32276  22400 S   0,0   0,4   0:00.03 docker
+3699403 root      20   0    2464   1628   1564 S   0,0   0,0   0:00.00 busybox
+3699423 root      20   0    2464   1556   1496 S   0,0   0,0   0:00.00 busybox
+3701079 root      20   0 1268304  11388   7464 S   0,0   0,2   0:00.06 containerd-shim
+3701117 root      20   0    1748   1144    944 S   0,0   0,0   0:00.03 sh
+3701481 carlos    20   0   96820   4160   3664 S   0,0   0,1   0:00.03 ubridge
+3701485 carlos    20   0    6528   3028   2872 S   0,0   0,0   0:00.00 script
+3701486 carlos    20   0 1888204  31744  22152 S   0,0   0,4   0:00.04 docker
+3701526 root      20   0    2464   1624   1564 S   0,0   0,0   0:00.00 busybox
+3701541 root      20   0    2464   1560   1496 S   0,0   0,0   0:00.00 busybox
+3703277 root      20   0 1268048  11356   7464 S   0,0   0,2   0:00.07 containerd-shim
+3703310 root      20   0    1748   1076    876 S   0,0   0,0   0:00.03 sh
+3703604 carlos    20   0  162356   4232   3724 S   0,0   0,1   0:00.03 ubridge
+3703608 carlos    20   0    6528   3000   2848 S   0,0   0,0   0:00.00 script
+3703611 carlos    20   0 1961928  32164  22348 S   0,0   0,4   0:00.03 docker
+3703643 root      20   0    2464   1620   1564 S   0,0   0,0   0:00.00 busybox
+3703650 root      20   0    2464   1560   1496 S   0,0   0,0   0:00.00 busybox
+3714407 carlos    20   0    7944   4300   3860 S   0,0   0,1   0:00.00 bash
+3714409 carlos    20   0  115032  31220  14320 S   0,0   0,4   0:00.13 python3
+3714410 carlos    20   0   17788   7760   6392 S   0,0   0,1   0:00.00 tee
+3714586 carlos    20   0    8552   3644   3388 S   0,0   0,1   0:00.03 vmstat
+3714608 root      20   0 1268048  10964   7400 S   0,0   0,2   0:00.02 containerd-shim
+3714635 root      20   0    6092   1832   1256 S   0,0   0,0   0:02.73 iperf3
+3714712 root      20   0       0      0      0 I   0,0   0,0   0:00.01 kworker/2:1-events
+3714790 carlos    20   0 1887948  31460  21552 S   0,0   0,4   0:00.02 docker
+3714812 root      20   0    5948   1884   1308 S   0,0   0,0   0:00.00 iperf3

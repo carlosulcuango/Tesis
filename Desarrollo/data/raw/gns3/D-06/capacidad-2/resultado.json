@@ -1,0 +1,318 @@
+{
+ "inicio": "2026-11-26T09:30:53-0500",
+ "duracion_s": 30,
+ "criterio_estable": "UDP: mayor tasa con pérdida <= 0.1 % y CPU máx <= 85 %",
+ "computadora": {
+  "cpu": "Intel(R) Core(TM) i5-3330 CPU @ 3.00GHz",
+  "nucleos": 4
+ },
+ "iperf3": "iperf 3.20 (cJSON 1.7.15)",
+ "tc_inicial": {
+  "D1A-R": "qdisc noqueue 0: dev lo root refcnt 2 \nqdisc fq_codel 0: dev eth0 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth1 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth2 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth3 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth4 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth5 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc noqueue 0: dev eth0.10 root refcnt 2 \nqdisc noqueue 0: dev eth0.20 root refcnt 2 \nqdisc noqueue 0: dev eth0.30 root refcnt 2 \nqdisc noqueue 0: dev eth0.40 root refcnt 2 \nqdisc noqueue 0: dev vrrp4-10 root refcnt 2 \nqdisc noqueue 0: dev vrrp4-20 root refcnt 2 \nqdisc noqueue 0: dev vrrp4-30 root refcnt 2 \nqdisc noqueue 0: dev vrrp4-40 root refcnt 2",
+  "C1": "qdisc noqueue 0: dev lo root refcnt 2 \nqdisc fq_codel 0: dev eth0 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth1 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth2 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth3 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth4 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 \nqdisc fq_codel 0: dev eth5 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64"
+ },
+ "pruebas": [
+  {
+   "prueba": "acceso-distribucion_bajo_udp_0.3",
+   "orden": "iperf3 -c 10.10.20.2 -t 15 -J -u -b 0.3M",
+   "inicio_ms": 1795703475569,
+   "fin_ms": 1795703490640,
+   "resultado": {
+    "mbit_s_enviado": 0.3,
+    "mbit_s_recibido": 0.3,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 389,
+    "jitter_ms": 0.165,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 0.3,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 7.4,
+    "max_%": 10
+   }
+  },
+  {
+   "prueba": "acceso-distribucion_bajo_udp_1",
+   "orden": "iperf3 -c 10.10.20.2 -t 15 -J -u -b 1M",
+   "inicio_ms": 1795703490642,
+   "fin_ms": 1795703505708,
+   "resultado": {
+    "mbit_s_enviado": 1.0,
+    "mbit_s_recibido": 1.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 1295,
+    "jitter_ms": 0.033,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 1,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 12.4,
+    "max_%": 35
+   }
+  },
+  {
+   "prueba": "acceso-distribucion_bajo_udp_3",
+   "orden": "iperf3 -c 10.10.20.2 -t 15 -J -u -b 3M",
+   "inicio_ms": 1795703505710,
+   "fin_ms": 1795703520772,
+   "resultado": {
+    "mbit_s_enviado": 3.0,
+    "mbit_s_recibido": 3.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 3885,
+    "jitter_ms": 0.038,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 3,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 18.6,
+    "max_%": 21
+   }
+  },
+  {
+   "prueba": "acceso-distribucion_bajo_udp_10",
+   "orden": "iperf3 -c 10.10.20.2 -t 15 -J -u -b 10M",
+   "inicio_ms": 1795703520774,
+   "fin_ms": 1795703535833,
+   "resultado": {
+    "mbit_s_enviado": 10.0,
+    "mbit_s_recibido": 10.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 12950,
+    "jitter_ms": 0.075,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 10,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 31.8,
+    "max_%": 34
+   }
+  },
+  {
+   "prueba": "acceso-distribucion_bajo_udp_30",
+   "orden": "iperf3 -c 10.10.20.2 -t 15 -J -u -b 30M",
+   "inicio_ms": 1795703535834,
+   "fin_ms": 1795703550895,
+   "resultado": {
+    "mbit_s_enviado": 30.0,
+    "mbit_s_recibido": 30.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 38848,
+    "jitter_ms": 0.375,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 30,
+   "cpu": {
+    "muestras": 14,
+    "media_%": 57.5,
+    "max_%": 59
+   }
+  },
+  {
+   "prueba": "acceso-distribucion_tcp",
+   "orden": "iperf3 -c 10.10.20.2 -t 30 -J",
+   "inicio_ms": 1795703550896,
+   "fin_ms": 1795703580962,
+   "resultado": {
+    "mbit_s_recibido": 299.8,
+    "mbit_s_enviado": 300.1,
+    "retransmisiones": 1146
+   },
+   "tasa_ofrecida_mbit_s": null,
+   "cpu": {
+    "muestras": 29,
+    "media_%": 87.1,
+    "max_%": 89
+   }
+  },
+  {
+   "prueba": "acceso-distribucion_udp_10",
+   "orden": "iperf3 -c 10.10.20.2 -t 30 -J -u -b 10M",
+   "inicio_ms": 1795703580965,
+   "fin_ms": 1795703611023,
+   "resultado": {
+    "mbit_s_enviado": 10.0,
+    "mbit_s_recibido": 10.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 25899,
+    "jitter_ms": 0.054,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 10,
+   "cpu": {
+    "muestras": 30,
+    "media_%": 33.0,
+    "max_%": 62
+   }
+  },
+  {
+   "prueba": "acceso-distribucion_udp_100",
+   "orden": "iperf3 -c 10.10.20.2 -t 30 -J -u -b 100M",
+   "inicio_ms": 1795703611025,
+   "fin_ms": 1795703641084,
+   "resultado": {
+    "mbit_s_enviado": 100.0,
+    "mbit_s_recibido": 100.0,
+    "perdida_%": 0,
+    "perdidos": 0,
+    "paquetes": 258986,
+    "jitter_ms": 0.158,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 100,
+   "cpu": {
+    "muestras": 29,
+    "media_%": 69.1,
+    "max_%": 72
+   }
+  },
+  {
+   "prueba": "acceso-distribucion_udp_200",
+   "orden": "iperf3 -c 10.10.20.2 -t 30 -J -u -b 200M",
+   "inicio_ms": 1795703641086,
+   "fin_ms": 1795703671145,
+   "resultado": {
+    "mbit_s_enviado": 200.0,
+    "mbit_s_recibido": 199.8,
+    "perdida_%": 0.118,
+    "perdidos": 613,
+    "paquetes": 517988,
+    "jitter_ms": 0.077,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 200,
+   "cpu": {
+    "muestras": 29,
+    "media_%": 76.8,
+    "max_%": 87
+   }
+  },
+  {
+   "prueba": "acceso-distribucion_udp_500",
+   "orden": "iperf3 -c 10.10.20.2 -t 30 -J -u -b 500M",
+   "inicio_ms": 1795703671147,
+   "fin_ms": 1795703701210,
+   "resultado": {
+    "mbit_s_enviado": 500.0,
+    "mbit_s_recibido": 388.2,
+    "perdida_%": 22.344,
+    "perdidos": 289334,
+    "paquetes": 1294919,
+    "jitter_ms": 0.045,
+    "longitud_B": 1448
+   },
+   "tasa_ofrecida_mbit_s": 500,
+   "cpu": {
+    "muestras": 28,
+    "media_%": 95.5,
+    "max_%": 98
+   }
+  }
+ ],
+ "tramos": {
+  "acceso-distribucion": {
+   "enlaces": [
+    "H20-AA2",
+    "AA2-D1A-SW (medido)",
+    "D1A-SW-D1A-R"
+   ],
+   "cliente": "H20",
+   "servidor": "D1A-R",
+   "destino": "10.10.20.2",
+   "tcp_mbit_s": 299.8,
+   "tcp_cpu_max_%": 89,
+   "udp_max_sin_perdida_mbit_s": 100,
+   "udp_max_estable_mbit_s": 100,
+   "udp": [
+    {
+     "tasa": 0.3,
+     "recibido": 0.3,
+     "perdida_%": 0,
+     "cpu_media_%": 7.4,
+     "cpu_max_%": 10,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 1,
+     "recibido": 1.0,
+     "perdida_%": 0,
+     "cpu_media_%": 12.4,
+     "cpu_max_%": 35,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 3,
+     "recibido": 3.0,
+     "perdida_%": 0,
+     "cpu_media_%": 18.6,
+     "cpu_max_%": 21,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 10,
+     "recibido": 10.0,
+     "perdida_%": 0,
+     "cpu_media_%": 31.8,
+     "cpu_max_%": 34,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 30,
+     "recibido": 30.0,
+     "perdida_%": 0,
+     "cpu_media_%": 57.5,
+     "cpu_max_%": 59,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 10,
+     "recibido": 10.0,
+     "perdida_%": 0,
+     "cpu_media_%": 33.0,
+     "cpu_max_%": 62,
+     "duracion_s": "30"
+    },
+    {
+     "tasa": 100,
+     "recibido": 100.0,
+     "perdida_%": 0,
+     "cpu_media_%": 69.1,
+     "cpu_max_%": 72,
+     "duracion_s": "30"
+    },
+    {
+     "tasa": 200,
+     "recibido": 199.8,
+     "perdida_%": 0.118,
+     "cpu_media_%": 76.8,
+     "cpu_max_%": 87,
+     "duracion_s": "30"
+    },
+    {
+     "tasa": 500,
+     "recibido": 388.2,
+     "perdida_%": 22.344,
+     "cpu_media_%": 95.5,
+     "cpu_max_%": 98,
+     "duracion_s": "30"
+    }
+   ]
+  }
+ },
+ "cpu_reposo": {
+  "muestras": 19,
+  "media_%": 5.4,
+  "max_%": 8
+ },
+ "fin": "2026-11-26T09:35:01-0500"
+}

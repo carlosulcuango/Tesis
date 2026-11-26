@@ -1,0 +1,14 @@
+Primera pasada de scripts/prueba_capacidad.py (26/11/2026). Datos válidos solo en parte:
+
+- acceso-distribucion, UDP: NO VÁLIDO. Las 6 pruebas fallaron con «unable to read from stream socket». El servidor
+  iperf3 de D1A-R respondía con origen 10.10.20.1, la macvlan de VRRP, porque no estaba atado con -B, y el socket
+  conectado de H20 descartaba la respuesta. resultado.json las da como 0 Mbit/s y 0 % de pérdida, y el
+  «udp_max_estable_mbit_s: 2000» de ese tramo sale de un criterio antiguo, que no exigía recibir lo ofrecido.
+  Se repitió en ../capacidad-2.
+- acceso-distribucion, TCP (303 Mbit/s): válido.
+- distribucion-nucleo y extremo-a-extremo: TCP y UDP válidos. El campo udp_max_estable_mbit_s se calculó con el criterio
+  antiguo; con el actual (sin error, recibido >= 95 %, pérdida <= 0,1 % y CPU <= 85 %) da 500 Mbit/s y 10 Mbit/s, los
+  mismos valores.
+- conformado: la prueba reenviada H10→SRV1 NO pasó por el conformado: el ECMP de D1A-R la sacó por eth2, hacia C2
+  (ip route get en resultado.json). Las dos pruebas con origen en D1A-R sí pasaron por él. Se repitió con H10 → loopback
+  de C1 en ../capacidad-3.

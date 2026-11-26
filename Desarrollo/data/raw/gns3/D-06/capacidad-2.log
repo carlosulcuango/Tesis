@@ -1,0 +1,109 @@
+tramo acceso-distribucion
+  acceso-distribucion_bajo_udp_0.3         {'mbit_s_enviado': 0.3, 'mbit_s_recibido': 0.3, 'perdida_%': 0, 'perdidos': 0, 'paquetes': 389, 'jitter_ms': 0.165, 'longitud_B': 1448}
+  acceso-distribucion_bajo_udp_1           {'mbit_s_enviado': 1.0, 'mbit_s_recibido': 1.0, 'perdida_%': 0, 'perdidos': 0, 'paquetes': 1295, 'jitter_ms': 0.033, 'longitud_B': 1448}
+  acceso-distribucion_bajo_udp_3           {'mbit_s_enviado': 3.0, 'mbit_s_recibido': 3.0, 'perdida_%': 0, 'perdidos': 0, 'paquetes': 3885, 'jitter_ms': 0.038, 'longitud_B': 1448}
+  acceso-distribucion_bajo_udp_10          {'mbit_s_enviado': 10.0, 'mbit_s_recibido': 10.0, 'perdida_%': 0, 'perdidos': 0, 'paquetes': 12950, 'jitter_ms': 0.075, 'longitud_B': 1448}
+  acceso-distribucion_bajo_udp_30          {'mbit_s_enviado': 30.0, 'mbit_s_recibido': 30.0, 'perdida_%': 0, 'perdidos': 0, 'paquetes': 38848, 'jitter_ms': 0.375, 'longitud_B': 1448}
+  acceso-distribucion_tcp                  {'mbit_s_recibido': 299.8, 'mbit_s_enviado': 300.1, 'retransmisiones': 1146}
+  acceso-distribucion_udp_10               {'mbit_s_enviado': 10.0, 'mbit_s_recibido': 10.0, 'perdida_%': 0, 'perdidos': 0, 'paquetes': 25899, 'jitter_ms': 0.054, 'longitud_B': 1448}
+  acceso-distribucion_udp_100              {'mbit_s_enviado': 100.0, 'mbit_s_recibido': 100.0, 'perdida_%': 0, 'perdidos': 0, 'paquetes': 258986, 'jitter_ms': 0.158, 'longitud_B': 1448}
+  acceso-distribucion_udp_200              {'mbit_s_enviado': 200.0, 'mbit_s_recibido': 199.8, 'perdida_%': 0.118, 'perdidos': 613, 'paquetes': 517988, 'jitter_ms': 0.077, 'longitud_B': 1448}
+  acceso-distribucion_udp_500              {'mbit_s_enviado': 500.0, 'mbit_s_recibido': 388.2, 'perdida_%': 22.344, 'perdidos': 289334, 'paquetes': 1294919, 'jitter_ms': 0.045, 'longitud_B': 1448}
+{
+ "cpu_reposo": {
+  "muestras": 19,
+  "media_%": 5.4,
+  "max_%": 8
+ },
+ "tramos": {
+  "acceso-distribucion": {
+   "enlaces": [
+    "H20-AA2",
+    "AA2-D1A-SW (medido)",
+    "D1A-SW-D1A-R"
+   ],
+   "cliente": "H20",
+   "servidor": "D1A-R",
+   "destino": "10.10.20.2",
+   "tcp_mbit_s": 299.8,
+   "tcp_cpu_max_%": 89,
+   "udp_max_sin_perdida_mbit_s": 100,
+   "udp_max_estable_mbit_s": 100,
+   "udp": [
+    {
+     "tasa": 0.3,
+     "recibido": 0.3,
+     "perdida_%": 0,
+     "cpu_media_%": 7.4,
+     "cpu_max_%": 10,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 1,
+     "recibido": 1.0,
+     "perdida_%": 0,
+     "cpu_media_%": 12.4,
+     "cpu_max_%": 35,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 3,
+     "recibido": 3.0,
+     "perdida_%": 0,
+     "cpu_media_%": 18.6,
+     "cpu_max_%": 21,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 10,
+     "recibido": 10.0,
+     "perdida_%": 0,
+     "cpu_media_%": 31.8,
+     "cpu_max_%": 34,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 30,
+     "recibido": 30.0,
+     "perdida_%": 0,
+     "cpu_media_%": 57.5,
+     "cpu_max_%": 59,
+     "duracion_s": "15"
+    },
+    {
+     "tasa": 10,
+     "recibido": 10.0,
+     "perdida_%": 0,
+     "cpu_media_%": 33.0,
+     "cpu_max_%": 62,
+     "duracion_s": "30"
+    },
+    {
+     "tasa": 100,
+     "recibido": 100.0,
+     "perdida_%": 0,
+     "cpu_media_%": 69.1,
+     "cpu_max_%": 72,
+     "duracion_s": "30"
+    },
+    {
+     "tasa": 200,
+     "recibido": 199.8,
+     "perdida_%": 0.118,
+     "cpu_media_%": 76.8,
+     "cpu_max_%": 87,
+     "duracion_s": "30"
+    },
+    {
+     "tasa": 500,
+     "recibido": 388.2,
+     "perdida_%": 22.344,
+     "cpu_media_%": 95.5,
+     "cpu_max_%": 98,
+     "duracion_s": "30"
+    }
+   ]
+  }
+ },
+ "conformado": {}
+}
