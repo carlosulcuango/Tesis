@@ -14,4 +14,57 @@
 \textit{[Presentar los resultados obtenidos durante la validación, comparando la situación inicial con la posterior a la implementación. Incluir métricas, indicadores o evidencias.]}
 
 \section{Cronograma y Presupuesto}
-\textit{[Presentar la planificación de las fases de ejecución del proyecto y el detalle de los costos asociados a hardware, licencias, servicios u otros recursos.]}
+
+\subsection{Cronograma}
+La ejecución se organiza en diez semanas con cinco hitos de control, según la planificación del Capítulo~II (Figura~\ref{fig:fases_cronograma}). La ruta crítica es la secuencia formada por el congelamiento del SPEC (H1), la construcción del modelo GNS3, la automatización y las campañas de medición.
+
+\subsection{Presupuesto}
+Todas las herramientas de software son gratuitas, pero el trabajo consume recursos que tienen un costo. La Tabla~\ref{tab:presupuesto} los valora para el periodo de ejecución de diez semanas (unos 2,5 meses) con los siguientes supuestos:
+{\setlength{\emergencystretch}{2em}
+\begin{itemize}
+  \item \textbf{Equipos.} Se imputa la depreciación lineal a tres años durante 2,5 meses. La computadora de medición pertenece a la universidad y tiene un valor estimado de 300~USD; la computadora portátil del estudiante, de 800~USD.
+  \item \textbf{Energía.} La computadora de medición permanece encendida todo el día durante las diez semanas (1\,680~h) para el acceso remoto y las campañas, con un consumo medio de 60~W; la portátil, unas 400~h a 45~W. Se aplica una tarifa de 0,096~USD/kWh.
+  \item \textbf{Conectividad.} Plan de internet del hogar del estudiante, de 25~USD mensuales.
+  \item \textbf{Herramienta de inteligencia artificial generativa.} Suscripción usada como apoyo en la redacción y la automatización, de 20~USD mensuales.
+  \item \textbf{Horas de trabajo.} 400~h del estudiante a 5~USD/h y 20~h de tutoría a 20~USD/h, como valores de referencia.
+  \item \textbf{Licencias.} GNS3, Docker Engine, FRRouting, Open vSwitch, Wireshark, Python, \LaTeX{} y draw.io son software libre o gratuito, y Cisco Packet Tracer se obtiene sin costo con una cuenta de Cisco Networking Academy.
+\end{itemize}}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Presupuesto estimado del trabajo.}
+  \label{tab:presupuesto}
+  \renewcommand{\arraystretch}{1.25}
+  \small
+  \begin{tabular}{|p{0.36\textwidth}|p{0.22\textwidth}|r|p{0.16\textwidth}|}
+    \hline
+    \Ri \textbf{Rubro} & \Ri \textbf{Cálculo} & \textbf{USD} & \Ri \textbf{Aporta} \tabularnewline
+    \hline
+    \Ri Computadora de medición (depreciación) & \Ri 300 / 36 meses × 2,5 & 20,83 & \Ri Universidad \tabularnewline
+    \hline
+    \Ri Computadora portátil (depreciación) & \Ri 800 / 36 meses × 2,5 & 55,56 & \Ri Estudiante \tabularnewline
+    \hline
+    \Ri Energía de la computadora de medición & \Ri 100,8~kWh × 0,096 & 9,68 & \Ri Universidad \tabularnewline
+    \hline
+    \Ri Energía de la portátil & \Ri 18~kWh × 0,096 & 1,73 & \Ri Estudiante \tabularnewline
+    \hline
+    \Ri Conectividad a internet & \Ri 25 × 2,5 meses & 62,50 & \Ri Estudiante \tabularnewline
+    \hline
+    \Ri Herramienta de IA generativa & \Ri 20 × 2,5 meses & 50,00 & \Ri Estudiante \tabularnewline
+    \hline
+    \Ri Horas del estudiante & \Ri 400~h × 5 & 2\,000,00 & \Ri Estudiante \tabularnewline
+    \hline
+    \Ri Horas de tutoría & \Ri 20~h × 20 & 400,00 & \Ri Universidad \tabularnewline
+    \hline
+    \Ri Licencias de software & \Ri — & 0,00 & \Ri — \tabularnewline
+    \hline
+    \multicolumn{2}{|r|}{\textbf{Aporte de la universidad}} & \textbf{430,51} & \\
+    \hline
+    \multicolumn{2}{|r|}{\textbf{Aporte del estudiante}} & \textbf{2\,169,79} & \\
+    \hline
+    \multicolumn{2}{|r|}{\textbf{Total}} & \textbf{2\,600,30} & \\
+    \hline
+  \end{tabular}
+\end{table}
+
+No se adquiere hardware ni cableado: la topología se modela por completo en software y no se conecta a la red de la universidad. El trabajo es viable con los recursos disponibles, y el costo monetario efectivo para el estudiante se limita a la conectividad y a la suscripción de la herramienta de apoyo; el resto corresponde a la valoración del tiempo y del uso de los equipos.
