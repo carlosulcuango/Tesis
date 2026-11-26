@@ -342,12 +342,14 @@ Antes de ejecutar escenarios se DEBE completar y firmar con el tutor la **matriz
 
 | Variable | Símbolo | Unidad | Valor | Fuente |
 |---|---|---|---|---|
-| Goodput de bajada (mediana) | G_down | Mbit/s | `⟨TBD⟩` | Medición extremo cliente |
-| Goodput de subida (mediana) | G_up | Mbit/s | `⟨TBD⟩` | idem |
-| RTT p50 / p95 | RTT₅₀ / RTT₉₅ | ms | `⟨TBD⟩` | idem |
-| Variación del retardo | J | ms | `⟨TBD⟩` | idem |
-| Pérdida | L | % | `⟨TBD⟩` | idem |
-| Ventana y condiciones de medición | — | — | `⟨TBD⟩` | idem |
+| Goodput de bajada (mediana) | G_down | Mbit/s | **131** (104–144; 6 pruebas) | iperf3 TCP (RFC 6349) hacia un servidor del proveedor |
+| Goodput de subida (mediana) | G_up | Mbit/s | **91** (59–125; 9 pruebas) | idem |
+| RTT p50 / p95 | RTT₅₀ / RTT₉₅ | ms | **3,1 / 15–21** | Monitoreo continuo (1 sonda/s) hacia el servidor interno de la institución |
+| Variación del retardo | J | ms | **2,8** | Media de \|RTT(i) − RTT(i−1)\| hacia el servidor interno |
+| Pérdida | L | % | **≈ 0,2** | Monitoreo continuo, sin los bloques con el servidor caído |
+| Ventana y condiciones de medición | — | — | 24–26/11/2026; 28 sesiones automáticas (16 de mañana, 12 de tarde) y 8 bloques de monitoreo; un solo punto, acceso por cable a 1 Gbit/s; sin datos inalámbricos | Tema 1 |
+
+**Datos recibidos (26/11/2026).** Proceden de la medición del Tema 1 (carpeta compartida del estudiante del tema complementario). Se excluyen las 4 sesiones piloto y, para L, los dos bloques en que el servidor interno no respondió durante todo el bloque (100 % de pérdida mientras el resto de destinos respondía), atribuidos a cortes de energía. El goodput se midió hacia internet, por lo que refleja la salida del campus y se usa solo como carga ofrecida por host (D‑12): con k = 1:1000, G/k ≈ 0,13 Mbit/s de bajada y 0,09 Mbit/s de subida. Los nombres y direcciones de la institución que contienen los datos no se reproducen en el repositorio ni en el informe.
 
 Quién aporta estos valores y en qué fecha se acuerda con el tutor en la semana 1 (D‑10). Si los valores no están disponibles al inicio de la semana 6, se usa un **conjunto provisional** declarado como tal (por ejemplo, valores típicos de la literatura) y se reemplaza al recibir los datos. El riesgo correspondiente es R‑03.
 
@@ -370,6 +372,8 @@ Quién aporta estos valores y en qué fecha se acuerda con el tutor en la semana
    - El mecanismo de cada enlace se documenta con su ráfaga o búfer.
 4. **Retardo y pérdida.** Se usan los **filtros de enlace integrados en GNS3** (*delay*, *jitter*, *packet loss*) en el enlace núcleo→bloque B, de modo que el RTT host→servidor reproduzca RTT₅₀ y J. La pérdida L solo se aplica en E0 de validación, no en los escenarios de convergencia, para no contaminar la medición.
 5. **Verificación.** Tras parametrizar, una ejecución E0 con iperf3 y fping DEBE reproducir RTT₅₀ y J con un error ≤ 10 % y sostener G_mod por host sin pérdida.
+   - **Medición base (26/11/2026, `data/raw/gns3/parametrizacion/`).** Sin filtros de retardo, con k = 1:1000 y fondo G/k, H20→SRV1 da RTT₅₀ = 4,67–4,75 ms (+51–53 % sobre 3,1 ms) y J = 1,86–2,17 ms (variación entre sondas consecutivas). El RTT propio procede de la emulación (uBridge y OVS en espacio de usuario en cada salto; 5,1 ms sin conformado ni fondo) y los filtros de GNS3 solo pueden sumar retardo.
+   - **Propuesta (pendiente de aprobación del tutor).** El RTT₅₀ base se declara **limitación del modelo** y no se añade retardo; el criterio de E0 se limita a J (±10 %) y a sostener G_mod sin pérdida. La comparación GNS3↔PT se basa en tiempos de convergencia, que no dependen de esa base. La calibración de J con el filtro *jitter* queda a la espera de confirmar con el Tema 1 el estimador usado (los estimadores probados dan de 1,9 a 6,8 ms).
 
 ### 8.3 Traslación al modelo PT
 - La velocidad de las interfaces se fija con `speed 10/100` para reproducir la **misma relación de sobresuscripción** que en GNS3.
@@ -436,6 +440,7 @@ En PT, `shutdown` en la SVI del activo HSRP no produjo una conmutación limpia e
 - **E2c P0 F‑S (efecto del ARP).** El corte terminó a los ~20 s, antes del *dead‑interval* de 40 s: FRR instala la ruta como grupo de *nexthops* del núcleo y Linux descarta el siguiente salto cuyo ARP falla (con los temporizadores ARP por defecto, entre unos 8 s y el *dead*, en un instante aleatorio). Es un comportamiento de la pila real de Linux/FRRouting: se registra como hallazgo de GNS3 y el modelo no se modifica. No afecta a la comparación entre entornos, porque F‑S es NR en PT. En P0 F‑S se reportan por separado T_out (fin del corte) y T_det (detección OSPF en el log, V‑02); con n = 3 (26/11/2026), T_out fue de 4 540, 19 040 y 32 110 ms: el corte termina con el primero de dos mecanismos, el fallo del ARP del vecino (instante aleatorio, porque el tiempo de validez del vecino varía entre 15 y 45 s) o la detección OSPF por *dead‑interval* (T_det de D1A‑R ≈ 32,4–32,6 s). El grupo de *nexthops* no cambia: el núcleo deja de usar el miembro con ARP fallido sin quitarlo del grupo. Se reporta con mediana y rango, explicando ambos mecanismos.
 - **Desglose L3 (V‑02).** Con la depuración de `ospfd` y `zebra` acotada a la ventana de la falla, en E2c P0 F‑S: T_spf de 2–3 ms en D1A‑R y T_fib = T_det + 13 ms. C1 cambia su ruta antes de su propia detección, por el LSU que recibe de D1A‑R; ese caso se registra aparte y no como T_fib.
 - **E3:** corte de 3,7 a 5,1 s. D2A‑R pasa a maestro VRRP a los +2,7 s, pero el corte termina cuando el puerto alternativo de AA2 pasa a raíz: AA2 no pierde la portadora al detenerse D1A‑SW y solo detecta la caída por la caducidad de las BPDU. En PT, apagar el equipo hace perder la portadora al vecino, así que se espera una divergencia cuantitativa con causa DV‑07.
+- **E4a (26/11/2026, n = 2).** El corte al mover la raíz es de 0–10 ms. La recuperación no se analiza: toda restauración que empeora la prioridad de la raíz activa provoca conteo a infinito de RSTP en OVS. La vuelta al estado base (~66 s) suspende los 17 enlaces entre switches, fija las prioridades base y reconecta con evento de portadora por etapas (primero los Po y después cada acceso); la siguiente ejecución arranca con la verificación previa en PASS. Se registra como hallazgo de GNS3. La comprobación de bucle de cada etapa exige más de 500 tramas/s sostenidas durante 3 s, porque la inundación tras vaciar las tablas MAC (343–416 tramas/s) es transitoria y los bucles reales medidos van de 688 a 24 755 tramas/s.
 
 Cada escenario de falla se ejecuta en **P0 y P1** (perfiles de temporizadores) × **F‑P y F‑S**, siempre que el entorno lo permita.
 
@@ -535,6 +540,8 @@ Esquema consolidado `data/processed/resultados.csv`:
 ```
 entorno,escenario,perfil,metodo,run,t_out_ms,t_l2_ms,t_det_ms,t_spf_ms,t_fib_ms,t_fhrp_ms,ruta_alt,goodput_mbps,retx,notas
 ```
+
+**Ejecución de campañas.** `run_campana.py` es reanudable (`estado.json`, `campana.log`), repite una vez la ejecución no válida y, si `verificar.py` falla, rearranca el modelo por etapas (~5 min) y vuelve a verificar; si sigue fallando, detiene la campaña y lo registra. Se lanza dentro de `tmux`.
 
 **Almacenamiento de las capturas.** Los `.pcap` de las campañas no se versionan en Git: el repositorio guarda `data/raw/manifiesto_capturas.sha256`. Al terminar cada campaña, `scripts/publicar_campana.py` empaqueta su carpeta en un `.tar` (menos de 2 GB por archivo), lo verifica contra el manifiesto y lo publica como *release* del repositorio (`campana-<Exx>-<fecha>`) con su archivo de sumas SHA‑256. Cualquier copia se comprueba con `sha256sum -c`.
 
@@ -676,7 +683,7 @@ Desarrollo/
 | D‑07 | Versiones exactas | **Parcial.** GNS3 2.2.61; Docker 29.10.0; FRRouting 10.7.1 (imagen oficial); Open vSwitch (imagen Docker de GNS3, versión 2.17); imagen propia de hosts sobre Alpine 3.24.4; Cisco Packet Tracer 9.0.1. Origen, *digest* y licencia en `gns3/imagenes.md`. Wireshark 4.6.4 y Python 3.14.3. Faltan tshark (sin instalar) y pandas/matplotlib | — | Antes de H1 |
 | D‑08 | Tolerancia de la clase «Coincidente» (§11.1) | Propuesta: máx(20 %, 200 ms) | Otra tolerancia justificada por la resolución de medida (±10 ms en GNS3; 1 ms más el intervalo de sonda en PT) y la variabilidad de E0 | Tras E0 |
 | D‑09 | Máscara de los enlaces P2P: **/30 en ambos modelos** | **Cerrada por V‑03** (24/11/2026): PT 9.0.1 rechaza /31. Aplicada en GNS3 y verificada (18 adyacencias FULL, ECMP) | — | — |
-| D‑10 | Fuente y fecha de entrega de los valores de goodput y retardo (§8.1) | Pendiente (acordar con el tutor y con el estudiante del tema complementario) | Tema complementario; conjunto provisional de la literatura | Antes de la semana 6 |
+| D‑10 | Fuente y fecha de entrega de los valores de goodput y retardo (§8.1) | **Datos recibidos (26/11/2026)** del Tema 1; valores en §8.1; pendiente de confirmación del tutor | Tema complementario; conjunto provisional de la literatura | Antes de la semana 6 |
 | D‑11 | Ejecución de todas las mediciones (GNS3 y PT) en la única computadora identificada en §5.4, con GNS3 nativo | Propuesta, tras V‑04 parcial. Propietario, equipo y disponibilidad confirmados (§5.4); falta medir la CPU con tráfico | Computadora del estudiante (solo para preparar); GNS3 VM sobre VirtualBox o VMware (innecesaria en Linux) | Antes de H1 |
 | D‑12 | Uso de G como carga ofrecida por host (G/k) y no para dimensionar enlaces | Propuesta | — | Aprobación en H1 |
 | D‑13 | Clasificación de las formas de inyección en GNS3: ninguna baja la portadora en el extremo remoto (V‑01). F‑P = interfaz o puerto *down* (portadora perdida solo en el extremo local); nodo detenido = el nodo desaparece y sus vecinos no pierden la portadora; F‑S = *suspend link*; la restauración de F‑S se hace con evento de portadora en ambos extremos, tanto en switches como en routers (R‑13, `scripts/restauracion.py`; el extremo y el tipo de nodo se registran en `meta.json`) | Propuesta tras V‑01; restauración validada el 25/11/2026; falta la confirmación de la detección con capturas | — | Antes de H1 |
@@ -811,3 +818,5 @@ Desarrollo/
 | §9.2, §9.3, R‑04 | `fping -t 1000`, sonda por escenario con comprobación previa del camino, CPU por fase y recuperación no válida por CPU, hallazgos de E2c y E3 | Pruebas de E0, E2c y E3 (25/11/2026) |
 | §4.4, §9.2, D‑13 | Hello de RSTP no configurable en OVS 2.17; predicción del corte de recuperación reformulada y confirmada; resultados de F‑S; efecto del ARP en E2c P0 F‑S; evento de portadora también en routers | Pruebas de P1 y F‑S (25–26/11/2026) |
 | §8.2, §9.3, §5.5 (V‑02), D‑06 | k = 1:1000 y conformado con `bfifo` de 100 ms; T‑fondo repartido; V‑02 superada; efecto del ARP en E2c P0 F‑S con n = 3 y desglose L3 | Prueba de capacidad y confirmación de k (26/11/2026) |
+| §8.1, D‑10 | Valores de goodput, retardo, variación y pérdida del Tema 1 | Datos recibidos el 26/11/2026 |
+| §8.2, §9.2, §10.4 | RTT₅₀ y J base medidos y propuesta de E0; hallazgo y restauración por etapas de E4a; criterio de bucle sostenido; rearranque automático de `run_campana.py` | Pruebas del 26/11/2026 (`data/raw/gns3/parametrizacion/`) |
