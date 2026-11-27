@@ -316,12 +316,12 @@ def parar_capturas(pid, caps, salida):
 
 def reconectar(pid, lks, vig_log=None):
     """(c) Reactiva enlaces suspendidos con evento de portadora, por grupos de puerto RSTP, cada 3 s.
-    Devuelve el registro de la restauración y la vigilancia de bucle: más de rst.UMBRAL_BUCLE_ETAPA (500) tramas/s
-    sostenidas rst.SOSTENIDO_ETAPA_S (3 s) en un mismo puerto (decisión del usuario, 26/11/2026)."""
+    Devuelve el registro de la restauración y la vigilancia de bucle: media móvil de rst.MEDIA_MOVIL_ETAPA_S (3 s)
+    por encima de rst.UMBRAL_BUCLE_ETAPA (500) tramas/s en un mismo puerto (decisión del usuario, 27/11/2026)."""
     bonds_de = lambda n: m.SWITCHES[n]["bonds"] if n in m.SWITCHES else {}
-    # criterio de etapa (26/11/2026): > 500 tramas/s sostenidas 3 s en un mismo puerto
+    # criterio de etapa (27/11/2026): media móvil de 3 s > 500 tramas/s en un mismo puerto
     v = rst.Vigia(lambda: Vigilante.rx(type("V", (), {"pid": pid})()), umbral=rst.UMBRAL_BUCLE_ETAPA,
-                  sostenido_s=rst.SOSTENIDO_ETAPA_S)
+                  media_movil_s=rst.MEDIA_MOVIL_ETAPA_S)
     v.start()
     hechos = []
     for gr in rst.grupos(lks, bonds_de):

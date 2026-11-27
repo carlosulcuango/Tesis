@@ -63,3 +63,7 @@ Otra opción es admitir huecos de una muestra dentro de los 3 s.
 - J sin calibrar hasta confirmar con el Tema 1 cómo la calcularon.
 - RTT₅₀ base ≈ 4,7 ms como limitación del modelo, pendiente de que el tutor lo apruebe.
 - No se ha añadido ningún filtro de retardo y no se ha editado §8.1.
+
+## Decisión del usuario (27/11/2026)
+
+El criterio pasa a la media móvil de 3 s > 500 tramas/s por puerto. Validación: `../vigia-media-movil/resultado.md`.

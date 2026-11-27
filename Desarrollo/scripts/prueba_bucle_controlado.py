@@ -8,8 +8,8 @@ D1A-SW → AA3 → D2A-SW → Po → D1A-SW, por donde circulan las tramas de di
 del todo (los contadores tx de eth0/eth1/eth2 no se mueven). Segundo: el puente del núcleo sin STP reenvía los BPDU
 y RSTP bloquea el anillo (pico de 522 tramas/s durante 0,5 s). Tercero (este): además se descartan los BPDU a la
 entrada de eth0/eth1 de AA3 (tc flower), como un conmutador no gestionado que filtra BPDU.
-El vigía de etapa (restauracion.Vigia con UMBRAL_BUCLE_ETAPA y SOSTENIDO_ETAPA_S: > 500 tramas/s sostenidas 3 s)
-vigila desde 5 s antes. Corte del bucle: en cuanto el vigía lo detecta, a los MAX_S segundos o si un puerto supera
+El vigía de etapa (restauracion.Vigia con UMBRAL_BUCLE_ETAPA y MEDIA_MOVIL_ETAPA_S: media móvil de 3 s > 500
+tramas/s en un puerto; el 26/11 era «> 500 tramas/s sostenidas 3 s», que no detectó el bucle) vigila desde 5 s antes. Corte del bucle: en cuanto el vigía lo detecta, a los MAX_S segundos o si un puerto supera
 CORTE_TRAMAS_S, se vuelve a activar RSTP en AA3; si a los 10 s sigue habiendo más de 500 tramas/s, se suspenden los
 enlaces de AA3 y se reconectan con evento de portadora. Al final se retira el conformado.
 """
@@ -29,7 +29,7 @@ salida = os.path.abspath(sys.argv[1])
 os.makedirs(salida, exist_ok=True)
 pid = a.proyecto()
 V = type("V", (), {"pid": pid})()
-res = {"criterio": {"umbral_tramas_s": rst.UMBRAL_BUCLE_ETAPA, "sostenido_s": rst.SOSTENIDO_ETAPA_S},
+res = {"criterio": {"umbral_tramas_s": rst.UMBRAL_BUCLE_ETAPA, "media_movil_s": rst.MEDIA_MOVIL_ETAPA_S},
        "conformado": conf.aplicar(pid, 1000, 100)["ok"], "eventos": []}
 
 
@@ -39,7 +39,7 @@ def ev(texto, t0=None):
     print(texto, flush=True)
 
 
-vig = rst.Vigia(lambda: a.Vigilante.rx(V), umbral=rst.UMBRAL_BUCLE_ETAPA, sostenido_s=rst.SOSTENIDO_ETAPA_S)
+vig = rst.Vigia(lambda: a.Vigilante.rx(V), umbral=rst.UMBRAL_BUCLE_ETAPA, media_movil_s=rst.MEDIA_MOVIL_ETAPA_S)
 vig.start()
 try:
     time.sleep(5)
@@ -82,15 +82,19 @@ finally:
     r = vig.parar()
     res["retirada_conformado"] = conf.retirar(pid, 1000, 100)["ok"]
 t0 = res["t_inyeccion"]
-res["vigia"] = {k: r[k] for k in ("bucle_detectado", "primer_exceso", "pico", "mayor_tramo_s", "tramos_sobre_umbral")}
+res["vigia"] = {k: r[k] for k in ("bucle_detectado", "primer_exceso", "pico", "mayor_tramo_s", "tramos_sobre_umbral",
+                                "media_movil_max", "media_movil_max_por_puerto")}
+if r["media_movil_max"]:
+    res["vigia"]["media_movil_max"]["t_respecto_inyeccion_s"] = round(r["media_movil_max"]["t"] - t0, 2)
 if r["primer_exceso"]:
     res["deteccion_tras_inyeccion_s"] = round(r["primer_exceso"]["t"] - t0, 2)
 res["vigia"]["tramos_sobre_umbral"] = [dict(x, inicio_respecto_inyeccion_s=round(x["inicio"] - t0, 2))
                                        for x in r["tramos_sobre_umbral"]]
 res["pico_respecto_inyeccion_s"] = round(r["pico"][0] - t0, 2) if r["pico"] else None
 res["muestras"] = [[round(t - t0, 2), tr, p] for t, tr, p in vig.muestras]
+res["medias_moviles"] = [[round(t - t0, 2), tr, p] for t, tr, p in vig.medias]
 json.dump(res, open(os.path.join(salida, "resultado.json"), "w"), indent=1, ensure_ascii=False)
 print(json.dumps({k: res.get(k) for k in ("motivo_corte", "deteccion_tras_inyeccion_s", "pico_respecto_inyeccion_s")},
-                 ensure_ascii=False))
+                 ensure_ascii=False), "| media móvil máx.", res["vigia"]["media_movil_max"])
 print("pico", r["pico"], "| tramos > 500:", [(x["puerto"], x["inicio_respecto_inyeccion_s"], x["duracion_s"],
                                               x["pico_tramas_s"]) for x in res["vigia"]["tramos_sobre_umbral"]][:8])

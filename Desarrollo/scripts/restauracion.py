@@ -19,11 +19,13 @@ import threading
 import time
 
 UMBRAL_BUCLE = 200      # tramas/s por puerto: base <= 15, bucles residuales medidos 688-24755
-# Criterio de cada etapa de reconexión (decisión del usuario, 26/11/2026): bucle solo si un puerto supera 500 tramas/s
-# de forma sostenida durante 3 s seguidos. Con tráfico de fondo, el vaciado de las tablas MAC al reconectar inunda
-# 343-416 tramas/s durante menos de 1 s y decae solo (E4a run-04/05, falso positivo con el umbral de 200).
+# Criterio de cada etapa de reconexión (decisiones del usuario, 26 y 27/11/2026): bucle solo si la media móvil de 3 s
+# de las tramas/s de un puerto supera 500. Con tráfico de fondo, el vaciado de las tablas MAC al reconectar inunda
+# 343-490 tramas/s en muestras sueltas y decae solo (E4a run-04 a 07, falso positivo con el umbral de 200). El criterio
+# anterior («500 tramas/s durante 3 s seguidos», 26/11) no detectaba un bucle real que circula a pulsos
+# (vigia-sostenido/: tramo continuo más largo de 2,51 s con picos de 1 990 tramas/s).
 UMBRAL_BUCLE_ETAPA = 500
-SOSTENIDO_ETAPA_S = 3.0
+MEDIA_MOVIL_ETAPA_S = 3.0
 SEGUNDOS_BAJADO = 1.0   # tiempo con las interfaces abajo antes de reactivar el enlace
 
 
@@ -82,20 +84,43 @@ def restaurar_con_portadora(lks, suspender, sh, bonds_de, es_switch, es_router=N
 class Vigia(threading.Thread):
     """Opción (b): mide tramas/s por puerto durante la ventana de restauración."""
 
-    def __init__(self, leer_rx, periodo=0.5, umbral=UMBRAL_BUCLE, base=None, sostenido_s=None):
+    def __init__(self, leer_rx, periodo=0.5, umbral=UMBRAL_BUCLE, base=None, media_movil_s=None):
         """base: {puerto: tramas/s normales} medidas antes (p. ej. con tráfico de sonda); el bucle se marca si
         un puerto supera su base en más de «umbral». Sin base, el umbral es absoluto.
-        sostenido_s: además, el exceso debe mantenerse en el mismo puerto durante sostenido_s segundos seguidos
-        (criterio de las etapas de reconexión). Se registran los tramos por encima del umbral (inicio, duración,
-        pico)."""
+        media_movil_s: el criterio se aplica a la media móvil de las tramas/s de cada puerto en los últimos
+        media_movil_s segundos (criterio de las etapas de reconexión), no a cada muestra. La media es exacta
+        (diferencia de contadores sobre la ventana) y solo se evalúa con la ventana completa. Se registran además
+        los tramos de muestras por encima del umbral (inicio, duración, pico) y la media móvil máxima por puerto."""
         super().__init__(daemon=True)
         self.leer_rx, self.periodo, self.umbral, self.base = leer_rx, periodo, umbral, base or {}
-        self.sostenido_s = sostenido_s
+        self.media_movil_s = media_movil_s
         self.alto, self.muestras, self.bucle, self.maximos = False, [], None, {}
         self.encima, self.tramos = {}, []      # puerto -> [inicio, pico]; tramos cerrados por encima del umbral
+        self.historia = []                     # [(t, contadores)] de la ventana de la media móvil
+        self.media_max = {}                    # puerto -> [media móvil máxima, t]
+        self.medias = []                       # [t, media móvil máxima entre puertos, puerto]
+
+    def _medias(self, y, ty):
+        """Media móvil por puerto sobre la ventana: (rx(ty) − rx(t_ref)) / (ty − t_ref), con t_ref la muestra más
+        reciente al menos media_movil_s antes (tolerancia de 50 ms). None mientras la ventana no esté completa."""
+        self.historia.append((ty, y))
+        ref = None
+        for t_, c_ in self.historia:
+            if ty - t_ >= self.media_movil_s - 0.05:
+                ref = (t_, c_)
+            else:
+                break
+        if ref is None:
+            return None, None
+        while self.historia and self.historia[0][0] < ref[0]:
+            self.historia.pop(0)
+        span = ty - ref[0]
+        return {k: (y[k] - ref[1][k]) / span for k in y if k in ref[1]}, span
 
     def run(self):
         x, tx = self.leer_rx(), time.time()
+        if self.media_movil_s:
+            self.historia.append((tx, x))
         while not self.alto:
             time.sleep(self.periodo)
             try:
@@ -113,15 +138,25 @@ class Vigia(threading.Thread):
                     if e_ > self.umbral:
                         tr = self.encima.setdefault(p_, [tx, 0.0])
                         tr[1] = max(tr[1], tasas[p_])
-                        dur = ty - tr[0]
-                        if self.bucle is None and (self.sostenido_s is None or dur >= self.sostenido_s):
+                        if self.bucle is None and not self.media_movil_s:
                             self.bucle = {"t": round(ty, 2), "tramas_s": round(tasas[p_], 1), "puerto": p_,
-                                          "base_tramas_s": round(self.base.get(p_, 0.0), 1),
-                                          "sostenido_s": round(dur, 2)}
+                                          "base_tramas_s": round(self.base.get(p_, 0.0), 1)}
                     elif p_ in self.encima:
                         ini, pico = self.encima.pop(p_)
                         self.tramos.append({"puerto": p_, "inicio": round(ini, 2), "duracion_s": round(tx - ini, 2),
                                             "pico_tramas_s": round(pico, 1)})
+            if self.media_movil_s:
+                medias, span = self._medias(y, ty)
+                if medias:
+                    for p_, v_ in medias.items():
+                        if v_ > self.media_max.get(p_, [-1.0])[0]:
+                            self.media_max[p_] = [v_, ty]
+                    k = max(medias, key=lambda p_: medias[p_] - self.base.get(p_, 0.0))
+                    self.medias.append([round(ty, 2), round(medias[k], 1), k])
+                    if self.bucle is None and medias[k] - self.base.get(k, 0.0) > self.umbral:
+                        self.bucle = {"t": round(ty, 2), "media_movil_tramas_s": round(medias[k], 1), "puerto": k,
+                                      "base_tramas_s": round(self.base.get(k, 0.0), 1),
+                                      "ventana_s": round(span, 2), "tramas_s_ultima_muestra": round(tasas.get(k, 0), 1)}
             x, tx = y, ty
 
     def parar(self):
@@ -131,11 +166,18 @@ class Vigia(threading.Thread):
         ahora = time.time()
         tramos = self.tramos + [{"puerto": p_, "inicio": round(i_, 2), "duracion_s": round(ahora - i_, 2),
                                  "pico_tramas_s": round(pk, 1), "abierto": True} for p_, (i_, pk) in self.encima.items()]
-        return {"umbral_bucle_tramas_s": self.umbral, "umbral_sobre_base": bool(self.base),
-                "sostenido_s": self.sostenido_s, "tramos_sobre_umbral": tramos,
-                "mayor_tramo_s": max((t["duracion_s"] for t in tramos), default=0.0),
-                "bucle_detectado": self.bucle is not None,
-                "primer_exceso": self.bucle, "pico": pico, "muestras": len(self.muestras)}
+        r = {"umbral_bucle_tramas_s": self.umbral, "umbral_sobre_base": bool(self.base),
+             "media_movil_s": self.media_movil_s, "tramos_sobre_umbral": tramos,
+             "mayor_tramo_s": max((t["duracion_s"] for t in tramos), default=0.0),
+             "bucle_detectado": self.bucle is not None,
+             "primer_exceso": self.bucle, "pico": pico, "muestras": len(self.muestras)}
+        if self.media_movil_s:
+            mx = max(self.media_max.items(), key=lambda kv: kv[1][0]) if self.media_max else None
+            r["media_movil_max"] = ({"puerto": mx[0], "tramas_s": round(mx[1][0], 1), "t": round(mx[1][1], 2)}
+                                    if mx else None)
+            r["media_movil_max_por_puerto"] = {p_: round(v_[0], 1) for p_, v_ in sorted(
+                self.media_max.items(), key=lambda kv: -kv[1][0])[:10]}
+        return r
 
 
 def marcar_meta(ruta_meta, vigilancia, restauracion=None,
