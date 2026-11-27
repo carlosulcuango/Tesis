@@ -4,9 +4,12 @@ Uso (desde Desarrollo/, con el campus arrancado por etapas):
     python3 scripts/run_escenario.py <Exx> <perfil> <método> <n> [--k K] [--fondo | --fondo-mbps X] [--monitor-l2] [--monitor-arp] [--dir-base D]
     ej.: python3 scripts/run_escenario.py E2b P0 F-P 2       ·  python3 scripts/run_escenario.py E0 P0 - 1
 Sondas: fping -l -p 10 -t 1000 -D, un proceso por destino. H20 (referencia) en todos los escenarios y, además, el host
-cuyo flujo atraviesa el elemento que falla (E2c: H10→SRV1). Antes de cada ejecución se comprueba con
+cuyo flujo atraviesa el elemento que falla. Antes de cada ejecución se comprueba con
 ip route get <dst> from <src> en los routers del camino (y el puerto raíz del acceso en capa 2) que esa sonda cruza la
 falla; se guarda en meta.json («cruce_de_la_falla») y, si no la cruza, se aborta.
+E2c (27/11/2026): el par host→servidor se elige entre H10–H40 × SRV1/SRV2 para que la ida (D1A-R→C1) Y la vuelta
+(C1→D1A-R) crucen la falla; si ningún par cumple, se rearranca el modelo (máx. 3 veces) y, si tampoco, se sigue con
+vuelta_cruza = false. Los caminos de ida y vuelta de todas las sondas quedan en meta.json («caminos_sondas»).
 Validez de la recuperación: recuperacion_valida = false si hay bucle (vigía) o si la CPU de la recuperación supera
 el 85 % (R-04, motivo «CPU»). La CPU de la fase de falla se acepta y se registra.
     --monitor-l2: registra RSTP y tabla MAC cada 0,1 s (diagnóstico; añade carga, no usar en las campañas)
@@ -103,6 +106,7 @@ CONFORMADO = {"k": None, "cola_ms": 100, "reg": None}
 DEBUG_FRR = {"estado": None}
 
 RAIZ = os.path.join(AQUI, "..", "data", "raw", "gns3")
+DESARROLLO = os.path.dirname(AQUI)
 SONDA_MS = 10                    # T-sonda: fping -l -p 10 -D (§9.3)
 # Decisión del usuario (25/11/2026): -t 1000. Con -l y sin -t, fping 5.5 espera solo el periodo -p (10 ms) y una
 # respuesta más lenta cuenta como perdida (E0 run-01). El corte se sigue contando por sondas sin respuesta; las
@@ -194,9 +198,16 @@ ESCENARIOS = {
         # H20→SRV1 va por C2 (hash ECMP de capa 3); H10→SRV1 sale por D1A↔C1 (prueba del 25/11/2026)
         # «candidatos» (26/11/2026): el ECMP de D1A-R depende del orden de los miembros del grupo de nexthops, que
         # cambia con el orden en que suben las adyacencias en cada arranque (62/63 con C1 primero; 60/64 con C2
-        # primero): H10→SRV1 deja de cruzar D1A-R↔C1 en algunos arranques. Se usa el primer candidato que cruce.
-        "sondas": [H20_REF, {"host": "H10", "candidatos": ["H10", "H30", "H40"], "destinos": ["10.20.100.11"],
-                             "rol": "cruza la falla", "cruza": {"p2p": ("D1A-R", "C1")}}],
+        # primero): H10→SRV1 deja de cruzar D1A-R↔C1 en algunos arranques.
+        # «pares» (decisión del usuario, 27/11/2026, opción a): la ida Y la vuelta cruzan D1A-R↔C1 (ida: ip route get
+        # en D1A-R hacia C1; vuelta: en C1 hacia D1A-R; C1 tiene ECMP de vuelta hacia D1A y D2A, también en PT). Se
+        # busca entre H10–H40 × SRV1, SRV2 (menos H20→SRV1, que es la sonda de referencia); si ningún par cruza en
+        # los dos sentidos, se rearranca el modelo y se vuelve a buscar, como máximo REARRANQUES_PAR_MAX veces; si
+        # tampoco, se usa un par cuya ida cruce y la ejecución queda con vuelta_cruza = false.
+        "sondas": [H20_REF, {"host": "H10", "destinos": ["10.20.100.11"], "rol": "cruza la falla",
+                             "pares": [(h, d) for h in ("H10", "H20", "H30", "H40")
+                                       for d in ("10.20.100.11", "10.20.100.12") if (h, d) != ("H20", "10.20.100.11")],
+                             "cruza": {"p2p_ida": ("D1A-R", "C1"), "p2p_vuelta": ("C1", "D1A-R")}}],
         "enlace": ("C1", 1, "D1A-R", 1), "extremo": ("D1A-R", "eth1"), "evidencia": ("C1", "eth1"),
         # V-02: vecino al otro lado de la falla y prefijo cuya ruta cambia, por router (ida H10→SRV1 en D1A-R y
         # vuelta hacia la VLAN 10 en C1)
@@ -476,6 +487,93 @@ def camino(pid, origen_h, destino_ip):
     return saltos
 
 
+REARRANQUES_PAR_MAX = 3
+SELECCION_PAR = {}          # resultado de la búsqueda de main() (con rearranques), para meta.json
+
+
+def probar_pares(pid, esc, sonda):
+    """comprobar_cruce de cada par (host, destino) de sonda["pares"], en orden. Devuelve la lista de registros."""
+    probados = []
+    for h, d in sonda["pares"]:
+        c = comprobar_cruce(pid, esc, dict(sonda, host=h, destinos=[d]))
+        c["destino"] = d
+        probados.append(c)
+        if c["cruza"] and c.get("vuelta_cruza"):
+            break
+    return probados
+
+
+def elegir_par(pid, esc, sonda):
+    """El primer par con ida y vuelta por la falla; si no hay, el primero cuya ida cruce (vuelta_cruza = false);
+    si tampoco, el primero (cruza = false: la ejecución se aborta como antes)."""
+    probados = probar_pares(pid, esc, sonda)
+    c = (next((y for y in probados if y["cruza"] and y.get("vuelta_cruza")), None)
+         or next((y for y in probados if y["cruza"]), None) or probados[0])
+    c = dict(c, pares_probados=[{"host": y["host"], "destino": y["destino"], "ida_cruza": y.get("ida_cruza"),
+                                 "vuelta_cruza": y.get("vuelta_cruza")} for y in probados])
+    return c
+
+
+def id_arranque(pid):
+    """Identifica el arranque del modelo: hora de inicio de los contenedores de los routers."""
+    return {r: subprocess.run(["docker", "inspect", "-f", "{{.State.StartedAt}}", a.contenedor(pid, r)],
+                              capture_output=True, text=True).stdout.strip() for r in sorted(m.LOOPBACK)}
+
+
+def buscar_par_con_rearranques(pid, esc, base):
+    """main(), antes del conformado y del perfil: si ningún par cruza en los dos sentidos, rearranca el modelo con
+    arranque_por_etapas.py (base/rearranque-<fecha>/) y vuelve a buscar, como máximo REARRANQUES_PAR_MAX veces.
+    Un arranque que ya agotó los rearranques (base/seleccion-par.json) no se vuelve a rearrancar."""
+    sonda = next(x for x in esc["sondas"] if x.get("pares"))
+    os.makedirs(base, exist_ok=True)
+    ruta = os.path.join(base, "seleccion-par.json")
+    previo = json.load(open(ruta)) if os.path.exists(ruta) else {}
+    reg = {"inicio": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "busquedas": [], "rearranques": []}
+    for intento in range(REARRANQUES_PAR_MAX + 1):
+        ida = id_arranque(pid)
+        c = elegir_par(pid, esc, sonda)
+        reg["busquedas"].append({"arranque": ida, "par": [c["host"], c["destino"]], "ida_cruza": c.get("ida_cruza"),
+                                 "vuelta_cruza": c.get("vuelta_cruza"), "pares_probados": c["pares_probados"]})
+        print("par de cruce: %s→%s (ida %s, vuelta %s)" % (c["host"], c["destino"], c.get("ida_cruza"),
+                                                             c.get("vuelta_cruza")), flush=True)
+        if c.get("ida_cruza") and c.get("vuelta_cruza"):
+            break
+        if previo.get("agotado") and previo.get("arranque") == ida:
+            reg["nota"] = "este arranque ya agotó los rearranques en una ejecución anterior: se sigue sin rearrancar"
+            break
+        if intento == REARRANQUES_PAR_MAX:
+            reg["agotado"] = True
+            break
+        d = os.path.join(base, "rearranque-%s" % time.strftime("%Y%m%d-%H%M%S"))
+        print("ningún par cruza en los dos sentidos: rearranque %d/%d del modelo (%s)" % (
+            intento + 1, REARRANQUES_PAR_MAX, os.path.relpath(d, DESARROLLO)), flush=True)
+        with open(d + ".log", "w") as f:
+            cod = subprocess.run([sys.executable, os.path.join(AQUI, "arranque_por_etapas.py"), d],
+                                 cwd=DESARROLLO, stdout=f, stderr=subprocess.STDOUT).returncode
+        ok = cod == 0 and verificar.main(os.path.join(d, "verificacion"))
+        reg["rearranques"].append({"dir": os.path.relpath(d, DESARROLLO), "codigo": cod, "verificar": ok})
+        if not ok:
+            raise SystemExit("rearranque para buscar el par de cruce: arranque %d, verificar %s" % (cod, ok))
+    reg["fin"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    os.makedirs(base, exist_ok=True)
+    json.dump({"arranque": id_arranque(pid), "agotado": bool(reg.get("agotado") or
+                                                             (previo.get("agotado") and "nota" in reg)),
+               "ultimo": reg}, open(ruta, "w"), indent=1, ensure_ascii=False)
+    SELECCION_PAR["reg"] = reg
+    return reg
+
+
+def adaptar_a_la_sonda(esc, sonda):
+    """V-02 (prefijo de la vuelta en C1) y --monitor-arp siguen al par elegido (antes, fijos para H10→SRV1)."""
+    v, _ = m.HOSTS[sonda["host"]]
+    red, pref = m.SUBRED[v]
+    if esc.get("v02") and "C1" in esc["v02"]:
+        esc["v02"] = dict(esc["v02"], C1=(esc["v02"]["C1"][0], "%s.0/%d" % (red, pref)))
+    if esc.get("monitor_arp"):
+        esc["monitor_arp"] = dict(esc["monitor_arp"], flujo=(sonda["destinos"][0], host_ip(sonda["host"]),
+                                                            "eth0.%d" % v))
+
+
 def comprobar_cruce(pid, esc, sonda):
     """Comprueba antes de cada ejecución que la sonda «cruza» atraviesa el elemento que falla. Devuelve el registro
     para meta.json; si no cruza, aborta (decisión del usuario, 25/11/2026)."""
@@ -488,6 +586,14 @@ def comprobar_cruce(pid, esc, sonda):
     pares = [(x["router"], x["siguiente"]) for c in reg["caminos"].values() for sentido in ("ida", "vuelta")
              for x in c[sentido]]
     routers = {x for par in pares for x in par}
+    for clave, sentido in (("p2p_ida", "ida"), ("p2p_vuelta", "vuelta")):
+        if clave in req:
+            u, v = req[clave]
+            ok = any((x["router"], x["siguiente"]) == (u, v) for c in reg["caminos"].values() for x in c[sentido])
+            reg["%s_cruza" % sentido] = ok
+            reg["motivos"].append("%s por %s→%s: %s" % (sentido, u, v, ok))
+            if sentido == "ida":
+                reg["cruza"] &= ok          # la vuelta no aborta: queda en vuelta_cruza (27/11/2026)
     if "p2p" in req:
         u, v = req["p2p"]
         ok = (u, v) in pares or (v, u) in pares
@@ -952,7 +1058,8 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
                        "nota": "contenedores con el reloj de la computadora; V-02 pendiente de confirmar (§10.2)"}
 
     # 1. estado base (incluye eliminar sondas o iperf3 que hayan quedado de una ejecución anterior)
-    candidatos = {h for x in esc["sondas"] for h in x.get("candidatos", [])}
+    candidatos = ({h for x in esc["sondas"] for h in x.get("candidatos", [])} |
+                  {h for x in esc["sondas"] for h, _ in x.get("pares", [])})
     for h in sorted(set(hosts) | candidatos | set(FONDO_HOSTS if fondo_mbps else [])):
         parar_sondas(pid, h)
     meta["sondas_previas_eliminadas"] = True
@@ -980,6 +1087,13 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
     for x in esc["sondas"]:
         if not x.get("cruza"):
             continue
+        if x.get("pares"):
+            c = elegir_par(pid, esc, x)
+            x["host"], x["destinos"] = c["host"], [c["destino"]]
+            c["seleccion_en_main"] = SELECCION_PAR.get("reg")
+            cruces.append(c)
+            adaptar_a_la_sonda(esc, x)
+            continue
         probados = []
         for h in x.get("candidatos", [x["host"]]):
             x["host"] = h
@@ -992,6 +1106,14 @@ def ejecucion(pid, nombre_esc, perfil, metodo, dir_run, fondo_mbps):
         cruces.append(c)
     meta["cruce_de_la_falla"] = cruces
     meta["parametros"]["sondas"] = [{"host": x["host"], "destinos": x["destinos"], "rol": x["rol"]} for x in esc["sondas"]]
+    hosts = [x["host"] for x in esc["sondas"]]
+    # camino de ida y vuelta de TODAS las sondas hacia servidores (27/11/2026), y vuelta_cruza de la sonda de cruce
+    meta["caminos_sondas"] = {"%s→%s" % (x["host"], d): {"ida": camino(pid, x["host"], d),
+                                                         "vuelta": camino(pid, SERVIDORES[d], host_ip(x["host"]))}
+                              for x in esc["sondas"] for d in x["destinos"] if d in SERVIDORES}
+    vc = [c["vuelta_cruza"] for c in cruces if "vuelta_cruza" in c]
+    if vc:
+        meta["vuelta_cruza"] = all(vc)
     malos = [c for c in meta["cruce_de_la_falla"] if not c["cruza"]]
     if malos:
         meta["abortada"] = "la sonda no cruza el elemento que falla: %s" % "; ".join(
@@ -1520,6 +1642,10 @@ def main():
         base = os.path.abspath(sys.argv[sys.argv.index("--dir-base") + 1])
     d = None
     try:
+        if any(x.get("pares") for x in esc["sondas"]) and esc["tipo"] not in ("base", "saturacion"):
+            # el par de cruce se busca con el modelo en P0 y sin conformado: si hay que rearrancar, no hay nada
+            # que volver a aplicar (27/11/2026)
+            buscar_par_con_rearranques(pid, esc, base)
         if CONFORMADO["k"]:
             CONFORMADO["reg"] = conf.aplicar(pid, CONFORMADO["k"], CONFORMADO["cola_ms"])
             os.makedirs(base, exist_ok=True)

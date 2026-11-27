@@ -1,0 +1,600 @@
+{
+ "inicio": "2026-11-27T09:13:18-0500",
+ "RF-04": {
+  "resultado": "PASS",
+  "detalle": {
+   "D1A-SW": {
+    "raiz": true,
+    "puertos": [
+     [
+      "eth0",
+      "Designated",
+      "Forwarding",
+      "4"
+     ],
+     [
+      "eth6",
+      "Designated",
+      "Forwarding",
+      "4"
+     ],
+     [
+      "eth5",
+      "Designated",
+      "Forwarding",
+      "4"
+     ],
+     [
+      "po1",
+      "Designated",
+      "Forwarding",
+      "3"
+     ],
+     [
+      "po2",
+      "Designated",
+      "Forwarding",
+      "3"
+     ]
+    ]
+   },
+   "D2A-SW": {
+    "raiz": false,
+    "puertos": [
+     [
+      "eth0",
+      "Designated",
+      "Forwarding",
+      "4"
+     ],
+     [
+      "po1",
+      "Root",
+      "Forwarding",
+      "3"
+     ],
+     [
+      "eth3",
+      "Designated",
+      "Forwarding",
+      "4"
+     ],
+     [
+      "eth5",
+      "Designated",
+      "Forwarding",
+      "4"
+     ],
+     [
+      "eth4",
+      "Designated",
+      "Forwarding",
+      "4"
+     ]
+    ]
+   },
+   "D1B-SW": {
+    "raiz": true,
+    "puertos": [
+     [
+      "po1",
+      "Designated",
+      "Forwarding",
+      "3"
+     ],
+     [
+      "eth0",
+      "Designated",
+      "Forwarding",
+      "4"
+     ],
+     [
+      "eth3",
+      "Designated",
+      "Forwarding",
+      "4"
+     ]
+    ]
+   },
+   "D2B-SW": {
+    "raiz": false,
+    "puertos": [
+     [
+      "po1",
+      "Root",
+      "Forwarding",
+      "3"
+     ],
+     [
+      "eth0",
+      "Designated",
+      "Forwarding",
+      "4"
+     ],
+     [
+      "eth3",
+      "Designated",
+      "Forwarding",
+      "4"
+     ]
+    ]
+   },
+   "AA1": {
+    "raiz": false,
+    "puertos": [
+     [
+      "eth3",
+      "Designated",
+      "Forwarding",
+      "2000"
+     ],
+     [
+      "po1",
+      "Root",
+      "Forwarding",
+      "3"
+     ],
+     [
+      "eth4",
+      "Designated",
+      "Forwarding",
+      "2000"
+     ],
+     [
+      "eth2",
+      "Alternate",
+      "Discarding",
+      "4"
+     ]
+    ]
+   },
+   "AA2": {
+    "raiz": false,
+    "puertos": [
+     [
+      "eth0",
+      "Root",
+      "Forwarding",
+      "4"
+     ],
+     [
+      "eth1",
+      "Alternate",
+      "Discarding",
+      "4"
+     ],
+     [
+      "eth2",
+      "Designated",
+      "Forwarding",
+      "2000"
+     ]
+    ]
+   },
+   "AA3": {
+    "raiz": false,
+    "puertos": [
+     [
+      "eth0",
+      "Root",
+      "Forwarding",
+      "4"
+     ],
+     [
+      "eth2",
+      "Designated",
+      "Forwarding",
+      "2000"
+     ],
+     [
+      "eth1",
+      "Alternate",
+      "Discarding",
+      "4"
+     ]
+    ]
+   },
+   "AB1": {
+    "raiz": false,
+    "puertos": [
+     [
+      "eth2",
+      "Designated",
+      "Forwarding",
+      "2000"
+     ],
+     [
+      "eth0",
+      "Root",
+      "Forwarding",
+      "4"
+     ],
+     [
+      "eth3",
+      "Designated",
+      "Forwarding",
+      "2000"
+     ],
+     [
+      "eth1",
+      "Alternate",
+      "Discarding",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "RF-05": {
+  "resultado": "PASS",
+  "detalle": [
+   {
+    "switch": "D1A-SW",
+    "bond": "po1",
+    "agregador_activo": "1",
+    "puertos_activos": 2,
+    "miembros": 2,
+    "socio": "02:42:a9:08:78:01",
+    "mii": [
+     [
+      "eth1",
+      "up"
+     ],
+     [
+      "eth2",
+      "up"
+     ]
+    ]
+   },
+   {
+    "switch": "D1A-SW",
+    "bond": "po2",
+    "agregador_activo": "1",
+    "puertos_activos": 2,
+    "miembros": 2,
+    "socio": "02:42:c0:d8:25:00",
+    "mii": [
+     [
+      "eth3",
+      "up"
+     ],
+     [
+      "eth4",
+      "up"
+     ]
+    ]
+   },
+   {
+    "switch": "D2A-SW",
+    "bond": "po1",
+    "agregador_activo": "1",
+    "puertos_activos": 2,
+    "miembros": 2,
+    "socio": "02:42:44:df:73:01",
+    "mii": [
+     [
+      "eth1",
+      "up"
+     ],
+     [
+      "eth2",
+      "up"
+     ]
+    ]
+   },
+   {
+    "switch": "D1B-SW",
+    "bond": "po1",
+    "agregador_activo": "1",
+    "puertos_activos": 2,
+    "miembros": 2,
+    "socio": "02:42:b8:54:e3:01",
+    "mii": [
+     [
+      "eth1",
+      "up"
+     ],
+     [
+      "eth2",
+      "up"
+     ]
+    ]
+   },
+   {
+    "switch": "D2B-SW",
+    "bond": "po1",
+    "agregador_activo": "1",
+    "puertos_activos": 2,
+    "miembros": 2,
+    "socio": "02:42:27:7c:c2:01",
+    "mii": [
+     [
+      "eth1",
+      "up"
+     ],
+     [
+      "eth2",
+      "up"
+     ]
+    ]
+   },
+   {
+    "switch": "AA1",
+    "bond": "po1",
+    "agregador_activo": "1",
+    "puertos_activos": 2,
+    "miembros": 2,
+    "socio": "02:42:44:df:73:03",
+    "mii": [
+     [
+      "eth0",
+      "up"
+     ],
+     [
+      "eth1",
+      "up"
+     ]
+    ]
+   }
+  ]
+ },
+ "RF-06": {
+  "resultado": "PASS",
+  "detalle": {
+   "ospf_full": 18,
+   "ospf_full_p2p": 18,
+   "vecinos_con_dr_bdr": 0,
+   "interfaces_p2p": 18,
+   "interfaces_no_p2p": [],
+   "ecmp": {
+    "D1A-R": {
+     "destino": "10.20.100.0/24",
+     "caminos": 2
+    },
+    "D1B-R": {
+     "destino": "10.10.10.0/24",
+     "caminos": 2
+    },
+    "D2A-R": {
+     "destino": "10.20.100.0/24",
+     "caminos": 2
+    },
+    "D2B-R": {
+     "destino": "10.10.10.0/24",
+     "caminos": 2
+    }
+   }
+  }
+ },
+ "RF-02": {
+  "resultado": "PASS",
+  "detalle": [
+   {
+    "host": "H10",
+    "destino": "10.10.10.1",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "H10",
+    "destino": "10.20.100.11",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "H10",
+    "destino": "10.20.100.12",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "H20",
+    "destino": "10.10.20.1",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "H20",
+    "destino": "10.20.100.11",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "H20",
+    "destino": "10.20.100.12",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "H30",
+    "destino": "10.10.30.1",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "H30",
+    "destino": "10.20.100.11",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "H30",
+    "destino": "10.20.100.12",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "H40",
+    "destino": "10.10.40.1",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "H40",
+    "destino": "10.20.100.11",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "H40",
+    "destino": "10.20.100.12",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "SRV1",
+    "destino": "10.20.100.1",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "SRV1",
+    "destino": "10.20.100.12",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "SRV2",
+    "destino": "10.20.100.1",
+    "perdida_%": 0.0
+   },
+   {
+    "host": "SRV2",
+    "destino": "10.20.100.11",
+    "perdida_%": 0.0
+   }
+  ]
+ },
+ "RF-07": {
+  "resultado": "PASS",
+  "detalle": {
+   "vrrp": [
+    {
+     "router": "D1A-R",
+     "vrid": 10,
+     "interfaz": "eth0.10",
+     "estado_v4": "Master",
+     "prioridad": 110,
+     "anuncio_ms": 1000,
+     "preempt": true,
+     "esperado": "Master"
+    },
+    {
+     "router": "D1A-R",
+     "vrid": 20,
+     "interfaz": "eth0.20",
+     "estado_v4": "Master",
+     "prioridad": 110,
+     "anuncio_ms": 1000,
+     "preempt": true,
+     "esperado": "Master"
+    },
+    {
+     "router": "D1A-R",
+     "vrid": 30,
+     "interfaz": "eth0.30",
+     "estado_v4": "Master",
+     "prioridad": 110,
+     "anuncio_ms": 1000,
+     "preempt": true,
+     "esperado": "Master"
+    },
+    {
+     "router": "D1A-R",
+     "vrid": 40,
+     "interfaz": "eth0.40",
+     "estado_v4": "Master",
+     "prioridad": 110,
+     "anuncio_ms": 1000,
+     "preempt": true,
+     "esperado": "Master"
+    },
+    {
+     "router": "D1B-R",
+     "vrid": 100,
+     "interfaz": "eth0.100",
+     "estado_v4": "Master",
+     "prioridad": 110,
+     "anuncio_ms": 1000,
+     "preempt": true,
+     "esperado": "Master"
+    },
+    {
+     "router": "D2A-R",
+     "vrid": 10,
+     "interfaz": "eth0.10",
+     "estado_v4": "Backup",
+     "prioridad": 100,
+     "anuncio_ms": 1000,
+     "preempt": true,
+     "esperado": "Backup"
+    },
+    {
+     "router": "D2A-R",
+     "vrid": 20,
+     "interfaz": "eth0.20",
+     "estado_v4": "Backup",
+     "prioridad": 100,
+     "anuncio_ms": 1000,
+     "preempt": true,
+     "esperado": "Backup"
+    },
+    {
+     "router": "D2A-R",
+     "vrid": 30,
+     "interfaz": "eth0.30",
+     "estado_v4": "Backup",
+     "prioridad": 100,
+     "anuncio_ms": 1000,
+     "preempt": true,
+     "esperado": "Backup"
+    },
+    {
+     "router": "D2A-R",
+     "vrid": 40,
+     "interfaz": "eth0.40",
+     "estado_v4": "Backup",
+     "prioridad": 100,
+     "anuncio_ms": 1000,
+     "preempt": true,
+     "esperado": "Backup"
+    },
+    {
+     "router": "D2B-R",
+     "vrid": 100,
+     "interfaz": "eth0.100",
+     "estado_v4": "Backup",
+     "prioridad": 100,
+     "anuncio_ms": 1000,
+     "preempt": true,
+     "esperado": "Backup"
+    }
+   ],
+   "arp_vip_en_hosts": [
+    {
+     "host": "H10",
+     "vip": "10.10.10.1",
+     "mac": "00:00:5e:00:01:0a",
+     "esperada": "00:00:5e:00:01:0a"
+    },
+    {
+     "host": "H20",
+     "vip": "10.10.20.1",
+     "mac": "00:00:5e:00:01:14",
+     "esperada": "00:00:5e:00:01:14"
+    },
+    {
+     "host": "H30",
+     "vip": "10.10.30.1",
+     "mac": "00:00:5e:00:01:1e",
+     "esperada": "00:00:5e:00:01:1e"
+    },
+    {
+     "host": "H40",
+     "vip": "10.10.40.1",
+     "mac": "00:00:5e:00:01:28",
+     "esperada": "00:00:5e:00:01:28"
+    },
+    {
+     "host": "SRV1",
+     "vip": "10.20.100.1",
+     "mac": "00:00:5e:00:01:64",
+     "esperada": "00:00:5e:00:01:64"
+    },
+    {
+     "host": "SRV2",
+     "vip": "10.20.100.1",
+     "mac": "00:00:5e:00:01:64",
+     "esperada": "00:00:5e:00:01:64"
+    }
+   ]
+  }
+ },
+ "fin": "2026-11-27T09:14:26-0500"
+}

@@ -1,0 +1,51 @@
+[
+ {
+  "par": "H10→10.20.100.11",
+  "ida_cruza": true,
+  "vuelta_cruza": true,
+  "ida": "D1A-R(eth1) → C1(eth3) → D1B-R(vrrp4-100)",
+  "vuelta": "D1B-R(eth1) → C1(eth1) → D1A-R(vrrp4-10)"
+ },
+ {
+  "par": "H10→10.20.100.12",
+  "ida_cruza": false,
+  "vuelta_cruza": false,
+  "ida": "D1A-R(eth2) → C2(eth4) → D2B-R(eth0.100)",
+  "vuelta": "D1B-R(eth2) → C2(eth2) → D2A-R(eth0.10)"
+ },
+ {
+  "par": "H20→10.20.100.12",
+  "ida_cruza": true,
+  "vuelta_cruza": true,
+  "ida": "D1A-R(eth1) → C1(eth3) → D1B-R(vrrp4-100)",
+  "vuelta": "D1B-R(eth1) → C1(eth1) → D1A-R(vrrp4-20)"
+ },
+ {
+  "par": "H30→10.20.100.11",
+  "ida_cruza": true,
+  "vuelta_cruza": true,
+  "ida": "D1A-R(eth1) → C1(eth3) → D1B-R(vrrp4-100)",
+  "vuelta": "D1B-R(eth1) → C1(eth1) → D1A-R(vrrp4-30)"
+ },
+ {
+  "par": "H30→10.20.100.12",
+  "ida_cruza": true,
+  "vuelta_cruza": true,
+  "ida": "D1A-R(eth1) → C1(eth3) → D1B-R(vrrp4-100)",
+  "vuelta": "D1B-R(eth1) → C1(eth1) → D1A-R(vrrp4-30)"
+ },
+ {
+  "par": "H40→10.20.100.11",
+  "ida_cruza": false,
+  "vuelta_cruza": false,
+  "ida": "D1A-R(eth2) → C2(eth4) → D2B-R(eth0.100)",
+  "vuelta": "D1B-R(eth2) → C2(eth2) → D2A-R(eth0.40)"
+ },
+ {
+  "par": "H40→10.20.100.12",
+  "ida_cruza": true,
+  "vuelta_cruza": true,
+  "ida": "D1A-R(eth1) → C1(eth3) → D1B-R(vrrp4-100)",
+  "vuelta": "D1B-R(eth1) → C1(eth1) → D1A-R(vrrp4-40)"
+ }
+]

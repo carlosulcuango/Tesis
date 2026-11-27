@@ -69,6 +69,8 @@ def main():
                                        "disparo": v.get("bucle_detectado"), "pico": v.get("pico"),
                                        "exceso_max": v.get("exceso_max"), "primer_exceso": v.get("primer_exceso")}
             f["recuperacion_valida"] = m.get("recuperacion_valida")
+            f["sondas"] = [x["host"] + "→" + ",".join(x["destinos"]) for x in m.get("parametros", {}).get("sondas", [])]
+            f["vuelta_cruza"] = m.get("vuelta_cruza")
             caps = m.get("capturas") or []
             presentes, en_manif, coinciden = 0, 0, 0
             for c in caps:
@@ -108,6 +110,8 @@ def main():
         vg = f.get("vigia_recuperacion") or {}
         pk = vg.get("pico")
         ex = vg.get("exceso_max")
+        if f.get("vuelta_cruza") is not None:
+            print("    sondas %s · vuelta_cruza %s" % (f["sondas"], f["vuelta_cruza"]))
         print("  %-34s h%d i%d %-24s %-10s %4.0f s  T_out %s  CPU %s  R-13 %s pico %s exceso máx. %s  capturas %s" % (
             f["clave"][:34], f["hueco"], f["intento"], f["run"], f["estado"], f["duracion_s"] or 0,
             {s: (v["falla"], v["recuperacion"]) for s, v in f.get("t_out_ms", {}).items()},

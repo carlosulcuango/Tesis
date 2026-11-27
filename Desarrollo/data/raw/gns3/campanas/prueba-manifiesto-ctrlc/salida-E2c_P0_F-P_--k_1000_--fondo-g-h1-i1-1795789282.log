@@ -1,0 +1,34 @@
+par de cruce: H10→10.20.100.11 (ida True, vuelta True)
+conformado k = 1:1000 aplicado y leído de vuelta (38 extremos)
+RF-04 PASS
+RF-05 PASS
+RF-06 PASS
+ABORTADA: KeyboardInterrupt()
+conformado retirado: sin htb en ningún extremo
+Traceback (most recent call last):
+  File "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py", line 1694, in <module>
+    main()
+    ~~~~^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py", line 1664, in main
+    meta = ejecucion(pid, nombre_esc, perfil, metodo, d, fondo)
+  File "/home/carlos/TESIS/Desarrollo/scripts/run_escenario.py", line 1067, in ejecucion
+    if not verificar.main(os.path.join(dir_run, "estado-pre")):
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/verificar.py", line 141, in main
+    ok, det = f(pid)
+              ~^^^^^
+  File "/home/carlos/TESIS/Desarrollo/scripts/verificar.py", line 41, in rf02
+    out = sh(pid, h, "ping -c 5 -W 1 %s" % dst)
+  File "/home/carlos/TESIS/Desarrollo/scripts/verificar.py", line 24, in sh
+    r = subprocess.run(["docker", "exec", contenedor(pid, n), "sh", "-c", cmd], capture_output=True, text=True)
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2153, in _communicate
+    ready = selector.select(timeout)
+  File "/usr/lib/python3.14/selectors.py", line 398, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt

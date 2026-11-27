@@ -1,0 +1,244 @@
+{
+ "campana": "data/raw/gns3/campanas/piloto-e2c-ida-vuelta",
+ "duracion_total_s": 874.0,
+ "ejecuciones": 3,
+ "validas": 3,
+ "repetidas": 0,
+ "detenida": null,
+ "filas": [
+  {
+   "clave": "E2c P0 F-P --k 1000 --fondo-g",
+   "hueco": 1,
+   "intento": 1,
+   "run": "E2c/P0-F-P-k1000/run-12",
+   "estado": "valida",
+   "motivos": [],
+   "duracion_s": 291.0,
+   "cpu_fases_max": {
+    "antes": 63,
+    "falla": 75,
+    "recuperacion": 72
+   },
+   "t_out_ms": {
+    "H20→10.20.100.11": {
+     "falla": 0,
+     "recuperacion": 0
+    },
+    "H20→10.10.20.1": {
+     "falla": 0,
+     "recuperacion": 0
+    },
+    "H10→10.20.100.11": {
+     "falla": 20,
+     "recuperacion": 0
+    }
+   },
+   "vigia_recuperacion": {
+    "umbral_sobre_base": 200,
+    "disparo": false,
+    "pico": [
+     1795788364.2,
+     279.2,
+     "D2A-SW.eth0"
+    ],
+    "exceso_max": {
+     "t": 1795788364.2,
+     "puerto": "D2A-SW.eth0",
+     "exceso_tramas_s": 2.1,
+     "tramas_s": 279.2,
+     "base_tramas_s": 277.1,
+     "fraccion_umbral": 0.01
+    },
+    "primer_exceso": null
+   },
+   "recuperacion_valida": true,
+   "sondas": [
+    "H20→10.20.100.11,10.10.20.1",
+    "H10→10.20.100.11"
+   ],
+   "vuelta_cruza": true,
+   "capturas": {
+    "en_meta": 5,
+    "presentes": 5,
+    "en_manifiesto": 5,
+    "sha256_coincide": 5
+   }
+  },
+  {
+   "clave": "E2c P0 F-P --k 1000 --fondo-g",
+   "hueco": 2,
+   "intento": 1,
+   "run": "E2c/P0-F-P-k1000/run-13",
+   "estado": "valida",
+   "motivos": [],
+   "duracion_s": 292.0,
+   "cpu_fases_max": {
+    "antes": 61,
+    "falla": 75,
+    "recuperacion": 75
+   },
+   "t_out_ms": {
+    "H20→10.20.100.11": {
+     "falla": 0,
+     "recuperacion": 0
+    },
+    "H20→10.10.20.1": {
+     "falla": 0,
+     "recuperacion": 0
+    },
+    "H10→10.20.100.11": {
+     "falla": 20,
+     "recuperacion": 0
+    }
+   },
+   "vigia_recuperacion": {
+    "umbral_sobre_base": 200,
+    "disparo": false,
+    "pico": [
+     1795788664.7,
+     283.1,
+     "AB1.eth0"
+    ],
+    "exceso_max": {
+     "t": 1795788656.68,
+     "puerto": "AB1.eth1",
+     "exceso_tramas_s": 2.0,
+     "tramas_s": 4.0,
+     "base_tramas_s": 2.0,
+     "fraccion_umbral": 0.01
+    },
+    "primer_exceso": null
+   },
+   "recuperacion_valida": true,
+   "sondas": [
+    "H20→10.20.100.11,10.10.20.1",
+    "H10→10.20.100.11"
+   ],
+   "vuelta_cruza": true,
+   "capturas": {
+    "en_meta": 5,
+    "presentes": 5,
+    "en_manifiesto": 5,
+    "sha256_coincide": 5
+   }
+  },
+  {
+   "clave": "E2c P0 F-P --k 1000 --fondo-g",
+   "hueco": 3,
+   "intento": 1,
+   "run": "E2c/P0-F-P-k1000/run-14",
+   "estado": "valida",
+   "motivos": [],
+   "duracion_s": 291.0,
+   "cpu_fases_max": {
+    "antes": 60,
+    "falla": 74,
+    "recuperacion": 73
+   },
+   "t_out_ms": {
+    "H20→10.20.100.11": {
+     "falla": 0,
+     "recuperacion": 0
+    },
+    "H20→10.10.20.1": {
+     "falla": 0,
+     "recuperacion": 0
+    },
+    "H10→10.20.100.11": {
+     "falla": 10,
+     "recuperacion": 0
+    }
+   },
+   "vigia_recuperacion": {
+    "umbral_sobre_base": 200,
+    "disparo": false,
+    "pico": [
+     1795788948.09,
+     283.1,
+     "AB1.eth0"
+    ],
+    "exceso_max": {
+     "t": 1795788948.09,
+     "puerto": "AB1.eth0",
+     "exceso_tramas_s": 2.0,
+     "tramas_s": 283.1,
+     "base_tramas_s": 281.2,
+     "fraccion_umbral": 0.01
+    },
+    "primer_exceso": null
+   },
+   "recuperacion_valida": true,
+   "sondas": [
+    "H20→10.20.100.11,10.10.20.1",
+    "H10→10.20.100.11"
+   ],
+   "vuelta_cruza": true,
+   "capturas": {
+    "en_meta": 5,
+    "presentes": 5,
+    "en_manifiesto": 5,
+    "sha256_coincide": 5
+   }
+  }
+ ],
+ "combinaciones": {
+  "E2c P0 F-P --k 1000 --fondo-g": {
+   "duracion_s": {
+    "mediana": 291.0,
+    "min": 291.0,
+    "max": 292.0,
+    "n": 3
+   },
+   "t_out_ms": {
+    "H10→10.20.100.11": {
+     "falla": {
+      "mediana": 20,
+      "min": 10,
+      "max": 20,
+      "n": 3
+     },
+     "recuperacion": {
+      "mediana": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+     }
+    },
+    "H20→10.10.20.1": {
+     "falla": {
+      "mediana": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+     },
+     "recuperacion": {
+      "mediana": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+     }
+    },
+    "H20→10.20.100.11": {
+     "falla": {
+      "mediana": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+     },
+     "recuperacion": {
+      "mediana": 0,
+      "min": 0,
+      "max": 0,
+      "n": 3
+     }
+    }
+   },
+   "cpu_max_%": {
+    "antes": 63,
+    "falla": 75,
+    "recuperacion": 75
+   },
+   "vigia_recuperacion_disparos": 0
+  }
+ }
+}

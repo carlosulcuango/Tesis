@@ -1,0 +1,914 @@
+2026/11/27 14:09:53.027 OSPF: [NVWQG-0MJEV] LSA[Type1:10.0.0.11]: 0x74f4387de400 new LSA created with Link State Update
+2026/11/27 14:09:53.028 OSPF: [GAG1P-PT9JG] default:LSA[Flooding]: start, NBR 10.0.0.2 (Full), cur(0x74f4389a8d90), New-LSA[Type1,id(10.0.0.11),ar(10.0.0.11)]
+2026/11/27 14:09:53.028 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int lo:10.0.0.12 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 2
+2026/11/27 14:09:53.028 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth1:10.255.0.10 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 2
+2026/11/27 14:09:53.028 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.1 via eth1:10.255.0.10 (default), state: Full
+2026/11/27 14:09:53.028 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth1:10.255.0.10 (default), state: 2-Way
+2026/11/27 14:09:53.028 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth2:10.255.0.26 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 2
+2026/11/27 14:09:53.028 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.2 via eth2:10.255.0.26 (default), state: Full
+2026/11/27 14:09:53.028 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth2:10.255.0.26 (default), state: 2-Way
+2026/11/27 14:09:53.028 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.10:10.10.10.3 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 2
+2026/11/27 14:09:53.028 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.10:10.10.10.3 (default), state: 2-Way
+2026/11/27 14:09:53.028 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.20:10.10.20.3 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 2
+2026/11/27 14:09:53.028 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.20:10.10.20.3 (default), state: 2-Way
+2026/11/27 14:09:53.028 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.30:10.10.30.3 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 2
+2026/11/27 14:09:53.028 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.30:10.10.30.3 (default), state: 2-Way
+2026/11/27 14:09:53.028 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.40:10.10.40.3 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 2
+2026/11/27 14:09:53.028 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.40:10.10.40.3 (default), state: 2-Way
+2026/11/27 14:09:53.028 OSPF: [T49CC-ZS33K] ospf_lsa_maxage_delete: lsa Type1,id(10.0.0.11),ar(10.0.0.11) is not found in maxage db.
+2026/11/27 14:09:53.028 OSPF: [PX5CC-Z46XW] SPF: calculation timer scheduled
+2026/11/27 14:09:53.028 OSPF: [WGFTV-3KM3B] SPF: calculation timer delay = 0 msec
+2026/11/27 14:09:53.028 OSPF: [GYY50-X1B8K] ospf_ls_upd_send_queue_event start
+2026/11/27 14:09:53.028 OSPF: [K6178-QCVRR] listcount = 1, [eth1:10.255.0.10]dst 224.0.0.5
+2026/11/27 14:09:53.028 OSPF: [ND8AK-4ZR1N] ospf_make_ls_upd: Start
+2026/11/27 14:09:53.028 OSPF: [ZX14J-XCW80] ospf_make_ls_upd: List Iteration 0 LSA[Type1,id(10.0.0.11),ar(10.0.0.11)]
+2026/11/27 14:09:53.028 OSPF: [T65F2-7KT5F] ospf_make_ls_upd: Stop
+2026/11/27 14:09:53.028 OSPF: [SYCHD-MANYV] ospf_ls_upd_send_queue_event stop
+2026/11/27 14:09:53.028 OSPF: [P43T9-HM2M6] SPF: Timer (SPF calculation expire)
+2026/11/27 14:09:53.028 OSPF: [S1FG7-WJ415] ospf_spf_calculate: Start: running Dijkstra for area 0.0.0.0
+2026/11/27 14:09:53.028 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.12
+2026/11/27 14:09:53.028 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.12
+2026/11/27 14:09:53.028 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.1
+2026/11/27 14:09:53.028 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.1
+2026/11/27 14:09:53.028 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:09:53.028 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.12  distance 0 flags 0
+2026/11/27 14:09:53.028 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.1  distance 0 flags 0
+2026/11/27 14:09:53.028 OSPF: [NXXE4-PQP43] V->W distance: 10
+2026/11/27 14:09:53.028 OSPF: [ZYVWC-X5FEN] ospf_nexthop_calculation: considering link type:1 link_id:10.0.0.1 link_data:10.255.0.10
+2026/11/27 14:09:53.028 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.12 as parent of 10.0.0.1
+2026/11/27 14:09:53.028 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.2
+2026/11/27 14:09:53.028 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.2
+2026/11/27 14:09:53.028 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:09:53.028 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.12  distance 0 flags 0
+2026/11/27 14:09:53.028 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.2  distance 0 flags 0
+2026/11/27 14:09:53.028 OSPF: [NXXE4-PQP43] V->W distance: 10
+2026/11/27 14:09:53.028 OSPF: [ZYVWC-X5FEN] ospf_nexthop_calculation: considering link type:1 link_id:10.0.0.2 link_data:10.255.0.26
+2026/11/27 14:09:53.028 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.12 as parent of 10.0.0.2
+2026/11/27 14:09:53.028 OSPF: [RMYP3-T3NWD] ospf_intra_add_router: Start
+2026/11/27 14:09:53.028 OSPF: [KDTKZ-EVJMW] ospf_intra_add_router: LS ID: 10.0.0.1
+2026/11/27 14:09:53.028 OSPF: [KPCNN-DPESJ] ospf_intra_add_router: this router is neither ASBR nor ABR, skipping it
+2026/11/27 14:09:53.028 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.1
+2026/11/27 14:09:53.028 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.2
+2026/11/27 14:09:53.028 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.11
+2026/11/27 14:09:53.028 OSPF: [R9BAP-F0K17] The LSA doesn't have a link back
+2026/11/27 14:09:53.028 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.12
+2026/11/27 14:09:53.028 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:09:53.028 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.21
+2026/11/27 14:09:53.028 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.21
+2026/11/27 14:09:53.028 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:09:53.028 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.1  distance 10 flags 0
+2026/11/27 14:09:53.028 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 5 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:09:53.028 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.21  distance 0 flags 0
+2026/11/27 14:09:53.028 OSPF: [NXXE4-PQP43] V->W distance: 20
+2026/11/27 14:09:53.028 OSPF: [T1KGD-7A4V9] ospf_nexthop_calculation: Intervening routers, adding parent(s)
+2026/11/27 14:09:53.028 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.1 as parent of 10.0.0.21
+2026/11/27 14:09:53.028 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.22
+2026/11/27 14:09:53.028 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.22
+2026/11/27 14:09:53.028 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:09:53.028 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.1  distance 10 flags 0
+2026/11/27 14:09:53.028 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 5 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:09:53.028 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.22  distance 0 flags 0
+2026/11/27 14:09:53.028 OSPF: [NXXE4-PQP43] V->W distance: 20
+2026/11/27 14:09:53.028 OSPF: [T1KGD-7A4V9] ospf_nexthop_calculation: Intervening routers, adding parent(s)
+2026/11/27 14:09:53.028 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.1 as parent of 10.0.0.22
+2026/11/27 14:09:53.028 OSPF: [RMYP3-T3NWD] ospf_intra_add_router: Start
+2026/11/27 14:09:53.028 OSPF: [KDTKZ-EVJMW] ospf_intra_add_router: LS ID: 10.0.0.2
+2026/11/27 14:09:53.028 OSPF: [KPCNN-DPESJ] ospf_intra_add_router: this router is neither ASBR nor ABR, skipping it
+2026/11/27 14:09:53.028 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.2
+2026/11/27 14:09:53.028 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.1
+2026/11/27 14:09:53.028 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:09:53.028 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.11
+2026/11/27 14:09:53.028 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.11
+2026/11/27 14:09:53.028 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:09:53.028 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.2  distance 10 flags 0
+2026/11/27 14:09:53.028 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 5 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:09:53.028 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.11  distance 0 flags 0
+2026/11/27 14:09:53.029 OSPF: [NXXE4-PQP43] V->W distance: 20
+2026/11/27 14:09:53.029 OSPF: [T1KGD-7A4V9] ospf_nexthop_calculation: Intervening routers, adding parent(s)
+2026/11/27 14:09:53.029 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.2 as parent of 10.0.0.11
+2026/11/27 14:09:53.029 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.12
+2026/11/27 14:09:53.029 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:09:53.029 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.21
+2026/11/27 14:09:53.029 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:09:53.029 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.2  distance 10 flags 0
+2026/11/27 14:09:53.029 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 5 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:09:53.029 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.21  distance 20 flags 0
+2026/11/27 14:09:53.029 OSPF: [NVPG7-N50C8] parent 10.0.0.1 backlink 1 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:09:53.029 OSPF: [NXXE4-PQP43] V->W distance: 20
+2026/11/27 14:09:53.029 OSPF: [T1KGD-7A4V9] ospf_nexthop_calculation: Intervening routers, adding parent(s)
+2026/11/27 14:09:53.029 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.2 as parent of 10.0.0.21
+2026/11/27 14:09:53.029 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.22
+2026/11/27 14:09:53.029 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:09:53.029 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.2  distance 10 flags 0
+2026/11/27 14:09:53.029 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 5 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:09:53.029 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.22  distance 20 flags 0
+2026/11/27 14:09:53.029 OSPF: [NVPG7-N50C8] parent 10.0.0.1 backlink 1 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:09:53.029 OSPF: [NXXE4-PQP43] V->W distance: 20
+2026/11/27 14:09:53.029 OSPF: [T1KGD-7A4V9] ospf_nexthop_calculation: Intervening routers, adding parent(s)
+2026/11/27 14:09:53.029 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.2 as parent of 10.0.0.22
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_router: Start
+2026/11/27 14:09:53.029 OSPF: [KDTKZ-EVJMW] ospf_intra_add_router: LS ID: 10.0.0.21
+2026/11/27 14:09:53.029 OSPF: [KPCNN-DPESJ] ospf_intra_add_router: this router is neither ASBR nor ABR, skipping it
+2026/11/27 14:09:53.029 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.21
+2026/11/27 14:09:53.029 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.1
+2026/11/27 14:09:53.029 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:09:53.029 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.2
+2026/11/27 14:09:53.029 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_router: Start
+2026/11/27 14:09:53.029 OSPF: [KDTKZ-EVJMW] ospf_intra_add_router: LS ID: 10.0.0.22
+2026/11/27 14:09:53.029 OSPF: [KPCNN-DPESJ] ospf_intra_add_router: this router is neither ASBR nor ABR, skipping it
+2026/11/27 14:09:53.029 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.22
+2026/11/27 14:09:53.029 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.1
+2026/11/27 14:09:53.029 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:09:53.029 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.2
+2026/11/27 14:09:53.029 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_router: Start
+2026/11/27 14:09:53.029 OSPF: [KDTKZ-EVJMW] ospf_intra_add_router: LS ID: 10.0.0.11
+2026/11/27 14:09:53.029 OSPF: [KPCNN-DPESJ] ospf_intra_add_router: this router is neither ASBR nor ABR, skipping it
+2026/11/27 14:09:53.029 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.11
+2026/11/27 14:09:53.029 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.2
+2026/11/27 14:09:53.029 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:09:53.029 OSPF: [SK0YS-JEEHQ] SPF Result: 0 [R] 10.0.0.12
+2026/11/27 14:09:53.029 OSPF: [SK0YS-JEEHQ] SPF Result: 1 [R] 10.0.0.1
+2026/11/27 14:09:53.029 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfce0 10.255.0.9 1
+2026/11/27 14:09:53.029 OSPF: [SK0YS-JEEHQ] SPF Result: 2 [R] 10.0.0.21
+2026/11/27 14:09:53.029 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd40 10.255.0.9 1
+2026/11/27 14:09:53.029 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfad0 10.255.0.25 3
+2026/11/27 14:09:53.029 OSPF: [SK0YS-JEEHQ] SPF Result: 2 [R] 10.0.0.22
+2026/11/27 14:09:53.029 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd60 10.255.0.9 1
+2026/11/27 14:09:53.029 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfb20 10.255.0.25 3
+2026/11/27 14:09:53.029 OSPF: [SK0YS-JEEHQ] SPF Result: 1 [R] 10.0.0.2
+2026/11/27 14:09:53.029 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd00 10.255.0.25 3
+2026/11/27 14:09:53.029 OSPF: [SK0YS-JEEHQ] SPF Result: 2 [R] 10.0.0.21
+2026/11/27 14:09:53.029 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd40 10.255.0.9 1
+2026/11/27 14:09:53.029 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfad0 10.255.0.25 3
+2026/11/27 14:09:53.029 OSPF: [SK0YS-JEEHQ] SPF Result: 2 [R] 10.0.0.22
+2026/11/27 14:09:53.029 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd60 10.255.0.9 1
+2026/11/27 14:09:53.029 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfb20 10.255.0.25 3
+2026/11/27 14:09:53.029 OSPF: [SK0YS-JEEHQ] SPF Result: 2 [R] 10.0.0.11
+2026/11/27 14:09:53.029 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd80 10.255.0.25 3
+2026/11/27 14:09:53.029 OSPF: [WS1E3-63QTY] ========== OSPF routing table ==========
+2026/11/27 14:09:53.029 OSPF: [X9F7Y-T5KZ8] ========================================
+2026/11/27 14:09:53.029 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:09:53.029 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.12
+2026/11/27 14:09:53.029 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 9 links to process
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.12/32
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 0 = 0
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:09:53.029 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 0
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.8/30
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:09:53.029 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 2
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.24/30
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:09:53.029 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 4
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.10.0/24
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:09:53.029 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 5
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.20.0/24
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:09:53.029 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 6
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.30.0/23
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:09:53.029 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 7
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.40.0/24
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:09:53.029 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 8
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.12  distance 0 flags 0
+2026/11/27 14:09:53.029 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.1  distance 10 flags 0
+2026/11/27 14:09:53.029 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.2  distance 10 flags 0
+2026/11/27 14:09:53.029 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:09:53.029 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.1
+2026/11/27 14:09:53.029 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 11 links to process
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.1/32
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 0 = 10
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.0/30
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.4/30
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.8/30
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:09:53.029 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:09:53.029 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.12/30
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.16/30
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.1  distance 10 flags 0
+2026/11/27 14:09:53.029 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 5 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:09:53.029 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.21  distance 20 flags 0
+2026/11/27 14:09:53.029 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.22  distance 20 flags 0
+2026/11/27 14:09:53.029 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:09:53.029 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.21
+2026/11/27 14:09:53.029 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 6 links to process
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.21/32
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 0 = 20
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.12/30
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:09:53.029 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 20
+2026/11/27 14:09:53.029 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.28/30
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.20.100.0/24
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.21  distance 20 flags 0
+2026/11/27 14:09:53.029 OSPF: [NVPG7-N50C8] parent 10.0.0.1 backlink 1 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:09:53.029 OSPF: [NVPG7-N50C8] parent 10.0.0.2 backlink 3 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:09:53.029 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:09:53.029 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.22
+2026/11/27 14:09:53.029 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 6 links to process
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.22/32
+2026/11/27 14:09:53.029 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 0 = 20
+2026/11/27 14:09:53.029 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.029 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.029 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.029 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.029 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.16/30
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:09:53.030 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 20
+2026/11/27 14:09:53.030 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.32/30
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:09:53.030 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.030 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.030 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.20.100.0/24
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:09:53.030 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 30
+2026/11/27 14:09:53.030 OSPF: [X04N8-XSKPD] ospf_intra_add_stub: routes are equal, merge
+2026/11/27 14:09:53.030 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.22  distance 20 flags 0
+2026/11/27 14:09:53.030 OSPF: [NVPG7-N50C8] parent 10.0.0.1 backlink 1 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:09:53.030 OSPF: [NVPG7-N50C8] parent 10.0.0.2 backlink 3 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:09:53.030 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:09:53.030 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.2
+2026/11/27 14:09:53.030 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 11 links to process
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.2/32
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 0 = 10
+2026/11/27 14:09:53.030 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.030 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.030 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.0/30
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:09:53.030 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 20
+2026/11/27 14:09:53.030 OSPF: [X04N8-XSKPD] ospf_intra_add_stub: routes are equal, merge
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.20/30
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:09:53.030 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.030 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.030 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.24/30
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:09:53.030 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:09:53.030 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.28/30
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:09:53.030 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 30
+2026/11/27 14:09:53.030 OSPF: [RVRDF-RPDNF] ospf_intra_add_stub: new route is better, set it
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.32/30
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:09:53.030 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 30
+2026/11/27 14:09:53.030 OSPF: [RVRDF-RPDNF] ospf_intra_add_stub: new route is better, set it
+2026/11/27 14:09:53.030 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.2  distance 10 flags 0
+2026/11/27 14:09:53.030 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 5 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:09:53.030 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.21  distance 20 flags 1
+2026/11/27 14:09:53.030 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.22  distance 20 flags 1
+2026/11/27 14:09:53.030 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.11  distance 20 flags 0
+2026/11/27 14:09:53.030 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:09:53.030 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.11
+2026/11/27 14:09:53.030 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 7 links to process
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.11/32
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 0 = 20
+2026/11/27 14:09:53.030 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:09:53.030 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:09:53.030 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.20/30
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:09:53.030 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 20
+2026/11/27 14:09:53.030 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.10.0/24
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:09:53.030 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:09:53.030 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.20.0/24
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:09:53.030 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:09:53.030 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.30.0/23
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:09:53.030 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:09:53.030 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:09:53.030 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:09:53.030 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.40.0/24
+2026/11/27 14:09:53.030 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:09:53.030 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:09:53.030 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:09:53.030 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.11  distance 20 flags 0
+2026/11/27 14:09:53.030 OSPF: [NVPG7-N50C8] parent 10.0.0.2 backlink 1 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:09:53.030 OSPF: [N0B64-84ZHN] ospf_spf_calculate Router vertex 10.0.0.12  distance 0 flags 0
+2026/11/27 14:09:53.030 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.1  distance 10 flags 1
+2026/11/27 14:09:53.030 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.2  distance 10 flags 1
+2026/11/27 14:09:53.030 OSPF: [MM90D-TJ7JR] ospf_spf_calculate: Stop. 6 vertices
+2026/11/27 14:09:53.030 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.12
+2026/11/27 14:09:53.030 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.1
+2026/11/27 14:09:53.030 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.2
+2026/11/27 14:09:53.030 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.21
+2026/11/27 14:09:53.030 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.22
+2026/11/27 14:09:53.030 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.11
+2026/11/27 14:09:53.030 OSPF: [JAPQ7-AWTY4] ospf_ia_routing:start
+2026/11/27 14:09:53.030 OSPF: [WYB8H-5T9YS] ospf_ia_routing:not ABR, considering all areas
+2026/11/27 14:09:53.030 OSPF: [JC7WM-A8RFR] Pruning unreachable networks
+2026/11/27 14:09:53.030 OSPF: [Q5QBP-7T7ZK] Pruning unreachable routers
+2026/11/27 14:09:53.030 OSPF: [QT6FN-QCD74] ospf_spf_calculate_schedule_worker: ospf install new route, vrf default id 0 new_table count 39
+2026/11/27 14:09:53.030 OSPF: [V4QH8-NMP5P] Route: Router Routing Table free
+2026/11/27 14:09:53.030 OSPF: [HRX11-4AW3M] SPF Processing Time(usecs): 1869
+2026/11/27 14:09:53.030 OSPF: [PTGD1-YB1H9]             SPF Time: 1801
+2026/11/27 14:09:53.030 OSPF: [J4YGV-BR16C]            InterArea: 9
+2026/11/27 14:09:53.030 OSPF: [HK5RG-M3KT0]                Prune: 10
+2026/11/27 14:09:53.030 OSPF: [ZQD66-8SF2N]         RouteInstall: 36
+2026/11/27 14:09:53.030 OSPF: [GWR1S-5R9KH] Reason(s) for SPF: R
+2026/11/27 14:09:53.030 OSPF: [NVWQG-0MJEV] LSA[Type1:10.0.0.11]: 0x74f4387de5b0 new LSA created with Link State Update
+2026/11/27 14:09:53.030 OSPF: [KPJSK-WQXZ5] ospf_lsa_discard() in ospf_ls_upd() point 6: lsa 0x74f4387de5b0 Type-1
+2026/11/27 14:09:53.030 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36120, off 0, len 156, interface eth1, mtu 1500:
+2026/11/27 14:09:53.030 OSPF: [GP5SX-XSB6D] Link State Update sent to [224.0.0.5] via [eth1:10.255.0.10].
+2026/11/27 14:09:53.040 ZEBRA: [SJ6HS-F486Q] process_subq_early_route_add: (default:254):10.0.0.11/32: Inserting route rn 0x7baa1f4638d0, re 0x7baa1f1d6c00 (ospf/IPv4/unicast) existing 0x7baa1f1d83d0, same_count 1
+2026/11/27 14:09:53.040 ZEBRA: [HA0PY-0J478] rib_delnode: (default:254):10.0.0.11/32: rn 0x7baa1f4638d0, re 0x7baa1f1d83d0, removing
+2026/11/27 14:09:53.040 ZEBRA: [X8377-PYAKV] (default:254):10.0.0.11/32: Redist del: re 0x7baa1f1d83d0 (0:ospf), new re 0x7baa1f1d6c00 (0:ospf)
+2026/11/27 14:09:53.040 ZEBRA: [XEW4Y-SPDDE] default(0:254):10.0.0.11/32: Updating route rn 0x7baa1f4638d0, re 0x7baa1f1d6c00 (ospf) old 0x7baa1f1d83d0 (ospf)
+2026/11/27 14:09:53.040 ZEBRA: [HZ7BM-3P3HS] rib_process: (default:254):10.0.0.11/32: rn 0x7baa1f4638d0, removing re 0x7baa1f1d83d0
+2026/11/27 14:09:53.040 ZEBRA: [XDKQQ-BJZ0M] rib_unlink: (default:254):10.0.0.11/32: rn 0x7baa1f4638d0, re 0x7baa1f1d83d0
+2026/11/27 14:09:53.040 ZEBRA: [N0FHW-P3C0S] default(0:254):10.0.0.11/32 update_from_ctx()
+2026/11/27 14:09:53.041 ZEBRA: [HKQXC-4STSK] default(0:254):10.0.0.11/32 update_from_ctx(): rib nhg matched, changed 'false'
+2026/11/27 14:09:53.041 ZEBRA: [Z1MP1-RFGJA] (0:254):10.0.0.11/32(0): Redist update re 0x7baa1f1d6c00 (ospf), old 0x7baa1f1d6c00 (ospf)
+2026/11/27 14:09:53.386 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth1:10.255.0.10
+2026/11/27 14:09:53.386 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth2:10.255.0.26
+2026/11/27 14:09:53.386 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36121, off 0, len 68, interface eth1, mtu 1500:
+2026/11/27 14:09:53.386 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36122, off 0, len 68, interface eth2, mtu 1500:
+2026/11/27 14:09:54.028 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36123, off 0, len 64, interface eth2, mtu 1500:
+2026/11/27 14:09:54.031 OSPF: [RHDX2-GZB1C] SPF Processing Time(usecs): External Routes: 2
+2026/11/27 14:09:58.019 OSPF: [NVWQG-0MJEV] LSA[Type1:10.0.0.11]: 0x74f4387de640 new LSA created with Link State Update
+2026/11/27 14:09:58.019 OSPF: [GAG1P-PT9JG] default:LSA[Flooding]: start, NBR 10.0.0.2 (Full), cur(0x74f4387de400), New-LSA[Type1,id(10.0.0.11),ar(10.0.0.11)]
+2026/11/27 14:09:58.019 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int lo:10.0.0.12 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 7
+2026/11/27 14:09:58.019 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth1:10.255.0.10 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 7
+2026/11/27 14:09:58.019 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.1 via eth1:10.255.0.10 (default), state: Full
+2026/11/27 14:09:58.019 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth1:10.255.0.10 (default), state: 2-Way
+2026/11/27 14:09:58.019 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth2:10.255.0.26 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 7
+2026/11/27 14:09:58.019 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.2 via eth2:10.255.0.26 (default), state: Full
+2026/11/27 14:09:58.019 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth2:10.255.0.26 (default), state: 2-Way
+2026/11/27 14:09:58.019 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.10:10.10.10.3 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 7
+2026/11/27 14:09:58.019 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.10:10.10.10.3 (default), state: 2-Way
+2026/11/27 14:09:58.019 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.20:10.10.20.3 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 7
+2026/11/27 14:09:58.019 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.20:10.10.20.3 (default), state: 2-Way
+2026/11/27 14:09:58.019 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.30:10.10.30.3 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 7
+2026/11/27 14:09:58.019 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.30:10.10.30.3 (default), state: 2-Way
+2026/11/27 14:09:58.019 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.40:10.10.40.3 (default), INBR(10.0.0.2), LSA[Type1,id(10.0.0.11),ar(10.0.0.11)] AGE 7
+2026/11/27 14:09:58.019 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.40:10.10.40.3 (default), state: 2-Way
+2026/11/27 14:09:58.019 OSPF: [T49CC-ZS33K] ospf_lsa_maxage_delete: lsa Type1,id(10.0.0.11),ar(10.0.0.11) is not found in maxage db.
+2026/11/27 14:09:58.019 OSPF: [GYY50-X1B8K] ospf_ls_upd_send_queue_event start
+2026/11/27 14:09:58.019 OSPF: [K6178-QCVRR] listcount = 1, [eth1:10.255.0.10]dst 224.0.0.5
+2026/11/27 14:09:58.019 OSPF: [ND8AK-4ZR1N] ospf_make_ls_upd: Start
+2026/11/27 14:09:58.019 OSPF: [ZX14J-XCW80] ospf_make_ls_upd: List Iteration 0 LSA[Type1,id(10.0.0.11),ar(10.0.0.11)]
+2026/11/27 14:09:58.019 OSPF: [T65F2-7KT5F] ospf_make_ls_upd: Stop
+2026/11/27 14:09:58.019 OSPF: [SYCHD-MANYV] ospf_ls_upd_send_queue_event stop
+2026/11/27 14:09:58.019 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36124, off 0, len 156, interface eth1, mtu 1500:
+2026/11/27 14:09:58.019 OSPF: [GP5SX-XSB6D] Link State Update sent to [224.0.0.5] via [eth1:10.255.0.10].
+2026/11/27 14:09:58.019 OSPF: [NVWQG-0MJEV] LSA[Type1:10.0.0.11]: 0x74f4387de760 new LSA created with Link State Update
+2026/11/27 14:09:58.019 OSPF: [KPJSK-WQXZ5] ospf_lsa_discard() in ospf_ls_upd() point 6: lsa 0x74f4387de760 Type-1
+2026/11/27 14:09:59.020 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36125, off 0, len 64, interface eth2, mtu 1500:
+2026/11/27 14:09:59.873 OSPF: [SSJDW-NANMS] Packet 10.0.0.1 [Hello:RECV]: Options on eth1:10.255.0.10 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:09:59.873 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (HelloReceived)
+2026/11/27 14:09:59.873 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (2-WayReceived)
+2026/11/27 14:10:00.900 OSPF: [SSJDW-NANMS] Packet 10.0.0.2 [Hello:RECV]: Options on eth2:10.255.0.26 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:10:00.900 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (HelloReceived)
+2026/11/27 14:10:00.900 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (2-WayReceived)
+2026/11/27 14:10:03.387 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth1:10.255.0.10
+2026/11/27 14:10:03.387 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth2:10.255.0.26
+2026/11/27 14:10:03.387 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36126, off 0, len 68, interface eth1, mtu 1500:
+2026/11/27 14:10:03.387 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36127, off 0, len 68, interface eth2, mtu 1500:
+2026/11/27 14:10:09.875 OSPF: [SSJDW-NANMS] Packet 10.0.0.1 [Hello:RECV]: Options on eth1:10.255.0.10 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:10:09.875 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (HelloReceived)
+2026/11/27 14:10:09.875 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (2-WayReceived)
+2026/11/27 14:10:10.901 OSPF: [SSJDW-NANMS] Packet 10.0.0.2 [Hello:RECV]: Options on eth2:10.255.0.26 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:10:10.901 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (HelloReceived)
+2026/11/27 14:10:10.901 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (2-WayReceived)
+2026/11/27 14:10:13.388 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth1:10.255.0.10
+2026/11/27 14:10:13.388 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth2:10.255.0.26
+2026/11/27 14:10:13.388 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36128, off 0, len 68, interface eth1, mtu 1500:
+2026/11/27 14:10:13.388 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36129, off 0, len 68, interface eth2, mtu 1500:
+2026/11/27 14:10:19.876 OSPF: [SSJDW-NANMS] Packet 10.0.0.1 [Hello:RECV]: Options on eth1:10.255.0.10 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:10:19.876 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (HelloReceived)
+2026/11/27 14:10:19.876 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (2-WayReceived)
+2026/11/27 14:10:20.902 OSPF: [SSJDW-NANMS] Packet 10.0.0.2 [Hello:RECV]: Options on eth2:10.255.0.26 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:10:20.902 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (HelloReceived)
+2026/11/27 14:10:20.902 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (2-WayReceived)
+2026/11/27 14:10:23.388 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth1:10.255.0.10
+2026/11/27 14:10:23.389 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth2:10.255.0.26
+2026/11/27 14:10:23.389 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36130, off 0, len 68, interface eth1, mtu 1500:
+2026/11/27 14:10:23.389 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36131, off 0, len 68, interface eth2, mtu 1500:
+2026/11/27 14:10:23.773 OSPF: [NVWQG-0MJEV] LSA[Type1:10.0.0.1]: 0x74f4387de880 new LSA created with Link State Update
+2026/11/27 14:10:23.773 OSPF: [GAG1P-PT9JG] default:LSA[Flooding]: start, NBR 10.0.0.1 (Full), cur(0x74f4387dec70), New-LSA[Type1,id(10.0.0.1),ar(10.0.0.1)]
+2026/11/27 14:10:23.773 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int lo:10.0.0.12 (default), INBR(10.0.0.1), LSA[Type1,id(10.0.0.1),ar(10.0.0.1)] AGE 1
+2026/11/27 14:10:23.773 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth1:10.255.0.10 (default), INBR(10.0.0.1), LSA[Type1,id(10.0.0.1),ar(10.0.0.1)] AGE 1
+2026/11/27 14:10:23.773 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.1 via eth1:10.255.0.10 (default), state: Full
+2026/11/27 14:10:23.773 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth1:10.255.0.10 (default), state: 2-Way
+2026/11/27 14:10:23.773 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth2:10.255.0.26 (default), INBR(10.0.0.1), LSA[Type1,id(10.0.0.1),ar(10.0.0.1)] AGE 1
+2026/11/27 14:10:23.773 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.2 via eth2:10.255.0.26 (default), state: Full
+2026/11/27 14:10:23.773 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth2:10.255.0.26 (default), state: 2-Way
+2026/11/27 14:10:23.773 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.10:10.10.10.3 (default), INBR(10.0.0.1), LSA[Type1,id(10.0.0.1),ar(10.0.0.1)] AGE 1
+2026/11/27 14:10:23.773 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.10:10.10.10.3 (default), state: 2-Way
+2026/11/27 14:10:23.773 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.20:10.10.20.3 (default), INBR(10.0.0.1), LSA[Type1,id(10.0.0.1),ar(10.0.0.1)] AGE 1
+2026/11/27 14:10:23.773 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.20:10.10.20.3 (default), state: 2-Way
+2026/11/27 14:10:23.773 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.30:10.10.30.3 (default), INBR(10.0.0.1), LSA[Type1,id(10.0.0.1),ar(10.0.0.1)] AGE 1
+2026/11/27 14:10:23.773 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.30:10.10.30.3 (default), state: 2-Way
+2026/11/27 14:10:23.773 OSPF: [PVPND-T24T8] ospf_flood_through_interface: considering int eth0.40:10.10.40.3 (default), INBR(10.0.0.1), LSA[Type1,id(10.0.0.1),ar(10.0.0.1)] AGE 1
+2026/11/27 14:10:23.773 OSPF: [RRFCS-M7Y2A] ospf_flood_through_interface: considering nbr 10.0.0.12 via eth0.40:10.10.40.3 (default), state: 2-Way
+2026/11/27 14:10:23.773 OSPF: [T49CC-ZS33K] ospf_lsa_maxage_delete: lsa Type1,id(10.0.0.1),ar(10.0.0.1) is not found in maxage db.
+2026/11/27 14:10:23.773 OSPF: [PX5CC-Z46XW] SPF: calculation timer scheduled
+2026/11/27 14:10:23.773 OSPF: [WGFTV-3KM3B] SPF: calculation timer delay = 0 msec
+2026/11/27 14:10:23.773 OSPF: [GYY50-X1B8K] ospf_ls_upd_send_queue_event start
+2026/11/27 14:10:23.773 OSPF: [K6178-QCVRR] listcount = 1, [eth2:10.255.0.26]dst 224.0.0.5
+2026/11/27 14:10:23.773 OSPF: [ND8AK-4ZR1N] ospf_make_ls_upd: Start
+2026/11/27 14:10:23.773 OSPF: [ZX14J-XCW80] ospf_make_ls_upd: List Iteration 0 LSA[Type1,id(10.0.0.1),ar(10.0.0.1)]
+2026/11/27 14:10:23.773 OSPF: [T65F2-7KT5F] ospf_make_ls_upd: Stop
+2026/11/27 14:10:23.773 OSPF: [SYCHD-MANYV] ospf_ls_upd_send_queue_event stop
+2026/11/27 14:10:23.773 OSPF: [P43T9-HM2M6] SPF: Timer (SPF calculation expire)
+2026/11/27 14:10:23.773 OSPF: [S1FG7-WJ415] ospf_spf_calculate: Start: running Dijkstra for area 0.0.0.0
+2026/11/27 14:10:23.773 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.12
+2026/11/27 14:10:23.773 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.12
+2026/11/27 14:10:23.773 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.1
+2026/11/27 14:10:23.773 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.1
+2026/11/27 14:10:23.773 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.12  distance 0 flags 0
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.1  distance 0 flags 0
+2026/11/27 14:10:23.773 OSPF: [NXXE4-PQP43] V->W distance: 10
+2026/11/27 14:10:23.773 OSPF: [ZYVWC-X5FEN] ospf_nexthop_calculation: considering link type:1 link_id:10.0.0.1 link_data:10.255.0.10
+2026/11/27 14:10:23.773 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.12 as parent of 10.0.0.1
+2026/11/27 14:10:23.773 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.2
+2026/11/27 14:10:23.773 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.2
+2026/11/27 14:10:23.773 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.12  distance 0 flags 0
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.2  distance 0 flags 0
+2026/11/27 14:10:23.773 OSPF: [NXXE4-PQP43] V->W distance: 10
+2026/11/27 14:10:23.773 OSPF: [ZYVWC-X5FEN] ospf_nexthop_calculation: considering link type:1 link_id:10.0.0.2 link_data:10.255.0.26
+2026/11/27 14:10:23.773 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.12 as parent of 10.0.0.2
+2026/11/27 14:10:23.773 OSPF: [RMYP3-T3NWD] ospf_intra_add_router: Start
+2026/11/27 14:10:23.773 OSPF: [KDTKZ-EVJMW] ospf_intra_add_router: LS ID: 10.0.0.1
+2026/11/27 14:10:23.773 OSPF: [KPCNN-DPESJ] ospf_intra_add_router: this router is neither ASBR nor ABR, skipping it
+2026/11/27 14:10:23.773 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.1
+2026/11/27 14:10:23.773 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.2
+2026/11/27 14:10:23.773 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.12
+2026/11/27 14:10:23.773 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:10:23.773 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.21
+2026/11/27 14:10:23.773 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.21
+2026/11/27 14:10:23.773 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.1  distance 10 flags 0
+2026/11/27 14:10:23.773 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 4 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.21  distance 0 flags 0
+2026/11/27 14:10:23.773 OSPF: [NXXE4-PQP43] V->W distance: 20
+2026/11/27 14:10:23.773 OSPF: [T1KGD-7A4V9] ospf_nexthop_calculation: Intervening routers, adding parent(s)
+2026/11/27 14:10:23.773 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.1 as parent of 10.0.0.21
+2026/11/27 14:10:23.773 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.22
+2026/11/27 14:10:23.773 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.22
+2026/11/27 14:10:23.773 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.1  distance 10 flags 0
+2026/11/27 14:10:23.773 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 4 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.22  distance 0 flags 0
+2026/11/27 14:10:23.773 OSPF: [NXXE4-PQP43] V->W distance: 20
+2026/11/27 14:10:23.773 OSPF: [T1KGD-7A4V9] ospf_nexthop_calculation: Intervening routers, adding parent(s)
+2026/11/27 14:10:23.773 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.1 as parent of 10.0.0.22
+2026/11/27 14:10:23.773 OSPF: [RMYP3-T3NWD] ospf_intra_add_router: Start
+2026/11/27 14:10:23.773 OSPF: [KDTKZ-EVJMW] ospf_intra_add_router: LS ID: 10.0.0.2
+2026/11/27 14:10:23.773 OSPF: [KPCNN-DPESJ] ospf_intra_add_router: this router is neither ASBR nor ABR, skipping it
+2026/11/27 14:10:23.773 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.2
+2026/11/27 14:10:23.773 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.1
+2026/11/27 14:10:23.773 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:10:23.773 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.11
+2026/11/27 14:10:23.773 OSPF: [GBQRT-FSAQE] ospf_vertex_new: Created Router vertex 10.0.0.11
+2026/11/27 14:10:23.773 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.2  distance 10 flags 0
+2026/11/27 14:10:23.773 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 5 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.11  distance 0 flags 0
+2026/11/27 14:10:23.773 OSPF: [NXXE4-PQP43] V->W distance: 20
+2026/11/27 14:10:23.773 OSPF: [T1KGD-7A4V9] ospf_nexthop_calculation: Intervening routers, adding parent(s)
+2026/11/27 14:10:23.773 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.2 as parent of 10.0.0.11
+2026/11/27 14:10:23.773 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.12
+2026/11/27 14:10:23.773 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:10:23.773 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.21
+2026/11/27 14:10:23.773 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.2  distance 10 flags 0
+2026/11/27 14:10:23.773 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 5 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.21  distance 20 flags 0
+2026/11/27 14:10:23.773 OSPF: [NVPG7-N50C8] parent 10.0.0.1 backlink 1 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:10:23.773 OSPF: [NXXE4-PQP43] V->W distance: 20
+2026/11/27 14:10:23.773 OSPF: [T1KGD-7A4V9] ospf_nexthop_calculation: Intervening routers, adding parent(s)
+2026/11/27 14:10:23.773 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.2 as parent of 10.0.0.21
+2026/11/27 14:10:23.773 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.22
+2026/11/27 14:10:23.773 OSPF: [KJPGV-JXJF5] ospf_nexthop_calculation: Start
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] V (parent): Router vertex 10.0.0.2  distance 10 flags 0
+2026/11/27 14:10:23.773 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 5 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:10:23.773 OSPF: [N0B64-84ZHN] W (dest)  : Router vertex 10.0.0.22  distance 20 flags 0
+2026/11/27 14:10:23.773 OSPF: [NVPG7-N50C8] parent 10.0.0.1 backlink 1 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:10:23.773 OSPF: [NXXE4-PQP43] V->W distance: 20
+2026/11/27 14:10:23.773 OSPF: [T1KGD-7A4V9] ospf_nexthop_calculation: Intervening routers, adding parent(s)
+2026/11/27 14:10:23.773 OSPF: [Q2T6B-4TNP1] ospf_spf_add_parent: Adding 10.0.0.2 as parent of 10.0.0.22
+2026/11/27 14:10:23.773 OSPF: [RMYP3-T3NWD] ospf_intra_add_router: Start
+2026/11/27 14:10:23.773 OSPF: [KDTKZ-EVJMW] ospf_intra_add_router: LS ID: 10.0.0.21
+2026/11/27 14:10:23.774 OSPF: [KPCNN-DPESJ] ospf_intra_add_router: this router is neither ASBR nor ABR, skipping it
+2026/11/27 14:10:23.774 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.21
+2026/11/27 14:10:23.774 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.1
+2026/11/27 14:10:23.774 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:10:23.774 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.2
+2026/11/27 14:10:23.774 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_router: Start
+2026/11/27 14:10:23.774 OSPF: [KDTKZ-EVJMW] ospf_intra_add_router: LS ID: 10.0.0.22
+2026/11/27 14:10:23.774 OSPF: [KPCNN-DPESJ] ospf_intra_add_router: this router is neither ASBR nor ABR, skipping it
+2026/11/27 14:10:23.774 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.22
+2026/11/27 14:10:23.774 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.1
+2026/11/27 14:10:23.774 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:10:23.774 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.2
+2026/11/27 14:10:23.774 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_router: Start
+2026/11/27 14:10:23.774 OSPF: [KDTKZ-EVJMW] ospf_intra_add_router: LS ID: 10.0.0.11
+2026/11/27 14:10:23.774 OSPF: [KPCNN-DPESJ] ospf_intra_add_router: this router is neither ASBR nor ABR, skipping it
+2026/11/27 14:10:23.774 OSPF: [HGJH4-ZNTR6] ospf_spf_next: Next vertex of Router vertex 10.0.0.11
+2026/11/27 14:10:23.774 OSPF: [VE2RF-67E8G] found Router LSA 10.0.0.2
+2026/11/27 14:10:23.774 OSPF: [P4ZB3-JNNHZ] The LSA is already in SPF
+2026/11/27 14:10:23.774 OSPF: [SK0YS-JEEHQ] SPF Result: 0 [R] 10.0.0.12
+2026/11/27 14:10:23.774 OSPF: [SK0YS-JEEHQ] SPF Result: 1 [R] 10.0.0.1
+2026/11/27 14:10:23.774 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfc90 10.255.0.9 1
+2026/11/27 14:10:23.774 OSPF: [SK0YS-JEEHQ] SPF Result: 2 [R] 10.0.0.21
+2026/11/27 14:10:23.774 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfce0 10.255.0.9 1
+2026/11/27 14:10:23.774 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd50 10.255.0.25 3
+2026/11/27 14:10:23.774 OSPF: [SK0YS-JEEHQ] SPF Result: 2 [R] 10.0.0.22
+2026/11/27 14:10:23.774 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd00 10.255.0.9 1
+2026/11/27 14:10:23.774 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd70 10.255.0.25 3
+2026/11/27 14:10:23.774 OSPF: [SK0YS-JEEHQ] SPF Result: 1 [R] 10.0.0.2
+2026/11/27 14:10:23.774 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfcb0 10.255.0.25 3
+2026/11/27 14:10:23.774 OSPF: [SK0YS-JEEHQ] SPF Result: 2 [R] 10.0.0.21
+2026/11/27 14:10:23.774 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfce0 10.255.0.9 1
+2026/11/27 14:10:23.774 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd50 10.255.0.25 3
+2026/11/27 14:10:23.774 OSPF: [SK0YS-JEEHQ] SPF Result: 2 [R] 10.0.0.22
+2026/11/27 14:10:23.774 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd00 10.255.0.9 1
+2026/11/27 14:10:23.774 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd70 10.255.0.25 3
+2026/11/27 14:10:23.774 OSPF: [SK0YS-JEEHQ] SPF Result: 2 [R] 10.0.0.11
+2026/11/27 14:10:23.774 OSPF: [G5AK8-66BHD]  nexthop 0x74f4387dfd30 10.255.0.25 3
+2026/11/27 14:10:23.774 OSPF: [WS1E3-63QTY] ========== OSPF routing table ==========
+2026/11/27 14:10:23.774 OSPF: [X9F7Y-T5KZ8] ========================================
+2026/11/27 14:10:23.774 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:10:23.774 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.12
+2026/11/27 14:10:23.774 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 9 links to process
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.12/32
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 0 = 0
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:10:23.774 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 0
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.8/30
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:10:23.774 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 2
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.24/30
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:10:23.774 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 4
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.10.0/24
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:10:23.774 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 5
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.20.0/24
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:10:23.774 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 6
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.30.0/23
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:10:23.774 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 7
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.40.0/24
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 0 + 10 = 10
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [XB6VP-YXKFF] ospf_intra_add_stub: this network is on this router
+2026/11/27 14:10:23.774 OSPF: [JHQDX-M9R7H] ospf_intra_add_stub: the lsa pos is 8
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.12  distance 0 flags 0
+2026/11/27 14:10:23.774 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.1  distance 10 flags 0
+2026/11/27 14:10:23.774 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.2  distance 10 flags 0
+2026/11/27 14:10:23.774 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:10:23.774 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.1
+2026/11/27 14:10:23.774 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 10 links to process
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.1/32
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 0 = 10
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.0/30
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.4/30
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.8/30
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:10:23.774 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:10:23.774 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.12/30
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.16/30
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.1  distance 10 flags 0
+2026/11/27 14:10:23.774 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 4 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:10:23.774 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.21  distance 20 flags 0
+2026/11/27 14:10:23.774 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.22  distance 20 flags 0
+2026/11/27 14:10:23.774 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:10:23.774 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.21
+2026/11/27 14:10:23.774 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 6 links to process
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.21/32
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 0 = 20
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.12/30
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:10:23.774 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 20
+2026/11/27 14:10:23.774 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.28/30
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.20.100.0/24
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:10:23.774 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.774 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.774 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.774 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.21  distance 20 flags 0
+2026/11/27 14:10:23.774 OSPF: [NVPG7-N50C8] parent 10.0.0.1 backlink 1 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:10:23.774 OSPF: [NVPG7-N50C8] parent 10.0.0.2 backlink 3 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:10:23.774 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:10:23.774 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.22
+2026/11/27 14:10:23.774 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 6 links to process
+2026/11/27 14:10:23.774 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.774 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.22/32
+2026/11/27 14:10:23.774 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 0 = 20
+2026/11/27 14:10:23.775 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.775 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.775 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.16/30
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:10:23.775 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 20
+2026/11/27 14:10:23.775 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.32/30
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:10:23.775 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.775 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.775 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.20.100.0/24
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:10:23.775 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 30
+2026/11/27 14:10:23.775 OSPF: [X04N8-XSKPD] ospf_intra_add_stub: routes are equal, merge
+2026/11/27 14:10:23.775 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.22  distance 20 flags 0
+2026/11/27 14:10:23.775 OSPF: [NVPG7-N50C8] parent 10.0.0.1 backlink 1 nexthop 10.255.0.9 lsa pos 1
+2026/11/27 14:10:23.775 OSPF: [NVPG7-N50C8] parent 10.0.0.2 backlink 3 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:10:23.775 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:10:23.775 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.2
+2026/11/27 14:10:23.775 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 11 links to process
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.2/32
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 0 = 10
+2026/11/27 14:10:23.775 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.775 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.775 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.0/30
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:10:23.775 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 20
+2026/11/27 14:10:23.775 OSPF: [X04N8-XSKPD] ospf_intra_add_stub: routes are equal, merge
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.20/30
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:10:23.775 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.775 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.775 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.24/30
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:10:23.775 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:10:23.775 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.28/30
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:10:23.775 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 30
+2026/11/27 14:10:23.775 OSPF: [RVRDF-RPDNF] ospf_intra_add_stub: new route is better, set it
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.32/30
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 10 + 10 = 20
+2026/11/27 14:10:23.775 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 30
+2026/11/27 14:10:23.775 OSPF: [RVRDF-RPDNF] ospf_intra_add_stub: new route is better, set it
+2026/11/27 14:10:23.775 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.2  distance 10 flags 0
+2026/11/27 14:10:23.775 OSPF: [NVPG7-N50C8] parent 10.0.0.12 backlink 5 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:10:23.775 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.21  distance 20 flags 1
+2026/11/27 14:10:23.775 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.22  distance 20 flags 1
+2026/11/27 14:10:23.775 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.11  distance 20 flags 0
+2026/11/27 14:10:23.775 OSPF: [XQ13G-RT96P] ospf_spf_process_stubs: processing stubs for area 0.0.0.0
+2026/11/27 14:10:23.775 OSPF: [YD6EH-5241W] ospf_spf_process_stubs: processing router LSA, id: 10.0.0.11
+2026/11/27 14:10:23.775 OSPF: [WSZ0V-4F6P1] ospf_spf_process_stubs: we have 7 links to process
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.0.0.11/32
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 0 = 20
+2026/11/27 14:10:23.775 OSPF: [QK7NM-FD67D] ospf_intra_add_stub: installing new route
+2026/11/27 14:10:23.775 OSPF: [NS41N-54MTJ] ospf_intra_add_stub: this network is on remote router
+2026/11/27 14:10:23.775 OSPF: [RX9VN-BSRSB] ospf_intra_add_stub: Stop
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.255.0.20/30
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:10:23.775 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 20
+2026/11/27 14:10:23.775 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.10.0/24
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:10:23.775 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:10:23.775 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.20.0/24
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:10:23.775 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:10:23.775 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.30.0/23
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:10:23.775 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:10:23.775 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:10:23.775 OSPF: [RMYP3-T3NWD] ospf_intra_add_stub: Start
+2026/11/27 14:10:23.775 OSPF: [X2VER-QSG31] ospf_intra_add_stub: processing route to 10.10.40.0/24
+2026/11/27 14:10:23.775 OSPF: [H47GD-RN8CW] ospf_intra_add_stub: calculated cost is 20 + 10 = 30
+2026/11/27 14:10:23.775 OSPF: [HT02G-44K4W] ospf_intra_add_stub: another route to the same prefix found with cost 10
+2026/11/27 14:10:23.775 OSPF: [TF30A-HE5JT] ospf_intra_add_stub: old route is better, exit
+2026/11/27 14:10:23.775 OSPF: [N0B64-84ZHN] ospf_process_stubs(): after examining links:  Router vertex 10.0.0.11  distance 20 flags 0
+2026/11/27 14:10:23.775 OSPF: [NVPG7-N50C8] parent 10.0.0.2 backlink 1 nexthop 10.255.0.25 lsa pos 3
+2026/11/27 14:10:23.775 OSPF: [N0B64-84ZHN] ospf_spf_calculate Router vertex 10.0.0.12  distance 0 flags 0
+2026/11/27 14:10:23.775 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.1  distance 10 flags 1
+2026/11/27 14:10:23.775 OSPF: [N0B64-84ZHN]  child: Router vertex 10.0.0.2  distance 10 flags 1
+2026/11/27 14:10:23.775 OSPF: [MM90D-TJ7JR] ospf_spf_calculate: Stop. 6 vertices
+2026/11/27 14:10:23.775 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.12
+2026/11/27 14:10:23.775 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.1
+2026/11/27 14:10:23.775 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.2
+2026/11/27 14:10:23.775 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.21
+2026/11/27 14:10:23.775 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.22
+2026/11/27 14:10:23.775 OSPF: [SQ30N-DRDS1] ospf_vertex_free: Free Router vertex 10.0.0.11
+2026/11/27 14:10:23.775 OSPF: [JAPQ7-AWTY4] ospf_ia_routing:start
+2026/11/27 14:10:23.775 OSPF: [WYB8H-5T9YS] ospf_ia_routing:not ABR, considering all areas
+2026/11/27 14:10:23.775 OSPF: [JC7WM-A8RFR] Pruning unreachable networks
+2026/11/27 14:10:23.775 OSPF: [Q5QBP-7T7ZK] Pruning unreachable routers
+2026/11/27 14:10:23.775 OSPF: [QT6FN-QCD74] ospf_spf_calculate_schedule_worker: ospf install new route, vrf default id 0 new_table count 39
+2026/11/27 14:10:23.775 OSPF: [V4QH8-NMP5P] Route: Router Routing Table free
+2026/11/27 14:10:23.775 OSPF: [HRX11-4AW3M] SPF Processing Time(usecs): 2056
+2026/11/27 14:10:23.775 OSPF: [PTGD1-YB1H9]             SPF Time: 1996
+2026/11/27 14:10:23.775 OSPF: [J4YGV-BR16C]            InterArea: 9
+2026/11/27 14:10:23.775 OSPF: [HK5RG-M3KT0]                Prune: 11
+2026/11/27 14:10:23.775 OSPF: [ZQD66-8SF2N]         RouteInstall: 26
+2026/11/27 14:10:23.775 OSPF: [GWR1S-5R9KH] Reason(s) for SPF: R
+2026/11/27 14:10:23.775 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36132, off 0, len 192, interface eth2, mtu 1500:
+2026/11/27 14:10:23.775 OSPF: [GP5SX-XSB6D] Link State Update sent to [224.0.0.5] via [eth2:10.255.0.26].
+2026/11/27 14:10:23.776 OSPF: [NVWQG-0MJEV] LSA[Type1:10.0.0.1]: 0x74f4387debe0 new LSA created with Link State Update
+2026/11/27 14:10:23.776 OSPF: [KPJSK-WQXZ5] ospf_lsa_discard() in ospf_ls_upd() point 6: lsa 0x74f4387debe0 Type-1
+2026/11/27 14:10:24.774 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36133, off 0, len 64, interface eth1, mtu 1500:
+2026/11/27 14:10:24.776 OSPF: [RHDX2-GZB1C] SPF Processing Time(usecs): External Routes: 3
+2026/11/27 14:10:29.876 OSPF: [SSJDW-NANMS] Packet 10.0.0.1 [Hello:RECV]: Options on eth1:10.255.0.10 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:10:29.876 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (HelloReceived)
+2026/11/27 14:10:29.876 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (2-WayReceived)
+2026/11/27 14:10:30.903 OSPF: [SSJDW-NANMS] Packet 10.0.0.2 [Hello:RECV]: Options on eth2:10.255.0.26 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:10:30.903 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (HelloReceived)
+2026/11/27 14:10:30.903 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (2-WayReceived)
+2026/11/27 14:10:33.389 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth1:10.255.0.10
+2026/11/27 14:10:33.389 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth2:10.255.0.26
+2026/11/27 14:10:33.389 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36134, off 0, len 68, interface eth1, mtu 1500:
+2026/11/27 14:10:33.389 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36135, off 0, len 68, interface eth2, mtu 1500:
+2026/11/27 14:10:39.880 OSPF: [SSJDW-NANMS] Packet 10.0.0.1 [Hello:RECV]: Options on eth1:10.255.0.10 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:10:39.880 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (HelloReceived)
+2026/11/27 14:10:39.880 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (2-WayReceived)
+2026/11/27 14:10:40.904 OSPF: [SSJDW-NANMS] Packet 10.0.0.2 [Hello:RECV]: Options on eth2:10.255.0.26 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:10:40.904 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (HelloReceived)
+2026/11/27 14:10:40.904 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (2-WayReceived)
+2026/11/27 14:10:43.389 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth1:10.255.0.10
+2026/11/27 14:10:43.389 OSPF: [JM0T4-6WPRP] ospf_make_hello: options: 2, int: eth2:10.255.0.26
+2026/11/27 14:10:43.390 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36136, off 0, len 68, interface eth1, mtu 1500:
+2026/11/27 14:10:43.390 OSPF: [K41K4-M4HP2] ospf_write to 224.0.0.5, id 36137, off 0, len 68, interface eth2, mtu 1500:
+2026/11/27 14:10:49.880 OSPF: [SSJDW-NANMS] Packet 10.0.0.1 [Hello:RECV]: Options on eth1:10.255.0.10 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:10:49.880 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (HelloReceived)
+2026/11/27 14:10:49.880 OSPF: [PBVCE-PQKR1] NSM[eth1:10.255.0.10:10.0.0.1:default]: Full (2-WayReceived)
+2026/11/27 14:10:50.905 OSPF: [SSJDW-NANMS] Packet 10.0.0.2 [Hello:RECV]: Options on eth2:10.255.0.26 *|-|-|-|-|-|E|- vrf default
+2026/11/27 14:10:50.905 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (HelloReceived)
+2026/11/27 14:10:50.905 OSPF: [PBVCE-PQKR1] NSM[eth2:10.255.0.26:10.0.0.2:default]: Full (2-WayReceived)

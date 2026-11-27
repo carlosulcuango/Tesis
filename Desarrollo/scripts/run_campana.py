@@ -23,8 +23,9 @@ verificar.py; si falla (p. ej. D1A detenido tras cortar una E3), se rearranca el
 E4a: si meta.json dice recuperacion_analizada = false, recuperacion_valida no cuenta para la validez.
 Parada: si verificar.py falla en dos ejecuciones seguidas (antes de inyectar o en la recuperación), la campaña se
 detiene y lo deja escrito en campana.log y estado.json.
-Manifiesto (decisión del usuario, 27/11/2026): al terminar o detenerse, regenera data/raw/manifiesto_capturas.sha256
-(manifiesto_capturas.py) y comprueba las capturas de sus ejecuciones contra él (estado.json → «manifiesto»).
+Manifiesto (decisiones del usuario, 27/11/2026): al terminar, al detenerse, al interrumpirla con Ctrl+C y al
+relanzarla, regenera data/raw/manifiesto_capturas.sha256 (manifiesto_capturas.py) y comprueba las capturas de sus
+ejecuciones contra él (estado.json → «manifiesto»).
 """
 import hashlib
 import json
@@ -212,7 +213,9 @@ class Campana:
             reg["carpetas_marcadas"] = self.marcar_carpeta_interrumpida(reg, comb) if comb else []
             self.interrumpida()
         if self.relanzada:
-            # relanzamiento: el modelo puede haber quedado a medias (p. ej. D1A detenido tras cortar una E3)
+            # relanzamiento: el manifiesto recoge las capturas de lo hecho antes (decisión del usuario, 27/11/2026)
+            self.manifiesto()
+            # el modelo puede haber quedado a medias (p. ej. D1A detenido tras cortar una E3)
             if not self.modelo_listo():
                 return 3
         total = sum(c["n"] for c in combs)
@@ -302,6 +305,10 @@ def main():
                 c.hijo.send_signal(signal.SIGTERM)
                 c.hijo.wait(timeout=60)
         c.escribir("Ctrl+C: campaña interrumpida; al relanzarla sigue desde la última ejecución terminada")
+        try:
+            c.manifiesto()       # también al interrumpir (decisión del usuario, 27/11/2026)
+        except BaseException as e:
+            c.escribir("manifiesto NO regenerado tras Ctrl+C: %r (se regenera al relanzar)" % (e,))
         sys.exit(130)
 
 
