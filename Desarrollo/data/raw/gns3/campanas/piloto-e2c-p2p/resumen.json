@@ -1,0 +1,123 @@
+{
+ "campana": "data/raw/gns3/campanas/piloto-e2c-p2p",
+ "duracion_total_s": 290.0,
+ "ejecuciones": 1,
+ "validas": 1,
+ "repetidas": 0,
+ "detenida": null,
+ "filas": [
+  {
+   "clave": "E2c P0 F-P --k 1000 --fondo-g",
+   "hueco": 1,
+   "intento": 1,
+   "run": "E2c/P0-F-P-k1000/run-10",
+   "estado": "valida",
+   "motivos": [],
+   "duracion_s": 290.0,
+   "cpu_fases_max": {
+    "antes": 59,
+    "falla": 75,
+    "recuperacion": 74
+   },
+   "t_out_ms": {
+    "H20→10.20.100.11": {
+     "falla": 0,
+     "recuperacion": 0
+    },
+    "H20→10.10.20.1": {
+     "falla": 0,
+     "recuperacion": 0
+    },
+    "H10→10.20.100.11": {
+     "falla": 40,
+     "recuperacion": 0
+    }
+   },
+   "vigia_recuperacion": {
+    "umbral_sobre_base": 200,
+    "disparo": false,
+    "pico": [
+     1795786433.64,
+     279.1,
+     "D2A-SW.eth0"
+    ],
+    "exceso_max": {
+     "t": 1795786451.69,
+     "puerto": "AB1.eth2",
+     "exceso_tramas_s": 3.9,
+     "tramas_s": 203.4,
+     "base_tramas_s": 199.4,
+     "fraccion_umbral": 0.02
+    },
+    "primer_exceso": null
+   },
+   "recuperacion_valida": true,
+   "capturas": {
+    "en_meta": 5,
+    "presentes": 5,
+    "en_manifiesto": 5,
+    "sha256_coincide": 5
+   }
+  }
+ ],
+ "combinaciones": {
+  "E2c P0 F-P --k 1000 --fondo-g": {
+   "duracion_s": {
+    "mediana": 290.0,
+    "min": 290.0,
+    "max": 290.0,
+    "n": 1
+   },
+   "t_out_ms": {
+    "H10→10.20.100.11": {
+     "falla": {
+      "mediana": 40,
+      "min": 40,
+      "max": 40,
+      "n": 1
+     },
+     "recuperacion": {
+      "mediana": 0,
+      "min": 0,
+      "max": 0,
+      "n": 1
+     }
+    },
+    "H20→10.10.20.1": {
+     "falla": {
+      "mediana": 0,
+      "min": 0,
+      "max": 0,
+      "n": 1
+     },
+     "recuperacion": {
+      "mediana": 0,
+      "min": 0,
+      "max": 0,
+      "n": 1
+     }
+    },
+    "H20→10.20.100.11": {
+     "falla": {
+      "mediana": 0,
+      "min": 0,
+      "max": 0,
+      "n": 1
+     },
+     "recuperacion": {
+      "mediana": 0,
+      "min": 0,
+      "max": 0,
+      "n": 1
+     }
+    }
+   },
+   "cpu_max_%": {
+    "antes": 59,
+    "falla": 75,
+    "recuperacion": 74
+   },
+   "vigia_recuperacion_disparos": 0
+  }
+ }
+}

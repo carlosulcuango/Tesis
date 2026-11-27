@@ -55,7 +55,10 @@ def frr(nodo, p2p):
               "interface lo", " ip address %s/32" % m.LOOPBACK[nodo], " ip ospf area 0", " ip ospf passive",
               "exit", "!"]
     for a in ifs:
-        lineas += ["interface eth%d" % a, " ip address " + p2p[(nodo, a)], " ip ospf area 0", "exit", "!"]
+        # EL-02 (decisión del usuario, 27/11/2026): tipo de red point-to-point en los 9 enlaces /30, como en el
+        # modelo PT (allí, en broadcast, OSPF se queda en WAITING y no converge). Sin elección de DR/BDR.
+        lineas += ["interface eth%d" % a, " ip address " + p2p[(nodo, a)], " ip ospf area 0",
+                   " ip ospf network point-to-point", "exit", "!"]
     if nodo in m.DIST_R:
         bloque, host = m.DIST_R[nodo]
         for v in (m.VLAN_A if bloque == "A" else m.VLAN_B):

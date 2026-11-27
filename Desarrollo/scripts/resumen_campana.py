@@ -6,7 +6,8 @@ Lee estado.json y el meta.json de cada ejecución y escribe en pantalla:
   - válidas, no válidas y repetidas (intento > 1);
   - T_out de falla y de recuperación por sonda (t_out_preliminar), con mediana y rango por combinación;
   - CPU máxima por fase;
-  - vigía de la recuperación (R-13: > 200 tramas/s sobre la base): disparos, pico (puerto, tramas/s) y exceso;
+  - vigía de la recuperación (R-13: > 200 tramas/s sobre la base): disparos, pico (puerto, tramas/s) y exceso máximo
+    sobre la base (meta.json desde el 27/11/2026);
   - capturas de meta.json frente a los .pcap presentes y frente a data/raw/manifiesto_capturas.sha256.
 """
 import hashlib
@@ -66,7 +67,7 @@ def main():
             v = (m.get("restauracion") or {}).get("vigilancia") or {}
             f["vigia_recuperacion"] = {"umbral_sobre_base": v.get("umbral_bucle_tramas_s"),
                                        "disparo": v.get("bucle_detectado"), "pico": v.get("pico"),
-                                       "primer_exceso": v.get("primer_exceso")}
+                                       "exceso_max": v.get("exceso_max"), "primer_exceso": v.get("primer_exceso")}
             f["recuperacion_valida"] = m.get("recuperacion_valida")
             caps = m.get("capturas") or []
             presentes, en_manif, coinciden = 0, 0, 0
@@ -106,11 +107,13 @@ def main():
     for f in filas:
         vg = f.get("vigia_recuperacion") or {}
         pk = vg.get("pico")
-        print("  %-34s h%d i%d %-24s %-10s %4.0f s  T_out %s  CPU %s  R-13 %s pico %s  capturas %s" % (
+        ex = vg.get("exceso_max")
+        print("  %-34s h%d i%d %-24s %-10s %4.0f s  T_out %s  CPU %s  R-13 %s pico %s exceso máx. %s  capturas %s" % (
             f["clave"][:34], f["hueco"], f["intento"], f["run"], f["estado"], f["duracion_s"] or 0,
-            {s.split("→")[1]: (v["falla"], v["recuperacion"]) for s, v in f.get("t_out_ms", {}).items()},
+            {s: (v["falla"], v["recuperacion"]) for s, v in f.get("t_out_ms", {}).items()},
             f["cpu_fases_max"], "SALTA" if vg.get("disparo") else "no",
-            (pk[2], pk[1]) if pk else None, f.get("capturas")))
+            (pk[2], pk[1]) if pk else None, (ex["puerto"], ex["exceso_tramas_s"]) if ex else "(no registrado)",
+            f.get("capturas")))
     for clave, c in res["combinaciones"].items():
         print("  ·", clave, json.dumps(c, ensure_ascii=False))
 

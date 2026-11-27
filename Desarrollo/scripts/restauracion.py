@@ -99,6 +99,7 @@ class Vigia(threading.Thread):
         self.historia = []                     # [(t, contadores)] de la ventana de la media móvil
         self.media_max = {}                    # puerto -> [media móvil máxima, t]
         self.medias = []                       # [t, media móvil máxima entre puertos, puerto]
+        self.exceso_max = None                 # mayor exceso de una muestra sobre la base de su puerto (27/11/2026)
 
     def _medias(self, y, ty):
         """Media móvil por puerto sobre la ventana: (rx(ty) − rx(t_ref)) / (ty − t_ref), con t_ref la muestra más
@@ -134,6 +135,11 @@ class Vigia(threading.Thread):
                 exceso = {k_: v_ - self.base.get(k_, 0.0) for k_, v_ in tasas.items()}
                 k = max(exceso, key=exceso.get)
                 self.muestras.append([round(ty, 2), round(tasas[k], 1), k])
+                if self.exceso_max is None or exceso[k] > self.exceso_max["exceso_tramas_s"]:
+                    self.exceso_max = {"t": round(ty, 2), "puerto": k, "exceso_tramas_s": round(exceso[k], 1),
+                                       "tramas_s": round(tasas[k], 1), "base_tramas_s": round(self.base.get(k, 0.0), 1),
+                                       "fraccion_umbral": round(exceso[k] / self.umbral, 3)
+                                       if self.umbral not in (0, float("inf")) else None}
                 for p_, e_ in exceso.items():
                     if e_ > self.umbral:
                         tr = self.encima.setdefault(p_, [tx, 0.0])
@@ -170,7 +176,7 @@ class Vigia(threading.Thread):
              "media_movil_s": self.media_movil_s, "tramos_sobre_umbral": tramos,
              "mayor_tramo_s": max((t["duracion_s"] for t in tramos), default=0.0),
              "bucle_detectado": self.bucle is not None,
-             "primer_exceso": self.bucle, "pico": pico, "muestras": len(self.muestras)}
+             "primer_exceso": self.bucle, "pico": pico, "exceso_max": self.exceso_max, "muestras": len(self.muestras)}
         if self.media_movil_s:
             mx = max(self.media_max.items(), key=lambda kv: kv[1][0]) if self.media_max else None
             r["media_movil_max"] = ({"puerto": mx[0], "tramas_s": round(mx[1][0], 1), "t": round(mx[1][1], 2)}

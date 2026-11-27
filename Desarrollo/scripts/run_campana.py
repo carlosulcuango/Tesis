@@ -23,7 +23,10 @@ verificar.py; si falla (p. ej. D1A detenido tras cortar una E3), se rearranca el
 E4a: si meta.json dice recuperacion_analizada = false, recuperacion_valida no cuenta para la validez.
 Parada: si verificar.py falla en dos ejecuciones seguidas (antes de inyectar o en la recuperación), la campaña se
 detiene y lo deja escrito en campana.log y estado.json.
+Manifiesto (decisión del usuario, 27/11/2026): al terminar o detenerse, regenera data/raw/manifiesto_capturas.sha256
+(manifiesto_capturas.py) y comprueba las capturas de sus ejecuciones contra él (estado.json → «manifiesto»).
 """
+import hashlib
 import json
 import os
 import re
@@ -36,6 +39,14 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 DESARROLLO = os.path.dirname(AQUI)
 RAIZ = os.path.join(DESARROLLO, "data", "raw", "gns3")
 CPU_MAX = 85
+
+
+def sha256(ruta):
+    h = hashlib.sha256()
+    with open(ruta, "rb") as f:
+        for bloque in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloque)
+    return h.hexdigest()
 
 
 def leer_combinaciones(ruta):
@@ -225,6 +236,7 @@ class Campana:
                         self.estado["detenida"] = "%s: verificar.py falló en dos ejecuciones seguidas" % hora()
                         self.guardar()
                         self.escribir("CAMPAÑA DETENIDA: verificar.py falló en dos ejecuciones seguidas")
+                        self.manifiesto()
                         return 3
                     if reg["valida"]:
                         break
@@ -234,7 +246,44 @@ class Campana:
         self.escribir("campaña terminada: %d ejecuciones (%d válidas, %d no válidas, %d interrumpidas)" % (
             len(hechas), sum(e["valida"] for e in hechas), sum(not e["valida"] for e in hechas),
             sum(e["estado"] == "interrumpida" for e in self.estado["ejecuciones"])))
+        self.manifiesto()
         return 0
+
+    def manifiesto(self):
+        """Al terminar (o detenerse) la campaña: regenera data/raw/manifiesto_capturas.sha256 con
+        manifiesto_capturas.py (decisión del usuario, 27/11/2026) y comprueba que cada .pcap de las ejecuciones de la
+        campaña está en él con el mismo SHA-256. Resultado en estado.json → «manifiesto» y en campana.log."""
+        cmd = [sys.executable, "-I", os.path.join(AQUI, "manifiesto_capturas.py")]
+        p = subprocess.run(cmd, cwd=DESARROLLO, capture_output=True, text=True)
+        reg = {"hora": hora(), "codigo_salida": p.returncode, "salida": (p.stdout + p.stderr).strip()[-300:]}
+        ruta_m = os.path.join(DESARROLLO, "data", "raw", "manifiesto_capturas.sha256")
+        manif = {}
+        if p.returncode == 0 and os.path.exists(ruta_m):
+            for linea in open(ruta_m):
+                if "  " in linea:
+                    h, r = linea.rstrip("\n").split("  ", 1)
+                    manif[r] = h
+        n, faltan, distintas = 0, [], []
+        for e in self.estado["ejecuciones"]:
+            d = os.path.join(RAIZ, e["run"], "capturas") if e.get("run") else None
+            if not d or not os.path.isdir(d):
+                continue
+            for a in sorted(os.listdir(d)):
+                if a.endswith((".pcap", ".pcapng")):
+                    n += 1
+                    rel = os.path.relpath(os.path.join(d, a), DESARROLLO)
+                    if rel not in manif:
+                        faltan.append(rel)
+                    elif sha256(os.path.join(d, a)) != manif[rel]:
+                        distintas.append(rel)
+        reg.update({"capturas_campana": n, "faltan": faltan, "sha256_distinto": distintas,
+                    "ok": p.returncode == 0 and not faltan and not distintas})
+        self.estado["manifiesto"] = reg
+        self.guardar()
+        self.escribir("manifiesto de capturas %s: %s; %d capturas de la campaña, %d fuera, %d con SHA-256 distinto" % (
+            "regenerado" if p.returncode == 0 else "NO regenerado (código %d)" % p.returncode,
+            reg["salida"].splitlines()[-1] if reg["salida"] else "", n, len(faltan), len(distintas)))
+        return reg
 
 
 def main():

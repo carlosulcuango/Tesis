@@ -110,15 +110,28 @@ def rf05(pid):
 
 
 def rf06(pid):
-    """18 adyacencias OSPF Full y ECMP (2 caminos) desde cada Dx-R hacia la red del otro bloque."""
-    full = sum(sh(pid, r, "vtysh -c 'show ip ospf neighbor'").count("Full") for r in m.LOOPBACK)
+    """18 adyacencias OSPF Full, todas point-to-point («Full/-», sin DR/BDR, EL-02 del 27/11/2026), y ECMP
+    (2 caminos) desde cada Dx-R hacia la red del otro bloque."""
+    vec = {r: sh(pid, r, "vtysh -c 'show ip ospf neighbor'") for r in m.LOOPBACK}
+    full = sum(t.count("Full") for t in vec.values())
+    full_p2p = sum(len(re.findall(r"\sFull/-\s", t)) for t in vec.values())
+    con_dr = sum(len(re.findall(r"/(DR|Backup|DROther)\s", t)) for t in vec.values())
+    tipos = {}
+    for r in m.LOOPBACK:
+        js = json.loads(sh(pid, r, "vtysh -c 'show ip ospf interface json'") or "{}")
+        for i, d in js.get("interfaces", {}).items():
+            if i.startswith("eth") and "." not in i:
+                tipos["%s %s" % (r, i)] = d.get("networkType")
+    no_p2p = sorted(k for k, v in tipos.items() if v != "POINTOPOINT")
     ecmp = {}
     for r, (bloque, _) in sorted(m.DIST_R.items()):
         destino = "10.20.100.0/24" if bloque == "A" else "10.10.10.0/24"
         txt = sh(pid, r, "vtysh -c 'show ip route %s'" % destino)
         ecmp[r] = {"destino": destino, "caminos": len(re.findall(r"^\s+\* \S+, via", txt, re.M))}
-    ok = full == 18 and all(v["caminos"] == 2 for v in ecmp.values())
-    return ok, {"ospf_full": full, "ecmp": ecmp}
+    ok = (full == 18 and full_p2p == 18 and con_dr == 0 and len(tipos) == 18 and not no_p2p
+          and all(v["caminos"] == 2 for v in ecmp.values()))
+    return ok, {"ospf_full": full, "ospf_full_p2p": full_p2p, "vecinos_con_dr_bdr": con_dr,
+                "interfaces_p2p": len(tipos) - len(no_p2p), "interfaces_no_p2p": no_p2p, "ecmp": ecmp}
 
 
 def main(salida=None):

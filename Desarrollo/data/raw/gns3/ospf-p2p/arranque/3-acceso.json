@@ -1,0 +1,541 @@
+{
+ "reconexion": {
+  "AA1": {
+   "restauracion": [
+    {
+     "enlaces": [
+      "D1A-SW3-AA10",
+      "D1A-SW4-AA11"
+     ],
+     "interfaces": {
+      "D1A-SW": [
+       "eth3",
+       "eth4"
+      ],
+      "AA1": [
+       "eth0",
+       "eth1"
+      ]
+     },
+     "tipo_extremo": {
+      "D1A-SW": "switch",
+      "AA1": "switch"
+     },
+     "t": {
+      "abajo": 1795786048.0347142,
+      "reactivar": 1795786049.1331575,
+      "arriba": 1795786049.833244
+     }
+    },
+    {
+     "enlaces": [
+      "D2A-SW3-AA12"
+     ],
+     "interfaces": {
+      "D2A-SW": [
+       "eth3"
+      ],
+      "AA1": [
+       "eth2"
+      ]
+     },
+     "tipo_extremo": {
+      "D2A-SW": "switch",
+      "AA1": "switch"
+     },
+     "t": {
+      "abajo": 1795786052.9332767,
+      "reactivar": 1795786054.033488,
+      "arriba": 1795786054.65643
+     }
+    }
+   ],
+   "vigilancia": {
+    "umbral_bucle_tramas_s": 500,
+    "umbral_sobre_base": false,
+    "media_movil_s": 3.0,
+    "tramos_sobre_umbral": [],
+    "mayor_tramo_s": 0.0,
+    "bucle_detectado": false,
+    "primer_exceso": null,
+    "pico": [
+     1795786051.55,
+     11.9,
+     "D2A-SW.eth1"
+    ],
+    "muestras": 26,
+    "media_movil_max": {
+     "puerto": "D2A-SW.eth1",
+     "tramas_s": 6.0,
+     "t": 1795786053.56
+    },
+    "media_movil_max_por_puerto": {
+     "D2A-SW.eth1": 6.0,
+     "AA1.eth0": 6.0,
+     "D1A-SW.eth0": 4.0,
+     "D2B-SW.eth1": 3.0,
+     "D1A-SW.eth3": 3.0,
+     "D2A-SW.eth3": 2.3,
+     "AA1.eth2": 2.0,
+     "D1A-SW.eth4": 1.7,
+     "AA1.eth1": 1.7,
+     "D1B-SW.eth2": 1.3
+    }
+   }
+  },
+  "AA2": {
+   "restauracion": [
+    {
+     "enlaces": [
+      "D1A-SW5-AA20"
+     ],
+     "interfaces": {
+      "D1A-SW": [
+       "eth5"
+      ],
+      "AA2": [
+       "eth0"
+      ]
+     },
+     "tipo_extremo": {
+      "D1A-SW": "switch",
+      "AA2": "switch"
+     },
+     "t": {
+      "abajo": 1795786065.647677,
+      "reactivar": 1795786066.7436075,
+      "arriba": 1795786067.3663363
+     }
+    },
+    {
+     "enlaces": [
+      "D2A-SW4-AA21"
+     ],
+     "interfaces": {
+      "D2A-SW": [
+       "eth4"
+      ],
+      "AA2": [
+       "eth1"
+      ]
+     },
+     "tipo_extremo": {
+      "D2A-SW": "switch",
+      "AA2": "switch"
+     },
+     "t": {
+      "abajo": 1795786070.4658256,
+      "reactivar": 1795786071.5631223,
+      "arriba": 1795786072.186361
+     }
+    }
+   ],
+   "vigilancia": {
+    "umbral_bucle_tramas_s": 500,
+    "umbral_sobre_base": false,
+    "media_movil_s": 3.0,
+    "tramos_sobre_umbral": [],
+    "mayor_tramo_s": 0.0,
+    "bucle_detectado": false,
+    "primer_exceso": null,
+    "pico": [
+     1795786069.67,
+     13.9,
+     "D2A-SW.eth1"
+    ],
+    "muestras": 26,
+    "media_movil_max": {
+     "puerto": "AA1.eth0",
+     "tramas_s": 6.3,
+     "t": 1795786075.7
+    },
+    "media_movil_max_por_puerto": {
+     "AA1.eth0": 6.3,
+     "D2A-SW.eth1": 6.0,
+     "AA2.eth0": 5.0,
+     "D1A-SW.eth0": 4.0,
+     "AA1.eth2": 3.6,
+     "D1A-SW.eth5": 3.3,
+     "D2B-SW.eth1": 3.0,
+     "D2A-SW.eth4": 2.3,
+     "AA2.eth1": 2.3,
+     "D1A-SW.eth1": 1.7
+    }
+   }
+  },
+  "AA3": {
+   "restauracion": [
+    {
+     "enlaces": [
+      "D1A-SW6-AA30"
+     ],
+     "interfaces": {
+      "D1A-SW": [
+       "eth6"
+      ],
+      "AA3": [
+       "eth0"
+      ]
+     },
+     "tipo_extremo": {
+      "D1A-SW": "switch",
+      "AA3": "switch"
+     },
+     "t": {
+      "abajo": 1795786083.1883464,
+      "reactivar": 1795786084.2792356,
+      "arriba": 1795786084.9012127
+     }
+    },
+    {
+     "enlaces": [
+      "D2A-SW5-AA31"
+     ],
+     "interfaces": {
+      "D2A-SW": [
+       "eth5"
+      ],
+      "AA3": [
+       "eth1"
+      ]
+     },
+     "tipo_extremo": {
+      "D2A-SW": "switch",
+      "AA3": "switch"
+     },
+     "t": {
+      "abajo": 1795786087.9971707,
+      "reactivar": 1795786089.096192,
+      "arriba": 1795786089.7190404
+     }
+    }
+   ],
+   "vigilancia": {
+    "umbral_bucle_tramas_s": 500,
+    "umbral_sobre_base": false,
+    "media_movil_s": 3.0,
+    "tramos_sobre_umbral": [],
+    "mayor_tramo_s": 0.0,
+    "bucle_detectado": false,
+    "primer_exceso": null,
+    "pico": [
+     1795786086.71,
+     13.9,
+     "AA1.eth0"
+    ],
+    "muestras": 26,
+    "media_movil_max": {
+     "puerto": "AA1.eth0",
+     "tramas_s": 7.0,
+     "t": 1795786087.21
+    },
+    "media_movil_max_por_puerto": {
+     "AA1.eth0": 7.0,
+     "D2A-SW.eth1": 6.6,
+     "AA2.eth0": 6.0,
+     "AA1.eth2": 6.0,
+     "AA3.eth0": 5.3,
+     "D1A-SW.eth0": 4.0,
+     "D1A-SW.eth6": 3.0,
+     "D2A-SW.eth5": 2.7,
+     "D2B-SW.eth1": 2.7,
+     "AA3.eth1": 2.0
+    }
+   }
+  },
+  "AB1": {
+   "restauracion": [
+    {
+     "enlaces": [
+      "D1B-SW3-AB10"
+     ],
+     "interfaces": {
+      "D1B-SW": [
+       "eth3"
+      ],
+      "AB1": [
+       "eth0"
+      ]
+     },
+     "tipo_extremo": {
+      "D1B-SW": "switch",
+      "AB1": "switch"
+     },
+     "t": {
+      "abajo": 1795786100.7528033,
+      "reactivar": 1795786101.8459759,
+      "arriba": 1795786102.4687517
+     }
+    },
+    {
+     "enlaces": [
+      "D2B-SW3-AB11"
+     ],
+     "interfaces": {
+      "D2B-SW": [
+       "eth3"
+      ],
+      "AB1": [
+       "eth1"
+      ]
+     },
+     "tipo_extremo": {
+      "D2B-SW": "switch",
+      "AB1": "switch"
+     },
+     "t": {
+      "abajo": 1795786105.570539,
+      "reactivar": 1795786106.6727357,
+      "arriba": 1795786107.2955673
+     }
+    }
+   ],
+   "vigilancia": {
+    "umbral_bucle_tramas_s": 500,
+    "umbral_sobre_base": false,
+    "media_movil_s": 3.0,
+    "tramos_sobre_umbral": [],
+    "mayor_tramo_s": 0.0,
+    "bucle_detectado": false,
+    "primer_exceso": null,
+    "pico": [
+     1795786102.76,
+     11.9,
+     "AA2.eth1"
+    ],
+    "muestras": 26,
+    "media_movil_max": {
+     "puerto": "D2A-SW.eth1",
+     "tramas_s": 7.3,
+     "t": 1795786108.29
+    },
+    "media_movil_max_por_puerto": {
+     "D2A-SW.eth1": 7.3,
+     "AA1.eth0": 7.3,
+     "AA2.eth0": 6.3,
+     "AA3.eth0": 6.3,
+     "AA1.eth2": 6.3,
+     "AA2.eth1": 6.3,
+     "D1A-SW.eth0": 5.6,
+     "D2B-SW.eth1": 3.6,
+     "AB1.eth0": 3.3,
+     "D1B-SW.eth3": 3.0
+    }
+   }
+  }
+ },
+ "AA1": {
+  "acceso": {
+   "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       po1\n  root-path-cost  3\n\nBridge ID:\n  stp-priority    32768\n  stp-system-id   0a:0f:41:7f:d6:40\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth3       Designated Forwarding 2000     128.4\n  po1        Root       Forwarding 3        128.1\n  eth4       Designated Forwarding 2000     128.2\n  eth2       Alternate  Discarding 4        128.3",
+   "puertos": "eth2\neth3\neth4\npo1",
+   "costes": "eth2 \"4\"\neth3\neth4\npo1 \"3\"",
+   "bonds": {
+    "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:c0:d8:25:00\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:44:df:73:03\n\nSlave Interface: eth0\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:c0:d8:25:00\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:c0:d8:25:00\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:03\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:c0:d8:25:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:c0:d8:25:00\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:03\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+   },
+   "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth0 eth1",
+   "campus_bonds_log": "2026-11-27T12:19:49+00:00 po1 <- eth0 eth1\n2026-11-27T12:19:56+00:00 po1 <- eth0 eth1\n2026-11-27T13:26:17+00:00 po1 <- eth0 eth1\n2026-11-27T13:26:18+00:00 po1 <- eth0 eth1\n2026-11-27T13:26:25+00:00 po1 <- eth0 eth1"
+  },
+  "distribucion": {
+   "D1A-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  This bridge is the root\n\nBridge ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth0       Designated Forwarding 4        128.4\n  po1        Designated Forwarding 3        128.1\n  eth5       Designated Forwarding 4        128.5\n  eth6       Designated Forwarding 4        128.2\n  po2        Designated Forwarding 3        128.3",
+    "puertos": "eth0\neth5\neth6\npo1\npo2",
+    "costes": "eth0 \"4\"\neth5 \"4\"\neth6 \"4\"\npo1 \"3\"\npo2 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:44:df:73:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:a9:08:78:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63",
+     "po2": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:44:df:73:03\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:c0:d8:25:00\n\nSlave Interface: eth3\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:03\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:03\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:c0:d8:25:00\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth4\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:04\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:03\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:c0:d8:25:00\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2\npo2 eth3 eth4",
+    "campus_bonds_log": "2026-11-27T13:25:30+00:00 po2 <- eth3 eth4\n2026-11-27T13:25:31+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:31+00:00 po2 <- eth3 eth4\n2026-11-27T13:25:39+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:39+00:00 po2 <- eth3 eth4"
+   },
+   "D2A-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       po1\n  root-path-cost  3\n\nBridge ID:\n  stp-priority    8192\n  stp-system-id   96:f2:f0:fc:e8:4d\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth0       Designated Forwarding 4        128.4\n  po1        Root       Forwarding 3        128.1\n  eth3       Designated Discarding 4        128.5\n  eth5       Designated Forwarding 4        128.2\n  eth4       Designated Forwarding 4        128.3",
+    "puertos": "eth0\neth3\neth4\neth5\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\neth4 \"4\"\neth5 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:a9:08:78:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:44:df:73:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:a9:08:78:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:a9:08:78:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:14+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:22+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:42+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:43+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:51+00:00 po1 <- eth1 eth2"
+   },
+   "D1B-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  This bridge is the root\n\nBridge ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  po1        Designated Forwarding 3        128.1\n  eth0       Designated Forwarding 4        128.2\n  eth3       Designated Forwarding 4        128.3",
+    "puertos": "eth0\neth3\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:27:7c:c2:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:b8:54:e3:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:27:7c:c2:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:27:7c:c2:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:26+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:34+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:54+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:55+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:02+00:00 po1 <- eth1 eth2"
+   },
+   "D2B-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       po1\n  root-path-cost  3\n\nBridge ID:\n  stp-priority    8192\n  stp-system-id   82:fd:74:e5:ef:41\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  po1        Root       Forwarding 3        128.1\n  eth0       Designated Forwarding 4        128.2\n  eth3       Designated Forwarding 4        128.3",
+    "puertos": "eth0\neth3\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:b8:54:e3:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:27:7c:c2:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:b8:54:e3:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 0\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:b8:54:e3:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 0\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:38+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:45+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:05+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:06+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:14+00:00 po1 <- eth1 eth2"
+   }
+  }
+ },
+ "AA2": {
+  "acceso": {
+   "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       eth0\n  root-path-cost  4\n\nBridge ID:\n  stp-priority    32768\n  stp-system-id   76:05:17:1b:40:4e\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth0       Root       Forwarding 4        128.1\n  eth2       Designated Forwarding 2000     128.2\n  eth1       Alternate  Discarding 4        128.3",
+   "puertos": "eth0\neth1\neth2",
+   "costes": "eth0 \"4\"\neth1 \"4\"\neth2",
+   "bonds": {},
+   "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.",
+   "campus_bonds_log": ""
+  },
+  "distribucion": {
+   "D1A-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  This bridge is the root\n\nBridge ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth0       Designated Forwarding 4        128.4\n  po1        Designated Forwarding 3        128.1\n  eth5       Designated Forwarding 4        128.5\n  eth6       Designated Forwarding 4        128.2\n  po2        Designated Forwarding 3        128.3",
+    "puertos": "eth0\neth5\neth6\npo1\npo2",
+    "costes": "eth0 \"4\"\neth5 \"4\"\neth6 \"4\"\npo1 \"3\"\npo2 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:44:df:73:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:a9:08:78:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63",
+     "po2": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:44:df:73:03\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:c0:d8:25:00\n\nSlave Interface: eth3\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:03\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:03\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:c0:d8:25:00\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth4\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:04\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:03\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:c0:d8:25:00\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2\npo2 eth3 eth4",
+    "campus_bonds_log": "2026-11-27T13:25:30+00:00 po2 <- eth3 eth4\n2026-11-27T13:25:31+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:31+00:00 po2 <- eth3 eth4\n2026-11-27T13:25:39+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:39+00:00 po2 <- eth3 eth4"
+   },
+   "D2A-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       po1\n  root-path-cost  3\n\nBridge ID:\n  stp-priority    8192\n  stp-system-id   96:f2:f0:fc:e8:4d\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth0       Designated Forwarding 4        128.4\n  po1        Root       Forwarding 3        128.1\n  eth3       Designated Forwarding 4        128.5\n  eth5       Designated Forwarding 4        128.2\n  eth4       Designated Discarding 4        128.3",
+    "puertos": "eth0\neth3\neth4\neth5\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\neth4 \"4\"\neth5 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:a9:08:78:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:44:df:73:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:a9:08:78:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:a9:08:78:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:14+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:22+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:42+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:43+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:51+00:00 po1 <- eth1 eth2"
+   },
+   "D1B-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  This bridge is the root\n\nBridge ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  po1        Designated Forwarding 3        128.1\n  eth0       Designated Forwarding 4        128.2\n  eth3       Designated Forwarding 4        128.3",
+    "puertos": "eth0\neth3\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:27:7c:c2:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:b8:54:e3:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:27:7c:c2:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:27:7c:c2:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:26+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:34+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:54+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:55+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:02+00:00 po1 <- eth1 eth2"
+   },
+   "D2B-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       po1\n  root-path-cost  3\n\nBridge ID:\n  stp-priority    8192\n  stp-system-id   82:fd:74:e5:ef:41\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  po1        Root       Forwarding 3        128.1\n  eth0       Designated Forwarding 4        128.2\n  eth3       Designated Forwarding 4        128.3",
+    "puertos": "eth0\neth3\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:b8:54:e3:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:27:7c:c2:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:b8:54:e3:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 0\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:b8:54:e3:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 0\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:38+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:45+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:05+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:06+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:14+00:00 po1 <- eth1 eth2"
+   }
+  }
+ },
+ "AA3": {
+  "acceso": {
+   "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       eth0\n  root-path-cost  4\n\nBridge ID:\n  stp-priority    32768\n  stp-system-id   ce:f2:b5:a2:41:4c\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth0       Root       Forwarding 4        128.1\n  eth2       Designated Forwarding 2000     128.2\n  eth1       Alternate  Discarding 4        128.3",
+   "puertos": "eth0\neth1\neth2",
+   "costes": "eth0 \"4\"\neth1 \"4\"\neth2",
+   "bonds": {},
+   "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.",
+   "campus_bonds_log": ""
+  },
+  "distribucion": {
+   "D1A-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  This bridge is the root\n\nBridge ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth0       Designated Forwarding 4        128.4\n  po1        Designated Forwarding 3        128.1\n  eth5       Designated Forwarding 4        128.5\n  eth6       Designated Forwarding 4        128.2\n  po2        Designated Forwarding 3        128.3",
+    "puertos": "eth0\neth5\neth6\npo1\npo2",
+    "costes": "eth0 \"4\"\neth5 \"4\"\neth6 \"4\"\npo1 \"3\"\npo2 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:44:df:73:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:a9:08:78:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63",
+     "po2": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:44:df:73:03\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:c0:d8:25:00\n\nSlave Interface: eth3\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:03\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:03\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:c0:d8:25:00\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth4\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:04\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: monitoring\nPartner Churn State: monitoring\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:03\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:c0:d8:25:00\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2\npo2 eth3 eth4",
+    "campus_bonds_log": "2026-11-27T13:25:30+00:00 po2 <- eth3 eth4\n2026-11-27T13:25:31+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:31+00:00 po2 <- eth3 eth4\n2026-11-27T13:25:39+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:39+00:00 po2 <- eth3 eth4"
+   },
+   "D2A-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       po1\n  root-path-cost  3\n\nBridge ID:\n  stp-priority    8192\n  stp-system-id   96:f2:f0:fc:e8:4d\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth0       Designated Forwarding 4        128.4\n  po1        Root       Forwarding 3        128.1\n  eth3       Designated Forwarding 4        128.5\n  eth5       Designated Discarding 4        128.2\n  eth4       Designated Forwarding 4        128.3",
+    "puertos": "eth0\neth3\neth4\neth5\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\neth4 \"4\"\neth5 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:a9:08:78:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:44:df:73:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:a9:08:78:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:a9:08:78:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:14+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:22+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:42+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:43+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:51+00:00 po1 <- eth1 eth2"
+   },
+   "D1B-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  This bridge is the root\n\nBridge ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  po1        Designated Forwarding 3        128.1\n  eth0       Designated Forwarding 4        128.2\n  eth3       Designated Forwarding 4        128.3",
+    "puertos": "eth0\neth3\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:27:7c:c2:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:b8:54:e3:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:27:7c:c2:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:27:7c:c2:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:26+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:34+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:54+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:55+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:02+00:00 po1 <- eth1 eth2"
+   },
+   "D2B-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       po1\n  root-path-cost  3\n\nBridge ID:\n  stp-priority    8192\n  stp-system-id   82:fd:74:e5:ef:41\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  po1        Root       Forwarding 3        128.1\n  eth0       Designated Forwarding 4        128.2\n  eth3       Designated Forwarding 4        128.3",
+    "puertos": "eth0\neth3\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:b8:54:e3:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:27:7c:c2:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:b8:54:e3:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 0\nPartner Churned Count: 0\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:b8:54:e3:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 0\nPartner Churned Count: 0\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:38+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:45+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:05+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:06+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:14+00:00 po1 <- eth1 eth2"
+   }
+  }
+ },
+ "AB1": {
+  "acceso": {
+   "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       eth0\n  root-path-cost  4\n\nBridge ID:\n  stp-priority    32768\n  stp-system-id   72:6e:81:5a:2f:4c\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth1       Alternate  Discarding 4        128.4\n  eth0       Root       Forwarding 4        128.1\n  eth3       Designated Forwarding 2000     128.2\n  eth2       Designated Forwarding 2000     128.3",
+   "puertos": "eth0\neth1\neth2\neth3",
+   "costes": "eth0 \"4\"\neth1 \"4\"\neth2\neth3",
+   "bonds": {},
+   "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.",
+   "campus_bonds_log": ""
+  },
+  "distribucion": {
+   "D1A-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  This bridge is the root\n\nBridge ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth0       Designated Forwarding 4        128.4\n  po1        Designated Forwarding 3        128.1\n  eth5       Designated Forwarding 4        128.5\n  eth6       Designated Forwarding 4        128.2\n  po2        Designated Forwarding 3        128.3",
+    "puertos": "eth0\neth5\neth6\npo1\npo2",
+    "costes": "eth0 \"4\"\neth5 \"4\"\neth6 \"4\"\npo1 \"3\"\npo2 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:44:df:73:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:a9:08:78:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63",
+     "po2": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:44:df:73:03\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:c0:d8:25:00\n\nSlave Interface: eth3\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:03\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:03\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:c0:d8:25:00\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth4\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:44:df:73:04\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:03\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:c0:d8:25:00\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2\npo2 eth3 eth4",
+    "campus_bonds_log": "2026-11-27T13:25:30+00:00 po2 <- eth3 eth4\n2026-11-27T13:25:31+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:31+00:00 po2 <- eth3 eth4\n2026-11-27T13:25:39+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:39+00:00 po2 <- eth3 eth4"
+   },
+   "D2A-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   f2:ef:36:93:03:42\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       po1\n  root-path-cost  3\n\nBridge ID:\n  stp-priority    8192\n  stp-system-id   96:f2:f0:fc:e8:4d\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  eth0       Designated Forwarding 4        128.4\n  po1        Root       Forwarding 3        128.1\n  eth3       Designated Forwarding 4        128.5\n  eth5       Designated Forwarding 4        128.2\n  eth4       Designated Forwarding 4        128.3",
+    "puertos": "eth0\neth3\neth4\neth5\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\neth4 \"4\"\neth5 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:a9:08:78:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:44:df:73:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:a9:08:78:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:a9:08:78:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:a9:08:78:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:44:df:73:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:14+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:22+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:42+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:43+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:51+00:00 po1 <- eth1 eth2"
+   },
+   "D1B-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  This bridge is the root\n\nBridge ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  po1        Designated Forwarding 3        128.1\n  eth0       Designated Forwarding 4        128.2\n  eth3       Designated Forwarding 4        128.3",
+    "puertos": "eth0\neth3\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:27:7c:c2:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:b8:54:e3:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:27:7c:c2:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 0\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:27:7c:c2:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 1\nPartner Churned Count: 1\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:26+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:34+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:54+00:00 po1 <- eth1 eth2\n2026-11-27T13:25:55+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:02+00:00 po1 <- eth1 eth2"
+   },
+   "D2B-SW": {
+    "rstp": "---- br0 ----\nRoot ID:\n  stp-priority    4096\n  stp-system-id   ae:2d:51:b0:38:45\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n  root-port       po1\n  root-path-cost  3\n\nBridge ID:\n  stp-priority    8192\n  stp-system-id   82:fd:74:e5:ef:41\n  stp-hello-time  2s\n  stp-max-age     20s\n  stp-fwd-delay   15s\n\n  Interface  Role       State      Cost     Pri.Nbr \n  ---------- ---------- ---------- -------- -------\n  po1        Root       Forwarding 3        128.1\n  eth0       Designated Forwarding 4        128.2\n  eth3       Designated Discarding 4        128.3",
+    "puertos": "eth0\neth3\npo1",
+    "costes": "eth0 \"4\"\neth3 \"4\"\npo1 \"3\"",
+    "bonds": {
+     "po1": "Ethernet Channel Bonding Driver: v7.0.0-44-generic\n\nBonding Mode: IEEE 802.3ad Dynamic link aggregation\nTransmit Hash Policy: layer3+4 (1)\nMII Status: up\nMII Polling Interval (ms): 100\nUp Delay (ms): 0\nDown Delay (ms): 0\nPeer Notification Delay (ms): 0\n\n802.3ad info\nLACP active: on\nLACP rate: fast\nMin links: 0\nAggregator selection policy (ad_select): stable\nSystem priority: 65535\nSystem MAC address: 02:42:b8:54:e3:01\nActive Aggregator Info:\n\tAggregator ID: 1\n\tNumber of ports: 2\n\tActor Key: 15\n\tPartner Key: 15\n\tPartner Mac Address: 02:42:27:7c:c2:01\n\nSlave Interface: eth1\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:b8:54:e3:01\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 0\nPartner Churned Count: 0\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    port key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    oper key: 15\n    port priority: 255\n    port number: 1\n    port state: 63\n\nSlave Interface: eth2\nMII Status: up\nSpeed: 10000 Mbps\nDuplex: full\nLink Failure Count: 1\nPermanent HW addr: 02:42:b8:54:e3:02\nSlave queue ID: 0\nAggregator ID: 1\nActor Churn State: none\nPartner Churn State: none\nActor Churned Count: 0\nPartner Churned Count: 0\ndetails actor lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:b8:54:e3:01\n    port key: 15\n    port priority: 255\n    port number: 2\n    port state: 63\ndetails partner lacp pdu:\n    system priority: 65535\n    system mac address: 02:42:27:7c:c2:01\n    oper key: 15\n    port priority: 255\n    port number: 2\n    port state: 63"
+    },
+    "bonds_conf": "# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al arrancar el contenedor.\npo1 eth1 eth2",
+    "campus_bonds_log": "2026-11-27T12:19:38+00:00 po1 <- eth1 eth2\n2026-11-27T12:19:45+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:05+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:06+00:00 po1 <- eth1 eth2\n2026-11-27T13:26:14+00:00 po1 <- eth1 eth2"
+   }
+  }
+ }
+}
