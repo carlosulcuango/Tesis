@@ -1,0 +1,11 @@
+# Piloto del resto de la matriz en modo campaña (30/11/2026), n = 2 por combinación.
+# Mismas condiciones que la campaña real: k = 1:1000 y fondo G/k del Tema 1, sin filtros de retardo.
+# P1 F-P: E2b, E2c y E3
+E2b P1 F-P 2 --k 1000 --fondo-g
+E2c P1 F-P 2 --k 1000 --fondo-g
+E3  P1 F-P 2 --k 1000 --fondo-g
+# P0 F-S: E2b y E2c
+E2b P0 F-S 2 --k 1000 --fondo-g
+E2c P0 F-S 2 --k 1000 --fondo-g
+# E4a P0 F-P: vuelta al estado base por etapas (restauracion_por_etapas, recuperación no analizada)
+E4a P0 F-P 2 --k 1000 --fondo-g

@@ -1,0 +1,225 @@
+### ovs-appctl rstp/show br0
+---- br0 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   f2:ef:36:93:03:42
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  This bridge is the root
+
+Bridge ID:
+  stp-priority    4096
+  stp-system-id   f2:ef:36:93:03:42
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  eth0       Designated Forwarding 4        128.4
+  eth6       Designated Forwarding 4        128.1
+  eth5       Designated Forwarding 4        128.5
+  po1        Designated Forwarding 3        128.2
+  po2        Designated Forwarding 3        128.3
+
+### ovs-ofctl dump-ports br0
+OFPST_PORT reply (xid=0x2): 6 ports
+  port LOCAL: rx pkts=1730, bytes=92007, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=2930, bytes=177156, drop=0, errs=0, coll=0
+  port  4: rx pkts=2591, bytes=372042, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=5715, bytes=610368, drop=0, errs=0, coll=0
+  port  1: rx pkts=16892, bytes=3491735, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=11461, bytes=1997177, drop=0, errs=0, coll=0
+  port  2: rx pkts=3979, bytes=1931340, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=7058, bytes=2801235, drop=3, errs=0, coll=0
+  port  5: rx pkts=1447, bytes=897947, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=4558, bytes=1426331, drop=0, errs=0, coll=0
+  port  3: rx pkts=14133, bytes=4607766, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=20383, bytes=5072711, drop=0, errs=0, coll=0
+
+### ovs-appctl fdb/show br0
+port  VLAN  MAC                Age
+    1   999  02:42:c0:d8:25:02  281
+    3    20  02:42:af:47:14:00  277
+    3   999  02:42:af:47:14:00  248
+    3    40  02:42:af:47:14:00  232
+    3    30  02:42:af:47:14:00  232
+LOCAL     0  f2:ef:36:93:03:42  220
+    1   999  02:42:cb:c5:67:00  170
+    3    10  02:42:af:47:14:00  170
+    1   999  02:42:a9:08:78:01  162
+    1    30  02:42:cb:c5:67:00  138
+    1    40  02:42:cb:c5:67:00   97
+    1    20  02:42:cb:c5:67:00   60
+    5   999  02:42:89:8e:11:00   19
+    1   999  02:42:89:8e:11:01    7
+    1   999  02:42:b7:7e:da:01    7
+    1    10  02:42:cb:c5:67:00    0
+    5    30  02:42:69:fc:f4:00    0
+    1    20  02:42:92:e9:21:00    0
+    2    10  02:42:9b:d5:0f:00    0
+    3    30  00:00:5e:00:01:1e    0
+    3    40  00:00:5e:00:01:28    0
+    2    40  02:42:20:30:33:00    0
+    3    20  00:00:5e:00:01:14    0
+    3    10  00:00:5e:00:01:0a    0
+
+### /proc/net/bonding/po1
+Ethernet Channel Bonding Driver: v7.0.0-44-generic
+
+Bonding Mode: IEEE 802.3ad Dynamic link aggregation
+Transmit Hash Policy: layer3+4 (1)
+MII Status: up
+MII Polling Interval (ms): 100
+Up Delay (ms): 0
+Down Delay (ms): 0
+Peer Notification Delay (ms): 0
+
+802.3ad info
+LACP active: on
+LACP rate: fast
+Min links: 0
+Aggregator selection policy (ad_select): stable
+System priority: 65535
+System MAC address: 02:42:44:df:73:01
+Active Aggregator Info:
+	Aggregator ID: 1
+	Number of ports: 2
+	Actor Key: 15
+	Partner Key: 15
+	Partner Mac Address: 02:42:a9:08:78:01
+
+Slave Interface: eth1
+MII Status: up
+Speed: 10000 Mbps
+Duplex: full
+Link Failure Count: 1
+Permanent HW addr: 02:42:44:df:73:01
+Slave queue ID: 0
+Aggregator ID: 1
+Actor Churn State: none
+Partner Churn State: none
+Actor Churned Count: 0
+Partner Churned Count: 1
+details actor lacp pdu:
+    system priority: 65535
+    system mac address: 02:42:44:df:73:01
+    port key: 15
+    port priority: 255
+    port number: 1
+    port state: 63
+details partner lacp pdu:
+    system priority: 65535
+    system mac address: 02:42:a9:08:78:01
+    oper key: 15
+    port priority: 255
+    port number: 1
+    port state: 63
+
+Slave Interface: eth2
+MII Status: up
+Speed: 10000 Mbps
+Duplex: full
+Link Failure Count: 1
+Permanent HW addr: 02:42:44:df:73:02
+Slave queue ID: 0
+Aggregator ID: 1
+Actor Churn State: none
+Partner Churn State: none
+Actor Churned Count: 1
+Partner Churned Count: 1
+details actor lacp pdu:
+    system priority: 65535
+    system mac address: 02:42:44:df:73:01
+    port key: 15
+    port priority: 255
+    port number: 2
+    port state: 63
+details partner lacp pdu:
+    system priority: 65535
+    system mac address: 02:42:a9:08:78:01
+    oper key: 15
+    port priority: 255
+    port number: 2
+    port state: 63
+
+### /proc/net/bonding/po2
+Ethernet Channel Bonding Driver: v7.0.0-44-generic
+
+Bonding Mode: IEEE 802.3ad Dynamic link aggregation
+Transmit Hash Policy: layer3+4 (1)
+MII Status: up
+MII Polling Interval (ms): 100
+Up Delay (ms): 0
+Down Delay (ms): 0
+Peer Notification Delay (ms): 0
+
+802.3ad info
+LACP active: on
+LACP rate: fast
+Min links: 0
+Aggregator selection policy (ad_select): stable
+System priority: 65535
+System MAC address: 02:42:44:df:73:03
+Active Aggregator Info:
+	Aggregator ID: 1
+	Number of ports: 2
+	Actor Key: 15
+	Partner Key: 15
+	Partner Mac Address: 02:42:c0:d8:25:00
+
+Slave Interface: eth3
+MII Status: up
+Speed: 10000 Mbps
+Duplex: full
+Link Failure Count: 1
+Permanent HW addr: 02:42:44:df:73:03
+Slave queue ID: 0
+Aggregator ID: 1
+Actor Churn State: none
+Partner Churn State: none
+Actor Churned Count: 0
+Partner Churned Count: 1
+details actor lacp pdu:
+    system priority: 65535
+    system mac address: 02:42:44:df:73:03
+    port key: 15
+    port priority: 255
+    port number: 1
+    port state: 63
+details partner lacp pdu:
+    system priority: 65535
+    system mac address: 02:42:c0:d8:25:00
+    oper key: 15
+    port priority: 255
+    port number: 1
+    port state: 63
+
+Slave Interface: eth4
+MII Status: up
+Speed: 10000 Mbps
+Duplex: full
+Link Failure Count: 1
+Permanent HW addr: 02:42:44:df:73:04
+Slave queue ID: 0
+Aggregator ID: 1
+Actor Churn State: none
+Partner Churn State: none
+Actor Churned Count: 1
+Partner Churned Count: 1
+details actor lacp pdu:
+    system priority: 65535
+    system mac address: 02:42:44:df:73:03
+    port key: 15
+    port priority: 255
+    port number: 2
+    port state: 63
+details partner lacp pdu:
+    system priority: 65535
+    system mac address: 02:42:c0:d8:25:00
+    oper key: 15
+    port priority: 255
+    port number: 2
+    port state: 63
+

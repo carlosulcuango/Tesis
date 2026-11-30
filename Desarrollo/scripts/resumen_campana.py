@@ -6,6 +6,9 @@ Lee estado.json y el meta.json de cada ejecución y escribe en pantalla:
   - válidas, no válidas y repetidas (intento > 1);
   - T_out de falla y de recuperación por sonda (t_out_preliminar), con mediana y rango por combinación;
   - CPU máxima por fase;
+  - E2c (decisión del usuario, 30/11/2026): T_out es la métrica principal (comparable con PT) y el cambio de ruta en
+    C1 de V-02 (v02.por_router.C1.t_ruta_ms, desde t0_evidencia) la complementaria; se muestran las dos, por ejecución
+    y con mediana y rango por combinación, junto con la detección y la FIB de D1A-R;
   - vigía de la recuperación (R-13: > 200 tramas/s sobre la base): disparos, pico (puerto, tramas/s) y exceso máximo
     sobre la base (meta.json desde el 27/11/2026);
   - capturas de meta.json frente a los .pcap presentes y frente a data/raw/manifiesto_capturas.sha256.
@@ -71,6 +74,16 @@ def main():
             f["recuperacion_valida"] = m.get("recuperacion_valida")
             f["sondas"] = [x["host"] + "→" + ",".join(x["destinos"]) for x in m.get("parametros", {}).get("sondas", [])]
             f["vuelta_cruza"] = m.get("vuelta_cruza")
+            if m.get("escenario") == "E2c":
+                pr = (m.get("v02") or {}).get("por_router") or {}
+                c1, d1 = pr.get("C1") or {}, pr.get("D1A-R") or {}
+                cr = [c for c in m.get("cruce_de_la_falla") or [] if "p2p_ida" in (c.get("requisito") or {})]
+                sc = "%s→%s" % (cr[0]["host"], cr[0].get("destino")) if cr else None
+                tc = (m.get("t_out_preliminar") or {}).get(sc) or {}
+                f["v02_e2c"] = {"sonda_cruce": sc, "vuelta_cruza": cr[0].get("vuelta_cruza") if cr else None,
+                                "t_out_cruce_falla_ms": (tc.get("falla") or {}).get("t_out_ms"),
+                                "c1_t_ruta_ms": c1.get("t_ruta_ms"), "c1_ruta_por": c1.get("ruta_por"),
+                                "d1a_t_det_ms": d1.get("t_det_ms"), "d1a_t_fib_ms": d1.get("t_fib_ms")}
             caps = m.get("capturas") or []
             presentes, en_manif, coinciden = 0, 0, 0
             for c in caps:
@@ -101,6 +114,10 @@ def main():
             "cpu_max_%": {fase: max((f["cpu_fases_max"] or {}).get(fase, 0) for f in fs)
                           for fase in ("antes", "falla", "recuperacion")},
             "vigia_recuperacion_disparos": sum(bool((f.get("vigia_recuperacion") or {}).get("disparo")) for f in fs)}
+        if any("v02_e2c" in f for f in fs):
+            res["combinaciones"][clave]["v02_e2c_ms"] = {
+                k: rango([(f.get("v02_e2c") or {}).get(k) for f in fs])
+                for k in ("t_out_cruce_falla_ms", "c1_t_ruta_ms", "d1a_t_det_ms", "d1a_t_fib_ms")}
     if "--json" in sys.argv:
         json.dump(res, open(sys.argv[sys.argv.index("--json") + 1], "w"), indent=1, ensure_ascii=False)
     print("campaña %s: %d ejecuciones, %d válidas, %d repetidas, duración total %.0f s%s" % (
@@ -112,6 +129,11 @@ def main():
         ex = vg.get("exceso_max")
         if f.get("vuelta_cruza") is not None:
             print("    sondas %s · vuelta_cruza %s" % (f["sondas"], f["vuelta_cruza"]))
+        if f.get("v02_e2c"):
+            v = f["v02_e2c"]
+            print("    E2c · T_out de la sonda de cruce %s (principal) %s ms · V-02 C1 cambio de ruta %s ms (complementaria; %s)"
+                  " · D1A-R det/FIB %s/%s ms" % (v["sonda_cruce"], v["t_out_cruce_falla_ms"], v["c1_t_ruta_ms"],
+                                                 v["c1_ruta_por"], v["d1a_t_det_ms"], v["d1a_t_fib_ms"]))
         print("  %-34s h%d i%d %-24s %-10s %4.0f s  T_out %s  CPU %s  R-13 %s pico %s exceso máx. %s  capturas %s" % (
             f["clave"][:34], f["hueco"], f["intento"], f["run"], f["estado"], f["duracion_s"] or 0,
             {s: (v["falla"], v["recuperacion"]) for s, v in f.get("t_out_ms", {}).items()},
