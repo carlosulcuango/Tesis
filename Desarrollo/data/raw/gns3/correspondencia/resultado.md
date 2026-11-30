@@ -1,6 +1,6 @@
 # Matriz de correspondencia (SPEC §7, hito H2): columna GNS3 (30/11/2026)
 
-`docs/correspondencia.md` no está en el repositorio: no existe en local ni en `origin/main` tras `git pull` del 30/11/2026. Por eso la columna PT y la comparación quedan pendientes. Abajo están las 8 filas de la columna GNS3, listas para pasar al documento. La columna «¿Equivalente?» se completará cuando esté la columna PT.
+Al empezar, `docs/correspondencia.md` no estaba en el repositorio. Llegó con el `git pull` del commit `ba48deb` (lado PT) durante el push de esta tarea, y la columna GNS3 y el veredicto ya se pasaron a ese documento. **Resultado:** 7 ítems «Equivalente» y 1 «Divergencia documentada»: el ítem 8, camino host → servidor, por el miembro ECMP elegido. Abajo están los mismos datos, con el detalle de cada salida.
 
 **Cómo se obtuvo:**
 - arranque: `scripts/arranque_por_etapas.py` (`arranque/`, `arranque.log`). Sin bucles; pico de 10 tramas/s;
@@ -8,7 +8,7 @@
 - estado: `scripts/correspondencia_gns3.py` (nuevo). Hay una carpeta por ítem con la salida en bruto de cada nodo y un `resumen.json`;
 - perfil P0, OSPF *point-to-point* (EL‑02), sin conformado ni fondo.
 
-| Ítem | GNS3 (30/11/2026) | PT | ¿Equivalente? | Observación |
+| Ítem | GNS3 (30/11/2026) | PT | ¿Equivalente? (ver `docs/correspondencia.md`) | Observación |
 |---|---|---|---|---|
 | Raíz RSTP por VLAN | **Bloque A: D1A‑SW** (prioridad 4096, `f2:ef:36:93:03:42`). **Bloque B: D1B‑SW** (4096, `ae:2d:51:b0:38:45`). D2x‑SW: 8192. Accesos: 32768. Una sola instancia para todas las VLAN (`1-2-rstp/`) | | | OVS: instancia única · PT: por VLAN (DV‑01) |
 | Puertos alternate/backup en cada acceso | **AA1:** po1 Root (coste 3) · eth2 **Alternate** (4) · eth3, eth4 Designated (hosts). **AA2:** eth0 Root · eth1 **Alternate** · eth2 Designated. **AA3:** eth0 Root · eth1 **Alternate** · eth2 Designated. **AB1:** eth0 Root · eth1 **Alternate** · eth2, eth3 Designated. Ningún puerto Backup (`1-2-rstp/`) | | | Costes fijados por D‑15: agregado 3, enlace 4 |
