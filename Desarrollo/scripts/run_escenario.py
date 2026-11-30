@@ -1271,7 +1271,8 @@ def _ejecucion_medida(pid, esc, metodo, dir_run, fondo_mbps, meta, caps, sondas,
         # 9. restauración y recuperación; base del vigía = máximo por puerto antes de la falla y al final de la falla
         base_rest = {k: max(base.get(k, 0.0), base_falla.get(k, 0.0)) for k in set(base) | set(base_falla)}
         meta["vigia_base_restauracion"] = "máximo por puerto de la base previa y de los últimos 10 s de la falla"
-        vig = rst.Vigia(leer, base=base_rest)
+        # R-13 (30/11/2026): media móvil de 3 s del exceso sobre la base, umbral 200 tramas/s
+        vig = rst.Vigia(leer, base=base_rest, media_movil_s=rst.MEDIA_MOVIL_RECUPERACION_S)
         vig.start()
         instantanea(pid, esc, meta, "restauracion")
         t_rest = time.time()

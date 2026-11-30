@@ -1,0 +1,302 @@
+[
+ {
+  "run": "data/raw/gns3/E3/P1-F-P-k1000/run-01",
+  "t_restauracion_ms": 1796050474593,
+  "vigia_en_linea": {
+   "bucle_detectado": true,
+   "exceso_max": {
+    "t": 1796050505.11,
+    "puerto": "D2A-SW.eth1",
+    "exceso_tramas_s": 234.8,
+    "tramas_s": 246.8,
+    "base_tramas_s": 12.0,
+    "fraccion_umbral": 1.174
+   }
+  },
+  "puertos": {
+   "AA2.eth0": {
+    "captura": "capturas/E3_P1_F-P_run-01_AA2-eth0-entrada.pcap",
+    "sentido": "entrada",
+    "base_tramas_s": 255.2,
+    "ventana_s": 190.0,
+    "muestra_0_5_s": {
+     "exceso_max": -19.2,
+     "tramas_s": 236.0,
+     "t_s": 52.0,
+     "supera_200": false,
+     "primer_disparo": null
+    },
+    "media_movil_3_s": {
+     "exceso_max": -29.9,
+     "tramas_s": 225.3,
+     "t_s": 132.5,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   },
+   "AA2.eth1": {
+    "captura": "capturas/E3_P1_F-P_run-01_AA2-1-D2A-SW4.pcap",
+    "sentido": "entrada (sin origen 02:42:92:e9:21:00 ni destino VMAC)",
+    "base_tramas_s": 229.6,
+    "ventana_s": 186.0,
+    "muestra_0_5_s": {
+     "exceso_max": 104.4,
+     "tramas_s": 334.0,
+     "t_s": 30.5,
+     "supera_200": false,
+     "primer_disparo": null
+    },
+    "media_movil_3_s": {
+     "exceso_max": 13.1,
+     "tramas_s": 242.7,
+     "t_s": 41.5,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   },
+   "D2A-SW.eth1": {
+    "captura": "capturas/E3_P1_F-P_run-01_D2A-SW1-D1A-SW1.pcap",
+    "sentido": "entrada (sin origen 02:42:cb:c5:67:00 ni destino VMAC)",
+    "base_tramas_s": 12.0,
+    "ventana_s": 187.5,
+    "muestra_0_5_s": {
+     "exceso_max": 232.0,
+     "tramas_s": 244.0,
+     "t_s": 30.5,
+     "supera_200": true,
+     "primer_disparo": {
+      "t_respecto_restauracion_s": 30.5,
+      "tramas_s": 244.0
+     }
+    },
+    "media_movil_3_s": {
+     "exceso_max": 150.0,
+     "tramas_s": 162.0,
+     "t_s": 36.0,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   },
+   "D2A-SW.eth2": {
+    "captura": "capturas/E3_P1_F-P_run-01_D2A-SW2-D1A-SW2.pcap",
+    "sentido": "entrada (sin origen 02:42:cb:c5:67:00 ni destino VMAC)",
+    "base_tramas_s": 2.0,
+    "ventana_s": 187.5,
+    "muestra_0_5_s": {
+     "exceso_max": 8.0,
+     "tramas_s": 10.0,
+     "t_s": 1.5,
+     "supera_200": false,
+     "primer_disparo": null
+    },
+    "media_movil_3_s": {
+     "exceso_max": 3.0,
+     "tramas_s": 5.0,
+     "t_s": 7.5,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   }
+  },
+  "veredicto_media_movil": "PASS",
+  "veredicto_muestra": "BUCLE"
+ },
+ {
+  "run": "data/raw/gns3/E3/P1-F-P-k1000/run-02",
+  "t_restauracion_ms": 1796050912958,
+  "vigia_en_linea": {
+   "bucle_detectado": false,
+   "exceso_max": {
+    "t": 1796050947.97,
+    "puerto": "D2A-SW.eth1",
+    "exceso_tramas_s": 161.5,
+    "tramas_s": 173.4,
+    "base_tramas_s": 12.0,
+    "fraccion_umbral": 0.807
+   }
+  },
+  "puertos": {
+   "AA2.eth0": {
+    "captura": "capturas/E3_P1_F-P_run-02_AA2-eth0-entrada.pcap",
+    "sentido": "entrada",
+    "base_tramas_s": 248.9,
+    "ventana_s": 188.0,
+    "muestra_0_5_s": {
+     "exceso_max": -0.9,
+     "tramas_s": 248.0,
+     "t_s": 52.0,
+     "supera_200": false,
+     "primer_disparo": null
+    },
+    "media_movil_3_s": {
+     "exceso_max": -22.9,
+     "tramas_s": 226.0,
+     "t_s": 52.0,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   },
+   "AA2.eth1": {
+    "captura": "capturas/E3_P1_F-P_run-02_AA2-1-D2A-SW4.pcap",
+    "sentido": "entrada (sin origen 02:42:92:e9:21:00 ni destino VMAC)",
+    "base_tramas_s": 229.9,
+    "ventana_s": 185.0,
+    "muestra_0_5_s": {
+     "exceso_max": 16.1,
+     "tramas_s": 246.0,
+     "t_s": 40.0,
+     "supera_200": false,
+     "primer_disparo": null
+    },
+    "media_movil_3_s": {
+     "exceso_max": 12.8,
+     "tramas_s": 242.7,
+     "t_s": 41.0,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   },
+   "D2A-SW.eth1": {
+    "captura": "capturas/E3_P1_F-P_run-02_D2A-SW1-D1A-SW1.pcap",
+    "sentido": "entrada (sin origen 02:42:89:8e:11:01, 02:42:b7:7e:da:01, 02:42:c0:d8:25:02, 02:42:cb:c5:67:00 ni destino VMAC)",
+    "base_tramas_s": 12.0,
+    "ventana_s": 186.0,
+    "muestra_0_5_s": {
+     "exceso_max": 162.0,
+     "tramas_s": 174.0,
+     "t_s": 35.0,
+     "supera_200": false,
+     "primer_disparo": null
+    },
+    "media_movil_3_s": {
+     "exceso_max": 143.0,
+     "tramas_s": 155.0,
+     "t_s": 36.0,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   },
+   "D2A-SW.eth2": {
+    "captura": "capturas/E3_P1_F-P_run-02_D2A-SW2-D1A-SW2.pcap",
+    "sentido": "entrada (sin origen 02:42:89:8e:11:01, 02:42:b7:7e:da:01, 02:42:c0:d8:25:02, 02:42:cb:c5:67:00 ni destino VMAC)",
+    "base_tramas_s": 2.0,
+    "ventana_s": 185.5,
+    "muestra_0_5_s": {
+     "exceso_max": 6.0,
+     "tramas_s": 8.0,
+     "t_s": 29.0,
+     "supera_200": false,
+     "primer_disparo": null
+    },
+    "media_movil_3_s": {
+     "exceso_max": 1.3,
+     "tramas_s": 3.3,
+     "t_s": 29.0,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   }
+  },
+  "veredicto_media_movil": "PASS",
+  "veredicto_muestra": "PASS"
+ },
+ {
+  "run": "data/raw/gns3/E3/P1-F-P-k1000/run-03",
+  "t_restauracion_ms": 1796051349662,
+  "vigia_en_linea": {
+   "bucle_detectado": false,
+   "exceso_max": {
+    "t": 1796051384.66,
+    "puerto": "D2A-SW.eth1",
+    "exceso_tramas_s": 161.4,
+    "tramas_s": 171.4,
+    "base_tramas_s": 10.0,
+    "fraccion_umbral": 0.807
+   }
+  },
+  "puertos": {
+   "AA2.eth0": {
+    "captura": "capturas/E3_P1_F-P_run-03_AA2-eth0-entrada.pcap",
+    "sentido": "entrada",
+    "base_tramas_s": 241.1,
+    "ventana_s": 189.0,
+    "muestra_0_5_s": {
+     "exceso_max": -3.1,
+     "tramas_s": 238.0,
+     "t_s": 142.0,
+     "supera_200": false,
+     "primer_disparo": null
+    },
+    "media_movil_3_s": {
+     "exceso_max": -15.8,
+     "tramas_s": 225.3,
+     "t_s": 144.0,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   },
+   "AA2.eth1": {
+    "captura": "capturas/E3_P1_F-P_run-03_AA2-1-D2A-SW4.pcap",
+    "sentido": "entrada (sin origen 02:42:92:e9:21:00 ni destino VMAC)",
+    "base_tramas_s": 233.2,
+    "ventana_s": 185.0,
+    "muestra_0_5_s": {
+     "exceso_max": 16.8,
+     "tramas_s": 250.0,
+     "t_s": 41.0,
+     "supera_200": false,
+     "primer_disparo": null
+    },
+    "media_movil_3_s": {
+     "exceso_max": 10.1,
+     "tramas_s": 243.3,
+     "t_s": 42.0,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   },
+   "D2A-SW.eth1": {
+    "captura": "capturas/E3_P1_F-P_run-03_D2A-SW1-D1A-SW1.pcap",
+    "sentido": "entrada (sin origen 02:42:cb:c5:67:00 ni destino VMAC)",
+    "base_tramas_s": 10.0,
+    "ventana_s": 186.0,
+    "muestra_0_5_s": {
+     "exceso_max": 164.0,
+     "tramas_s": 174.0,
+     "t_s": 35.0,
+     "supera_200": false,
+     "primer_disparo": null
+    },
+    "media_movil_3_s": {
+     "exceso_max": 150.3,
+     "tramas_s": 160.3,
+     "t_s": 36.0,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   },
+   "D2A-SW.eth2": {
+    "captura": "capturas/E3_P1_F-P_run-03_D2A-SW2-D1A-SW2.pcap",
+    "sentido": "entrada (sin origen 02:42:cb:c5:67:00 ni destino VMAC)",
+    "base_tramas_s": 2.0,
+    "ventana_s": 185.5,
+    "muestra_0_5_s": {
+     "exceso_max": 8.0,
+     "tramas_s": 10.0,
+     "t_s": 6.5,
+     "supera_200": false,
+     "primer_disparo": null
+    },
+    "media_movil_3_s": {
+     "exceso_max": 3.0,
+     "tramas_s": 5.0,
+     "t_s": 6.5,
+     "supera_200": false,
+     "primer_disparo": null
+    }
+   }
+  },
+  "veredicto_media_movil": "PASS",
+  "veredicto_muestra": "PASS"
+ }
+]

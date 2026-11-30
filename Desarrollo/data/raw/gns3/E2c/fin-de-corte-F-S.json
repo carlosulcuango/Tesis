@@ -1,0 +1,154 @@
+{
+ "E2c/P0-F-S/run-01": {
+  "sonda": "H10→10.20.100.11",
+  "t_out_ms": 20280,
+  "fin_del_corte_ms": 20283,
+  "primera_respuesta_ms": 20484,
+  "evento": "no determinado (sin V-02 y sin sondas ARP de C1 antes del fin: falta el ARP de D1A-R)",
+  "instante_evento_ms": null,
+  "diferencia_con_primera_respuesta_ms": null,
+  "ospf_cambio_de_ruta_ms": null,
+  "ospf_dead_ms": {
+   "D1A-R": null,
+   "C1": null
+  },
+  "arp": {}
+ },
+ "E2c/P0-F-S/run-02": {
+  "sonda": "H10→10.20.100.11",
+  "t_out_ms": 32110,
+  "fin_del_corte_ms": 32114,
+  "primera_respuesta_ms": 32418,
+  "evento": "OSPF dead (cambio de ruta)",
+  "instante_evento_ms": 32420,
+  "diferencia_con_primera_respuesta_ms": 2,
+  "ospf_cambio_de_ruta_ms": 32420,
+  "ospf_dead_ms": {
+   "D1A-R": 32400,
+   "C1": 34910
+  },
+  "arp": {}
+ },
+ "E2c/P0-F-S/run-03": {
+  "sonda": "H10→10.20.100.11",
+  "t_out_ms": 19040,
+  "fin_del_corte_ms": 19044,
+  "primera_respuesta_ms": 19228,
+  "evento": "ARP D1A-R (ida)",
+  "instante_evento_ms": 19217,
+  "diferencia_con_primera_respuesta_ms": -11,
+  "ospf_cambio_de_ruta_ms": 32654,
+  "ospf_dead_ms": {
+   "D1A-R": 32633,
+   "C1": 32695
+  },
+  "arp": {
+   "D1A-R (ida)": {
+    "fallido_ms": 19723,
+    "cambio_de_camino_ms": 19217,
+    "fuente": "--monitor-arp (resolución 0,5 s)"
+   }
+  }
+ },
+ "E2c/P0-F-S/run-04": {
+  "sonda": "H10→10.20.100.11",
+  "t_out_ms": 4540,
+  "fin_del_corte_ms": 4544,
+  "primera_respuesta_ms": 4599,
+  "evento": "ARP D1A-R (ida)",
+  "instante_evento_ms": 4617,
+  "diferencia_con_primera_respuesta_ms": 18,
+  "ospf_cambio_de_ruta_ms": 32609,
+  "ospf_dead_ms": {
+   "D1A-R": 32589,
+   "C1": 32643
+  },
+  "arp": {
+   "D1A-R (ida)": {
+    "fallido_ms": 4617,
+    "cambio_de_camino_ms": 4617,
+    "fuente": "--monitor-arp (resolución 0,5 s)"
+   }
+  }
+ },
+ "E2c/P0-F-S-k1000/run-01": {
+  "sonda": "H10→10.20.100.11",
+  "t_out_ms": 30960,
+  "fin_del_corte_ms": 30956,
+  "primera_respuesta_ms": 31251,
+  "evento": "ARP C1 (vuelta)",
+  "instante_evento_ms": 31218,
+  "diferencia_con_primera_respuesta_ms": -33,
+  "ospf_cambio_de_ruta_ms": 37330,
+  "ospf_dead_ms": {
+   "D1A-R": 37312,
+   "C1": 37324
+  },
+  "arp": {
+   "C1 (vuelta)": {
+    "sondas_ms": [
+     28170,
+     29194,
+     30218
+    ],
+    "fallido_ms": 31218,
+    "fuente": "captura C1 eth1"
+   }
+  }
+ },
+ "E2c/P0-F-S-k1000/run-02": {
+  "sonda": "H10→10.20.100.11",
+  "t_out_ms": 30270,
+  "fin_del_corte_ms": 30273,
+  "primera_respuesta_ms": 30557,
+  "evento": "OSPF dead (cambio de ruta)",
+  "instante_evento_ms": 30552,
+  "diferencia_con_primera_respuesta_ms": -5,
+  "ospf_cambio_de_ruta_ms": 30552,
+  "ospf_dead_ms": {
+   "D1A-R": 30532,
+   "C1": 30585
+  },
+  "arp": {
+   "C1 (vuelta)": {
+    "sondas_ms": [
+     32338,
+     33361,
+     34385
+    ],
+    "fallido_ms": 35385,
+    "fuente": "captura C1 eth1"
+   }
+  }
+ },
+ "E2c/P1-F-S/run-01": {
+  "sonda": "H10→10.20.100.11",
+  "t_out_ms": 2990,
+  "fin_del_corte_ms": 2993,
+  "primera_respuesta_ms": 3033,
+  "evento": "no determinado (sin V-02 y sin sondas ARP de C1 antes del fin: falta el ARP de D1A-R)",
+  "instante_evento_ms": null,
+  "diferencia_con_primera_respuesta_ms": null,
+  "ospf_cambio_de_ruta_ms": null,
+  "ospf_dead_ms": {
+   "D1A-R": null,
+   "C1": null
+  },
+  "arp": {}
+ },
+ "E2c/P1-F-S/run-02": {
+  "sonda": "H10→10.20.100.11",
+  "t_out_ms": 3850,
+  "fin_del_corte_ms": 3855,
+  "primera_respuesta_ms": 3898,
+  "evento": "no determinado (sin V-02 y sin sondas ARP de C1 antes del fin: falta el ARP de D1A-R)",
+  "instante_evento_ms": null,
+  "diferencia_con_primera_respuesta_ms": null,
+  "ospf_cambio_de_ruta_ms": null,
+  "ospf_dead_ms": {
+   "D1A-R": null,
+   "C1": null
+  },
+  "arp": {}
+ }
+}

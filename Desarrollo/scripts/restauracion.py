@@ -26,6 +26,10 @@ UMBRAL_BUCLE = 200      # tramas/s por puerto: base <= 15, bucles residuales med
 # (vigia-sostenido/: tramo continuo más largo de 2,51 s con picos de 1 990 tramas/s).
 UMBRAL_BUCLE_ETAPA = 500
 MEDIA_MOVIL_ETAPA_S = 3.0
+# R-13, vigía de la fase de recuperación (decisión del usuario, 30/11/2026): mismo umbral UMBRAL_BUCLE (200 tramas/s
+# sobre la base del puerto), aplicado a la media móvil de 3 s en vez de a cada muestra de 0,5 s. Un pico suelto de
+# 0,5 s (E3 P1 F-P run-01 de la piloto-matriz: 246,8 tramas/s en D2A-SW eth1) ya no invalida la recuperación
+MEDIA_MOVIL_RECUPERACION_S = 3.0
 SEGUNDOS_BAJADO = 1.0   # tiempo con las interfaces abajo antes de reactivar el enlace
 
 
@@ -100,6 +104,7 @@ class Vigia(threading.Thread):
         self.media_max = {}                    # puerto -> [media móvil máxima, t]
         self.medias = []                       # [t, media móvil máxima entre puertos, puerto]
         self.exceso_max = None                 # mayor exceso de una muestra sobre la base de su puerto (27/11/2026)
+        self.exceso_media_max = None           # mayor exceso de la media móvil sobre la base (R-13, 30/11/2026)
 
     def _medias(self, y, ty):
         """Media móvil por puerto sobre la ventana: (rx(ty) − rx(t_ref)) / (ty − t_ref), con t_ref la muestra más
@@ -159,6 +164,13 @@ class Vigia(threading.Thread):
                             self.media_max[p_] = [v_, ty]
                     k = max(medias, key=lambda p_: medias[p_] - self.base.get(p_, 0.0))
                     self.medias.append([round(ty, 2), round(medias[k], 1), k])
+                    em = medias[k] - self.base.get(k, 0.0)
+                    if self.exceso_media_max is None or em > self.exceso_media_max["exceso_tramas_s"]:
+                        self.exceso_media_max = {"t": round(ty, 2), "puerto": k, "exceso_tramas_s": round(em, 1),
+                                                 "media_movil_tramas_s": round(medias[k], 1),
+                                                 "base_tramas_s": round(self.base.get(k, 0.0), 1),
+                                                 "fraccion_umbral": round(em / self.umbral, 3)
+                                                 if self.umbral not in (0, float("inf")) else None}
                     if self.bucle is None and medias[k] - self.base.get(k, 0.0) > self.umbral:
                         self.bucle = {"t": round(ty, 2), "media_movil_tramas_s": round(medias[k], 1), "puerto": k,
                                       "base_tramas_s": round(self.base.get(k, 0.0), 1),
@@ -181,6 +193,7 @@ class Vigia(threading.Thread):
             mx = max(self.media_max.items(), key=lambda kv: kv[1][0]) if self.media_max else None
             r["media_movil_max"] = ({"puerto": mx[0], "tramas_s": round(mx[1][0], 1), "t": round(mx[1][1], 2)}
                                     if mx else None)
+            r["exceso_media_movil_max"] = self.exceso_media_max
             r["media_movil_max_por_puerto"] = {p_: round(v_[0], 1) for p_, v_ in sorted(
                 self.media_max.items(), key=lambda kv: -kv[1][0])[:10]}
         return r

@@ -12,6 +12,8 @@ El vigía de etapa (restauracion.Vigia con UMBRAL_BUCLE_ETAPA y MEDIA_MOVIL_ETAP
 tramas/s en un puerto; el 26/11 era «> 500 tramas/s sostenidas 3 s», que no detectó el bucle) vigila desde 5 s antes. Corte del bucle: en cuanto el vigía lo detecta, a los MAX_S segundos o si un puerto supera
 CORTE_TRAMAS_S, se vuelve a activar RSTP en AA3; si a los 10 s sigue habiendo más de 500 tramas/s, se suspenden los
 enlaces de AA3 y se reconectan con evento de portadora. Al final se retira el conformado.
+--r13 (30/11/2026): valida el vigía de la recuperación (R-13) en vez del de etapa: base por puerto medida 10 s antes
+(máximo por puerto, como run_escenario.py) y bucle si la media móvil de 3 s supera la base en más de UMBRAL_BUCLE (200).
 """
 import json
 import os
@@ -26,10 +28,13 @@ import restauracion as rst  # noqa: E402
 
 MAX_S, CORTE_TRAMAS_S = 10, 4000
 salida = os.path.abspath(sys.argv[1])
+R13 = "--r13" in sys.argv
 os.makedirs(salida, exist_ok=True)
 pid = a.proyecto()
 V = type("V", (), {"pid": pid})()
-res = {"criterio": {"umbral_tramas_s": rst.UMBRAL_BUCLE_ETAPA, "media_movil_s": rst.MEDIA_MOVIL_ETAPA_S},
+res = {"criterio": ({"vigia": "R-13 (recuperación)", "umbral_sobre_base_tramas_s": rst.UMBRAL_BUCLE,
+                     "media_movil_s": rst.MEDIA_MOVIL_RECUPERACION_S} if R13 else
+                    {"vigia": "etapa", "umbral_tramas_s": rst.UMBRAL_BUCLE_ETAPA, "media_movil_s": rst.MEDIA_MOVIL_ETAPA_S}),
        "conformado": conf.aplicar(pid, 1000, 100)["ok"], "eventos": []}
 
 
@@ -39,7 +44,16 @@ def ev(texto, t0=None):
     print(texto, flush=True)
 
 
-vig = rst.Vigia(lambda: a.Vigilante.rx(V), umbral=rst.UMBRAL_BUCLE_ETAPA, media_movil_s=rst.MEDIA_MOVIL_ETAPA_S)
+if R13:
+    vb = rst.Vigia(lambda: a.Vigilante.rx(V), umbral=float("inf"))
+    vb.start()
+    time.sleep(10)
+    vb.parar()
+    res["base_tramas_s"] = {k: round(v, 1) for k, v in sorted(vb.maximos.items(), key=lambda kv: -kv[1])[:12]}
+    vig = rst.Vigia(lambda: a.Vigilante.rx(V), base=vb.maximos, umbral=rst.UMBRAL_BUCLE,
+                    media_movil_s=rst.MEDIA_MOVIL_RECUPERACION_S)
+else:
+    vig = rst.Vigia(lambda: a.Vigilante.rx(V), umbral=rst.UMBRAL_BUCLE_ETAPA, media_movil_s=rst.MEDIA_MOVIL_ETAPA_S)
 vig.start()
 try:
     time.sleep(5)
@@ -83,7 +97,7 @@ finally:
     res["retirada_conformado"] = conf.retirar(pid, 1000, 100)["ok"]
 t0 = res["t_inyeccion"]
 res["vigia"] = {k: r[k] for k in ("bucle_detectado", "primer_exceso", "pico", "mayor_tramo_s", "tramos_sobre_umbral",
-                                "media_movil_max", "media_movil_max_por_puerto")}
+                                "media_movil_max", "media_movil_max_por_puerto", "exceso_media_movil_max")}
 if r["media_movil_max"]:
     res["vigia"]["media_movil_max"]["t_respecto_inyeccion_s"] = round(r["media_movil_max"]["t"] - t0, 2)
 if r["primer_exceso"]:

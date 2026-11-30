@@ -1,0 +1,600 @@
+{
+ "criterio": {
+  "vigia": "R-13 (recuperación)",
+  "umbral_sobre_base_tramas_s": 200,
+  "media_movil_s": 3.0
+ },
+ "conformado": true,
+ "eventos": [
+  [
+   0.09,
+   "13:04:11",
+   "AA3: eth0 y eth1 en un puente del núcleo sin STP (8738: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master lb0 state forwarding priority 32 cost 2 8739: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mt)"
+  ],
+  [
+   1.16,
+   "13:04:12",
+   "bucle cortado: eth0 y eth1 fuera del puente (detectado por el vigía)"
+  ],
+  [
+   1.63,
+   "13:04:12",
+   "AA3 reconfigurado con configs/ovs/AA3.sh y verificado"
+  ]
+ ],
+ "base_tramas_s": {
+  "D2A-SW.eth1": 9.9,
+  "AA2.eth0": 9.9,
+  "AA3.eth0": 9.9,
+  "AA1.eth2": 9.9,
+  "AA2.eth1": 9.9,
+  "AA3.eth1": 9.9,
+  "D1A-SW.eth0": 8.0,
+  "AA1.eth0": 8.0,
+  "D2B-SW.eth1": 6.0,
+  "AB1.eth1": 4.0,
+  "AB1.eth0": 4.0,
+  "D1A-SW.eth3": 4.0
+ },
+ "t_inyeccion": 1796061851.135453,
+ "t_corte": 1796061852.2248607,
+ "motivo_corte": "detectado por el vigía",
+ "retirada_conformado": true,
+ "vigia": {
+  "bucle_detectado": true,
+  "primer_exceso": {
+   "t": 1796061852.17,
+   "media_movil_tramas_s": 433.1,
+   "puerto": "AA1.eth2",
+   "base_tramas_s": 9.9,
+   "ventana_s": 3.02,
+   "tramas_s_ultima_muestra": 1421.1
+  },
+  "pico": [
+   1796061852.17,
+   1421.1,
+   "AA1.eth2"
+  ],
+  "mayor_tramo_s": 1.51,
+  "tramos_sobre_umbral": [
+   {
+    "puerto": "D1A-SW.eth2",
+    "inicio": 1796061851.16,
+    "duracion_s": 0.5,
+    "pico_tramas_s": 591.6,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "D2A-SW.eth1",
+    "inicio": 1796061851.16,
+    "duracion_s": 0.5,
+    "pico_tramas_s": 234.3,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "D2A-SW.eth2",
+    "inicio": 1796061851.16,
+    "duracion_s": 0.5,
+    "pico_tramas_s": 230.3,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "D1A-SW.eth1",
+    "inicio": 1796061851.16,
+    "duracion_s": 1.01,
+    "pico_tramas_s": 1014.5,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "D1A-SW.eth6",
+    "inicio": 1796061851.16,
+    "duracion_s": 1.01,
+    "pico_tramas_s": 456.6,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "D2A-SW.eth5",
+    "inicio": 1796061851.16,
+    "duracion_s": 1.01,
+    "pico_tramas_s": 1184.0,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "AA1.eth0",
+    "inicio": 1796061851.16,
+    "duracion_s": 1.01,
+    "pico_tramas_s": 1140.1,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "AA1.eth1",
+    "inicio": 1796061851.16,
+    "duracion_s": 1.01,
+    "pico_tramas_s": 821.9,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "AA3.eth0",
+    "inicio": 1796061851.16,
+    "duracion_s": 1.01,
+    "pico_tramas_s": 1176.0,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "AA3.eth1",
+    "inicio": 1796061851.16,
+    "duracion_s": 1.01,
+    "pico_tramas_s": 462.5,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "AA1.eth2",
+    "inicio": 1796061851.16,
+    "duracion_s": 1.51,
+    "pico_tramas_s": 1421.1,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "AA2.eth0",
+    "inicio": 1796061851.16,
+    "duracion_s": 1.51,
+    "pico_tramas_s": 1409.2,
+    "inicio_respecto_inyeccion_s": 0.02
+   },
+   {
+    "puerto": "AA2.eth1",
+    "inicio": 1796061851.16,
+    "duracion_s": 1.51,
+    "pico_tramas_s": 1409.2,
+    "inicio_respecto_inyeccion_s": 0.02
+   }
+  ],
+  "media_movil_max": {
+   "puerto": "AA1.eth2",
+   "tramas_s": 480.2,
+   "t": 1796061854.18,
+   "t_respecto_inyeccion_s": 3.04
+  },
+  "media_movil_max_por_puerto": {
+   "AA1.eth2": 480.2,
+   "AA2.eth1": 477.6,
+   "AA2.eth0": 476.9,
+   "AA3.eth0": 346.6,
+   "D2A-SW.eth5": 344.7,
+   "AA1.eth0": 274.0,
+   "D1A-SW.eth1": 211.7,
+   "AA1.eth1": 204.7,
+   "AA3.eth1": 134.0,
+   "D1A-SW.eth2": 132.0
+  },
+  "exceso_media_movil_max": {
+   "t": 1796061854.18,
+   "puerto": "AA1.eth2",
+   "exceso_tramas_s": 470.3,
+   "media_movil_tramas_s": 480.2,
+   "base_tramas_s": 9.9,
+   "fraccion_umbral": 2.351
+  }
+ },
+ "deteccion_tras_inyeccion_s": 1.03,
+ "pico_respecto_inyeccion_s": 1.03,
+ "muestras": [
+  [
+   -4.5,
+   10.0,
+   "D2A-SW.eth1"
+  ],
+  [
+   -4.0,
+   2.0,
+   "D1A-SW.eth4"
+  ],
+  [
+   -3.5,
+   9.9,
+   "AA1.eth2"
+  ],
+  [
+   -2.99,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   -2.49,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   -1.99,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   -1.48,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   -0.98,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   -0.48,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   0.02,
+   4.0,
+   "AB1.eth0"
+  ],
+  [
+   0.53,
+   1159.3,
+   "AA1.eth2"
+  ],
+  [
+   1.03,
+   1421.1,
+   "AA1.eth2"
+  ],
+  [
+   1.53,
+   285.1,
+   "AA1.eth2"
+  ],
+  [
+   2.03,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   2.53,
+   6.0,
+   "D1A-SW.eth6"
+  ],
+  [
+   3.04,
+   2.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   3.54,
+   9.9,
+   "AA1.eth0"
+  ],
+  [
+   4.04,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   4.55,
+   2.0,
+   "D1A-SW.eth6"
+  ],
+  [
+   5.05,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   5.55,
+   9.9,
+   "AA1.eth0"
+  ],
+  [
+   6.05,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   6.56,
+   9.9,
+   "AA1.eth0"
+  ],
+  [
+   7.06,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   7.56,
+   13.9,
+   "AA1.eth0"
+  ],
+  [
+   8.07,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   8.57,
+   9.9,
+   "AA1.eth0"
+  ],
+  [
+   9.07,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   9.57,
+   9.9,
+   "AA1.eth0"
+  ],
+  [
+   10.08,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   10.58,
+   9.9,
+   "AA1.eth0"
+  ],
+  [
+   11.08,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   11.58,
+   13.9,
+   "AA1.eth0"
+  ],
+  [
+   12.09,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   12.59,
+   9.9,
+   "AA1.eth0"
+  ],
+  [
+   13.09,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   13.6,
+   9.9,
+   "AA1.eth0"
+  ],
+  [
+   14.1,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   14.6,
+   9.9,
+   "AA1.eth0"
+  ],
+  [
+   15.1,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   15.61,
+   13.9,
+   "AA1.eth0"
+  ],
+  [
+   16.11,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   16.61,
+   9.9,
+   "AA1.eth0"
+  ],
+  [
+   17.11,
+   0.0,
+   "D1A-SW.eth5"
+  ]
+ ],
+ "medias_moviles": [
+  [
+   -1.99,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   -1.48,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   -0.98,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   -0.48,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   0.02,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   0.53,
+   196.6,
+   "AA1.eth2"
+  ],
+  [
+   1.03,
+   433.1,
+   "AA1.eth2"
+  ],
+  [
+   1.53,
+   479.1,
+   "AA1.eth2"
+  ],
+  [
+   2.03,
+   479.1,
+   "AA1.eth2"
+  ],
+  [
+   2.53,
+   479.7,
+   "AA1.eth2"
+  ],
+  [
+   3.04,
+   480.2,
+   "AA1.eth2"
+  ],
+  [
+   3.54,
+   288.0,
+   "AA1.eth2"
+  ],
+  [
+   4.04,
+   51.4,
+   "AA1.eth2"
+  ],
+  [
+   4.55,
+   1.3,
+   "D1A-SW.eth6"
+  ],
+  [
+   5.05,
+   1.3,
+   "D1A-SW.eth6"
+  ],
+  [
+   5.55,
+   0.3,
+   "D1A-SW.eth5"
+  ],
+  [
+   6.05,
+   0.3,
+   "D1A-SW.eth6"
+  ],
+  [
+   6.56,
+   0.3,
+   "D1A-SW.eth6"
+  ],
+  [
+   7.06,
+   0.3,
+   "D1A-SW.eth6"
+  ],
+  [
+   7.56,
+   0.3,
+   "D2A-SW.eth0"
+  ],
+  [
+   8.07,
+   0.3,
+   "D2A-SW.eth0"
+  ],
+  [
+   8.57,
+   0.3,
+   "D2A-SW.eth0"
+  ],
+  [
+   9.07,
+   0.3,
+   "D2A-SW.eth0"
+  ],
+  [
+   9.57,
+   0.3,
+   "D2A-SW.eth0"
+  ],
+  [
+   10.08,
+   0.3,
+   "D2A-SW.eth0"
+  ],
+  [
+   10.58,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   11.08,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   11.58,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   12.09,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   12.59,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   13.09,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   13.6,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   14.1,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   14.6,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   15.1,
+   0.0,
+   "D1A-SW.eth5"
+  ],
+  [
+   15.61,
+   0.3,
+   "D1A-SW.eth6"
+  ],
+  [
+   16.11,
+   0.3,
+   "D1A-SW.eth6"
+  ],
+  [
+   16.61,
+   0.3,
+   "D1A-SW.eth6"
+  ],
+  [
+   17.11,
+   0.3,
+   "D1A-SW.eth6"
+  ]
+ ]
+}
