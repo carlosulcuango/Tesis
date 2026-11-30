@@ -48,7 +48,7 @@ Las fases de Implementar, Operar y Optimizar quedan fuera del alcance, porque el
 | OE3 | Diseñar y ejecutar un catálogo idéntico de escenarios | E5 Catálogo y resultados | §9, §10 |
 | OE4 | Comparar las técnicas y elaborar la matriz de hallazgos | E6 Informe comparado, E7 Matriz | §11 |
 
-Los objetivos coinciden con los cuatro objetivos específicos del Capítulo I del informe. Respecto de la propuesta, que enunciaba cinco, la construcción y la parametrización de los modelos se agrupan en OE2. El tutor aprobó este cambio (D‑16).
+Los objetivos coinciden con los cuatro objetivos específicos del Capítulo I del informe. Respecto de la propuesta, que enunciaba cinco, la construcción y la parametrización de los modelos se agrupan en OE2 (D‑16, pendiente de registrar su aprobación con fecha).
 
 ---
 
@@ -333,12 +333,15 @@ Antes de ejecutar escenarios se DEBE completar y firmar con el tutor la **matriz
 | DV‑07 | En GNS3, ninguna forma de inyección hace caer la portadora en el extremo remoto (V‑01); en PT se espera que apagar un equipo o hacer `shutdown` sí la haga caer en el vecino (se verifica al preparar E2/E3 en PT) | Los vecinos de la falla en GNS3 solo la detectan por temporizadores. La diferencia resultante en E2/E3 se atribuye a la causa (b), limitación del entorno, y no a la naturaleza de la técnica |
 | DV‑08 | PT no permite configurar la tasa de LACP (`lacp rate fast` no existe); en GNS3 se usa `lacp-time=fast` | En PT se observan LACPDU cada 1 000–1 004 ms (V‑03); en GNS3, cada 1 040 ms (captura del 25/11/2026). Ambos son el periodo rápido de 1 s: se registra como límite de equivalencia y no como divergencia de periodo. El tiempo de detección de un miembro silencioso solo importa en F‑S, que en PT es NR |
 | DV‑09 | PT no guarda los temporizadores HSRP en el `.pkt` (vuelven a 3 s / 10 s al abrir el archivo) | El procedimiento de P1 en PT reaplica `standby … timers 1 3` y lo verifica con `show standby` antes de cada ejecución |
+| DV‑10 | En GNS3, en una falla silenciosa (F‑S) el corte puede terminar cuando falla la resolución ARP del vecino en Linux, antes del *dead* de OSPF (piloto: E2c P0 F‑S, T_out ≈ 30,6 s con el cambio de ruta OSPF a +37,3 s). En PT el corte termina con el *dead* de OSPF | Se informa T_out como métrica principal y, por ejecución, el evento que terminó el corte (ARP u OSPF) con su instante. La comparación E2c F‑S con PT se clasifica como divergencia con causa conocida |
 
 ---
 
 ## 8. Parametrización
 
 ### 8.1 Variables de entrada (aportadas por el tema complementario)
+
+> **Valores provisionales** (D‑10): proceden de la campaña piloto del Tema 1 (24–27/11/2026), que ese trabajo no incluye en su línea base. Se reemplazan por los definitivos cuando el Tema 1 los entregue. La presentación del Tema 1 reporta un RTT **medio** de 4,9–5,0 ms hacia el segmento del servidor interno; falta acordar si el campus se representa con la media o con la mediana, y con qué destino.
 
 | Variable | Símbolo | Unidad | Valor | Fuente |
 |---|---|---|---|---|
@@ -683,13 +686,13 @@ Desarrollo/
 | D‑07 | Versiones exactas | **Parcial.** GNS3 2.2.61; Docker 29.10.0; FRRouting 10.7.1 (imagen oficial); Open vSwitch (imagen Docker de GNS3, versión 2.17); imagen propia de hosts sobre Alpine 3.24.4; Cisco Packet Tracer 9.0.1. Origen, *digest* y licencia en `gns3/imagenes.md`. Wireshark 4.6.4 y Python 3.14.3. Faltan tshark (sin instalar) y pandas/matplotlib | — | Antes de H1 |
 | D‑08 | Tolerancia de la clase «Coincidente» (§11.1) | Propuesta: máx(20 %, 200 ms) | Otra tolerancia justificada por la resolución de medida (±10 ms en GNS3; 1 ms más el intervalo de sonda en PT) y la variabilidad de E0 | Tras E0 |
 | D‑09 | Máscara de los enlaces P2P: **/30 en ambos modelos** | **Cerrada por V‑03** (24/11/2026): PT 9.0.1 rechaza /31. Aplicada en GNS3 y verificada (18 adyacencias FULL, ECMP) | — | — |
-| D‑10 | Fuente y fecha de entrega de los valores de goodput y retardo (§8.1) | **Datos recibidos (26/11/2026)** del Tema 1; valores en §8.1; pendiente de confirmación del tutor | Tema complementario; conjunto provisional de la literatura | Antes de la semana 6 |
+| D‑10 | Fuente y fecha de entrega de los valores de goodput y retardo (§8.1) | **Provisional.** Valores de la campaña piloto del Tema 1 (24–27/11/2026), que ese trabajo no incluye en su línea base; se reemplazan con el mismo procedimiento cuando el Tema 1 entregue sus valores definitivos, y se repite E0. Falta acordar con el Tema 1 el destino interno de referencia y el estimador de J; pendiente de aprobación del tutor | Tema complementario; conjunto provisional de la literatura | Antes de la semana 6 |
 | D‑11 | Ejecución de todas las mediciones (GNS3 y PT) en la única computadora identificada en §5.4, con GNS3 nativo | Propuesta, tras V‑04 parcial. Propietario, equipo y disponibilidad confirmados (§5.4); falta medir la CPU con tráfico | Computadora del estudiante (solo para preparar); GNS3 VM sobre VirtualBox o VMware (innecesaria en Linux) | Antes de H1 |
 | D‑12 | Uso de G como carga ofrecida por host (G/k) y no para dimensionar enlaces | Propuesta | — | Aprobación en H1 |
 | D‑13 | Clasificación de las formas de inyección en GNS3: ninguna baja la portadora en el extremo remoto (V‑01). F‑P = interfaz o puerto *down* (portadora perdida solo en el extremo local); nodo detenido = el nodo desaparece y sus vecinos no pierden la portadora; F‑S = *suspend link*; la restauración de F‑S se hace con evento de portadora en ambos extremos, tanto en switches como en routers (R‑13, `scripts/restauracion.py`; el extremo y el tipo de nodo se registran en `meta.json`) | Propuesta tras V‑01; restauración validada el 25/11/2026; falta la confirmación de la detección con capturas | — | Antes de H1 |
 | D‑14 | **Plataforma GNS3 con todos los nodos en contenedores Docker:** FRRouting sustituye a VyOS en el núcleo y en la función L3 de la distribución | **Propuesta; requiere aprobación del tutor** (§5.1). Motivo: la computadora de ejecución tiene 8 GB de RAM y los seis nodos VyOS necesitarían ≈ 6 GB; los 20 contenedores ocupan ≈ 278 MiB (V‑04). FRRouting es el motor de enrutamiento que VyOS integra, así que OSPF se ejecuta con el mismo software que en VyOS (VyOS implementa VRRP con `keepalived`; ver D‑03) | VyOS en QEMU/KVM (no cabe en 8 GB); otra computadora de 16 GB (no disponible) | Antes de H1 |
 | D‑15 | Implementación L2 en GNS3 compatible con LACP y RSTP a la vez: *bonding* 802.3ad del núcleo Linux como puerto de Open vSwitch, con costes RSTP fijados (agregado 3, enlace 4) | **Resuelta en GNS3** (25/11/2026). Los *bonds* propios de OVS no participan en RSTP según su documentación (causa de las tormentas). Con la solución: raíces en D1x, puertos alternativos en el acceso, 6 *bonds* 802.3ad con 2/2 miembros y sin bucles (evidencia en `data/raw/gns3/D-15/`) | *Bridge* de Linux con `mstpd`: descartado (no disponible en Ubuntu 26.04 y fuera de §5.1) | — |
-| D‑16 | Cuatro objetivos específicos (la construcción y la parametrización de los modelos se agrupan en OE2; §2) | **Aprobada por el tutor** (`⟨TBD: fecha⟩`) | Los cinco objetivos de la propuesta | — |
+| D‑16 | Cuatro objetivos específicos (la construcción y la parametrización de los modelos se agrupan en OE2; §2) | Propuesta; pendiente de registrar la aprobación del tutor con fecha (`docs/paquete_decisiones_H1.md`) | Los cinco objetivos de la propuesta | — |
 ---
 
 ## 14. Cronograma e hitos

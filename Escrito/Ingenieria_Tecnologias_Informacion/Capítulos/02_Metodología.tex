@@ -56,7 +56,7 @@ La Tabla~\ref{tab:area_estudio} delimita el área de estudio del trabajo.
   \renewcommand{\arraystretch}{1.35}
   \begin{tabular}{|p{0.39\textwidth}|p{0.53\textwidth}|}
     \hline
-    \textbf{Dominio:} & \textit{[Indique el dominio académico o científico del proyecto.]} \\
+    \textbf{Dominio:} & Ingeniería y tecnología: redes de comunicación de datos \\
     \hline
     \textbf{Línea de investigación:} & \UTILineaInvestigacion \\
     \hline
@@ -783,7 +783,7 @@ Antes de ejecutar escenarios se completa la matriz de correspondencia entre los 
 
 \subsection{Parametrización}
 
-Los modelos se parametrizan con los valores medidos desde el extremo cliente que aporta el tema complementario: \textit{goodput} de bajada y de subida, RTT en los percentiles 50 y 95, variación del retardo y pérdida, junto con la ventana y las condiciones de medición. La fuente y la fecha de entrega de esos valores están pendientes de acuerdo con el tutor (decisión D-10). Si no estuvieran disponibles al inicio de la semana 6, se usaría un conjunto provisional declarado como tal, por ejemplo valores típicos de la literatura con su fuente, que se sustituiría al recibir los datos. En ese caso el modelo no estaría parametrizado con mediciones de la red institucional, y así se declararía.
+Los modelos se parametrizan con los valores medidos desde el extremo cliente que aporta el tema complementario: \textit{goodput} de bajada y de subida, RTT en los percentiles 50 y 95, variación del retardo y pérdida, junto con la ventana y las condiciones de medición. Los valores actuales son \textbf{provisionales}: proceden de la campaña piloto del tema complementario (24 al 27 de noviembre de 2026), medida por cable desde un solo punto, que ese trabajo no incluye en su línea base (D-10). Cuando el tema complementario entregue los valores definitivos de su campaña, se reemplazan con el mismo procedimiento y se repite la validación de E0. Con ambos trabajos se acuerdan dos definiciones: el destino interno cuyo retardo representa el campus y el estimador de la variación del retardo, que en este trabajo es la media de $|RTT_i - RTT_{i-1}|$ entre sondas consecutivas.
 
 La traslación al modelo GNS3 sigue cinco reglas:
 
@@ -791,8 +791,8 @@ La traslación al modelo GNS3 sigue cinco reglas:
   \item \textbf{Escala de capacidad.} El plano de datos emulado no sostiene tasas de gigabit de forma estable, y en la computadora de ejecución el límite es la CPU, por lo que la prueba de capacidad fijó un factor de escala de 1:1000 (D-06): el enlace entre acceso y distribución pasa de 1~Gbit/s a 1~Mbit/s y los enlaces entre distribución y núcleo, de 10~Gbit/s a 10~Mbit/s. Cada enlace se limita con una cola FIFO de descarte por cola dimensionada en 100~ms a su tasa, para que el retardo en cola no crezca con el factor de escala. Así se preserva la relación de sobresuscripción entre capas, que es la magnitud relevante para la congestión. Las capacidades y tasas medidas se dividen por el mismo factor; las magnitudes temporales no se escalan.
   \item \textbf{Uso del \textit{goodput}.} El \textit{goodput} medido desde el cliente refleja el cuello de botella de todo el camino, que puede ser el acceso inalámbrico o el proveedor de internet, y no la capacidad de los enlaces del campus. Por eso no se usa para dimensionar enlaces, sino como carga ofrecida por cada host en el tráfico de fondo y en E0 (D-12).
   \item \textbf{Conformado de enlaces.} En los enlaces con extremo FRRouting se usa el conformador de tráfico de Linux (\texttt{tc}) en la salida, con una sola clase y cola FIFO de descarte por cola fijada de forma explícita. En los enlaces entre conmutadores se usa una cola de salida de una sola clase en Open vSwitch, con la capacidad escalada como tasa máxima. No se usa vigilancia de tráfico a la entrada, porque descarta sin encolar y no reproduciría el crecimiento de la cola ni el aumento del RTT que mide la saturación.
-  \item \textbf{Retardo y pérdida.} Los filtros de enlace de GNS3 se aplican en el enlace del núcleo hacia el bloque B, de modo que el RTT entre un host y un servidor reproduzca los valores medidos. La pérdida solo se aplica en la validación de E0, no en los escenarios de convergencia.
-  \item \textbf{Verificación.} Tras parametrizar, una ejecución de E0 con iperf3 y fping debe reproducir el RTT\textsubscript{50} y la variación del retardo con un error de hasta el 10~\% y sostener la carga de cada host sin pérdida.
+  \item \textbf{Retardo y pérdida.} Los filtros de enlace de GNS3 solo pueden sumar retardo, y el modelo ya presenta un RTT propio de unos 4,7~ms entre host y servidor, producido por la emulación en espacio de usuario de cada salto. Ese valor supera la mediana provisional de 3,1~ms, por lo que no se añade retardo y el RTT base se declara como límite de la emulación. La pérdida solo se aplica en la validación de E0, no en los escenarios de convergencia.
+  \item \textbf{Verificación.} Tras parametrizar, una ejecución de E0 con iperf3 y fping debe reproducir la variación del retardo con un error de hasta el 10~\% y sostener la carga de cada host sin pérdida. El RTT\textsubscript{50} se informa junto al valor medido, sin exigirle ese error, por el límite descrito en el punto anterior.
 \end{enumerate}
 
 \subsection{Catálogo de escenarios}
@@ -955,7 +955,7 @@ La Tabla~\ref{tab:decisiones} recoge las decisiones de diseño y su estado a la 
     \hline
     \Ri D-09 & \Ri Máscara /30 en los enlaces punto a punto de ambos modelos & \Ri Cerrada por V-03 & \Ri /31, rechazada por Packet Tracer \tabularnewline
     \hline
-    \Ri D-10 & \Ri Fuente y fecha de los valores de \textit{goodput} y retardo & \Ri Pendiente & \Ri Tema complementario o conjunto provisional de la literatura \tabularnewline
+    \Ri D-10 & \Ri Fuente y fecha de los valores de \textit{goodput} y retardo & \Ri Provisional: piloto del tema complementario, a reemplazar por sus valores definitivos & \Ri Tema complementario o conjunto provisional de la literatura \tabularnewline
     \hline
     \Ri D-11 & \Ri Todas las mediciones en la computadora de la Tabla~\ref{tab:computadora} & \Ri Propuesta, tras V-04 parcial & \Ri Computadora del estudiante, solo para preparar \tabularnewline
     \hline
@@ -967,7 +967,7 @@ La Tabla~\ref{tab:decisiones} recoge las decisiones de diseño y su estado a la 
     \hline
     \Ri D-15 & \Ri LACP con el agregado del núcleo Linux como puerto de Open vSwitch, que sí participa en RSTP & \Ri Resuelta en GNS3 & \Ri Puente de Linux con \texttt{mstpd}, descartado \tabularnewline
     \hline
-    \Ri D-16 & \Ri Cuatro objetivos específicos & \Ri Aprobada por el tutor & \Ri Los cinco de la propuesta \tabularnewline
+    \Ri D-16 & \Ri Cuatro objetivos específicos & \Ri Propuesta; pendiente de registrar la aprobación & \Ri Los cinco de la propuesta \tabularnewline
     \hline
   \end{tabular}
   }
@@ -978,7 +978,7 @@ La Tabla~\ref{tab:decisiones} recoge las decisiones de diseño y su estado a la 
 
 \textbf{Herramientas.} El trabajo usa solo herramientas gratuitas o de código abierto incluidas en la propuesta. En GNS3 se descartan las imágenes de sistema operativo de fabricante, porque su disponibilidad lícita no está garantizada y la propuesta excluye las imágenes sin licencia lícita. FRRouting y Open vSwitch son software de red real de código abierto; el proyecto GNS3 referencia sus imágenes Docker por versión y \textit{digest} (RF-09). GNS3 es la herramienta de referencia en emulación de red \cite{gns3docs} y Packet Tracer, el simulador que Cisco Networking Academy ofrece para la formación en redes \cite{packettracer}.
 
-\textbf{Enrutamiento interior.} Se elige OSPFv2 \cite{rfc2328} porque es un protocolo abierto y común a los dos entornos. EIGRP se descarta porque es de origen propietario y no está disponible de forma equivalente en los dos entornos. Se usa un área única; la división en un área por bloque queda como alternativa (D-02). Con dos caminos de igual coste desde cada nodo de distribución hacia el núcleo, la tabla de reenvío reparte el tráfico por flujo mediante ECMP \cite{rfc2991,rfc2992}.
+\textbf{Enrutamiento interior.} Se elige OSPFv2 \cite{rfc2328} porque es un protocolo abierto y común a los dos entornos. EIGRP se descarta porque es de origen propietario y no está disponible de forma equivalente en los dos entornos. Se usa un área única; la división en un área por bloque queda como alternativa (D-02). Los nueve enlaces /30 se configuran como red punto a punto en ambos modelos: en Packet Tracer, el tipo de red de difusión dejaba las interfaces en espera sin formar adyacencias, y con el tipo punto a punto desaparece además la elección de router designado, que añadiría un retardo distinto en cada entorno. Con dos caminos de igual coste desde cada nodo de distribución hacia el núcleo, la tabla de reenvío reparte el tráfico por flujo mediante ECMP \cite{rfc2991,rfc2992}.
 
 \textbf{Primer salto.} El estándar de referencia es VRRPv3 \cite{rfc9568}, que en GNS3 ejecuta el demonio \texttt{vrrpd} de FRRouting sobre interfaces virtuales con la dirección MAC virtual del estándar; el respaldo declara caído al maestro a los 3,6~s (D-03). Packet Tracer 9.0.1 no implementa VRRP (V-03), por lo que en ese entorno se usa HSRPv2 \cite{rfc2281} con temporizadores alineados. La comparación del primer salto es, por tanto, funcional: mide cuánto tarda el respaldo en asumir la puerta de enlace, no el mismo protocolo en dos implementaciones.
 
