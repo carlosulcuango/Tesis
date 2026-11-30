@@ -1,0 +1,544 @@
+{
+ "1_raiz_rstp": {
+  "por_switch": {
+   "D1A-SW": {
+    "es_raiz": true,
+    "raiz_mac": "f2:ef:36:93:03:42",
+    "raiz_prioridad": 4096
+   },
+   "D2A-SW": {
+    "es_raiz": false,
+    "raiz_mac": "f2:ef:36:93:03:42",
+    "raiz_prioridad": 4096
+   },
+   "D1B-SW": {
+    "es_raiz": true,
+    "raiz_mac": "ae:2d:51:b0:38:45",
+    "raiz_prioridad": 4096
+   },
+   "D2B-SW": {
+    "es_raiz": false,
+    "raiz_mac": "ae:2d:51:b0:38:45",
+    "raiz_prioridad": 4096
+   },
+   "AA1": {
+    "es_raiz": false,
+    "raiz_mac": "f2:ef:36:93:03:42",
+    "raiz_prioridad": 4096
+   },
+   "AA2": {
+    "es_raiz": false,
+    "raiz_mac": "f2:ef:36:93:03:42",
+    "raiz_prioridad": 4096
+   },
+   "AA3": {
+    "es_raiz": false,
+    "raiz_mac": "f2:ef:36:93:03:42",
+    "raiz_prioridad": 4096
+   },
+   "AB1": {
+    "es_raiz": false,
+    "raiz_mac": "ae:2d:51:b0:38:45",
+    "raiz_prioridad": 4096
+   }
+  },
+  "raices": [
+   "D1A-SW",
+   "D1B-SW"
+  ]
+ },
+ "2_roles_acceso": {
+  "AA1": [
+   {
+    "puerto": "eth3",
+    "rol": "Designated",
+    "estado": "Forwarding",
+    "coste": 2000
+   },
+   {
+    "puerto": "po1",
+    "rol": "Root",
+    "estado": "Forwarding",
+    "coste": 3
+   },
+   {
+    "puerto": "eth4",
+    "rol": "Designated",
+    "estado": "Forwarding",
+    "coste": 2000
+   },
+   {
+    "puerto": "eth2",
+    "rol": "Alternate",
+    "estado": "Discarding",
+    "coste": 4
+   }
+  ],
+  "AA2": [
+   {
+    "puerto": "eth0",
+    "rol": "Root",
+    "estado": "Forwarding",
+    "coste": 4
+   },
+   {
+    "puerto": "eth1",
+    "rol": "Alternate",
+    "estado": "Discarding",
+    "coste": 4
+   },
+   {
+    "puerto": "eth2",
+    "rol": "Designated",
+    "estado": "Forwarding",
+    "coste": 2000
+   }
+  ],
+  "AA3": [
+   {
+    "puerto": "eth0",
+    "rol": "Root",
+    "estado": "Forwarding",
+    "coste": 4
+   },
+   {
+    "puerto": "eth1",
+    "rol": "Alternate",
+    "estado": "Discarding",
+    "coste": 4
+   },
+   {
+    "puerto": "eth2",
+    "rol": "Designated",
+    "estado": "Forwarding",
+    "coste": 2000
+   }
+  ],
+  "AB1": [
+   {
+    "puerto": "eth1",
+    "rol": "Alternate",
+    "estado": "Discarding",
+    "coste": 4
+   },
+   {
+    "puerto": "eth0",
+    "rol": "Root",
+    "estado": "Forwarding",
+    "coste": 4
+   },
+   {
+    "puerto": "eth3",
+    "rol": "Designated",
+    "estado": "Forwarding",
+    "coste": 2000
+   },
+   {
+    "puerto": "eth2",
+    "rol": "Designated",
+    "estado": "Forwarding",
+    "coste": 2000
+   }
+  ]
+ },
+ "3_bonds": [
+  {
+   "switch": "D1A-SW",
+   "bond": "po1",
+   "agregador_activo": "1",
+   "miembros": [
+    "eth1",
+    "eth2"
+   ],
+   "miembros_activos": [
+    "eth1",
+    "eth2"
+   ],
+   "lacp_rate": "fast"
+  },
+  {
+   "switch": "D1A-SW",
+   "bond": "po2",
+   "agregador_activo": "1",
+   "miembros": [
+    "eth3",
+    "eth4"
+   ],
+   "miembros_activos": [
+    "eth3",
+    "eth4"
+   ],
+   "lacp_rate": "fast"
+  },
+  {
+   "switch": "D2A-SW",
+   "bond": "po1",
+   "agregador_activo": "1",
+   "miembros": [
+    "eth1",
+    "eth2"
+   ],
+   "miembros_activos": [
+    "eth1",
+    "eth2"
+   ],
+   "lacp_rate": "fast"
+  },
+  {
+   "switch": "D1B-SW",
+   "bond": "po1",
+   "agregador_activo": "1",
+   "miembros": [
+    "eth1",
+    "eth2"
+   ],
+   "miembros_activos": [
+    "eth1",
+    "eth2"
+   ],
+   "lacp_rate": "fast"
+  },
+  {
+   "switch": "D2B-SW",
+   "bond": "po1",
+   "agregador_activo": "1",
+   "miembros": [
+    "eth1",
+    "eth2"
+   ],
+   "miembros_activos": [
+    "eth1",
+    "eth2"
+   ],
+   "lacp_rate": "fast"
+  },
+  {
+   "switch": "AA1",
+   "bond": "po1",
+   "agregador_activo": "1",
+   "miembros": [
+    "eth0",
+    "eth1"
+   ],
+   "miembros_activos": [
+    "eth0",
+    "eth1"
+   ],
+   "lacp_rate": "fast"
+  }
+ ],
+ "4_ospf": {
+  "C1": [
+   {
+    "vecino": "10.0.0.2",
+    "estado": "Full/-",
+    "interfaz": "eth0"
+   },
+   {
+    "vecino": "10.0.0.11",
+    "estado": "Full/-",
+    "interfaz": "eth1"
+   },
+   {
+    "vecino": "10.0.0.12",
+    "estado": "Full/-",
+    "interfaz": "eth2"
+   },
+   {
+    "vecino": "10.0.0.21",
+    "estado": "Full/-",
+    "interfaz": "eth3"
+   },
+   {
+    "vecino": "10.0.0.22",
+    "estado": "Full/-",
+    "interfaz": "eth4"
+   }
+  ],
+  "C2": [
+   {
+    "vecino": "10.0.0.1",
+    "estado": "Full/-",
+    "interfaz": "eth0"
+   },
+   {
+    "vecino": "10.0.0.11",
+    "estado": "Full/-",
+    "interfaz": "eth1"
+   },
+   {
+    "vecino": "10.0.0.12",
+    "estado": "Full/-",
+    "interfaz": "eth2"
+   },
+   {
+    "vecino": "10.0.0.21",
+    "estado": "Full/-",
+    "interfaz": "eth3"
+   },
+   {
+    "vecino": "10.0.0.22",
+    "estado": "Full/-",
+    "interfaz": "eth4"
+   }
+  ],
+  "D1A-R": [
+   {
+    "vecino": "10.0.0.1",
+    "estado": "Full/-",
+    "interfaz": "eth1"
+   },
+   {
+    "vecino": "10.0.0.2",
+    "estado": "Full/-",
+    "interfaz": "eth2"
+   }
+  ],
+  "D1B-R": [
+   {
+    "vecino": "10.0.0.1",
+    "estado": "Full/-",
+    "interfaz": "eth1"
+   },
+   {
+    "vecino": "10.0.0.2",
+    "estado": "Full/-",
+    "interfaz": "eth2"
+   }
+  ],
+  "D2A-R": [
+   {
+    "vecino": "10.0.0.1",
+    "estado": "Full/-",
+    "interfaz": "eth1"
+   },
+   {
+    "vecino": "10.0.0.2",
+    "estado": "Full/-",
+    "interfaz": "eth2"
+   }
+  ],
+  "D2B-R": [
+   {
+    "vecino": "10.0.0.1",
+    "estado": "Full/-",
+    "interfaz": "eth1"
+   },
+   {
+    "vecino": "10.0.0.2",
+    "estado": "Full/-",
+    "interfaz": "eth2"
+   }
+  ]
+ },
+ "5_fib_10.20.100.0/24": {
+  "D1A-R": {
+   "nucleo": [
+    "10.20.100.0/24 nhid 64 proto ospf metric 20 ",
+    "\tnexthop via 10.255.0.5 dev eth1 weight 1 ",
+    "\tnexthop via 10.255.0.21 dev eth2 weight 1"
+   ],
+   "siguientes_saltos": [
+    [
+     "10.255.0.5",
+     "eth1"
+    ],
+    [
+     "10.255.0.21",
+     "eth2"
+    ]
+   ],
+   "conectada": false
+  },
+  "D1B-R": {
+   "nucleo": [
+    "10.20.100.0/24 dev vrrp4-100 proto kernel scope link src 10.20.100.1 ",
+    "10.20.100.0/24 dev eth0.100 proto kernel scope link src 10.20.100.2"
+   ],
+   "siguientes_saltos": [],
+   "conectada": true
+  },
+  "D2A-R": {
+   "nucleo": [
+    "10.20.100.0/24 nhid 65 proto ospf metric 20 ",
+    "\tnexthop via 10.255.0.9 dev eth1 weight 1 ",
+    "\tnexthop via 10.255.0.25 dev eth2 weight 1"
+   ],
+   "siguientes_saltos": [
+    [
+     "10.255.0.9",
+     "eth1"
+    ],
+    [
+     "10.255.0.25",
+     "eth2"
+    ]
+   ],
+   "conectada": false
+  },
+  "D2B-R": {
+   "nucleo": [
+    "10.20.100.0/24 dev vrrp4-100 proto kernel scope link src 10.20.100.1 dead linkdown ",
+    "10.20.100.0/24 dev eth0.100 proto kernel scope link src 10.20.100.3"
+   ],
+   "siguientes_saltos": [],
+   "conectada": true
+  }
+ },
+ "6_vrrp": [
+  {
+   "router": "D1A-R",
+   "vrid": 10,
+   "interfaz": "eth0.10",
+   "estado": "Master",
+   "prioridad": 110,
+   "vip": "10.10.10.1"
+  },
+  {
+   "router": "D1A-R",
+   "vrid": 20,
+   "interfaz": "eth0.20",
+   "estado": "Master",
+   "prioridad": 110,
+   "vip": "10.10.20.1"
+  },
+  {
+   "router": "D1A-R",
+   "vrid": 30,
+   "interfaz": "eth0.30",
+   "estado": "Master",
+   "prioridad": 110,
+   "vip": "10.10.30.1"
+  },
+  {
+   "router": "D1A-R",
+   "vrid": 40,
+   "interfaz": "eth0.40",
+   "estado": "Master",
+   "prioridad": 110,
+   "vip": "10.10.40.1"
+  },
+  {
+   "router": "D1B-R",
+   "vrid": 100,
+   "interfaz": "eth0.100",
+   "estado": "Master",
+   "prioridad": 110,
+   "vip": "10.20.100.1"
+  },
+  {
+   "router": "D2A-R",
+   "vrid": 10,
+   "interfaz": "eth0.10",
+   "estado": "Backup",
+   "prioridad": 100,
+   "vip": "10.10.10.1"
+  },
+  {
+   "router": "D2A-R",
+   "vrid": 20,
+   "interfaz": "eth0.20",
+   "estado": "Backup",
+   "prioridad": 100,
+   "vip": "10.10.20.1"
+  },
+  {
+   "router": "D2A-R",
+   "vrid": 30,
+   "interfaz": "eth0.30",
+   "estado": "Backup",
+   "prioridad": 100,
+   "vip": "10.10.30.1"
+  },
+  {
+   "router": "D2A-R",
+   "vrid": 40,
+   "interfaz": "eth0.40",
+   "estado": "Backup",
+   "prioridad": 100,
+   "vip": "10.10.40.1"
+  },
+  {
+   "router": "D2B-R",
+   "vrid": 100,
+   "interfaz": "eth0.100",
+   "estado": "Backup",
+   "prioridad": 100,
+   "vip": "10.20.100.1"
+  }
+ ],
+ "7_ping": [
+  {
+   "host": "H10",
+   "servidor": "SRV1",
+   "perdida_%": 0.0
+  },
+  {
+   "host": "H10",
+   "servidor": "SRV2",
+   "perdida_%": 0.0
+  },
+  {
+   "host": "H20",
+   "servidor": "SRV1",
+   "perdida_%": 0.0
+  },
+  {
+   "host": "H20",
+   "servidor": "SRV2",
+   "perdida_%": 0.0
+  },
+  {
+   "host": "H30",
+   "servidor": "SRV1",
+   "perdida_%": 0.0
+  },
+  {
+   "host": "H30",
+   "servidor": "SRV2",
+   "perdida_%": 0.0
+  },
+  {
+   "host": "H40",
+   "servidor": "SRV1",
+   "perdida_%": 0.0
+  },
+  {
+   "host": "H40",
+   "servidor": "SRV2",
+   "perdida_%": 0.0
+  }
+ ],
+ "8_traceroute_H20_SRV1": [
+  "10.10.20.1",
+  "10.255.0.25",
+  "10.255.0.34",
+  "10.20.100.11"
+ ],
+ "macs_puente": {
+  "D1A-SW": [
+   "f2:ef:36:93:03:42"
+  ],
+  "D2A-SW": [
+   "96:f2:f0:fc:e8:4d"
+  ],
+  "D1B-SW": [
+   "ae:2d:51:b0:38:45"
+  ],
+  "D2B-SW": [
+   "82:fd:74:e5:ef:41"
+  ],
+  "AA1": [
+   "0a:0f:41:7f:d6:40"
+  ],
+  "AA2": [
+   "76:05:17:1b:40:4e"
+  ],
+  "AA3": [
+   "ce:f2:b5:a2:41:4c"
+  ],
+  "AB1": [
+   "72:6e:81:5a:2f:4c"
+  ]
+ }
+}

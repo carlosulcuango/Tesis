@@ -1,0 +1,35 @@
+C1 eth0 -> C2 eth0     ip link down (en A)      B=unknown/1 tramas=  2  de A antes:{}  después:{}
+C1 eth0 -> C2 eth0     suspender enlace (GNS3)  B=unknown/1 tramas=  1  de A antes:{}  después:{}
+C1 eth0 -> C2 eth0     detener nodo A (GNS3)    B=unknown/1 tramas=  1  de A antes:{}  después:{}
+D1A-R eth0 -> D1A-SW e ip link down (en A)      B=unknown/1 tramas= 10  de A antes:{}  después:{}
+D1A-R eth0 -> D1A-SW e suspender enlace (GNS3)  B=unknown/1 tramas= 15  de A antes:{'ICMPv6': 4}  después:{}
+D1A-R eth0 -> D1A-SW e detener nodo A (GNS3)    B=unknown/1 tramas= 15  de A antes:{'ICMPv6': 3}  después:{}
+D1A-SW eth0 -> D1A-R e ip link down (en A)      B=unknown/1 tramas= 22  de A antes:{'STP': 1}  después:{}
+D1A-SW eth0 -> D1A-R e puerto down OVS (ovs-ofc B=unknown/1 tramas= 28  de A antes:{'STP': 1, 'ICMPv6': 1}  después:{}
+D1A-SW eth0 -> D1A-R e suspender enlace (GNS3)  B=unknown/1 tramas= 27  de A antes:{'STP': 1, 'ICMPv6': 1}  después:{}
+D1A-SW eth0 -> D1A-R e detener nodo A (GNS3)    B=unknown/1 tramas= 47  de A antes:{'STP': 1, 'ICMPv6': 1}  después:{}
+D1A-SW eth5 -> AA2 eth ip link down (en A)      B=unknown/1 tramas= 13  de A antes:{'STP': 1}  después:{}
+D1A-SW eth5 -> AA2 eth puerto down OVS (ovs-ofc B=unknown/1 tramas= 11  de A antes:{'STP': 1, 'ICMPv6': 1}  después:{}
+D1A-SW eth5 -> AA2 eth suspender enlace (GNS3)  B=unknown/1 tramas= 11  de A antes:{'STP': 1}  después:{}
+D1A-SW eth5 -> AA2 eth detener nodo A (GNS3)    B=unknown/1 tramas= 17  de A antes:{'STP': 1}  después:{}
+D1A-SW eth3 -> AA1 eth ip link down (en A)      B=unknown/1 tramas= 17  de A antes:{'LACP': 2, 'STP': 1}  después:{}
+D1A-SW eth3 -> AA1 eth puerto down OVS (ovs-ofc B=unknown/1 tramas= 32  de A antes:{'LACP': 2, 'STP': 1}  después:{'LACP': 3, 'STP': 1}
+D1A-SW eth3 -> AA1 eth suspender enlace (GNS3)  B=unknown/1 tramas= 18  de A antes:{'STP': 1, 'LACP': 2}  después:{}
+D1A-SW eth3 -> AA1 eth detener nodo A (GNS3)    B=unknown/1 tramas= 26  de A antes:{'LACP': 2, 'STP': 1}  después:{'LACP': 1}
+AA2 eth2 -> H20 eth0   ip link down (en A)      B=unknown/1 tramas=  3  de A antes:{'STP': 1}  después:{}
+AA2 eth2 -> H20 eth0   puerto down OVS (ovs-ofc B=unknown/1 tramas=  5  de A antes:{'ICMPv6': 1, 'STP': 1}  después:{}
+AA2 eth2 -> H20 eth0   suspender enlace (GNS3)  B=unknown/1 tramas=  5  de A antes:{'STP': 1, 'ICMPv6': 1}  después:{}
+AA2 eth2 -> H20 eth0   detener nodo A (GNS3)    B=unknown/1 tramas=  6  de A antes:{'ICMPv6': 1, 'STP': 1}  después:{}
+H20 eth0 -> AA2 eth2   ip link down (en A)      B=unknown/1 tramas=  8  de A antes:{}  después:{}
+H20 eth0 -> AA2 eth2   suspender enlace (GNS3)  B=unknown/1 tramas=  8  de A antes:{}  después:{}
+H20 eth0 -> AA2 eth2   detener nodo A (GNS3)    B=unknown/1 tramas= 17  de A antes:{'ICMPv6': 1}  después:{}
+
+# VRRP desde las MAC virtuales de D1A-R (00:00:5e:00:01:0a/14/1e/28) en D1A-SW eth0, antes y después de t0
+ip link down (en A) | VRRP antes: 8 después: 0 | última respecto t0 (ms): -583.2
+suspender enlace (GNS3) | VRRP antes: 8 después: 0 | última respecto t0 (ms): -3.6
+detener nodo A (GNS3) | VRRP antes: 8 después: 0 | última respecto t0 (ms): -529.6
+
+# C1 eth0 -> C2 eth0 con ventanas de 12 s antes y 12 s después (capturas-30-11-frr)
+ip link down (en A) | B unknown/1 | de C1 antes: 1 después: 0 ['OSPF'] | última (ms): -9267.5
+suspender enlace (GNS3) | B unknown/1 | de C1 antes: 3 después: 0 ['ICMPv6', 'ARP', 'OSPF'] | última (ms): -4751.8
+detener nodo A (GNS3) | B unknown/1 | de C1 antes: 3 después: 4 ['ICMPv6', 'ARP', 'OSPF', 'OSPF', 'OSPF', 'OSPF', 'OSPF'] | última (ms): 405.7

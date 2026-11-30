@@ -1,0 +1,11 @@
+# ip route show 10.20.100.0/24
+10.20.100.0/24 dev vrrp4-100 proto kernel scope link src 10.20.100.1 dead linkdown 
+10.20.100.0/24 dev eth0.100 proto kernel scope link src 10.20.100.3
+
+# show ip route 10.20.100.0/24
+Routing entry for 10.20.100.0/24
+  Known via "connected", distance 0, metric 0, best
+  Last update 00:06:36 ago
+  Flags: Selected 
+  Status: Installed 
+  * directly connected, eth0.100, weight 1

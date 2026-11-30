@@ -1,0 +1,29 @@
+FRR-FRR | ip link down (en A) | B: unknown/1 BROADCAST,MULTICAST,UP,LOWER_UP | de A tras t0: 0 | última: None
+FRR-FRR | suspender enlace (GNS3) | B: unknown/1 BROADCAST,MULTICAST,UP,LOWER_UP | de A tras t0: 0 | última: None
+FRR-FRR | detener nodo A (GNS3) | B: unknown/1 BROADCAST,MULTICAST,UP,LOWER_UP | de A tras t0: 0 | última: None
+verificar tras FRR-FRR : PASS
+FRR-OVS | ip link down (en A) | B: unknown/1 BROADCAST,MULTICAST,PROMISC,UP,LOWER_UP | de A tras t0: 0 | última: None
+FRR-OVS | suspender enlace (GNS3) | B: unknown/1 BROADCAST,MULTICAST,PROMISC,UP,LOWER_UP | de A tras t0: 0 | última: -92.4
+FRR-OVS | detener nodo A (GNS3) | B: unknown/1 BROADCAST,MULTICAST,PROMISC,UP,LOWER_UP | de A tras t0: 0 | última: -125.5
+verificar tras FRR-OVS : PASS
+OVS-FRR | ip link down (en A) | B: unknown/1 BROADCAST,MULTICAST,UP,LOWER_UP | de A tras t0: 0 | última: -1851.1
+OVS-FRR | puerto down OVS (ovs-ofctl mod-port) | B: unknown/1 BROADCAST,MULTICAST,UP,LOWER_UP | de A tras t0: 0 | última: -734.0
+OVS-FRR | suspender enlace (GNS3) | B: unknown/1 BROADCAST,MULTICAST,UP,LOWER_UP | de A tras t0: 0 | última: -663.1
+OVS-FRR | detener nodo A (GNS3) | B: unknown/1 BROADCAST,MULTICAST,UP,LOWER_UP | de A tras t0: 0 | última: -910.9
+verificar tras OVS-FRR : PASS
+OVS-OVS (troncal) | ip link down (en A) | B: unknown/1 BROADCAST,MULTICAST,PROMISC,UP,LOWER_UP | de A tras t0: 0 | última: -940.6
+OVS-OVS (troncal) | puerto down OVS (ovs-ofctl mod-port) | B: unknown/1 BROADCAST,MULTICAST,PROMISC,UP,LOWER_UP | de A tras t0: 0 | última: -294.3
+OVS-OVS (troncal) | suspender enlace (GNS3) | B: unknown/1 BROADCAST,MULTICAST,PROMISC,UP,LOWER_UP | de A tras t0: 0 | última: -1796.2
+OVS-OVS (troncal) | detener nodo A (GNS3) | B: unknown/1 BROADCAST,MULTICAST,PROMISC,UP,LOWER_UP | de A tras t0: 0 | última: -309.5
+verificar tras OVS-OVS (troncal) : PASS
+OVS-OVS (miembro LACP) | ip link down (en A) | B: unknown/1 BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP | de A tras t0: 0 | última: -696.2
+OVS-OVS (miembro LACP) | puerto down OVS (ovs-ofctl mod-port) | B: unknown/1 BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP | de A tras t0: 4 | última: 2326.5
+OVS-OVS (miembro LACP) | suspender enlace (GNS3) | B: unknown/1 BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP | de A tras t0: 0 | última: -478.1
+OVS-OVS (miembro LACP) | detener nodo A (GNS3) | B: unknown/1 BROADCAST,MULTICAST,SLAVE,UP,LOWER_UP | de A tras t0: 1 | última: 197.1
+verificar tras OVS-OVS (miembro LACP) : PASS
+OVS-host | ip link down (en A) | B: unknown/1 BROADCAST,MULTICAST,UP,LOWER_UP | de A tras t0: 0 | última: -1506.2
+OVS-host | puerto down OVS (ovs-ofctl mod-port) | B: unknown/1 BROADCAST,MULTICAST,UP,LOWER_UP | de A tras t0: 0 | última: -35.7
+OVS-host | suspender enlace (GNS3) | B: unknown/1 BROADCAST,MULTICAST,UP,LOWER_UP | de A tras t0: 0 | última: -72.1
+OVS-host | detener nodo A (GNS3) | B: unknown/1 BROADCAST,MULTICAST,UP,LOWER_UP | de A tras t0: 0 | última: -261.8
+verificar tras OVS-host : FAIL
+verificar.py falla tras OVS-host; se detiene

@@ -1,0 +1,64 @@
+### ovs-appctl rstp/show br0
+---- br0 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   f2:ef:36:93:03:42
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       eth0
+  root-path-cost  4
+
+Bridge ID:
+  stp-priority    32768
+  stp-system-id   76:05:17:1b:40:4e
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  eth0       Root       Forwarding 4        128.1
+  eth1       Alternate  Discarding 4        128.2
+  eth2       Designated Forwarding 2000     128.3
+
+### ovs-ofctl dump-ports br0
+OFPST_PORT reply (xid=0x2): 4 ports
+  port  6: rx pkts=103, bytes=8534, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=705, bytes=38082, drop=0, errs=0, coll=0
+  port  4: rx pkts=1903, bytes=101958, drop=2, errs=0, frame=0, over=0, crc=0
+           tx pkts=163, bytes=12692, drop=0, errs=0, coll=0
+  port LOCAL: rx pkts=315, bytes=17012, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=1639, bytes=85062, drop=0, errs=0, coll=0
+  port  5: rx pkts=1716, bytes=89235, drop=2, errs=0, frame=0, over=0, crc=0
+           tx pkts=71, bytes=4402, drop=0, errs=0, coll=0
+
+### ovs-appctl fdb/show br0
+port  VLAN  MAC                Age
+    4    40  02:42:af:47:14:00  286
+    4   999  02:42:af:47:14:00  286
+    4    40  02:42:cb:c5:67:00  273
+    4   999  02:42:c0:d8:25:00  224
+    4   999  02:42:a9:08:78:01  208
+    4   999  02:42:b7:7e:da:01  142
+    4   999  02:42:c0:d8:25:02  118
+    4   999  02:42:44:df:73:05  113
+    4   999  02:42:89:8e:11:01  105
+    4   999  02:42:89:8e:11:00   93
+    4    20  02:42:af:47:14:00   81
+    4    10  02:42:cb:c5:67:00   77
+    4    30  02:42:69:fc:f4:00   73
+    4   999  02:42:cb:c5:67:00   64
+    4    10  02:42:af:47:14:00   56
+    4    40  02:42:20:30:33:00   56
+    4    30  02:42:af:47:14:00   52
+    4    20  02:42:cb:c5:67:00   44
+    6    20  02:42:92:e9:21:00   41
+    4    10  02:42:9b:d5:0f:00   40
+    4    30  02:42:cb:c5:67:00   36
+LOCAL     0  76:05:17:1b:40:4e    3
+    4    20  00:00:5e:00:01:14    1
+    4    30  00:00:5e:00:01:1e    1
+    4    40  00:00:5e:00:01:28    1
+    4    10  00:00:5e:00:01:0a    1
+

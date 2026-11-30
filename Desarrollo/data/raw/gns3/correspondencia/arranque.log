@@ -1,0 +1,22 @@
+  evidencia: 1-routers.json
+etapa 1: OSPF Full 18 /18
+  D1A-SW configurado, reiniciado y verificado (aislado)
+  D2A-SW configurado, reiniciado y verificado (aislado)
+  D1B-SW configurado, reiniciado y verificado (aislado)
+  D2B-SW configurado, reiniciado y verificado (aislado)
+  AA1 configurado, reiniciado y verificado (aislado)
+  AA2 configurado, reiniciado y verificado (aislado)
+  AA3 configurado, reiniciado y verificado (aislado)
+  AB1 configurado, reiniciado y verificado (aislado)
+  evidencia: 2-ovs-aislados.json
+  evidencia: 2-distribucion.json
+etapa 2: Po de distribución activos; pico 8.1
+etapa 3: AA1 conectado (evento de portadora); bucle detectado: False | pico de la ventana [1796057292.26, 13.9, 'D2A-SW.eth1']
+etapa 3: AA2 conectado (evento de portadora); bucle detectado: False | pico de la ventana [1796057309.34, 17.9, 'AA1.eth0']
+etapa 3: AA3 conectado (evento de portadora); bucle detectado: False | pico de la ventana [1796057326.36, 13.9, 'AA1.eth0']
+etapa 3: AB1 conectado (evento de portadora); bucle detectado: False | pico de la ventana [1796057341.38, 12.0, 'AA1.eth0']
+  evidencia: 3-acceso.json
+  evidencia: 4-hosts-y-final.json
+etapa 4: hosts en marcha
+  evidencia: 0-vigilante.json
+vigilante: pico 10.0 tramas/s; disparado: False

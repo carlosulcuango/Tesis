@@ -1,0 +1,24 @@
+---- br0 ----
+Root ID:
+  stp-priority    4096
+  stp-system-id   f2:ef:36:93:03:42
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+  root-port       po1
+  root-path-cost  3
+
+Bridge ID:
+  stp-priority    8192
+  stp-system-id   96:f2:f0:fc:e8:4d
+  stp-hello-time  2s
+  stp-max-age     20s
+  stp-fwd-delay   15s
+
+  Interface  Role       State      Cost     Pri.Nbr 
+  ---------- ---------- ---------- -------- -------
+  eth5       Designated Forwarding 4        128.4
+  po1        Root       Forwarding 3        128.1
+  eth3       Designated Forwarding 4        128.5
+  eth4       Designated Forwarding 4        128.2
+  eth0       Designated Forwarding 4        128.3

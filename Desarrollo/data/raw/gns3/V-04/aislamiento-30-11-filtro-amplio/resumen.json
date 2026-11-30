@@ -1,0 +1,21 @@
+{
+ "inicio": "2026-11-30T11:53:31-0500",
+ "fin": "2026-11-30T12:01:11-0500",
+ "duracion_s": 460.0,
+ "tarjeta": "enp3s0",
+ "contenedores_del_modelo": 20,
+ "macs_del_modelo": 145,
+ "tramas_guardadas_con_filtro": 2,
+ "tarjeta_durante_la_captura": {
+  "rx_packets": 1679,
+  "tx_packets": 1496,
+  "rx_bytes": 219554,
+  "tx_bytes": 642907
+ },
+ "orden": [
+  "bash",
+  "-c",
+  "python3 scripts/run_escenario.py E0 P0 - 1 --k 1000 --fondo-g --dir-base data/raw/gns3/V-04/carga-30-11/E0 && python3 scripts/run_escenario.py E1a P0 - 1 --k 1000 --fondo-g --dir-base data/raw/gns3/V-04/carga-30-11/E1a"
+ ],
+ "codigo_salida_orden": 0
+}

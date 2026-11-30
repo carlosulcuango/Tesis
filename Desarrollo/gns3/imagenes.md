@@ -31,6 +31,8 @@ Notas:
 | uBridge | 1.0.1 |
 | Docker Engine | 29.10.0 (`docker-ce 5:29.10.0-1~ubuntu.26.04~resolute`, repositorio oficial `download.docker.com`); containerd 2.4.2; runc 1.5.3; buildx 0.39.1 |
 | Wireshark | 4.6.4 |
+| tshark | 4.6.4 (`tshark 4.6.4-1`, apt, instalado por el usuario el 30/11/2026) |
+| Análisis en Python | `python3-pandas 2.3.3+dfsg-3ubuntu1`, `python3-matplotlib 3.10.7+dfsg1-2build1`, `python3-numpy 1:2.3.5+ds-3ubuntu1` (apt, 30/11/2026) |
 | Python | 3.14.3 |
 | Cisco Packet Tracer | 9.0.1, instalado el 24/11/2026 desde `CiscoPacketTracer_901_Ubuntu_64bit.deb` (descargado de NetAcad). SHA‑256 del `.deb`: `3683dd87e779885372ae9a35c1a6e594d12f493e649e7c697408729c1459479b`; de `/opt/pt/packettracer.AppImage`: `cd8d4fc74bbf31e47674ba5f27987a030a94e673d01bcac3dcb218904227c87e`. Dependencias añadidas por apt: `libfuse2t64` 2.9.9‑9build1, `libpcre2-dev` y `libpcre2-posix3` 10.46‑1ubuntu0.1. EULA y SEULA de Cisco aceptados por el usuario. **Regla:** Packet Tracer nunca debe estar abierto mientras se mide en GNS3 |
 
