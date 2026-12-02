@@ -1,0 +1,11 @@
+<section id="res4" data-transition="push">
+<p class="eyebrow up" style="--i:0;">Resultados del piloto · 3/4</p>
+<h2 class="up" style="--i:1; ">Estado de Packet Tracer y de la congestión</h2>
+<div class="row" style="gap:40px;">
+<div class="card izq" style="--i:2;"><p class="chip">Packet Tracer</p><div style="margin-top:16px;"><div class="chk izq" style="--i:4"><i class="">✓</i><span>Modelo construido</span></div><div class="chk izq" style="--i:5"><i class="">✓</i><span>Alineado con GNS3: <b>7 de 8</b> equivalentes</span></div><div class="chk izq" style="--i:6"><i class="p">…</i><span>Medición de cortes</span></div></div></div>
+<div class="card izq" style="--i:3;"><p class="chip o">Congestión · E0 y E1a</p><div style="margin-top:16px;"><div class="chk izq" style="--i:7"><i class="">✓</i><span>Probada en GNS3 (n = 1)</span></div><div class="chk izq" style="--i:8"><i class="">✓</i><span>CPU ≤ 64 %</span></div><div class="chk izq" style="--i:9"><i class="p">…</i><span>Campaña completa</span></div></div></div>
+</div>
+<div class="gap izq" style="--i:10; margin-top:36px;"><p class="tag">Divergencia ya identificada · DV‑10</p><p class="txt">En F‑S, GNS3 puede cerrar el corte por el ARP de Linux; PT solo por OSPF.</p></div>
+<div class="foot"><p class="who">Estado del producto · preliminar</p><div class="brand"><img src="/_blob/52d5ecbd89fe5b2836cdfefb92587594" alt="Universidad Indoamérica" style="width:150px; height:38px; object-fit:contain;"><p class="pg">14</p></div></div>
+<aside>El título habla de convergencia y congestión en dos entornos, así que muestro dónde está cada parte. Packet Tracer está construido y comprobado contra GNS3, con siete de ocho puntos equivalentes, pero sus mediciones aún no se ejecutan. La congestión ya se probó en GNS3: al saturar el uplink de acceso, los dos flujos TCP se quedan sin tráfico útil. Y ya identifiqué una diferencia entre entornos: en una falla silenciosa, Linux puede cerrar el corte por ARP antes que OSPF, cosa que Packet Tracer no hace.</aside>
+</section>
