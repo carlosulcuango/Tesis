@@ -175,13 +175,13 @@ Antes de congelar el SPEC se ejecutan las cuatro verificaciones de la Tabla~\ref
     \hline
     \Ri\textbf{ID} & \Ri\textbf{Verificación} & \Ri\textbf{Método} & \Ri\textbf{Decide} & \Ri\textbf{Resultado} \tabularnewline
     \hline
-    \Ri V-01 & \Ri Propagación de la pérdida de portadora en GNS3 & \Ri Para cada tipo de nodo y cada forma de inyección de falla, observar con Wireshark y con el estado de interfaz en ambos extremos si el extremo remoto detecta la caída & \Ri D-13 y métodos de inyección & \Ri Parcial: en 25 combinaciones de enlace y forma de inyección, el extremo remoto nunca pierde la portadora. Falta repetirla con capturas \tabularnewline
+    \Ri V-01 & \Ri Propagación de la pérdida de portadora en GNS3 & \Ri Para cada tipo de nodo y cada forma de inyección de falla, observar con Wireshark y con el estado de interfaz en ambos extremos si el extremo remoto detecta la caída & \Ri D-13 y métodos de inyección & \Ri Superada (30/11/2026): en 25 combinaciones de enlace y forma de inyección, repetidas tras D-15, el extremo remoto nunca pierde la portadora (DV-07) \tabularnewline
     \hline
-    \Ri V-02 & \Ri Anclaje temporal & \Ri Comprobar que el evento ancla de cada nodo aparece en el registro de FRRouting y en la captura, y medir su desfase & \Ri Método de medición en GNS3 & \Ri Pendiente \tabularnewline
+    \Ri V-02 & \Ri Anclaje temporal & \Ri Comprobar que el evento ancla de cada nodo aparece en el registro de FRRouting y en la captura, y medir su desfase & \Ri Método de medición en GNS3 & \Ri Superada (26/11/2026): el anuncio OSPF aparece en la captura unos 3~ms después que en el registro, menos que la resolución de 10~ms \tabularnewline
     \hline
     \Ri V-03 & \Ri Soporte en Packet Tracer & \Ri Máscaras /31, \texttt{lacp rate fast}, temporizadores HSRP de 1~s y 3~s, presencia de VRRP y ECMP en OSPF. Además, resolución de la columna \textit{Time (sec)} del \textit{Event List} e intervalo mínimo de la sonda & \Ri D-03, D-09, protocolos y sonda de Packet Tracer & \Ri Hecha en Packet Tracer 9.0.1; resultados en la Tabla~\ref{tab:resultado_v03}. Faltan comprobaciones de la interfaz, entre ellas el intervalo mínimo de la sonda periódica \tabularnewline
     \hline
-    \Ri V-04 & \Ri Computadora de ejecución & \Ri Requisitos de hardware y software, rendimiento del servidor GNS3 con el inventario completo y prueba de aislamiento de la red & \Ri D-06 y D-11 & \Ri Parcial: computadora identificada; 20 contenedores en $\approx$ 278~MiB; aislamiento correcto. Falta medir la CPU con tráfico \tabularnewline
+    \Ri V-04 & \Ri Computadora de ejecución & \Ri Requisitos de hardware y software, rendimiento del servidor GNS3 con el inventario completo y prueba de aislamiento de la red & \Ri D-06 y D-11 & \Ri Superada salvo la RAM: 20 contenedores en $\approx$ 278~MiB; CPU máxima del 77~\% con tráfico; aislamiento confirmado con captura filtrada; 8~GB de RAM, declarados como límite \tabularnewline
     \hline
   \end{tabular}
   }
@@ -739,7 +739,7 @@ La única configuración del sistema que requiere el modelo es ampliar el perfil
 
 \subsection{Modelo simulado}
 
-El modelo en Packet Tracer \cite{packettracer} reproduce la misma topología, el mismo plan de VLAN y el mismo direccionamiento. La distribución y el núcleo se implementan con conmutadores multicapa Catalyst 3650 y el acceso, con conmutadores Catalyst 2960. La velocidad de las interfaces se fija para reproducir la misma relación de sobresuscripción entre capas que en GNS3, y el ancho de banda de referencia de OSPF se iguala en ambos modelos para que los costes coincidan. Packet Tracer no permite inyectar retardo ni limitar el ancho de banda de forma arbitraria, y esa limitación se declara. La ejecución de los escenarios en Packet Tracer sigue un procedimiento por escenario, de forma manual o automatizada mediante el motor de scripts del simulador, y sus tiempos se toman siempre del \textit{Event List}.
+El modelo en Packet Tracer \cite{packettracer} reproduce la misma topología, el mismo plan de VLAN y el mismo direccionamiento. La distribución y el núcleo se implementan con conmutadores multicapa Catalyst 3650 y el acceso, con conmutadores Catalyst 2960. Los enlaces entre acceso y distribución se fijan en 100~Mbit/s y los demás quedan en 1~Gbit/s, para reproducir la relación de 1 a 10 entre capas que tiene GNS3; los costes RSTP se fijan con los mismos valores que en GNS3. El ancho de banda de referencia de OSPF se iguala en ambos modelos (1000~Mbit/s) y los costes OSPF se fijan con el mismo valor, para que las métricas coincidan. Packet Tracer no permite inyectar retardo ni limitar el ancho de banda de forma arbitraria, y esa limitación se declara. La ejecución de los escenarios en Packet Tracer sigue un procedimiento por escenario, de forma manual o automatizada mediante el motor de scripts del simulador, y sus tiempos se toman siempre del \textit{Event List}.
 
 \subsection{Correspondencia funcional y divergencias conocidas}
 
@@ -760,7 +760,7 @@ Antes de ejecutar escenarios se completa la matriz de correspondencia entre los 
     \hline
     \Ri DV-02 & \Ri VRRPv3 en GNS3 frente a HSRPv2 en Packet Tracer & \Ri Temporizadores alineados (perfil P1); la comparación del primer salto es funcional, no de protocolo idéntico \tabularnewline
     \hline
-    \Ri DV-03 & \Ri Packet Tracer no ejecuta un reloj real; su modo de tiempo real no es fiable en milisegundos & \Ri Medición en modo simulación por eventos (Sección~\ref{sec:equivalencia}) \tabularnewline
+    \Ri DV-03 & \Ri Packet Tracer no ejecuta un reloj real; su modo de tiempo real no es fiable en milisegundos y muestra pérdidas esporádicas de pings que no se reproducen en modo simulación & \Ri Medición en modo simulación por eventos (Sección~\ref{sec:equivalencia}); la conectividad (RF-02) también se comprueba en modo simulación \tabularnewline
     \hline
     \Ri DV-04 & \Ri Packet Tracer no modela colas, búferes ni TCP de forma fiel & \Ri La saturación en Packet Tracer se limita a lo observable; la diferencia es un resultado \tabularnewline
     \hline
@@ -773,6 +773,8 @@ Antes de ejecutar escenarios se completa la matriz de correspondencia entre los 
     \Ri DV-08 & \Ri Packet Tracer no permite configurar la tasa de LACP & \Ri En Packet Tracer se observan mensajes LACP cada segundo (V-03), y en GNS3 cada 1\,040~ms, medidos con una captura; ambos corresponden al periodo rápido de 1~s, así que se registra como límite de equivalencia \tabularnewline
     \hline
     \Ri DV-09 & \Ri Packet Tracer no guarda los temporizadores HSRP en el archivo del modelo & \Ri En el perfil P1 se vuelven a aplicar y se verifican antes de cada ejecución \tabularnewline
+    \hline
+    \Ri DV-10 & \Ri El Catalyst 2960-24TT de Packet Tracer solo tiene dos puertos Gigabit, que ocupa el agregado de AA1 hacia D1A, por lo que el enlace de AA1 hacia D2A es FastEthernet; Packet Tracer ignora en ese puerto el coste RSTP configurado y mantiene 19 en lugar de 4 & \Ri No cambia los roles del árbol: el puerto sigue siendo alternativo. Su velocidad, 100~Mbit/s, es la misma que la de los demás enlaces de acceso \tabularnewline
     \hline
   \end{tabular}
   }

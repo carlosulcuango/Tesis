@@ -1,15 +1,2135 @@
-\Anexo{Título del Anexo A}
+\Anexo{Configuraciones completas del modelo GNS3}
+\label{anexo:configs}
 
-\textit{[Incluya una descripción breve del contenido del anexo. Ejemplo: documentación técnica, diagramas, configuraciones, evidencias o instrumentos aplicados.]}
+Este anexo reúne las configuraciones de todos los nodos del modelo emulado, descritas en la sección~\ref{sec:descripcion_solucion}. Se generan con el script \texttt{generar\_\allowbreak configs.py} a partir de \texttt{modelo.py} y corresponden al perfil de temporizadores P0; el perfil P1 se aplica en caliente. Se reproducen tal como están en la carpeta \texttt{Desarrollo} del repositorio; solo se parten las líneas largas con el carácter de continuación \texttt{\textbackslash}. De los archivos \texttt{daemons} se muestran únicamente los procesos activos.
 
-\begin{itemize}
-  \item \textit{[Documentación técnica.]}
-  \item \textit{[Manuales de usuario y administración.]}
-  \item \textit{[Evidencias de pruebas.]}
-  \item \textit{[Autorizaciones y validaciones de la entidad receptora.]}
-  \item \textit{[Repositorio de versionamiento (enlace).]}
-  \item \textit{[Formatos de entrevistas y encuestas aplicadas.]}
-\end{itemize}
+\section*{A.1 Routers FRRouting}
 
-% \Anexo{Título del Anexo B}
-% Contenido...
+\subsection*{C1}
+
+\paragraph{Configuración de enrutamiento.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak C1/\allowbreak frr.conf}}
+{\scriptsize
+\begin{verbatim}
+! Generado por scripts/generar_configs.py — perfil P0
+frr version 10.7.1
+frr defaults traditional
+hostname C1
+log file /var/log/frr/frr.log informational
+log timestamp precision 3
+service integrated-vtysh-config
+!
+interface lo
+ ip address 10.0.0.1/32
+ ip ospf area 0
+ ip ospf passive
+exit
+!
+interface eth0
+ ip address 10.255.0.1/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth1
+ ip address 10.255.0.5/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth2
+ ip address 10.255.0.9/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth3
+ ip address 10.255.0.13/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth4
+ ip address 10.255.0.17/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+router ospf
+ ospf router-id 10.0.0.1
+ auto-cost reference-bandwidth 1000
+exit
+!
+end
+\end{verbatim}
+}
+
+\paragraph{Procesos activos.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak C1/\allowbreak daemons}}
+{\scriptsize
+\begin{verbatim}
+ospfd=yes
+vtysh_enable=yes
+\end{verbatim}
+}
+
+\paragraph{Preparación del contenedor.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak C1/\allowbreak arranque.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py. Lo ejecuta la plantilla
+# GNS3 «FRR 10.7.1» antes de /usr/lib/frr/docker-start.
+/sbin/sysctl -qw net.ipv4.ip_forward=1
+mkdir -p /var/log/frr && chown frr:frr /var/log/frr
+# GNS3 reutiliza el contenedor en stop+start: los .pid de la \
+    ejecución anterior siguen en /var/run/frr y
+# daemon_stop (frrcommon.sh) mata el PID que contengan si existe. \
+    Con PID reutilizados eso tumbó C1 (25/11/2026).
+rm -f /var/run/frr/*.pid
+\end{verbatim}
+}
+
+\subsection*{C2}
+
+\paragraph{Configuración de enrutamiento.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak C2/\allowbreak frr.conf}}
+{\scriptsize
+\begin{verbatim}
+! Generado por scripts/generar_configs.py — perfil P0
+frr version 10.7.1
+frr defaults traditional
+hostname C2
+log file /var/log/frr/frr.log informational
+log timestamp precision 3
+service integrated-vtysh-config
+!
+interface lo
+ ip address 10.0.0.2/32
+ ip ospf area 0
+ ip ospf passive
+exit
+!
+interface eth0
+ ip address 10.255.0.2/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth1
+ ip address 10.255.0.21/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth2
+ ip address 10.255.0.25/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth3
+ ip address 10.255.0.29/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth4
+ ip address 10.255.0.33/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+router ospf
+ ospf router-id 10.0.0.2
+ auto-cost reference-bandwidth 1000
+exit
+!
+end
+\end{verbatim}
+}
+
+\paragraph{Procesos activos.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak C2/\allowbreak daemons}}
+{\scriptsize
+\begin{verbatim}
+ospfd=yes
+vtysh_enable=yes
+\end{verbatim}
+}
+
+\paragraph{Preparación del contenedor.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak C2/\allowbreak arranque.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py. Lo ejecuta la plantilla
+# GNS3 «FRR 10.7.1» antes de /usr/lib/frr/docker-start.
+/sbin/sysctl -qw net.ipv4.ip_forward=1
+mkdir -p /var/log/frr && chown frr:frr /var/log/frr
+# GNS3 reutiliza el contenedor en stop+start: los .pid de la \
+    ejecución anterior siguen en /var/run/frr y
+# daemon_stop (frrcommon.sh) mata el PID que contengan si existe. \
+    Con PID reutilizados eso tumbó C1 (25/11/2026).
+rm -f /var/run/frr/*.pid
+\end{verbatim}
+}
+
+\subsection*{D1A-R}
+
+\paragraph{Configuración de enrutamiento.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D1A-\allowbreak R/\allowbreak frr.conf}}
+{\scriptsize
+\begin{verbatim}
+! Generado por scripts/generar_configs.py — perfil P0
+frr version 10.7.1
+frr defaults traditional
+hostname D1A-R
+log file /var/log/frr/frr.log informational
+log timestamp precision 3
+service integrated-vtysh-config
+!
+interface lo
+ ip address 10.0.0.11/32
+ ip ospf area 0
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.255.0.6/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth2
+ ip address 10.255.0.22/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth0.10
+ ip address 10.10.10.2/24
+ ip ospf area 0
+ ip ospf passive
+ ip ospf cost 10
+ vrrp 10 version 3
+ vrrp 10 priority 110
+ vrrp 10 advertisement-interval 1000
+ vrrp 10 preempt
+ vrrp 10 ip 10.10.10.1
+exit
+!
+interface eth0.20
+ ip address 10.10.20.2/24
+ ip ospf area 0
+ ip ospf passive
+ ip ospf cost 10
+ vrrp 20 version 3
+ vrrp 20 priority 110
+ vrrp 20 advertisement-interval 1000
+ vrrp 20 preempt
+ vrrp 20 ip 10.10.20.1
+exit
+!
+interface eth0.30
+ ip address 10.10.30.2/23
+ ip ospf area 0
+ ip ospf passive
+ ip ospf cost 10
+ vrrp 30 version 3
+ vrrp 30 priority 110
+ vrrp 30 advertisement-interval 1000
+ vrrp 30 preempt
+ vrrp 30 ip 10.10.30.1
+exit
+!
+interface eth0.40
+ ip address 10.10.40.2/24
+ ip ospf area 0
+ ip ospf passive
+ ip ospf cost 10
+ vrrp 40 version 3
+ vrrp 40 priority 110
+ vrrp 40 advertisement-interval 1000
+ vrrp 40 preempt
+ vrrp 40 ip 10.10.40.1
+exit
+!
+router ospf
+ ospf router-id 10.0.0.11
+ auto-cost reference-bandwidth 1000
+exit
+!
+end
+\end{verbatim}
+}
+
+\paragraph{Procesos activos.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D1A-\allowbreak R/\allowbreak daemons}}
+{\scriptsize
+\begin{verbatim}
+ospfd=yes
+vrrpd=yes
+vtysh_enable=yes
+\end{verbatim}
+}
+
+\paragraph{Preparación del contenedor.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D1A-\allowbreak R/\allowbreak arranque.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py. Lo ejecuta la plantilla
+# GNS3 «FRR 10.7.1» antes de /usr/lib/frr/docker-start.
+/sbin/sysctl -qw net.ipv4.ip_forward=1
+mkdir -p /var/log/frr && chown frr:frr /var/log/frr
+# GNS3 reutiliza el contenedor en stop+start: los .pid de la \
+    ejecución anterior siguen en /var/run/frr y
+# daemon_stop (frrcommon.sh) mata el PID que contengan si existe. \
+    Con PID reutilizados eso tumbó C1 (25/11/2026).
+rm -f /var/run/frr/*.pid
+/sbin/ip link show eth0.10 >/dev/null 2>&1 || /sbin/ip link add link \
+    eth0 name eth0.10 type vlan id 10
+/sbin/ip link set eth0.10 up
+/sbin/ip link show eth0.20 >/dev/null 2>&1 || /sbin/ip link add link \
+    eth0 name eth0.20 type vlan id 20
+/sbin/ip link set eth0.20 up
+/sbin/ip link show eth0.30 >/dev/null 2>&1 || /sbin/ip link add link \
+    eth0 name eth0.30 type vlan id 30
+/sbin/ip link set eth0.30 up
+/sbin/ip link show eth0.40 >/dev/null 2>&1 || /sbin/ip link add link \
+    eth0 name eth0.40 type vlan id 40
+/sbin/ip link set eth0.40 up
+/sbin/sysctl -qw net.ipv4.conf.all.arp_ignore=1 \
+    net.ipv4.conf.default.arp_ignore=1
+/sbin/sysctl -qw net.ipv4.conf.all.ignore_routes_with_linkdown=1 \
+    net.ipv4.conf.default.ignore_routes_with_linkdown=1
+/sbin/ip link show vrrp4-10 >/dev/null 2>&1 || /sbin/ip link add \
+    vrrp4-10 link eth0.10 type macvlan mode bridge
+/sbin/ip link set dev vrrp4-10 address 00:00:5e:00:01:0a
+/sbin/ip link set dev vrrp4-10 addrgenmode random
+/sbin/ip addr replace 10.10.10.1/24 dev vrrp4-10
+/sbin/ip link set dev vrrp4-10 up
+/sbin/ip link show vrrp4-20 >/dev/null 2>&1 || /sbin/ip link add \
+    vrrp4-20 link eth0.20 type macvlan mode bridge
+/sbin/ip link set dev vrrp4-20 address 00:00:5e:00:01:14
+/sbin/ip link set dev vrrp4-20 addrgenmode random
+/sbin/ip addr replace 10.10.20.1/24 dev vrrp4-20
+/sbin/ip link set dev vrrp4-20 up
+/sbin/ip link show vrrp4-30 >/dev/null 2>&1 || /sbin/ip link add \
+    vrrp4-30 link eth0.30 type macvlan mode bridge
+/sbin/ip link set dev vrrp4-30 address 00:00:5e:00:01:1e
+/sbin/ip link set dev vrrp4-30 addrgenmode random
+/sbin/ip addr replace 10.10.30.1/23 dev vrrp4-30
+/sbin/ip link set dev vrrp4-30 up
+/sbin/ip link show vrrp4-40 >/dev/null 2>&1 || /sbin/ip link add \
+    vrrp4-40 link eth0.40 type macvlan mode bridge
+/sbin/ip link set dev vrrp4-40 address 00:00:5e:00:01:28
+/sbin/ip link set dev vrrp4-40 addrgenmode random
+/sbin/ip addr replace 10.10.40.1/24 dev vrrp4-40
+/sbin/ip link set dev vrrp4-40 up
+\end{verbatim}
+}
+
+\subsection*{D2A-R}
+
+\paragraph{Configuración de enrutamiento.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D2A-\allowbreak R/\allowbreak frr.conf}}
+{\scriptsize
+\begin{verbatim}
+! Generado por scripts/generar_configs.py — perfil P0
+frr version 10.7.1
+frr defaults traditional
+hostname D2A-R
+log file /var/log/frr/frr.log informational
+log timestamp precision 3
+service integrated-vtysh-config
+!
+interface lo
+ ip address 10.0.0.12/32
+ ip ospf area 0
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.255.0.10/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth2
+ ip address 10.255.0.26/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth0.10
+ ip address 10.10.10.3/24
+ ip ospf area 0
+ ip ospf passive
+ ip ospf cost 10
+ vrrp 10 version 3
+ vrrp 10 priority 100
+ vrrp 10 advertisement-interval 1000
+ vrrp 10 preempt
+ vrrp 10 ip 10.10.10.1
+exit
+!
+interface eth0.20
+ ip address 10.10.20.3/24
+ ip ospf area 0
+ ip ospf passive
+ ip ospf cost 10
+ vrrp 20 version 3
+ vrrp 20 priority 100
+ vrrp 20 advertisement-interval 1000
+ vrrp 20 preempt
+ vrrp 20 ip 10.10.20.1
+exit
+!
+interface eth0.30
+ ip address 10.10.30.3/23
+ ip ospf area 0
+ ip ospf passive
+ ip ospf cost 10
+ vrrp 30 version 3
+ vrrp 30 priority 100
+ vrrp 30 advertisement-interval 1000
+ vrrp 30 preempt
+ vrrp 30 ip 10.10.30.1
+exit
+!
+interface eth0.40
+ ip address 10.10.40.3/24
+ ip ospf area 0
+ ip ospf passive
+ ip ospf cost 10
+ vrrp 40 version 3
+ vrrp 40 priority 100
+ vrrp 40 advertisement-interval 1000
+ vrrp 40 preempt
+ vrrp 40 ip 10.10.40.1
+exit
+!
+router ospf
+ ospf router-id 10.0.0.12
+ auto-cost reference-bandwidth 1000
+exit
+!
+end
+\end{verbatim}
+}
+
+\paragraph{Procesos activos.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D2A-\allowbreak R/\allowbreak daemons}}
+{\scriptsize
+\begin{verbatim}
+ospfd=yes
+vrrpd=yes
+vtysh_enable=yes
+\end{verbatim}
+}
+
+\paragraph{Preparación del contenedor.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D2A-\allowbreak R/\allowbreak arranque.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py. Lo ejecuta la plantilla
+# GNS3 «FRR 10.7.1» antes de /usr/lib/frr/docker-start.
+/sbin/sysctl -qw net.ipv4.ip_forward=1
+mkdir -p /var/log/frr && chown frr:frr /var/log/frr
+# GNS3 reutiliza el contenedor en stop+start: los .pid de la \
+    ejecución anterior siguen en /var/run/frr y
+# daemon_stop (frrcommon.sh) mata el PID que contengan si existe. \
+    Con PID reutilizados eso tumbó C1 (25/11/2026).
+rm -f /var/run/frr/*.pid
+/sbin/ip link show eth0.10 >/dev/null 2>&1 || /sbin/ip link add link \
+    eth0 name eth0.10 type vlan id 10
+/sbin/ip link set eth0.10 up
+/sbin/ip link show eth0.20 >/dev/null 2>&1 || /sbin/ip link add link \
+    eth0 name eth0.20 type vlan id 20
+/sbin/ip link set eth0.20 up
+/sbin/ip link show eth0.30 >/dev/null 2>&1 || /sbin/ip link add link \
+    eth0 name eth0.30 type vlan id 30
+/sbin/ip link set eth0.30 up
+/sbin/ip link show eth0.40 >/dev/null 2>&1 || /sbin/ip link add link \
+    eth0 name eth0.40 type vlan id 40
+/sbin/ip link set eth0.40 up
+/sbin/sysctl -qw net.ipv4.conf.all.arp_ignore=1 \
+    net.ipv4.conf.default.arp_ignore=1
+/sbin/sysctl -qw net.ipv4.conf.all.ignore_routes_with_linkdown=1 \
+    net.ipv4.conf.default.ignore_routes_with_linkdown=1
+/sbin/ip link show vrrp4-10 >/dev/null 2>&1 || /sbin/ip link add \
+    vrrp4-10 link eth0.10 type macvlan mode bridge
+/sbin/ip link set dev vrrp4-10 address 00:00:5e:00:01:0a
+/sbin/ip link set dev vrrp4-10 addrgenmode random
+/sbin/ip addr replace 10.10.10.1/24 dev vrrp4-10
+/sbin/ip link set dev vrrp4-10 up
+/sbin/ip link show vrrp4-20 >/dev/null 2>&1 || /sbin/ip link add \
+    vrrp4-20 link eth0.20 type macvlan mode bridge
+/sbin/ip link set dev vrrp4-20 address 00:00:5e:00:01:14
+/sbin/ip link set dev vrrp4-20 addrgenmode random
+/sbin/ip addr replace 10.10.20.1/24 dev vrrp4-20
+/sbin/ip link set dev vrrp4-20 up
+/sbin/ip link show vrrp4-30 >/dev/null 2>&1 || /sbin/ip link add \
+    vrrp4-30 link eth0.30 type macvlan mode bridge
+/sbin/ip link set dev vrrp4-30 address 00:00:5e:00:01:1e
+/sbin/ip link set dev vrrp4-30 addrgenmode random
+/sbin/ip addr replace 10.10.30.1/23 dev vrrp4-30
+/sbin/ip link set dev vrrp4-30 up
+/sbin/ip link show vrrp4-40 >/dev/null 2>&1 || /sbin/ip link add \
+    vrrp4-40 link eth0.40 type macvlan mode bridge
+/sbin/ip link set dev vrrp4-40 address 00:00:5e:00:01:28
+/sbin/ip link set dev vrrp4-40 addrgenmode random
+/sbin/ip addr replace 10.10.40.1/24 dev vrrp4-40
+/sbin/ip link set dev vrrp4-40 up
+\end{verbatim}
+}
+
+\subsection*{D1B-R}
+
+\paragraph{Configuración de enrutamiento.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D1B-\allowbreak R/\allowbreak frr.conf}}
+{\scriptsize
+\begin{verbatim}
+! Generado por scripts/generar_configs.py — perfil P0
+frr version 10.7.1
+frr defaults traditional
+hostname D1B-R
+log file /var/log/frr/frr.log informational
+log timestamp precision 3
+service integrated-vtysh-config
+!
+interface lo
+ ip address 10.0.0.21/32
+ ip ospf area 0
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.255.0.14/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth2
+ ip address 10.255.0.30/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth0.100
+ ip address 10.20.100.2/24
+ ip ospf area 0
+ ip ospf passive
+ ip ospf cost 10
+ vrrp 100 version 3
+ vrrp 100 priority 110
+ vrrp 100 advertisement-interval 1000
+ vrrp 100 preempt
+ vrrp 100 ip 10.20.100.1
+exit
+!
+router ospf
+ ospf router-id 10.0.0.21
+ auto-cost reference-bandwidth 1000
+exit
+!
+end
+\end{verbatim}
+}
+
+\paragraph{Procesos activos.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D1B-\allowbreak R/\allowbreak daemons}}
+{\scriptsize
+\begin{verbatim}
+ospfd=yes
+vrrpd=yes
+vtysh_enable=yes
+\end{verbatim}
+}
+
+\paragraph{Preparación del contenedor.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D1B-\allowbreak R/\allowbreak arranque.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py. Lo ejecuta la plantilla
+# GNS3 «FRR 10.7.1» antes de /usr/lib/frr/docker-start.
+/sbin/sysctl -qw net.ipv4.ip_forward=1
+mkdir -p /var/log/frr && chown frr:frr /var/log/frr
+# GNS3 reutiliza el contenedor en stop+start: los .pid de la \
+    ejecución anterior siguen en /var/run/frr y
+# daemon_stop (frrcommon.sh) mata el PID que contengan si existe. \
+    Con PID reutilizados eso tumbó C1 (25/11/2026).
+rm -f /var/run/frr/*.pid
+/sbin/ip link show eth0.100 >/dev/null 2>&1 || /sbin/ip link add \
+    link eth0 name eth0.100 type vlan id 100
+/sbin/ip link set eth0.100 up
+/sbin/sysctl -qw net.ipv4.conf.all.arp_ignore=1 \
+    net.ipv4.conf.default.arp_ignore=1
+/sbin/sysctl -qw net.ipv4.conf.all.ignore_routes_with_linkdown=1 \
+    net.ipv4.conf.default.ignore_routes_with_linkdown=1
+/sbin/ip link show vrrp4-100 >/dev/null 2>&1 || /sbin/ip link add \
+    vrrp4-100 link eth0.100 type macvlan mode bridge
+/sbin/ip link set dev vrrp4-100 address 00:00:5e:00:01:64
+/sbin/ip link set dev vrrp4-100 addrgenmode random
+/sbin/ip addr replace 10.20.100.1/24 dev vrrp4-100
+/sbin/ip link set dev vrrp4-100 up
+\end{verbatim}
+}
+
+\subsection*{D2B-R}
+
+\paragraph{Configuración de enrutamiento.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D2B-\allowbreak R/\allowbreak frr.conf}}
+{\scriptsize
+\begin{verbatim}
+! Generado por scripts/generar_configs.py — perfil P0
+frr version 10.7.1
+frr defaults traditional
+hostname D2B-R
+log file /var/log/frr/frr.log informational
+log timestamp precision 3
+service integrated-vtysh-config
+!
+interface lo
+ ip address 10.0.0.22/32
+ ip ospf area 0
+ ip ospf passive
+exit
+!
+interface eth1
+ ip address 10.255.0.18/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth2
+ ip address 10.255.0.34/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+exit
+!
+interface eth0.100
+ ip address 10.20.100.3/24
+ ip ospf area 0
+ ip ospf passive
+ ip ospf cost 10
+ vrrp 100 version 3
+ vrrp 100 priority 100
+ vrrp 100 advertisement-interval 1000
+ vrrp 100 preempt
+ vrrp 100 ip 10.20.100.1
+exit
+!
+router ospf
+ ospf router-id 10.0.0.22
+ auto-cost reference-bandwidth 1000
+exit
+!
+end
+\end{verbatim}
+}
+
+\paragraph{Procesos activos.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D2B-\allowbreak R/\allowbreak daemons}}
+{\scriptsize
+\begin{verbatim}
+ospfd=yes
+vrrpd=yes
+vtysh_enable=yes
+\end{verbatim}
+}
+
+\paragraph{Preparación del contenedor.}\mbox{}\\ {\small\texttt{configs/\allowbreak frr/\allowbreak D2B-\allowbreak R/\allowbreak arranque.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py. Lo ejecuta la plantilla
+# GNS3 «FRR 10.7.1» antes de /usr/lib/frr/docker-start.
+/sbin/sysctl -qw net.ipv4.ip_forward=1
+mkdir -p /var/log/frr && chown frr:frr /var/log/frr
+# GNS3 reutiliza el contenedor en stop+start: los .pid de la \
+    ejecución anterior siguen en /var/run/frr y
+# daemon_stop (frrcommon.sh) mata el PID que contengan si existe. \
+    Con PID reutilizados eso tumbó C1 (25/11/2026).
+rm -f /var/run/frr/*.pid
+/sbin/ip link show eth0.100 >/dev/null 2>&1 || /sbin/ip link add \
+    link eth0 name eth0.100 type vlan id 100
+/sbin/ip link set eth0.100 up
+/sbin/sysctl -qw net.ipv4.conf.all.arp_ignore=1 \
+    net.ipv4.conf.default.arp_ignore=1
+/sbin/sysctl -qw net.ipv4.conf.all.ignore_routes_with_linkdown=1 \
+    net.ipv4.conf.default.ignore_routes_with_linkdown=1
+/sbin/ip link show vrrp4-100 >/dev/null 2>&1 || /sbin/ip link add \
+    vrrp4-100 link eth0.100 type macvlan mode bridge
+/sbin/ip link set dev vrrp4-100 address 00:00:5e:00:01:64
+/sbin/ip link set dev vrrp4-100 addrgenmode random
+/sbin/ip addr replace 10.20.100.1/24 dev vrrp4-100
+/sbin/ip link set dev vrrp4-100 up
+\end{verbatim}
+}
+
+\section*{A.2 Conmutadores Open vSwitch}
+
+\subsection*{D1A-SW}
+
+\paragraph{Puente, VLAN, RSTP y agregados.}\mbox{}\\ {\small\texttt{configs/\allowbreak ovs/\allowbreak D1A-\allowbreak SW.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py (D-15). Idempotente: \
+    rehace br0 entero.
+# Requiere la imagen campus-ovs (iproute2 + \
+    /usr/local/sbin/campus-bonds.sh).
+set -e
+B=br0
+cat > /etc/openvswitch/bonds.conf <<'EOF'
+# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al \
+    arrancar el contenedor.
+po1 eth1 eth2
+po2 eth3 eth4
+EOF
+/usr/local/sbin/campus-bonds.sh
+for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B "$p"; \
+    done
+ovs-vsctl set bridge $B rstp_enable=true \
+    other_config:rstp-priority=4096
+ovs-vsctl add-port $B po1 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port po1 \
+    other_config:rstp-path-cost=3 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B po2 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port po2 \
+    other_config:rstp-path-cost=3 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth0 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth0 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-admin-edge=true
+ovs-vsctl add-port $B eth5 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth5 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth6 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth6 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+\end{verbatim}
+}
+
+\subsection*{D2A-SW}
+
+\paragraph{Puente, VLAN, RSTP y agregados.}\mbox{}\\ {\small\texttt{configs/\allowbreak ovs/\allowbreak D2A-\allowbreak SW.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py (D-15). Idempotente: \
+    rehace br0 entero.
+# Requiere la imagen campus-ovs (iproute2 + \
+    /usr/local/sbin/campus-bonds.sh).
+set -e
+B=br0
+cat > /etc/openvswitch/bonds.conf <<'EOF'
+# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al \
+    arrancar el contenedor.
+po1 eth1 eth2
+EOF
+/usr/local/sbin/campus-bonds.sh
+for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B "$p"; \
+    done
+ovs-vsctl set bridge $B rstp_enable=true \
+    other_config:rstp-priority=8192
+ovs-vsctl add-port $B po1 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port po1 \
+    other_config:rstp-path-cost=3 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth0 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth0 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-admin-edge=true
+ovs-vsctl add-port $B eth3 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth3 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth4 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth4 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth5 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth5 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+\end{verbatim}
+}
+
+\subsection*{D1B-SW}
+
+\paragraph{Puente, VLAN, RSTP y agregados.}\mbox{}\\ {\small\texttt{configs/\allowbreak ovs/\allowbreak D1B-\allowbreak SW.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py (D-15). Idempotente: \
+    rehace br0 entero.
+# Requiere la imagen campus-ovs (iproute2 + \
+    /usr/local/sbin/campus-bonds.sh).
+set -e
+B=br0
+cat > /etc/openvswitch/bonds.conf <<'EOF'
+# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al \
+    arrancar el contenedor.
+po1 eth1 eth2
+EOF
+/usr/local/sbin/campus-bonds.sh
+for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B "$p"; \
+    done
+ovs-vsctl set bridge $B rstp_enable=true \
+    other_config:rstp-priority=4096
+ovs-vsctl add-port $B po1 vlan_mode=native-untagged tag=999 \
+    trunks=100,99,999 -- set port po1 other_config:rstp-path-cost=3 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth0 vlan_mode=native-untagged tag=999 \
+    trunks=100,99,999 -- set port eth0 other_config:rstp-path-cost=4 \
+    other_config:rstp-port-admin-edge=true
+ovs-vsctl add-port $B eth3 vlan_mode=native-untagged tag=999 \
+    trunks=100,99,999 -- set port eth3 other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+\end{verbatim}
+}
+
+\subsection*{D2B-SW}
+
+\paragraph{Puente, VLAN, RSTP y agregados.}\mbox{}\\ {\small\texttt{configs/\allowbreak ovs/\allowbreak D2B-\allowbreak SW.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py (D-15). Idempotente: \
+    rehace br0 entero.
+# Requiere la imagen campus-ovs (iproute2 + \
+    /usr/local/sbin/campus-bonds.sh).
+set -e
+B=br0
+cat > /etc/openvswitch/bonds.conf <<'EOF'
+# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al \
+    arrancar el contenedor.
+po1 eth1 eth2
+EOF
+/usr/local/sbin/campus-bonds.sh
+for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B "$p"; \
+    done
+ovs-vsctl set bridge $B rstp_enable=true \
+    other_config:rstp-priority=8192
+ovs-vsctl add-port $B po1 vlan_mode=native-untagged tag=999 \
+    trunks=100,99,999 -- set port po1 other_config:rstp-path-cost=3 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth0 vlan_mode=native-untagged tag=999 \
+    trunks=100,99,999 -- set port eth0 other_config:rstp-path-cost=4 \
+    other_config:rstp-port-admin-edge=true
+ovs-vsctl add-port $B eth3 vlan_mode=native-untagged tag=999 \
+    trunks=100,99,999 -- set port eth3 other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+\end{verbatim}
+}
+
+\subsection*{AA1}
+
+\paragraph{Puente, VLAN, RSTP y agregados.}\mbox{}\\ {\small\texttt{configs/\allowbreak ovs/\allowbreak AA1.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py (D-15). Idempotente: \
+    rehace br0 entero.
+# Requiere la imagen campus-ovs (iproute2 + \
+    /usr/local/sbin/campus-bonds.sh).
+set -e
+B=br0
+cat > /etc/openvswitch/bonds.conf <<'EOF'
+# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al \
+    arrancar el contenedor.
+po1 eth0 eth1
+EOF
+/usr/local/sbin/campus-bonds.sh
+for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B "$p"; \
+    done
+ovs-vsctl set bridge $B rstp_enable=true \
+    other_config:rstp-priority=32768
+ovs-vsctl add-port $B po1 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port po1 \
+    other_config:rstp-path-cost=3 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth2 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth2 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth3 tag=10 -- set port eth3 \
+    other_config:rstp-port-admin-edge=true
+ovs-vsctl add-port $B eth4 tag=40 -- set port eth4 \
+    other_config:rstp-port-admin-edge=true
+\end{verbatim}
+}
+
+\subsection*{AA2}
+
+\paragraph{Puente, VLAN, RSTP y agregados.}\mbox{}\\ {\small\texttt{configs/\allowbreak ovs/\allowbreak AA2.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py (D-15). Idempotente: \
+    rehace br0 entero.
+# Requiere la imagen campus-ovs (iproute2 + \
+    /usr/local/sbin/campus-bonds.sh).
+set -e
+B=br0
+cat > /etc/openvswitch/bonds.conf <<'EOF'
+# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al \
+    arrancar el contenedor.
+EOF
+/usr/local/sbin/campus-bonds.sh
+for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B "$p"; \
+    done
+ovs-vsctl set bridge $B rstp_enable=true \
+    other_config:rstp-priority=32768
+ovs-vsctl add-port $B eth0 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth0 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth1 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth1 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth2 tag=20 -- set port eth2 \
+    other_config:rstp-port-admin-edge=true
+\end{verbatim}
+}
+
+\subsection*{AA3}
+
+\paragraph{Puente, VLAN, RSTP y agregados.}\mbox{}\\ {\small\texttt{configs/\allowbreak ovs/\allowbreak AA3.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py (D-15). Idempotente: \
+    rehace br0 entero.
+# Requiere la imagen campus-ovs (iproute2 + \
+    /usr/local/sbin/campus-bonds.sh).
+set -e
+B=br0
+cat > /etc/openvswitch/bonds.conf <<'EOF'
+# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al \
+    arrancar el contenedor.
+EOF
+/usr/local/sbin/campus-bonds.sh
+for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B "$p"; \
+    done
+ovs-vsctl set bridge $B rstp_enable=true \
+    other_config:rstp-priority=32768
+ovs-vsctl add-port $B eth0 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth0 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth1 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 -- set port eth1 \
+    other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth2 tag=30 -- set port eth2 \
+    other_config:rstp-port-admin-edge=true
+\end{verbatim}
+}
+
+\subsection*{AB1}
+
+\paragraph{Puente, VLAN, RSTP y agregados.}\mbox{}\\ {\small\texttt{configs/\allowbreak ovs/\allowbreak AB1.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Generado por scripts/generar_configs.py (D-15). Idempotente: \
+    rehace br0 entero.
+# Requiere la imagen campus-ovs (iproute2 + \
+    /usr/local/sbin/campus-bonds.sh).
+set -e
+B=br0
+cat > /etc/openvswitch/bonds.conf <<'EOF'
+# Generado por scripts/generar_configs.py. Lo lee campus-bonds.sh al \
+    arrancar el contenedor.
+EOF
+/usr/local/sbin/campus-bonds.sh
+for p in $(ovs-vsctl list-ports $B); do ovs-vsctl del-port $B "$p"; \
+    done
+ovs-vsctl set bridge $B rstp_enable=true \
+    other_config:rstp-priority=32768
+ovs-vsctl add-port $B eth0 vlan_mode=native-untagged tag=999 \
+    trunks=100,99,999 -- set port eth0 other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth1 vlan_mode=native-untagged tag=999 \
+    trunks=100,99,999 -- set port eth1 other_config:rstp-path-cost=4 \
+    other_config:rstp-port-auto-edge=false
+ovs-vsctl add-port $B eth2 tag=100 -- set port eth2 \
+    other_config:rstp-port-admin-edge=true
+ovs-vsctl add-port $B eth3 tag=100 -- set port eth3 \
+    other_config:rstp-port-admin-edge=true
+\end{verbatim}
+}
+
+\section*{A.3 Hosts y servidores}
+
+\paragraph{H10.}\mbox{}\\ {\small\texttt{configs/\allowbreak hosts/\allowbreak H10.interfaces}}
+{\scriptsize
+\begin{verbatim}
+# Generado por scripts/generar_configs.py
+auto eth0
+iface eth0 inet static
+    address 10.10.10.11
+    netmask 255.255.255.0
+    gateway 10.10.10.1
+\end{verbatim}
+}
+
+\paragraph{H20.}\mbox{}\\ {\small\texttt{configs/\allowbreak hosts/\allowbreak H20.interfaces}}
+{\scriptsize
+\begin{verbatim}
+# Generado por scripts/generar_configs.py
+auto eth0
+iface eth0 inet static
+    address 10.10.20.11
+    netmask 255.255.255.0
+    gateway 10.10.20.1
+\end{verbatim}
+}
+
+\paragraph{H30.}\mbox{}\\ {\small\texttt{configs/\allowbreak hosts/\allowbreak H30.interfaces}}
+{\scriptsize
+\begin{verbatim}
+# Generado por scripts/generar_configs.py
+auto eth0
+iface eth0 inet static
+    address 10.10.30.11
+    netmask 255.255.254.0
+    gateway 10.10.30.1
+\end{verbatim}
+}
+
+\paragraph{H40.}\mbox{}\\ {\small\texttt{configs/\allowbreak hosts/\allowbreak H40.interfaces}}
+{\scriptsize
+\begin{verbatim}
+# Generado por scripts/generar_configs.py
+auto eth0
+iface eth0 inet static
+    address 10.10.40.11
+    netmask 255.255.255.0
+    gateway 10.10.40.1
+\end{verbatim}
+}
+
+\paragraph{SRV1.}\mbox{}\\ {\small\texttt{configs/\allowbreak hosts/\allowbreak SRV1.interfaces}}
+{\scriptsize
+\begin{verbatim}
+# Generado por scripts/generar_configs.py
+auto eth0
+iface eth0 inet static
+    address 10.20.100.11
+    netmask 255.255.255.0
+    gateway 10.20.100.1
+\end{verbatim}
+}
+
+\paragraph{SRV2.}\mbox{}\\ {\small\texttt{configs/\allowbreak hosts/\allowbreak SRV2.interfaces}}
+{\scriptsize
+\begin{verbatim}
+# Generado por scripts/generar_configs.py
+auto eth0
+iface eth0 inet static
+    address 10.20.100.12
+    netmask 255.255.255.0
+    gateway 10.20.100.1
+\end{verbatim}
+}
+
+\section*{A.4 Imágenes Docker propias}
+
+\paragraph{Imagen de los conmutadores.}\mbox{}\\ {\small\texttt{gns3/\allowbreak docker/\allowbreak campus-\allowbreak ovs/\allowbreak Dockerfile}}
+{\scriptsize
+\begin{verbatim}
+# Imagen de los switches del modelo GNS3 (SPEC §5.2, D-15).
+# Base: imagen Open vSwitch de GNS3 (OVS 2.17.12, Alpine 3.22.8), \
+    fijada por digest.
+# Añade iproute2 de Alpine 3.22 para crear bonds 802.3ad del núcleo, \
+    que entran en RSTP como
+# un único puerto OVS. Los bonds propios de OVS no participan en \
+    STP/RSTP (vswitch.xml).
+#
+# Construcción:  docker build -t campus-ovs:1.0 gns3/docker/campus-ovs
+FROM docker.io/gns3/openvswitch@sha256:e06fc817d0030753014aee0399ca \
+    229adfa56bbe477cc4081a5f42cbb003112d
+
+LABEL org.opencontainers.image.title="campus-ovs" \
+      org.opencontainers.image.version="1.0" \
+      org.opencontainers.image.description="Open vSwitch 2.17.12 \
+          (imagen GNS3) + iproute2 para bonds 802.3ad del núcleo"
+
+RUN apk add --no-cache iproute2=6.15.0-r0
+
+COPY campus-bonds.sh /usr/local/sbin/campus-bonds.sh
+RUN chmod 0755 /usr/local/sbin/campus-bonds.sh
+
+# Crea los bonds de /etc/openvswitch/bonds.conf (volumen \
+    persistente) y luego sigue el arranque original.
+CMD ["/bin/bash", "-c", "/usr/local/sbin/campus-bonds.sh; \
+    /etc/openvswitch/init.sh && exec bash"]
+\end{verbatim}
+}
+
+\paragraph{Creación de los agregados LACP.}\mbox{}\\ {\small\texttt{gns3/\allowbreak docker/\allowbreak campus-\allowbreak ovs/\allowbreak campus-\allowbreak bonds.sh}}
+{\scriptsize
+\begin{verbatim}
+#!/bin/sh
+# Crea los bonds 802.3ad del núcleo listados en \
+    /etc/openvswitch/bonds.conf antes de arrancar OVS.
+# Formato, una línea por bond:  <nombre> <miembro> <miembro> ...   \
+    (las líneas con # se ignoran)
+# Opciones fijas (SPEC §4.4, D-15): LACP activo, lacp_rate fast, \
+    hash de capa 3+4, miimon 100 ms.
+CONF=/etc/openvswitch/bonds.conf
+LOG=/var/log/campus-bonds.log
+[ -f "$CONF" ] || exit 0
+while read -r nombre miembros; do
+  case "$nombre" in ''|\#*) continue ;; esac
+  ip link show "$nombre" >/dev/null 2>&1 || \
+    ip link add "$nombre" type bond mode 802.3ad miimon 100 \
+        lacp_rate fast xmit_hash_policy layer3+4
+  for m in $miembros; do
+    # ya es miembro de este bond: no tocarlo (evita un parpadeo al \
+        reaplicar la configuración)
+    [ "$(basename "$(readlink /sys/class/net/$m/master \
+        2>/dev/null)")" = "$nombre" ] && continue
+    ip link set "$m" down
+    ip link set "$m" master "$nombre"
+    ip link set "$m" up
+  done
+  ip link set "$nombre" up
+  echo "$(date -Iseconds) $nombre <- $miembros" >> "$LOG"
+done < "$CONF"
+exit 0
+\end{verbatim}
+}
+
+\paragraph{Imagen de hosts y servidores.}\mbox{}\\ {\small\texttt{gns3/\allowbreak docker/\allowbreak campus-\allowbreak host/\allowbreak Dockerfile}}
+{\scriptsize
+\begin{verbatim}
+# Imagen de hosts de usuario y servidores del modelo GNS3 (SPEC \
+    §5.1, §5.3).
+# Base y paquetes fijados a versiones exactas (RF-09, R-02). Si \
+    Alpine retira
+# alguna de estas revisiones, la construcción falla a propósito: se \
+    registra el
+# cambio antes de actualizar.
+#
+# Construcción:  docker build -t campus-host:1.0 \
+    gns3/docker/campus-host
+FROM docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be \
+    3445e084786602108599d2a51d229c0f5a48c71bf
+
+LABEL org.opencontainers.image.title="campus-host" \
+      org.opencontainers.image.version="1.0" \
+      org.opencontainers.image.description="Host/servidor del modelo \
+          GNS3: fping, iperf3, mtr, tcpdump, iproute2"
+
+RUN apk add --no-cache \
+      fping=5.5-r0 \
+      iperf3=3.20-r0 \
+      mtr=0.96-r2 \
+      tcpdump=4.99.6-r1 \
+      iproute2=7.0.0-r0
+
+CMD ["/bin/sh"]
+\end{verbatim}
+}
+
+\Anexo{Configuraciones completas del modelo Packet Tracer}
+\label{anexo:configs_pt}
+
+Este anexo reúne la configuración en ejecución de los diez equipos de red del modelo de Cisco Packet Tracer 9.0.1, leída el 15/12/2026 del archivo del modelo y guardada en la carpeta \texttt{Desarrollo/\allowbreak configs/\allowbreak pt} del repositorio. Corresponde al perfil P0. Para abreviar se omiten las interfaces sin configuración y los puertos sin uso, que están desactivados. Las VLAN no aparecen en la configuración en ejecución porque IOS las guarda aparte, por lo que se listan al final.
+
+\section*{B.1 Núcleo}
+
+\paragraph{C1.}\mbox{}\\ {\small\texttt{configs/\allowbreak pt/\allowbreak C1.txt}}
+{\scriptsize
+\begin{verbatim}
+! show running-config de Cisco Packet Tracer 9.0.1 \
+    (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar \
+    velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en \
+    shutdown y las líneas «!» repetidas.
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname C1
+no profinet
+no ip cef
+ip routing
+no ipv6 cef
+no ip domain-lookup
+spanning-tree mode pvst
+!
+interface Loopback0
+ ip address 10.0.0.1 255.255.255.255
+!
+interface GigabitEthernet1/0/1
+ description P2P-C2
+ no switchport
+ ip address 10.255.0.1 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/2
+ description P2P-D1A
+ no switchport
+ ip address 10.255.0.5 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/3
+ description P2P-D2A
+ no switchport
+ ip address 10.255.0.9 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/4
+ description P2P-D1B
+ no switchport
+ ip address 10.255.0.13 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/5
+ description P2P-D2B
+ no switchport
+ ip address 10.255.0.17 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 10.0.0.1
+ log-adjacency-changes
+ auto-cost reference-bandwidth 1000
+ network 10.0.0.1 0.0.0.0 area 0
+ network 10.255.0.0 0.0.0.255 area 0
+!
+ip classless
+ip flow-export version 9
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+end
+\end{verbatim}
+}
+
+\paragraph{C2.}\mbox{}\\ {\small\texttt{configs/\allowbreak pt/\allowbreak C2.txt}}
+{\scriptsize
+\begin{verbatim}
+! show running-config de Cisco Packet Tracer 9.0.1 \
+    (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar \
+    velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en \
+    shutdown y las líneas «!» repetidas.
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname C2
+no profinet
+no ip cef
+ip routing
+no ipv6 cef
+no ip domain-lookup
+spanning-tree mode pvst
+!
+interface Loopback0
+ ip address 10.0.0.2 255.255.255.255
+!
+interface GigabitEthernet1/0/1
+ description P2P-C1
+ no switchport
+ ip address 10.255.0.2 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/2
+ description P2P-D1A
+ no switchport
+ ip address 10.255.0.21 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/3
+ description P2P-D2A
+ no switchport
+ ip address 10.255.0.25 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/4
+ description P2P-D1B
+ no switchport
+ ip address 10.255.0.29 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/5
+ description P2P-D2B
+ no switchport
+ ip address 10.255.0.33 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 10.0.0.2
+ log-adjacency-changes
+ auto-cost reference-bandwidth 1000
+ network 10.0.0.2 0.0.0.0 area 0
+ network 10.255.0.0 0.0.0.255 area 0
+!
+ip classless
+ip flow-export version 9
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+end
+\end{verbatim}
+}
+
+\section*{B.2 Distribución}
+
+\paragraph{D1A.}\mbox{}\\ {\small\texttt{configs/\allowbreak pt/\allowbreak D1A.txt}}
+{\scriptsize
+\begin{verbatim}
+! show running-config de Cisco Packet Tracer 9.0.1 \
+    (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar \
+    velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en \
+    shutdown y las líneas «!» repetidas.
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname D1A
+no profinet
+no ip cef
+ip routing
+no ipv6 cef
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,99,999 priority 4096
+!
+interface Loopback0
+ ip address 10.0.0.11 255.255.255.255
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+!
+interface Port-channel2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ spanning-tree cost 3
+!
+interface GigabitEthernet1/0/1
+ description P2P-C1
+ no switchport
+ ip address 10.255.0.6 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/2
+ description P2P-C2
+ no switchport
+ ip address 10.255.0.22 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/3
+ description PO1-D2A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/4
+ description PO1-D2A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/5
+ description PO2-AA1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ channel-group 2 mode active
+ speed 100
+!
+interface GigabitEthernet1/0/6
+ description PO2-AA1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ channel-group 2 mode active
+ speed 100
+!
+interface GigabitEthernet1/0/7
+ description UPLINK-AA2-AA3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ spanning-tree cost 4
+ speed 100
+!
+interface GigabitEthernet1/0/8
+ description UPLINK-AA2-AA3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ spanning-tree cost 4
+ speed 100
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 0090.2148.1601
+ ip address 10.10.10.2 255.255.255.0
+ standby version 2
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt
+!
+interface Vlan20
+ mac-address 0090.2148.1602
+ ip address 10.10.20.2 255.255.255.0
+ standby version 2
+ standby 20 ip 10.10.20.1
+ standby 20 priority 110
+ standby 20 preempt
+!
+interface Vlan30
+ mac-address 0090.2148.1603
+ ip address 10.10.30.2 255.255.254.0
+ standby version 2
+ standby 30 ip 10.10.30.1
+ standby 30 priority 110
+ standby 30 preempt
+!
+interface Vlan40
+ mac-address 0090.2148.1604
+ ip address 10.10.40.2 255.255.255.0
+ standby version 2
+ standby 40 ip 10.10.40.1
+ standby 40 priority 110
+ standby 40 preempt
+!
+interface Vlan99
+ mac-address 0090.2148.1605
+ ip address 10.99.0.11 255.255.255.0
+!
+router ospf 1
+ router-id 10.0.0.11
+ log-adjacency-changes
+ passive-interface Vlan10
+ passive-interface Vlan20
+ passive-interface Vlan30
+ passive-interface Vlan40
+ passive-interface Vlan99
+ auto-cost reference-bandwidth 1000
+ network 10.0.0.11 0.0.0.0 area 0
+ network 10.255.0.0 0.0.0.255 area 0
+ network 10.10.0.0 0.0.255.255 area 0
+ network 10.99.0.0 0.0.0.255 area 0
+!
+ip classless
+ip flow-export version 9
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+end
+\end{verbatim}
+}
+
+\paragraph{D2A.}\mbox{}\\ {\small\texttt{configs/\allowbreak pt/\allowbreak D2A.txt}}
+{\scriptsize
+\begin{verbatim}
+! show running-config de Cisco Packet Tracer 9.0.1 \
+    (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar \
+    velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en \
+    shutdown y las líneas «!» repetidas.
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname D2A
+no profinet
+no ip cef
+ip routing
+no ipv6 cef
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,99,999 priority 8192
+!
+interface Loopback0
+ ip address 10.0.0.12 255.255.255.255
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/1
+ description P2P-C1
+ no switchport
+ ip address 10.255.0.10 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/2
+ description P2P-C2
+ no switchport
+ ip address 10.255.0.26 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/3
+ description PO1-D1A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/4
+ description PO1-D1A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/5
+ description UPLINK-AA1-AA2-AA3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ spanning-tree cost 4
+ speed 100
+!
+interface GigabitEthernet1/0/6
+ description UPLINK-AA1-AA2-AA3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ spanning-tree cost 4
+ speed 100
+!
+interface GigabitEthernet1/0/7
+ description UPLINK-AA1-AA2-AA3
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ spanning-tree cost 4
+ speed 100
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 0001.4228.ac01
+ ip address 10.10.10.3 255.255.255.0
+ standby version 2
+ standby 10 ip 10.10.10.1
+ standby 10 preempt
+!
+interface Vlan20
+ mac-address 0001.4228.ac02
+ ip address 10.10.20.3 255.255.255.0
+ standby version 2
+ standby 20 ip 10.10.20.1
+ standby 20 preempt
+!
+interface Vlan30
+ mac-address 0001.4228.ac03
+ ip address 10.10.30.3 255.255.254.0
+ standby version 2
+ standby 30 ip 10.10.30.1
+ standby 30 preempt
+!
+interface Vlan40
+ mac-address 0001.4228.ac04
+ ip address 10.10.40.3 255.255.255.0
+ standby version 2
+ standby 40 ip 10.10.40.1
+ standby 40 preempt
+!
+interface Vlan99
+ mac-address 0001.4228.ac05
+ ip address 10.99.0.12 255.255.255.0
+!
+router ospf 1
+ router-id 10.0.0.12
+ log-adjacency-changes
+ passive-interface Vlan10
+ passive-interface Vlan20
+ passive-interface Vlan30
+ passive-interface Vlan40
+ passive-interface Vlan99
+ auto-cost reference-bandwidth 1000
+ network 10.0.0.12 0.0.0.0 area 0
+ network 10.255.0.0 0.0.0.255 area 0
+ network 10.10.0.0 0.0.255.255 area 0
+ network 10.99.0.0 0.0.0.255 area 0
+!
+ip classless
+ip flow-export version 9
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+end
+\end{verbatim}
+}
+
+\paragraph{D1B.}\mbox{}\\ {\small\texttt{configs/\allowbreak pt/\allowbreak D1B.txt}}
+{\scriptsize
+\begin{verbatim}
+! show running-config de Cisco Packet Tracer 9.0.1 \
+    (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar \
+    velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en \
+    shutdown y las líneas «!» repetidas.
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname D1B
+no profinet
+no ip cef
+ip routing
+no ipv6 cef
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+spanning-tree vlan 99-100,999 priority 4096
+!
+interface Loopback0
+ ip address 10.0.0.21 255.255.255.255
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/1
+ description P2P-C1
+ no switchport
+ ip address 10.255.0.14 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/2
+ description P2P-C2
+ no switchport
+ ip address 10.255.0.30 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/3
+ description PO1-D2B
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/4
+ description PO1-D2B
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/5
+ description UPLINK-AB1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+ spanning-tree cost 4
+ speed 100
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan100
+ mac-address 0000.0c2b.b201
+ ip address 10.20.100.2 255.255.255.0
+ standby version 2
+ standby 100 ip 10.20.100.1
+ standby 100 priority 110
+ standby 100 preempt
+!
+router ospf 1
+ router-id 10.0.0.21
+ log-adjacency-changes
+ passive-interface Vlan100
+ auto-cost reference-bandwidth 1000
+ network 10.0.0.21 0.0.0.0 area 0
+ network 10.255.0.0 0.0.0.255 area 0
+ network 10.20.100.0 0.0.0.255 area 0
+!
+ip classless
+ip flow-export version 9
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+end
+\end{verbatim}
+}
+
+\paragraph{D2B.}\mbox{}\\ {\small\texttt{configs/\allowbreak pt/\allowbreak D2B.txt}}
+{\scriptsize
+\begin{verbatim}
+! show running-config de Cisco Packet Tracer 9.0.1 \
+    (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar \
+    velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en \
+    shutdown y las líneas «!» repetidas.
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname D2B
+no profinet
+no ip cef
+ip routing
+no ipv6 cef
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+spanning-tree vlan 99-100,999 priority 8192
+!
+interface Loopback0
+ ip address 10.0.0.22 255.255.255.255
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/1
+ description P2P-C1
+ no switchport
+ ip address 10.255.0.18 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/2
+ description P2P-C2
+ no switchport
+ ip address 10.255.0.34 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/3
+ description PO1-D1B
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/4
+ description PO1-D1B
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/5
+ description UPLINK-AB1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+ spanning-tree cost 4
+ speed 100
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan100
+ mac-address 00e0.8f1a.1601
+ ip address 10.20.100.3 255.255.255.0
+ standby version 2
+ standby 100 ip 10.20.100.1
+ standby 100 preempt
+!
+router ospf 1
+ router-id 10.0.0.22
+ log-adjacency-changes
+ passive-interface Vlan100
+ auto-cost reference-bandwidth 1000
+ network 10.0.0.22 0.0.0.0 area 0
+ network 10.255.0.0 0.0.0.255 area 0
+ network 10.20.100.0 0.0.0.255 area 0
+!
+ip classless
+ip flow-export version 9
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+end
+\end{verbatim}
+}
+
+\section*{B.3 Acceso}
+
+\paragraph{AA1.}\mbox{}\\ {\small\texttt{configs/\allowbreak pt/\allowbreak AA1.txt}}
+{\scriptsize
+\begin{verbatim}
+! show running-config de Cisco Packet Tracer 9.0.1 \
+    (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar \
+    velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en \
+    shutdown y las líneas «!» repetidas.
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname AA1
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface Port-channel2
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ spanning-tree cost 3
+!
+interface FastEthernet0/1
+ description H10
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ description H40
+ switchport access vlan 40
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/24
+ description UPLINK-D2A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ speed 100
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/1
+ description PO2-D1A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ speed 100
+ channel-group 2 mode active
+!
+interface GigabitEthernet0/2
+ description PO2-D1A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ speed 100
+ channel-group 2 mode active
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 10.99.0.21 255.255.255.0
+!
+line con 0
+line vty 0 4
+ login
+line vty 5 15
+ login
+end
+\end{verbatim}
+}
+
+\paragraph{AA2.}\mbox{}\\ {\small\texttt{configs/\allowbreak pt/\allowbreak AA2.txt}}
+{\scriptsize
+\begin{verbatim}
+! show running-config de Cisco Packet Tracer 9.0.1 \
+    (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar \
+    velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en \
+    shutdown y las líneas «!» repetidas.
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname AA2
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ description H20
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ switchport access vlan 40
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+!
+interface GigabitEthernet0/1
+ description UPLINK-D1A-D2A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ speed 100
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/2
+ description UPLINK-D1A-D2A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ speed 100
+ spanning-tree cost 4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 10.99.0.22 255.255.255.0
+!
+line con 0
+line vty 0 4
+ login
+line vty 5 15
+ login
+end
+\end{verbatim}
+}
+
+\paragraph{AA3.}\mbox{}\\ {\small\texttt{configs/\allowbreak pt/\allowbreak AA3.txt}}
+{\scriptsize
+\begin{verbatim}
+! show running-config de Cisco Packet Tracer 9.0.1 \
+    (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar \
+    velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en \
+    shutdown y las líneas «!» repetidas.
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname AA3
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ description H30
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+!
+interface GigabitEthernet0/1
+ description UPLINK-D1A-D2A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ speed 100
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/2
+ description UPLINK-D1A-D2A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ speed 100
+ spanning-tree cost 4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 10.99.0.23 255.255.255.0
+!
+line con 0
+line vty 0 4
+ login
+line vty 5 15
+ login
+end
+\end{verbatim}
+}
+
+\paragraph{AB1.}\mbox{}\\ {\small\texttt{configs/\allowbreak pt/\allowbreak AB1.txt}}
+{\scriptsize
+\begin{verbatim}
+! show running-config de Cisco Packet Tracer 9.0.1 \
+    (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar \
+    velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en \
+    shutdown y las líneas «!» repetidas.
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname AB1
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ description SRV1
+ switchport access vlan 100
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ description SRV2
+ switchport access vlan 100
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface GigabitEthernet0/1
+ description UPLINK-D1B-D2B
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+ speed 100
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/2
+ description UPLINK-D1B-D2B
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+ speed 100
+ spanning-tree cost 4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+line con 0
+line vty 0 4
+ login
+line vty 5 15
+ login
+end
+\end{verbatim}
+}
+
+\section*{B.4 VLAN}
+
+\paragraph{VLAN definidas.}\mbox{}\\ {\small\texttt{configs/\allowbreak pt/\allowbreak vlans.txt}}
+{\scriptsize
+\begin{verbatim}
+! show vlan brief (VLAN definidas; se guardan en vlan.dat, no en \
+    running-config)
+! Bloque A (D1A, D2A, AA1-AA3)
+10   ADMINISTRATIVOS
+20   DOCENTES
+30   ESTUDIANTES
+40   LABORATORIOS
+99   GESTION-MODELO
+999  NATIVA-NO-USADA
+! Bloque B (D1B, D2B, AB1)
+99   VLAN0099
+100  SERVIDORES
+999  NATIVA-NO-USADA
+\end{verbatim}
+}
+

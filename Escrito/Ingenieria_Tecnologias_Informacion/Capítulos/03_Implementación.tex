@@ -2,13 +2,559 @@
 \label{chap:implementacion}
 
 \section{Descripción de la Solución}
-\textit{[Presentar detalladamente la solución implementada, indicando los componentes desarrollados, configurados o integrados.]}
+\label{sec:descripcion_solucion}
+
+La solución consta de dos modelos de la misma red de campus, uno emulado en GNS3 y otro simulado en Cisco Packet Tracer, y de un conjunto de scripts que generan las configuraciones, arrancan el modelo emulado, inyectan las fallas, miden y verifican los resultados. Los dos modelos implementan la arquitectura de referencia de la Figura~\ref{fig:topologia}, el plan de VLAN de la Tabla~\ref{tab:vlan} y el direccionamiento de la Tabla~\ref{tab:direccionamiento}. Esta sección describe los componentes y la configuración de cada equipo; las configuraciones completas de todos los nodos se encuentran en el Anexo~\ref{anexo:configs}.
+
+\subsection{Componentes de la solución}
+
+La Tabla~\ref{tab:componentes} enumera los componentes desarrollados, configurados o integrados. Todas las imágenes del modelo emulado se fijan por su resumen criptográfico (\textit{digest}), y no por su etiqueta, porque una etiqueta puede apuntar a otro contenido con el tiempo (RF-09).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Componentes de la solución.}
+  \label{tab:componentes}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{2.9cm}|p{3.7cm}|p{2.1cm}|p{4.3cm}|}
+    \hline
+    \Ri\textbf{Componente} & \Ri\textbf{Software y versión} & \Ri\textbf{Tipo} & \Ri\textbf{Función} \tabularnewline
+    \hline
+    \Ri Routers C1, C2 y Dx-R & \Ri FRRouting 10.7.1, imagen oficial del proyecto en quay.io & \Ri Integrado y configurado & \Ri OSPFv2 en el núcleo y en la parte de capa 3 de la distribución; VRRPv3 en la distribución \tabularnewline
+    \hline
+    \Ri Conmutadores Dx-SW, AA1 a AA3 y AB1 & \Ri Open vSwitch 2.17.12 con iproute2 6.15.0, imagen propia \texttt{campus-ovs:1.0} & \Ri Desarrollado & \Ri 802.1Q, RSTP y agregados LACP del núcleo de Linux \tabularnewline
+    \hline
+    \Ri Hosts y servidores & \Ri Alpine 3.24.4 con fping, iperf3, mtr, tcpdump e iproute2, imagen propia \texttt{campus-host:1.0} & \Ri Desarrollado & \Ri Sondas, tráfico de fondo y de saturación, capturas \tabularnewline
+    \hline
+    \Ri Plataforma de emulación & \Ri GNS3 2.2.61, Docker Engine 29.10.0, Ubuntu 26.04.1 LTS & \Ri Integrado & \Ri Ejecución de los 20 nodos como contenedores \tabularnewline
+    \hline
+    \Ri Modelo simulado & \Ri Cisco Packet Tracer 9.0.1; Catalyst 3650-24PS y 2960-24TT & \Ri Configurado & \Ri Réplica de la topología con IOS del simulador \tabularnewline
+    \hline
+    \Ri Generador de configuraciones & \Ri Python 3, \texttt{modelo.py} y \texttt{generar\_configs.py} & \Ri Desarrollado & \Ri Produce todas las configuraciones de GNS3 a partir de una única descripción del modelo \tabularnewline
+    \hline
+    \Ri Automatización & \Ri Python 3 con la biblioteca estándar; API REST de GNS3 y \texttt{docker exec} & \Ri Desarrollado & \Ri Construcción, arranque por etapas, verificación, inyección de fallas, medición y campañas \tabularnewline
+    \hline
+    \Ri Análisis & \Ri Python 3 con pandas, NumPy y Matplotlib; tshark 4.6.4 & \Ri Desarrollado & \Ri Cálculo de las métricas a partir de capturas, registros y sondas \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Modelo emulado en GNS3}
+
+La Figura~\ref{fig:gns3_topologia} muestra el modelo tal como aparece en GNS3. Consta de 20 nodos: los dos routers del núcleo (C1 y C2); cuatro nodos de distribución, cada uno formado por un router FRRouting (Dx-R) y un conmutador Open vSwitch (Dx-SW) unidos por un troncal 802.1Q interno; los cuatro conmutadores de acceso (AA1, AA2 y AA3 en el bloque de usuarios y AB1 en el de servidores), y seis hosts y servidores. Los dobles enlaces entre los conmutadores representan los agregados LACP.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{Capítulos/fig/fig_gns3_topologia.png}
+  \caption{Modelo emulado en GNS3.}
+  \label{fig:gns3_topologia}
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia, captura de GNS3 2.2.61}
+\end{figure}
+
+Las configuraciones no se escriben a mano. El archivo \texttt{modelo.py} describe en un solo lugar los nodos, los enlaces, las VLAN, las direcciones y los temporizadores, y el script \texttt{generar\_configs.py} produce a partir de él los archivos de cada nodo. Así se evita que un mismo dato quede distinto en dos equipos y se cumple RF-08: el modelo arranca a un estado reproducible solo con los archivos del repositorio. Cada archivo generado lleva en su primera línea el nombre del script que lo produjo.
+
+\subsection{Configuración de los routers}
+
+Los seis routers ejecutan FRRouting. Cada uno tiene tres archivos: \texttt{daemons}, que activa los procesos necesarios; \texttt{frr.conf}, con la configuración de enrutamiento, y \texttt{arranque.sh}, que prepara el sistema del contenedor antes de iniciar FRRouting.
+
+\paragraph{Procesos activos.} La imagen de FRRouting trae todos los procesos desactivados. En los seis routers se activa \texttt{ospfd} y, en los cuatro de distribución, también \texttt{vrrpd}, que implementa VRRPv3. El resto de los protocolos (BGP, RIP, IS-IS, BFD, entre otros) permanece desactivado.
+
+\paragraph{Núcleo.} C1 tiene una interfaz de bucle invertido, que identifica al router en OSPF, y cinco enlaces punto a punto /30: uno hacia C2 y uno hacia cada router de distribución. Todos están en el área 0 con el tipo de red punto a punto, que elimina la elección de router designado (Capítulo~\ref{chap:metodologia}). El registro guarda las marcas de tiempo con precisión de milisegundos, necesaria para reconstruir la línea de tiempo de cada falla. El siguiente fragmento corresponde a C1; C2 es igual con sus propias direcciones.
+
+{\footnotesize
+\begin{verbatim}
+hostname C1
+log file /var/log/frr/frr.log informational
+log timestamp precision 3
+!
+interface lo
+ ip address 10.0.0.1/32
+ ip ospf area 0
+ ip ospf passive
+!
+interface eth0
+ ip address 10.255.0.1/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+!
+interface eth1 ... eth4        (igual, 10.255.0.5 a 10.255.0.17)
+!
+router ospf
+ ospf router-id 10.0.0.1
+ auto-cost reference-bandwidth 1000
+\end{verbatim}
+}
+
+\paragraph{Costes OSPF.} Los dos modelos usan el mismo ancho de banda de referencia, 1000~Mbit/s. FRRouting no conoce la velocidad de las interfaces virtuales de los contenedores y las trata como enlaces de 10~Mbit/s, por lo que el coste se fija de forma explícita con el valor que Packet Tracer calcula con esa referencia: 1 en los enlaces punto a punto, que son Gigabit, y 10 en las interfaces de VLAN. Así las métricas de las rutas coinciden en ambos modelos.
+
+\paragraph{Distribución.} Cada router de distribución tiene dos enlaces punto a punto, uno hacia C1 y otro hacia C2, que le dan dos caminos de igual coste hacia el núcleo (ECMP), y una subinterfaz por VLAN sobre el troncal que lo une a su conmutador. Las subinterfaces son la puerta de enlace de los hosts: participan en OSPF como interfaces pasivas, de modo que anuncian la red sin formar adyacencias hacia los usuarios, y ejecutan VRRPv3. El fragmento siguiente corresponde a D1A-R y muestra la VLAN 10; las VLAN 20, 30 y 40 se configuran igual.
+
+{\footnotesize
+\begin{verbatim}
+hostname D1A-R
+interface lo
+ ip address 10.0.0.11/32
+ ip ospf area 0
+ ip ospf passive
+!
+interface eth1                   (hacia C1)
+ ip address 10.255.0.6/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+!
+interface eth2                   (hacia C2)
+ ip address 10.255.0.22/30
+ ip ospf area 0
+ ip ospf network point-to-point
+ ip ospf cost 1
+!
+interface eth0.10                (VLAN 10)
+ ip address 10.10.10.2/24
+ ip ospf area 0
+ ip ospf passive
+ ip ospf cost 10
+ vrrp 10 version 3
+ vrrp 10 priority 110
+ vrrp 10 advertisement-interval 1000
+ vrrp 10 preempt
+ vrrp 10 ip 10.10.10.1
+!
+router ospf
+ ospf router-id 10.0.0.11
+ auto-cost reference-bandwidth 1000
+\end{verbatim}
+}
+
+D2A-R tiene la misma configuración con las direcciones terminadas en .3 y la prioridad VRRP en 100, de modo que D1A-R es el maestro y D2A-R el respaldo en todas las VLAN (RF-07). En el bloque de servidores, D1B-R y D2B-R repiten este esquema con la VLAN 100 y la puerta de enlace 10.20.100.1.
+
+\paragraph{Preparación del contenedor.} El script \texttt{arranque.sh} se ejecuta antes de iniciar FRRouting y realiza cinco tareas:
+\begin{enumerate}
+  \item Activa el reenvío de paquetes IPv4, sin el cual el contenedor no actúa como router.
+  \item Borra los archivos de identificador de proceso de una ejecución anterior. GNS3 reutiliza el contenedor al detenerlo y arrancarlo, y en una prueba FRRouting terminó un proceso ajeno que había recibido el mismo identificador, lo que detuvo C1.
+  \item Crea las subinterfaces 802.1Q (\texttt{eth0.10}, \texttt{eth0.20}, etc.) en los routers de distribución.
+  \item Crea, por cada VLAN, una interfaz virtual con la dirección MAC que reserva VRRP (00:00:5E:00:01:\textit{grupo}) y la dirección IP virtual, que \texttt{vrrpd} activa o desactiva según el router sea maestro o respaldo.
+  \item Ajusta dos parámetros del núcleo: \texttt{arp\_ignore=1}, para que solo responda a ARP la interfaz que tiene la dirección consultada, y \texttt{ignore\_routes\_with\_linkdown=1}, para que no se usen rutas por una interfaz sin portadora.
+\end{enumerate}
+
+Además, en la computadora se amplía el perfil de AppArmor de \texttt{vrrpd}, que en Ubuntu 26.04 no permite los \textit{sockets raw} que VRRP necesita. Es la única configuración del sistema anfitrión que requiere el modelo.
+
+\paragraph{Perfil de temporizadores.} Los archivos generados corresponden al perfil P0, que no escribe ningún temporizador y usa los valores por defecto de OSPF (\textit{hello} de 10~s y vecino caído a los 40~s). El perfil P1 (Tabla~\ref{tab:perfiles}) se aplica en caliente, en los seis routers a la vez, antes de las ejecuciones que lo usan, y al terminar se retira:
+
+{\footnotesize
+\begin{verbatim}
+configure terminal
+ interface eth1
+  ip ospf hello-interval 1
+  ip ospf dead-interval 4
+ (igual en cada interfaz OSPF punto a punto)
+ router ospf
+  timers throttle spf 0 50 1000
+end
+\end{verbatim}
+}
+
+Antes de inyectar cada falla y al final de la ejecución, la automatización vuelve a leer los temporizadores de todos los nodos y aborta la ejecución si no coinciden con el perfil.
+
+\subsection{Configuración de los conmutadores}
+
+Los ocho conmutadores ejecutan Open vSwitch en una imagen propia, \texttt{campus-ovs:1.0}, construida sobre la imagen de Open vSwitch que publica GNS3. La imagen propia añade iproute2 y un script de arranque, \texttt{campus-bonds.sh}, porque los agregados que crea Open vSwitch no participan en RSTP y, al cerrar la topología, eso provocó un bucle. La solución (D-15) es que el agregado lo forme el núcleo de Linux y que Open vSwitch lo vea como un puerto más, que sí entra en el árbol.
+
+\paragraph{Agregados LACP.} Al arrancar el contenedor, \texttt{campus-bonds.sh} lee la lista de agregados del conmutador y crea cada uno con LACP activo, tasa rápida (un mensaje por segundo), reparto del tráfico por direcciones y puertos de capa 3 y 4, y supervisión del enlace cada 100~ms:
+
+{\footnotesize
+\begin{verbatim}
+ip link add po1 type bond mode 802.3ad miimon 100 \
+    lacp_rate fast xmit_hash_policy layer3+4
+ip link set eth1 master po1
+ip link set eth2 master po1
+\end{verbatim}
+}
+
+\paragraph{Puente, VLAN y RSTP.} Cada conmutador tiene un puente con RSTP activo. Los troncales llevan la VLAN nativa 999, sin hosts, y una lista explícita de VLAN permitidas; los puertos de acceso pertenecen a una sola VLAN y se marcan como puertos de borde, que pasan a reenviar sin esperar a RSTP. El siguiente fragmento corresponde a D1A-SW:
+
+{\footnotesize
+\begin{verbatim}
+ovs-vsctl set bridge br0 rstp_enable=true \
+    other_config:rstp-priority=4096
+ovs-vsctl add-port br0 po1 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 \
+    -- set port po1 other_config:rstp-path-cost=3
+ovs-vsctl add-port br0 eth5 vlan_mode=native-untagged tag=999 \
+    trunks=10,20,30,40,99,999 \
+    -- set port eth5 other_config:rstp-path-cost=4
+\end{verbatim}
+}
+
+Y este, a un puerto de acceso de AA2, donde se conecta H20 en la VLAN 20:
+
+{\footnotesize
+\begin{verbatim}
+ovs-vsctl add-port br0 eth2 tag=20 \
+    -- set port eth2 other_config:rstp-port-admin-edge=true
+\end{verbatim}
+}
+
+La Tabla~\ref{tab:rstp_conf} resume los valores que determinan el árbol. Las prioridades hacen que D1x sea la raíz y D2x la raíz de respaldo de cada bloque (RF-04), y los costes de 3 para el agregado y 4 para un enlace suelto son los mismos que usa Packet Tracer, para que ambos modelos elijan el mismo árbol.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Parámetros RSTP de los conmutadores.}
+  \label{tab:rstp_conf}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{3.6cm}|p{2.6cm}|p{7.1cm}|}
+    \hline
+    \Ri\textbf{Conmutador} & \Ri\textbf{Prioridad} & \Ri\textbf{Papel} \tabularnewline
+    \hline
+    \Ri D1A-SW, D1B-SW & \Ri 4096 & \Ri Raíz del bloque \tabularnewline
+    \hline
+    \Ri D2A-SW, D2B-SW & \Ri 8192 & \Ri Raíz de respaldo \tabularnewline
+    \hline
+    \Ri AA1, AA2, AA3, AB1 & \Ri 32768 & \Ri Acceso; nunca raíz \tabularnewline
+    \hline
+    \multicolumn{3}{|p{13.7cm}|}{\Ri Coste de puerto: agregado = 3; enlace suelto = 4; \textit{hello} = 2~s (no configurable en Open vSwitch 2.17)} \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+\subsection{Hosts y servidores}
+
+Los hosts H10, H20, H30 y H40 y los servidores SRV1 y SRV2 usan la imagen propia \texttt{campus-host:1.0}, basada en Alpine 3.24.4, que fija la versión exacta de cada herramienta de medición:
+
+{\footnotesize
+\begin{verbatim}
+FROM alpine:3.24.4@sha256:f59abe656b69...
+RUN apk add --no-cache fping=5.5-r0 iperf3=3.20-r0 \
+    mtr=0.96-r2 tcpdump=4.99.6-r1 iproute2=7.0.0-r0
+\end{verbatim}
+}
+
+Si alguna de esas versiones deja de estar disponible, la construcción falla a propósito, en lugar de instalar otra distinta sin aviso. Cada host tiene una dirección estática y usa como puerta de enlace la dirección virtual VRRP de su VLAN; por ejemplo, H10 tiene la dirección 10.10.10.11/24 y la puerta de enlace 10.10.10.1, y SRV1, la 10.20.100.11/24 y la 10.20.100.1.
+
+\subsection{Modelo simulado en Packet Tracer}
+
+El modelo de Packet Tracer reproduce la misma topología con conmutadores multicapa Catalyst 3650-24PS en el núcleo y la distribución y conmutadores Catalyst 2960-24TT en el acceso. A diferencia de GNS3, cada nodo de distribución es un único equipo que hace a la vez de conmutador y de router, con una interfaz virtual (SVI) por VLAN. Los fragmentos siguientes se tomaron de la configuración en ejecución (\texttt{show running-config}) del modelo; la configuración completa de cada equipo está en el Anexo~\ref{anexo:configs_pt}.
+
+\paragraph{VLAN, troncales y RSTP.} Los conmutadores de distribución fijan la prioridad RSTP por VLAN, 4096 en D1x y 8192 en D2x, igual que en GNS3, y los troncales llevan la VLAN nativa 999 y la lista explícita de VLAN permitidas:
+{\footnotesize
+\begin{verbatim}
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,99,999 priority 4096
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+\end{verbatim}
+}
+
+\paragraph{Velocidad de los enlaces.} Para reproducir la relación de sobresuscripción de GNS3, donde los enlaces entre acceso y distribución tienen la décima parte de la capacidad de los enlaces entre distribución y núcleo, los enlaces de acceso se fijan en 100~Mbit/s en ambos extremos y los demás quedan en 1~Gbit/s. El coste RSTP se fija de forma explícita con el mismo valor que en GNS3, porque Packet Tracer lo recalcularía a partir de la nueva velocidad:
+{\footnotesize
+\begin{verbatim}
+interface GigabitEthernet1/0/7
+ description UPLINK-AA2-AA3
+ switchport mode trunk
+ spanning-tree cost 4
+ speed 100
+!
+interface Port-channel2
+ spanning-tree cost 3
+\end{verbatim}
+}
+
+\paragraph{Agregados LACP.} Cada miembro del agregado repite la configuración del troncal y se une al grupo en modo activo:
+{\footnotesize
+\begin{verbatim}
+interface GigabitEthernet1/0/3
+ description PO1-D2A
+ switchport mode trunk
+ channel-group 1 mode active
+\end{verbatim}
+}
+El Catalyst 2960-24TT solo tiene dos puertos Gigabit y AA1 los usa en su agregado hacia D1A, por lo que su enlace hacia D2A se conecta a un puerto FastEthernet. En ese puerto Packet Tracer ignora el coste configurado y mantiene 19 en lugar de 4, pero el puerto sigue siendo alternativo y el árbol no cambia (DV-10). Packet Tracer no acepta \texttt{lacp rate fast}, pero el \textit{Event List} muestra que envía los mensajes LACP cada segundo, igual que la tasa rápida de GNS3 (DV-08).
+
+\paragraph{Puertos de acceso.} Los puertos de los hosts pertenecen a una VLAN, pasan a reenviar sin esperar a RSTP (\texttt{portfast}) y se desactivan si reciben una BPDU (\texttt{bpduguard}); los puertos sin uso están desactivados:
+{\footnotesize
+\begin{verbatim}
+interface FastEthernet0/1
+ description H10
+ switchport access vlan 10
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+\end{verbatim}
+}
+
+\paragraph{Primer salto.} Packet Tracer 9.0.1 rechaza los comandos de VRRP, por lo que se usa HSRPv2 con la misma dirección virtual, las mismas prioridades y el desplazamiento activado. D2A no configura la prioridad y queda con el valor por defecto, 100:
+{\footnotesize
+\begin{verbatim}
+interface Vlan10
+ ip address 10.10.10.2 255.255.255.0
+ standby version 2
+ standby 10 ip 10.10.10.1
+ standby 10 priority 110
+ standby 10 preempt
+\end{verbatim}
+}
+En el perfil P1 se añade \texttt{standby 10 timers 1 3}. Packet Tracer no guarda esos temporizadores en el archivo del modelo y, al abrirlo, vuelven a 3~s y 10~s (DV-09). Por eso el procedimiento del perfil P1 los vuelve a aplicar y los comprueba con \texttt{show standby} antes de cada ejecución.
+
+\paragraph{OSPF.} Los enlaces hacia el núcleo son interfaces enrutadas, con el tipo de red punto a punto. A diferencia de FRRouting, donde OSPF se activa en cada interfaz, en IOS se activa con sentencias \texttt{network}, y las SVI de usuarios se declaran pasivas:
+{\footnotesize
+\begin{verbatim}
+interface GigabitEthernet1/0/1
+ description P2P-C1
+ no switchport
+ ip address 10.255.0.6 255.255.255.252
+ ip ospf network point-to-point
+!
+router ospf 1
+ router-id 10.0.0.11
+ passive-interface Vlan10
+ auto-cost reference-bandwidth 1000
+ network 10.0.0.11 0.0.0.0 area 0
+ network 10.255.0.0 0.0.0.255 area 0
+ network 10.10.0.0 0.0.255.255 area 0
+\end{verbatim}
+}
+En el perfil P1 se añaden en cada enlace punto a punto un \textit{hello} de 1~s y un intervalo de vecino caído de 4~s.
+
+Las diferencias entre ambos modelos que no pueden eliminarse se documentan como divergencias conocidas (Tabla~\ref{tab:divergencias}) y se tienen en cuenta al comparar los resultados.
+
+\subsection{Scripts de automatización}
+
+La Tabla~\ref{tab:scripts} enumera los scripts principales, todos en la carpeta \texttt{Desarrollo/scripts} del repositorio. Están escritos en Python con su biblioteca estándar, para que funcionen en la computadora de medición sin instalar dependencias.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Scripts principales de la solución.}
+  \label{tab:scripts}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{3.8cm}|p{9.5cm}|}
+    \hline
+    \Ri\textbf{Script} & \Ri\textbf{Función} \tabularnewline
+    \hline
+    \Ri \texttt{modelo.py} & \Ri Descripción única del modelo: nodos, enlaces, VLAN, direcciones y perfiles \tabularnewline
+    \hline
+    \Ri \texttt{generar\_configs.py} & \Ri Genera las configuraciones de routers, conmutadores y hosts \tabularnewline
+    \hline
+    \Ri \texttt{construir.py} & \Ri Crea el proyecto en GNS3 mediante su API: nodos, plantillas y enlaces \tabularnewline
+    \hline
+    \Ri \texttt{arranque\_por\_\allowbreak etapas.py} & \Ri Arranca el modelo con los enlaces entre conmutadores suspendidos y los activa uno a uno, comprobando cada uno \tabularnewline
+    \hline
+    \Ri \texttt{verificar.py} & \Ri Comprueba RF-02 y RF-04 a RF-07 y devuelve un resultado correcto o fallido por requerimiento \tabularnewline
+    \hline
+    \Ri \texttt{run\_escenario.py} & \Ri Ejecuta un escenario: verifica, captura, inyecta la falla, mide, restaura y guarda los metadatos \tabularnewline
+    \hline
+    \Ri \texttt{run\_campana.py} & \Ri Ejecuta una lista de escenarios en orden, con reanudación si se interrumpe \tabularnewline
+    \hline
+    \Ri \texttt{resumen\_campana.py} & \Ri Calcula las métricas de cada ejecución y el resumen por escenario \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
 
 \section{Proceso de Implementación}
-{\setlength{\emergencystretch}{1.5em}\textit{[Describir paso a paso la ejecución técnica del proyecto, incluyendo desarrollo o configuración, integración de componentes y despliegue en un entorno real o controlado.]}\par}
+\label{sec:proceso_implementacion}
+
+La implementación se realizó entre noviembre y diciembre de 2026 en la computadora de medición de la universidad (Tabla~\ref{tab:computadora}), a la que se accede de forma remota, y siguió el orden de la Figura~\ref{fig:fases_cronograma}. Esta sección describe sus etapas: la preparación de la plataforma, la construcción de las imágenes, la creación y el arranque del modelo emulado, la construcción del modelo simulado, la automatización de las ejecuciones y las verificaciones con que se puso a punto. Al final se resumen los problemas encontrados y cómo se resolvieron. Cada cambio quedó registrado en el repositorio Git del proyecto, con su fecha y su motivo.
+
+\subsection{Preparación de la plataforma}
+
+Sobre Ubuntu 26.04.1 LTS se instalaron GNS3 2.2.61, desde el repositorio oficial del proyecto, y Docker Engine 29.10.0, desde el repositorio de Docker. Como el sistema es Linux, el servidor GNS3 se ejecuta de forma nativa y no se necesitan la GNS3 VM ni un hipervisor. Se añadieron Wireshark y tshark 4.6.4 para las capturas y su análisis, y Python con pandas, NumPy y Matplotlib para el tratamiento de los datos. Cisco Packet Tracer 9.0.1 se instaló desde el paquete oficial de Cisco Networking Academy, y se registró el resumen SHA-256 del instalador.
+
+La única configuración del sistema que requiere el modelo es la ampliación del perfil de AppArmor de \texttt{vrrpd}, descrita en la sección~\ref{sec:descripcion_solucion}. Para no afectar a la red de la universidad, el proyecto GNS3 no contiene nodos de tipo \textit{Cloud} ni NAT, de modo que ningún nodo tiene salida a la red física. La verificación V-04 lo confirmó: durante E0, una captura filtrada en la tarjeta de red de la computadora no registró ninguna trama del modelo.
+
+\subsection{Construcción de las imágenes}
+
+Se descargó la imagen oficial de FRRouting 10.7.1 y se construyeron las dos imágenes propias, \texttt{campus-ovs:1.0} y \texttt{campus-host:1.0}, a partir de sus archivos Dockerfile. Cada imagen se registró en el repositorio con su versión, su origen, su licencia y su resumen criptográfico. Por ejemplo, la imagen de FRRouting se fija por su resumen \texttt{sha256:e995beaa\ldots}, no por la etiqueta \texttt{10.7.1}, para que una reconstrucción posterior use exactamente el mismo software (RF-09).
+
+\subsection{Creación del modelo emulado}
+
+El modelo se crea en tres pasos, todos desde la línea de comandos:
+
+\begin{enumerate}
+  \item \textbf{Generar las configuraciones.} \texttt{generar\_configs.py} lee \texttt{modelo.py} y escribe los archivos de los 6 routers, los 8 conmutadores y los 6 hosts.
+  \item \textbf{Crear el proyecto.} \texttt{construir.py crear} se comunica con el servidor GNS3 mediante su API REST y crea el proyecto, los 20 nodos a partir de tres plantillas (FRRouting, Open vSwitch y \texttt{campus-host}) y los enlaces con los puertos que define \texttt{modelo.py}.
+  \item \textbf{Aplicar las configuraciones.} \texttt{construir.py aplicar} copia a cada nodo su configuración y reinicia los routers y los hosts para que la carguen.
+\end{enumerate}
+
+La verificación V-04 midió que los 20 contenedores ocupan unos 278~MiB de memoria sin tráfico, más unos 89~MiB de uBridge y 76~MiB del servidor GNS3, con un uso de CPU en reposo del 10,8~\%. Esta medición confirmó que la computadora puede ejecutar el modelo completo, lo que no habría sido posible con seis máquinas virtuales VyOS (D-14).
+
+\subsection{Arranque por etapas}
+
+Un error en un conmutador puede formar un bucle de capa 2 que, en segundos, satura la CPU y deja la computadora sin respuesta. Esto ocurrió dos veces durante la construcción, antes de adoptar la decisión D-15: los agregados de Open vSwitch no participaban en RSTP y se formó una tormenta de difusión en el bloque A. En uno de esos casos, el registro de Open vSwitch mostraba unos 9~MB acumulados en cada miembro del agregado de D1A-SW, la carga del sistema llegó a 20 y hubo que detener todo el modelo. Por eso el modelo no se arranca de golpe, sino con \texttt{arranque\_por\_etapas.py}, en cuatro etapas:
+
+\begin{enumerate}
+  \item Routers de FRRouting, con su configuración ya copiada.
+  \item Conmutadores de distribución.
+  \item Conmutadores de acceso, de uno en uno, con sus enlaces hacia la distribución suspendidos hasta aplicar la configuración.
+  \item Hosts y servidores.
+\end{enumerate}
+
+Durante todo el arranque, un vigilante lee los contadores de tramas de cada puerto. Si alguno supera las 2\,000 tramas por segundo, suspende todos los enlaces entre conmutadores, detiene los conmutadores y aborta el arranque. Al terminar, cada conmutador se reinicia una vez para comprobar que sus agregados se vuelven a crear solos. El arranque completo tarda unos cinco minutos y termina con \texttt{verificar.py}, que debe dar todos los requerimientos como correctos.
+
+\subsection{Construcción del modelo simulado}
+
+El modelo de Packet Tracer se construyó con la misma topología, el mismo plan de VLAN y el mismo direccionamiento, y se alineó con el modelo emulado el 27/11/2026: los mismos nombres de equipos, las mismas prioridades RSTP y HSRP, y la misma distribución en pantalla, para que las capturas de ambos modelos se puedan comparar. Para la configuración se usó el motor de scripts del simulador, y el resultado se comprobó con los comandos de estado de cada equipo. El 15/12/2026 se fijaron las velocidades de los enlaces de acceso, los costes RSTP y el ancho de banda de referencia de OSPF, para que coincidieran con el modelo emulado (sección~\ref{sec:descripcion_solucion}). El árbol de expansión, los agregados, el primer salto y las rutas ECMP se comprobaron antes y después del cambio, y no variaron.
+
+La correspondencia entre ambos modelos se documenta en una matriz de ocho elementos (hito H2), que compara para cada uno el estado observado en GNS3 y en Packet Tracer y registra su veredicto: equivalente o divergente con justificación.
+
+\subsection{Automatización de las ejecuciones}
+
+Sobre el modelo ya construido se desarrollaron los scripts que ejecutan los escenarios, en el orden en que fueron necesarios:
+
+\begin{itemize}
+  \item \texttt{run\_escenario.py} ejecuta una combinación de escenario, perfil y método de inyección con la secuencia de la Figura~\ref{fig:flujo_datos}. Se probó primero con E2b y luego se extendió a E0, E1a, E2c, E3 y E4a, y a los perfiles P0 y P1 y los métodos F-P y F-S.
+  \item \texttt{conformado.py} limita la capacidad de los enlaces con el factor de escala 1:1000 (D-06), después de que la prueba de capacidad mostrara que el plano de datos emulado no sostiene tasas de gigabit.
+  \item \texttt{run\_campana.py} ejecuta una lista de escenarios dentro de una sesión de \texttt{tmux}, para que siga corriendo aunque se cierre la conexión remota. Guarda su avance y se reanuda donde quedó si se interrumpe; repite una vez una ejecución no válida y, si la verificación falla, vuelve a arrancar el modelo por etapas.
+  \item \texttt{resumen\_campana.py} calcula las métricas de cada ejecución, y \texttt{publicar\_campana.py} empaqueta las capturas de una campaña, las verifica con su resumen SHA-256 y las publica fuera del repositorio, porque su tamaño no permite versionarlas en Git.
+\end{itemize}
+
+\subsection{Verificaciones y campaña piloto}
+
+Antes de las mediciones definitivas se completaron las cuatro verificaciones previas del Capítulo~\ref{chap:metodologia}:
+
+\begin{itemize}
+  \item \textbf{V-01.} En 25 combinaciones de enlace y forma de inyección, repetidas con capturas tras la decisión D-15, el extremo remoto nunca pierde la portadora: detecta la caída por temporizadores (DV-07).
+  \item \textbf{V-02.} El anuncio de estado de enlace de OSPF aparece en la captura unos 3~ms después que en el registro de FRRouting. Es el tiempo de envío del proceso, no un desfase de relojes, y es menor que la resolución de 10~ms, por lo que no se corrige.
+  \item \textbf{V-03.} Se comprobaron en Packet Tracer las capacidades de la Tabla~\ref{tab:resultado_v03}.
+  \item \textbf{V-04.} La computadora ejecuta el modelo completo y permanece aislada de la red de la universidad; la CPU llegó como máximo al 77~\% con tráfico. La memoria, de 8~GB, queda por debajo de la recomendada y se declara como límite.
+\end{itemize}
+
+Por último, se ejecutaron cinco campañas piloto, con 31 ejecuciones en total, que recorrieron 13 combinaciones de escenario, perfil y método con una a tres repeticiones cada una. Su finalidad fue comprobar la automatización de principio a fin, no obtener resultados: permitió corregir la elección de la sonda en E2c, cuyo camino de vuelta no siempre cruzaba la falla, y confirmar que la CPU se mantiene por debajo del umbral del 85~\%.
+
+\subsection{Problemas encontrados y soluciones}
+
+La Tabla~\ref{tab:problemas} resume los problemas técnicos que aparecieron durante la implementación y cómo se resolvió cada uno.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Problemas encontrados durante la implementación y su solución.}
+  \label{tab:problemas}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{4.4cm}|p{4.4cm}|p{4.5cm}|}
+    \hline
+    \Ri\textbf{Problema} & \Ri\textbf{Causa} & \Ri\textbf{Solución} \tabularnewline
+    \hline
+    \Ri Tormenta de difusión al cerrar la topología & \Ri Los agregados de Open vSwitch no participan en RSTP & \Ri Agregados del núcleo de Linux, vistos como un puerto (D-15), y arranque por etapas con vigilante \tabularnewline
+    \hline
+    \Ri VRRP no arrancaba en los routers & \Ri AppArmor impedía a \texttt{vrrpd} abrir \textit{sockets raw} & \Ri Ampliación local del perfil de AppArmor (D-03) \tabularnewline
+    \hline
+    \Ri Con VRRP activo se perdía tráfico entre bloques & \Ri El router de respaldo seguía usando la ruta de su interfaz virtual inactiva & \Ri Ignorar las rutas de interfaces sin enlace (\texttt{ignore\_routes\_with\_linkdown}) \tabularnewline
+    \hline
+    \Ri C1 se detuvo solo al arrancar & \Ri Causa probable, no reproducida: archivos de identificador de proceso antiguos que GNS3 conserva al reutilizar el contenedor & \Ri Borrarlos antes de arrancar y comprobar que cada router siga activo \tabularnewline
+    \hline
+    \Ri El servidor GNS3 quedó sin respuesta al detener capturas largas (dos veces) & \Ri Caída de uBridge, el componente que transporta los enlaces y las capturas de GNS3 & \Ri Captura con tcpdump dentro de la red de cada nodo \tabularnewline
+    \hline
+    \Ri Bucle transitorio al restaurar una falla silenciosa & \Ri Sin evento de portadora, los dos conmutadores reenviaban a la vez & \Ri Bajar y subir las interfaces de ambos extremos al restaurar; la fase con bucle se excluye \tabularnewline
+    \hline
+    \Ri El plano de datos no sostenía tasas de gigabit & \Ri Conmutación en espacio de usuario, limitada por la CPU & \Ri Factor de escala 1:1000 con cola de 100~ms (D-06) \tabularnewline
+    \hline
+    \Ri La sonda de E2c no siempre cruzaba la falla & \Ri El reparto ECMP elegía otro camino de vuelta & \Ri Elegir antes de cada ejecución un par de sonda cuya ida y vuelta crucen el enlace \tabularnewline
+    \hline
+    \Ri Costes OSPF distintos entre modelos & \Ri FRRouting no conoce la velocidad de las interfaces de los contenedores & \Ri Coste OSPF explícito igual al que calcula Packet Tracer \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
 
 \section{Pruebas y Validación}
-\textit{[Describir las pruebas realizadas para validar el funcionamiento de la solución, tales como pruebas funcionales, integrales, de seguridad, rendimiento o conectividad, según aplique.]}
+\label{sec:pruebas}
+
+La validación responde a cuatro preguntas, en este orden: si cada modelo funciona, si los dos modelos son equivalentes, si las mediciones son fiables y si los resultados de GNS3 y de Packet Tracer coinciden. Para responderlas se aplican cinco tipos de prueba, tomados de la clasificación habitual de la verificación de software y adaptados a una red: funcional, de integración, de regresión, de carga y de inyección de fallas. La Tabla~\ref{tab:tipos_prueba} resume qué valida cada tipo, en qué escenario o requerimiento se aplica, qué variable mide y cuál es su criterio de aceptación.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tipos de prueba, variables medidas y criterios de aceptación.}
+  \label{tab:tipos_prueba}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{1.9cm}|p{2.8cm}|p{1.5cm}|p{3.4cm}|p{3.4cm}|}
+    \hline
+    \Ri\textbf{Tipo} & \Ri\textbf{Qué valida} & \Ri\textbf{Aplica a} & \Ri\textbf{Variable medida} & \Ri\textbf{Criterio de aceptación} \tabularnewline
+    \hline
+    \Ri Funcional & \Ri Cada protocolo, por separado, está en el estado esperado & \Ri RF-04 a RF-07 & \Ri Rol y estado de los puertos RSTP; miembros activos de cada agregado LACP; vecinos OSPF y rutas ECMP; maestro y respaldo del primer salto & \Ri D1x raíz y sin bucles; todos los miembros activos; adyacencias completas y dos rutas de igual coste; D1x maestro en todas las VLAN \tabularnewline
+    \hline
+    \Ri Integración & \Ri Los protocolos funcionan juntos de extremo a extremo & \Ri RF-02, RF-03 & \Ri Pérdida de la matriz de ping entre hosts, servidores y puertas de enlace; etiquetas 802.1Q observadas en la captura & \Ri 0~\% de pérdida; ninguna trama de una VLAN aparece en otra \tabularnewline
+    \hline
+    \Ri Regresión & \Ri El modelo vuelve al estado base después de cada falla o cambio & \Ri Antes y después de cada ejecución & \Ri Resultado de las pruebas funcionales y de integración & \Ri Todas correctas antes de inyectar y después de restaurar; si no, la ejecución se aborta o se invalida \tabularnewline
+    \hline
+    \Ri Carga & \Ri Comportamiento de la red con un enlace saturado & \Ri E0, E1a & \Ri RTT, pérdida de sondas, pérdida UDP, \textit{goodput} y retransmisiones TCP & \Ri E0 sin pérdida y RTT estable; en E1a se caracteriza la degradación, sin umbral de aprobación \tabularnewline
+    \hline
+    \Ri Inyección de fallas & \Ri Tiempo que tarda la red en recuperarse y por qué & \Ri E2b, E2c, E3, E4a & \Ri T\textsubscript{out} y sus componentes T\textsubscript{L2}, T\textsubscript{det}, T\textsubscript{spf}, T\textsubscript{L3} y T\textsubscript{FHRP}; ruta alternativa & \Ri Se caracteriza el tiempo; la comparación entre modelos usa la tolerancia de D-08 \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
+
+Las pruebas de carga y de inyección de fallas no tienen un umbral de aprobación, porque ninguna norma fija un tiempo máximo de convergencia para un campus: su finalidad es caracterizar el comportamiento de cada modelo. Los criterios de aceptación de la Tabla~\ref{tab:tipos_prueba} proceden de los requerimientos funcionales (Tabla~\ref{tab:rf}) y del comportamiento que definen los estándares de cada protocolo \cite{ieee8021q2022,ieee8021d2004,ieee8021ax2020,rfc2328,rfc9568}; la medición del corte sigue la metodología del IETF \cite{rfc6412,rfc6413}.
+
+\subsection{Pruebas funcionales, de integración y de regresión en GNS3}
+
+En GNS3 estas pruebas se ejecutan con un script de verificación que consulta el estado de cada nodo y devuelve un resultado correcto o fallido por requerimiento. Se ejecuta antes de cada ejecución, que no empieza si algún requerimiento falla, y después de restaurar el modelo, de modo que también cumple la función de prueba de regresión. El aislamiento entre VLAN (RF-03) se comprueba aparte con una captura de los troncales y la revisión de sus etiquetas 802.1Q, porque requiere inspeccionar tramas y no solo estados.
+
+\subsection{Inyección de fallas y línea de tiempo de la recuperación}
+
+Para cada ejecución de falla se reconstruye una línea de tiempo de la recuperación, desde la inyección hasta que el tráfico vuelve a fluir por el camino alternativo. Cada evento se toma de las capturas, de los registros de FRRouting o de la sonda, todos con el reloj de la computadora (RNF-04), y se ubica respecto a t\textsubscript{0}:
+
+\begin{enumerate}
+  \item Inyección de la falla (t\textsubscript{0}) y última trama que atraviesa el enlace.
+  \item Detección: pérdida de portadora o vencimiento de los temporizadores en el nodo vecino.
+  \item Reacción de capa 2: cambio de rol de los puertos RSTP o redistribución del agregado LACP.
+  \item Reacción de capa 3: vecino OSPF caído, cálculo SPF e instalación de la ruta alternativa en la FIB.
+  \item Primer salto: anuncio del nuevo maestro VRRP y su ARP gratuito, cuando cambia.
+  \item Primera respuesta de la sonda tras la falla, que cierra T\textsubscript{out}.
+\end{enumerate}
+
+La línea de tiempo muestra qué hizo cada equipo y en qué orden, y explica de qué componente depende el corte en cada escenario. Por ejemplo, separa en E3 el tiempo de la nueva raíz RSTP del de la conmutación del primer salto y del de la reconvergencia OSPF. Se presenta por ejecución y, de forma agregada, con la mediana de cada evento por escenario.
+
+\subsection{Fiabilidad de las mediciones}
+
+Una medición solo se acepta si la computadora no alteró los tiempos. Durante cada ejecución se registran el uso de CPU y la memoria disponible; se descartan las ejecuciones con la CPU por encima del 85~\% durante la falla, como se definió en el Capítulo~\ref{chap:metodologia}, y las que agotan la memoria y recurren al espacio de intercambio, que retrasaría los procesos de los nodos. La emulación no usa la GPU, por lo que no se registra. Una ejecución también se invalida si la sonda no cruza el elemento que falla, si se observa un bucle o si la prueba de regresión no vuelve a ser correcta. Cada combinación se repite diez veces en GNS3, o cinco en los escenarios sin perfiles, para estimar la variabilidad.
+
+\subsection{Pruebas en Packet Tracer}
+
+Packet Tracer no permite ejecutar los scripts de GNS3 dentro de sus equipos y su reloj es simulado, por lo que las mismas pruebas se aplican con un procedimiento guiado por escenario. Las pruebas funcionales se comprueban con los comandos de estado de cada equipo. La prueba de integración (RF-02) se hace en modo simulación: en modo de tiempo real, el simulador mostró pérdidas esporádicas de pings que no se reproducen en simulación, donde el seguimiento de cada paquete confirmó que la ida y la respuesta llegan a su destino (11 de 11 pings, 15/12/2026). Por eso esas pérdidas se atribuyen al motor de tiempo real y no a la red (DV-03). Las fallas se inyectan en modo simulación y los eventos de la línea de tiempo se leen del \textit{Event List}, con tres repeticiones por escenario y solo con falla por pérdida de portadora. El procedimiento puede incorporarse a una actividad del asistente de actividades del simulador, que marca de forma automática si la configuración cumple cada requisito.
+
+\subsection{Panel de validación}
+
+GNS3 no ofrece una función equivalente a la verificación automática de actividades de Packet Tracer. Para reunir los resultados de las pruebas en un solo lugar se desarrolla un panel de validación local, que se abre en el navegador y utiliza los mismos scripts de verificación y de medición. El panel:
+
+\begin{itemize}
+  \item muestra cada prueba como correcta o fallida, con la fecha y la hora de su ejecución, y conserva el historial;
+  \item permite lanzar la simulación de cada falla y muestra su línea de tiempo de recuperación, evento por evento y equipo por equipo;
+  \item durante una campaña solo lee los archivos que esta genera, sin consultar los nodos, para no añadir carga a la CPU que pueda alterar los tiempos.
+\end{itemize}
+
+La validación cruzada entre los dos modelos, es decir, decidir si un resultado de GNS3 y uno de Packet Tracer coinciden, aplica los criterios de equivalencia del Capítulo~\ref{chap:metodologia} (sección~\ref{sec:equivalencia}) y la tolerancia de la decisión D-08.
 
 \section{Resultados}
 \textit{[Presentar los resultados obtenidos durante la validación, comparando la situación inicial con la posterior a la implementación. Incluir métricas, indicadores o evidencias.]}
