@@ -1,0 +1,81 @@
+! show running-config de Cisco Packet Tracer 9.0.1 (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en shutdown y las líneas «!» repetidas.
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname C2
+no profinet
+no ip cef
+ip routing
+no ipv6 cef
+no ip domain-lookup
+spanning-tree mode pvst
+!
+interface Loopback0
+ ip address 10.0.0.2 255.255.255.255
+!
+interface GigabitEthernet1/0/1
+ description P2P-C1
+ no switchport
+ ip address 10.255.0.2 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/2
+ description P2P-D1A
+ no switchport
+ ip address 10.255.0.21 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/3
+ description P2P-D2A
+ no switchport
+ ip address 10.255.0.25 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/4
+ description P2P-D1B
+ no switchport
+ ip address 10.255.0.29 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/5
+ description P2P-D2B
+ no switchport
+ ip address 10.255.0.33 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 10.0.0.2
+ log-adjacency-changes
+ auto-cost reference-bandwidth 1000
+ network 10.0.0.2 0.0.0.0 area 0
+ network 10.255.0.0 0.0.0.255 area 0
+!
+ip classless
+ip flow-export version 9
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+end

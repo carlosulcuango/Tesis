@@ -1,0 +1,54 @@
+! show running-config de Cisco Packet Tracer 9.0.1 (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en shutdown y las líneas «!» repetidas.
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname AA2
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ description H20
+ switchport access vlan 20
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface FastEthernet0/2
+ switchport access vlan 40
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+!
+interface GigabitEthernet0/1
+ description UPLINK-D1A-D2A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ speed 100
+ spanning-tree cost 4
+!
+interface GigabitEthernet0/2
+ description UPLINK-D1A-D2A
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,99,999
+ switchport mode trunk
+ speed 100
+ spanning-tree cost 4
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan99
+ ip address 10.99.0.22 255.255.255.0
+!
+line con 0
+line vty 0 4
+ login
+line vty 5 15
+ login
+end

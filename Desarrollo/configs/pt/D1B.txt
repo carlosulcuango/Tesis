@@ -1,0 +1,92 @@
+! show running-config de Cisco Packet Tracer 9.0.1 (campus_tesis_PT.pkt), leído el 15/12/2026, tras fijar velocidades y costes.
+! Se omiten las interfaces sin configuración, los puertos sin uso en shutdown y las líneas «!» repetidas.
+version 16.3.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+hostname D1B
+no profinet
+no ip cef
+ip routing
+no ipv6 cef
+no ip domain-lookup
+spanning-tree mode rapid-pvst
+spanning-tree vlan 99-100,999 priority 4096
+!
+interface Loopback0
+ ip address 10.0.0.21 255.255.255.255
+!
+interface Port-channel1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+!
+interface GigabitEthernet1/0/1
+ description P2P-C1
+ no switchport
+ ip address 10.255.0.14 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/2
+ description P2P-C2
+ no switchport
+ ip address 10.255.0.30 255.255.255.252
+ ip ospf network point-to-point
+ ip ospf priority 1
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet1/0/3
+ description PO1-D2B
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/4
+ description PO1-D2B
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+ channel-group 1 mode active
+!
+interface GigabitEthernet1/0/5
+ description UPLINK-AB1
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 99-100,999
+ switchport mode trunk
+ spanning-tree cost 4
+ speed 100
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan100
+ mac-address 0000.0c2b.b201
+ ip address 10.20.100.2 255.255.255.0
+ standby version 2
+ standby 100 ip 10.20.100.1
+ standby 100 priority 110
+ standby 100 preempt
+!
+router ospf 1
+ router-id 10.0.0.21
+ log-adjacency-changes
+ passive-interface Vlan100
+ auto-cost reference-bandwidth 1000
+ network 10.0.0.21 0.0.0.0 area 0
+ network 10.255.0.0 0.0.0.255 area 0
+ network 10.20.100.0 0.0.0.255 area 0
+!
+ip classless
+ip flow-export version 9
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+end

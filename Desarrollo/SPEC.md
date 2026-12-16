@@ -326,7 +326,7 @@ Antes de ejecutar escenarios se DEBE completar y firmar con el tutor la **matriz
 |---|---|---|
 | DV‑01 | OVS ejecuta RSTP de instancia única; PT ejecuta rapid‑PVST por VLAN | Igual raíz y prioridades para todas las VLAN, de modo que el árbol sea idéntico. Se registra como límite de equivalencia |
 | DV‑02 | VRRPv3 (GNS3) frente a HSRPv2 (PT) | Temporizadores alineados (perfil P1). La comparación FHRP es funcional, no de protocolo idéntico |
-| DV‑03 | PT no ejecuta un reloj real: el modo realtime no es fiable en milisegundos | Medición en modo simulación por eventos (§10.3) |
+| DV‑03 | PT no ejecuta un reloj real: el modo realtime no es fiable en milisegundos y muestra pérdidas esporádicas de ping (5–15 % hacia SRV2 con el modelo estable; más justo tras abrir el `.pkt`, también en el modelo previo a los cambios del 15/12/2026) que no se reproducen en simulación | Medición en modo simulación por eventos (§10.3). RF‑02 en PT se comprueba también en simulación: matriz de 11 PDU con 11/11 respuestas (15/12/2026) |
 | DV‑04 | PT no modela colas, buffers ni TCP de forma fiel | E1 en PT se limita a lo observable; la diferencia es un resultado (§11) |
 | DV‑05 | PT no permite inyectar retardo ni limitar ancho de banda arbitrarios | La parametrización en PT se limita a velocidades de interfaz (§8.3) |
 | DV‑06 | En GNS3 el nodo de distribución son 2 nodos (OVS + FRRouting); en PT es un único switch multicapa | El escenario E3 los detiene de forma atómica (script único). En PT, E3 se inyecta apagando el equipo |
@@ -379,8 +379,9 @@ Quién aporta estos valores y en qué fecha se acuerda con el tutor en la semana
    - **Propuesta (pendiente de aprobación del tutor).** El RTT₅₀ base se declara **limitación del modelo** y no se añade retardo; el criterio de E0 se limita a J (±10 %) y a sostener G_mod sin pérdida. La comparación GNS3↔PT se basa en tiempos de convergencia, que no dependen de esa base. La calibración de J con el filtro *jitter* queda a la espera de confirmar con el Tema 1 el estimador usado (los estimadores probados dan de 1,9 a 6,8 ms).
 
 ### 8.3 Traslación al modelo PT
-- La velocidad de las interfaces se fija con `speed 10/100` para reproducir la **misma relación de sobresuscripción** que en GNS3.
-- El comando `bandwidth` se ajusta para que el coste OSPF coincida con el del modelo GNS3: se usa el mismo `auto-cost reference-bandwidth` en ambos.
+- **Aplicado el 15/12/2026.** Los enlaces acceso↔distribución se fijan con `speed 100` en ambos extremos (incluidos los miembros del Po de AA1 y Fa0/24) y el resto queda en 1 Gbit/s: relación 1:10, la **misma sobresuscripción** que en GNS3 (1 Mbit/s frente a 10 Mbit/s). Los Po entre distribuciones quedan en 2 × 1 Gbit/s (relación 1:20 frente a 1:10 en GNS3, aproximación declarada).
+- Costes RSTP explícitos iguales a GNS3: `spanning-tree cost 4` en los enlaces sueltos y `spanning-tree cost 3` en Po2 (AA1↔D1A). PT ignora el coste en Fa0/24 de AA1 y mantiene 19, sin cambiar roles (DV‑10).
+- OSPF: `auto-cost reference-bandwidth 1000` en los seis routers de **ambos** modelos. Como FRRouting toma las veth como 10 Mbit/s (coste 10 en V‑04), en GNS3 el coste se fija explícito con el valor que calcula PT: `ip ospf cost 1` en los P2P y `ip ospf cost 10` en las interfaces de VLAN (`generar_configs.py`). Las rutas y el ECMP no cambian; deben verificarse en el laboratorio tras aplicar las configuraciones.
 - **No hay inyección de retardo.** Esta limitación se declara (DV‑05).
 
 ### 8.4 Entregable

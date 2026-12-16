@@ -58,20 +58,25 @@ def frr(nodo, p2p):
         # EL-02 (decisión del usuario, 27/11/2026): tipo de red point-to-point en los 9 enlaces /30, como en el
         # modelo PT (allí, en broadcast, OSPF se queda en WAITING y no converge). Sin elección de DR/BDR.
         lineas += ["interface eth%d" % a, " ip address " + p2p[(nodo, a)], " ip ospf area 0",
-                   " ip ospf network point-to-point", "exit", "!"]
+                   " ip ospf network point-to-point", " ip ospf cost 1", "exit", "!"]
     if nodo in m.DIST_R:
         bloque, host = m.DIST_R[nodo]
         for v in (m.VLAN_A if bloque == "A" else m.VLAN_B):
             red, pref = m.SUBRED[v]
             lineas += ["interface eth0.%d" % v, " ip address %s.%d/%d" % (red, host, pref),
-                       " ip ospf area 0", " ip ospf passive",
+                       " ip ospf area 0", " ip ospf passive", " ip ospf cost 10",
                        " vrrp %d version 3" % v,
                        " vrrp %d priority %d" % (v, m.VRRP_PRIORIDAD[host]),
                        " vrrp %d advertisement-interval %d" % (v, m.VRRP_ANUNCIO_MS),
                        " vrrp %d preempt" % v,
                        " vrrp %d ip %s.%d" % (v, red, m.VRRP_VIP_HOST),
                        "exit", "!"]
-    lineas += ["router ospf", " ospf router-id " + m.LOOPBACK[nodo], "exit", "!", "end", ""]
+    # Mismo ancho de banda de referencia que en Packet Tracer (auto-cost reference-bandwidth 1000, en Mbit/s).
+    # FRRouting no conoce la velocidad de las interfaces veth de los contenedores (las toma como 10 Mbit/s: coste 10
+    # en los datos de V-04), así que el coste se fija explícito con el valor que calcula Packet Tracer con esa
+    # referencia: 1 en los enlaces punto a punto (Gigabit) y 10 en las interfaces de VLAN (15/12/2026).
+    lineas += ["router ospf", " ospf router-id " + m.LOOPBACK[nodo], " auto-cost reference-bandwidth 1000",
+               "exit", "!", "end", ""]
     return "\n".join(lineas)
 
 
