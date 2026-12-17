@@ -95,9 +95,10 @@ MONITOR_ARP = {"activo": False, "obj": None, "res": None}
 FONDO_FRACCION = 0.3
 FONDO_HOSTS = ["H10", "H20", "H30", "H40"]
 FONDO_SERVIDOR, FONDO_DESTINO = "SRV2", "10.20.100.12"
-# --fondo-g: G_mod = G/k por host del Tema 1 (dados por el usuario el 26/11/2026; en el SPEC §8.1 aún figuran como
-# ⟨TBD⟩): subida 0,09 Mbit/s (host → SRV2) y bajada 0,13 Mbit/s (SRV2 → host, iperf3 -R), en cada host de usuario
-FONDO_G = {"subida_mbit_s": 0.09, "bajada_mbit_s": 0.13}
+# --fondo-g: G_mod = G/k por host (SPEC §8.1). Versión 2 provisional del Tema 1 (17/12/2026; TCP individual por cable,
+# 01–16/12/2026): G_down 108,1 y G_up 74,7 Mbit/s, con k = 1:1000 → subida 0,075 Mbit/s (host → SRV2) y bajada
+# 0,108 Mbit/s (SRV2 → host, iperf3 -R), en cada host de usuario. Hasta el 16/12/2026: 0,09 y 0,13 (piloto del Tema 1)
+FONDO_G = {"subida_mbit_s": 0.075, "bajada_mbit_s": 0.108}
 FONDO_MODO = {"g": False}
 # --k K: conformado del modelo con el factor de escala 1:K (conformado.py), aplicado antes de las ejecuciones y retirado
 # al terminar (decisión del usuario del 26/11/2026: k = 1:1000 provisional, cola de ~100 ms)
