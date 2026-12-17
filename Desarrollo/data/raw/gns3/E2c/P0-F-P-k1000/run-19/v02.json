@@ -1,0 +1,165 @@
+{
+ "t0_ms": 1797516894668,
+ "routers": {
+  "C1": {
+   "lineas_en_ventana": 1108,
+   "vecino": "10.0.0.11",
+   "prefijo": "10.10.10.0/24",
+   "t_det_ms": 30323,
+   "evento_det": "NSM[eth1:10.255.0.5:10.0.0.11:default]: Full (InactivityTimer)",
+   "causa_det": "dead (InactivityTimer)",
+   "t_spf_ms": 2,
+   "evento_spf": "SPF Processing Time(usecs): 1302",
+   "t_ruta_ms": 21,
+   "evento_ruta": "process_subq_early_route_add: (default:254):10.10.10.0/24: Inserting route rn 0x72dde2745830, re 0x72dde290e310 (ospf/IPv4/unicast) existing 0x72dde27b7b00, same_count 1",
+   "ruta_por": "LSU de otro router (antes de la detección propia)",
+   "t_fib_ms": null
+  },
+  "C2": {
+   "lineas_en_ventana": 1025
+  },
+  "D1A-R": {
+   "lineas_en_ventana": 945,
+   "vecino": "10.0.0.1",
+   "prefijo": "10.20.100.0/24",
+   "t_det_ms": 3,
+   "evento_det": "NSM[eth1:10.255.0.6:10.0.0.1:default]: Full (KillNbr)",
+   "causa_det": "portadora (KillNbr)",
+   "t_spf_ms": 4,
+   "evento_spf": "SPF Processing Time(usecs): 2345",
+   "t_ruta_ms": 14,
+   "evento_ruta": "process_subq_early_route_add: (default:254):10.20.100.0/24: Inserting route rn 0x7693f7bdb830, re 0x7693f7b8c020 (ospf/IPv4/unicast) existing 0x7693f7b8c720, same_count 1",
+   "ruta_por": "detección propia",
+   "t_fib_ms": 14
+  },
+  "D2A-R": {
+   "lineas_en_ventana": 914
+  }
+ },
+ "anclaje": [
+  {
+   "router": "C1",
+   "interfaz": "eth1",
+   "ip": "10.255.0.5",
+   "t_log_ms": 1797516894677,
+   "t_captura_ms": 1797516894679.104,
+   "captura": "E2c_P0_F-P_run-19_C1-1-D1A-R1.pcap",
+   "desfase_ms": 2.104
+  },
+  {
+   "router": "C1",
+   "interfaz": "eth2",
+   "ip": "10.255.0.9",
+   "t_log_ms": 1797516894677,
+   "t_captura_ms": 1797516894679.252,
+   "captura": "E2c_P0_F-P_run-19_C1-2-D2A-R1.pcap",
+   "desfase_ms": 2.252
+  },
+  {
+   "router": "C1",
+   "interfaz": "eth3",
+   "ip": "10.255.0.13",
+   "t_log_ms": 1797516894677,
+   "t_captura_ms": null,
+   "desfase_ms": null,
+   "nota": "ese LSU no está en ninguna captura (interfaz no capturada)"
+  },
+  {
+   "router": "C1",
+   "interfaz": "eth4",
+   "ip": "10.255.0.17",
+   "t_log_ms": 1797516894677,
+   "t_captura_ms": null,
+   "desfase_ms": null,
+   "nota": "ese LSU no está en ninguna captura (interfaz no capturada)"
+  },
+  {
+   "router": "C1",
+   "interfaz": "eth0",
+   "ip": "10.255.0.1",
+   "t_log_ms": 1797516924991,
+   "t_captura_ms": null,
+   "desfase_ms": null,
+   "nota": "ese LSU no está en ninguna captura (interfaz no capturada)"
+  },
+  {
+   "router": "C2",
+   "interfaz": "eth0",
+   "ip": "10.255.0.2",
+   "t_log_ms": 1797516894676,
+   "t_captura_ms": null,
+   "desfase_ms": null,
+   "nota": "ese LSU no está en ninguna captura (interfaz no capturada)"
+  },
+  {
+   "router": "C2",
+   "interfaz": "eth2",
+   "ip": "10.255.0.25",
+   "t_log_ms": 1797516894676,
+   "t_captura_ms": 1797516894678.2,
+   "captura": "E2c_P0_F-P_run-19_C2-2-D2A-R2.pcap",
+   "desfase_ms": 2.2
+  },
+  {
+   "router": "C2",
+   "interfaz": "eth3",
+   "ip": "10.255.0.29",
+   "t_log_ms": 1797516894676,
+   "t_captura_ms": null,
+   "desfase_ms": null,
+   "nota": "ese LSU no está en ninguna captura (interfaz no capturada)"
+  },
+  {
+   "router": "C2",
+   "interfaz": "eth4",
+   "ip": "10.255.0.33",
+   "t_log_ms": 1797516894676,
+   "t_captura_ms": null,
+   "desfase_ms": null,
+   "nota": "ese LSU no está en ninguna captura (interfaz no capturada)"
+  },
+  {
+   "router": "C2",
+   "interfaz": "eth1",
+   "ip": "10.255.0.21",
+   "t_log_ms": 1797516924993,
+   "t_captura_ms": 1797516924994.876,
+   "captura": "E2c_P0_F-P_run-19_C2-1-D1A-R2.pcap",
+   "desfase_ms": 1.876
+  },
+  {
+   "router": "D1A-R",
+   "interfaz": "eth2",
+   "ip": "10.255.0.22",
+   "t_log_ms": 1797516894672,
+   "t_captura_ms": 1797516894676.032,
+   "captura": "E2c_P0_F-P_run-19_C2-1-D1A-R2.pcap",
+   "desfase_ms": 4.032
+  },
+  {
+   "router": "D2A-R",
+   "interfaz": "eth1",
+   "ip": "10.255.0.10",
+   "t_log_ms": 1797516894678,
+   "t_captura_ms": 1797516894680.095,
+   "captura": "E2c_P0_F-P_run-19_C1-2-D2A-R1.pcap",
+   "desfase_ms": 2.095
+  },
+  {
+   "router": "D2A-R",
+   "interfaz": "eth2",
+   "ip": "10.255.0.26",
+   "t_log_ms": 1797516924993,
+   "t_captura_ms": 1797516924995.53,
+   "captura": "E2c_P0_F-P_run-19_C2-2-D2A-R2.pcap",
+   "desfase_ms": 2.53
+  }
+ ],
+ "desfase_ms": {
+  "pares": 7,
+  "mediana": 2.2,
+  "min": 1.876,
+  "max": 4.032
+ },
+ "t_det_ms": 3
+}

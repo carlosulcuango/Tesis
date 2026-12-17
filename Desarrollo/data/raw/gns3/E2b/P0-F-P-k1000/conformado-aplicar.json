@@ -631,7 +631,7 @@
       "enviados_paq": 4,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 17 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 253 bytes 5 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 125000b\n Sent 200 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 125000 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 506 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 10 borrowed: 0 giants: 0\n tokens: 18800 ctokens: 18800\n\nclass htb 1:fffe root rate 10Mbit ceil 10Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 506 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 18000 ctokens: 18000",
+     "texto": "qdisc htb 1: root refcnt 17 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 125000b\n Sent 200 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 125000 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 706 bytes 14 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 14 borrowed: 0 giants: 0\n tokens: 18350 ctokens: 18350\n\nclass htb 1:fffe root rate 10Mbit ceil 10Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 706 bytes 14 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 17550 ctokens: 17550",
      "ok": true
     }
    },
@@ -799,7 +799,7 @@
       "enviados_paq": 4,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 17 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 253 bytes 5 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 25000b\n Sent 200 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 25000 rate 2Mbit ceil 2Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 506 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 10 borrowed: 0 giants: 0\n tokens: 94000 ctokens: 94000\n\nclass htb 1:fffe root rate 2Mbit ceil 2Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 506 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 90000 ctokens: 90000",
+     "texto": "qdisc htb 1: root refcnt 17 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 25000b\n Sent 200 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 25000 rate 2Mbit ceil 2Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 706 bytes 14 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 14 borrowed: 0 giants: 0\n tokens: 83309 ctokens: 83309\n\nclass htb 1:fffe root rate 2Mbit ceil 2Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 706 bytes 14 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 79309 ctokens: 79309",
      "ok": true
     }
    },
@@ -880,10 +880,10 @@
      "fifo": {
       "padre": "1:1",
       "limite_bytes": 12500,
-      "enviados_paq": 9,
+      "enviados_paq": 4,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 653 bytes 13 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 13 borrowed: 0 giants: 0\n tokens: 165834 ctokens: 165834\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 653 bytes 13 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 157834 ctokens: 157834",
+     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 200 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 706 bytes 14 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 14 borrowed: 0 giants: 0\n tokens: 174152 ctokens: 174152\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 706 bytes 14 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 166152 ctokens: 166152",
      "ok": true
     }
    },
@@ -967,7 +967,7 @@
       "enviados_paq": 4,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 200 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 506 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 10 borrowed: 0 giants: 0\n tokens: 188000 ctokens: 188000\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 506 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 180000 ctokens: 180000",
+     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 200 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 200 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 9 borrowed: 0 giants: 0\n tokens: 163686 ctokens: 163686\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 155686 ctokens: 155686",
      "ok": true
     }
    },
@@ -1051,7 +1051,7 @@
       "enviados_paq": 9,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 9 borrowed: 0 giants: 0\n tokens: 173192 ctokens: 173192\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 165192 ctokens: 165192",
+     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 9 borrowed: 0 giants: 0\n tokens: 169446 ctokens: 169446\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 161446 ctokens: 161446",
      "ok": true
     }
    },
@@ -1132,10 +1132,10 @@
      "fifo": {
       "padre": "1:1",
       "limite_bytes": 12500,
-      "enviados_paq": 8,
+      "enviados_paq": 9,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 400 bytes 8 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 506 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 10 borrowed: 0 giants: 0\n tokens: 188000 ctokens: 188000\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 506 bytes 10 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 180000 ctokens: 180000",
+     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 9 borrowed: 0 giants: 0\n tokens: 162039 ctokens: 162039\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 154039 ctokens: 154039",
      "ok": true
     }
    },
@@ -1216,10 +1216,10 @@
      "fifo": {
       "padre": "1:1",
       "limite_bytes": 12500,
-      "enviados_paq": 1,
+      "enviados_paq": 9,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 253 bytes 5 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 53 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 9 borrowed: 0 giants: 0\n tokens: 179668 ctokens: 179668\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 171668 ctokens: 171668",
+     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 706 bytes 14 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 453 bytes 9 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 706 bytes 14 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 14 borrowed: 0 giants: 0\n tokens: 163614 ctokens: 163614\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 706 bytes 14 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 155614 ctokens: 155614",
      "ok": true
     }
    },
@@ -1300,10 +1300,10 @@
      "fifo": {
       "padre": "1:1",
       "limite_bytes": 12500,
-      "enviados_paq": 2,
+      "enviados_paq": 1,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 103 bytes 2 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 103 bytes 2 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 153 bytes 3 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 3 borrowed: 0 giants: 0\n tokens: 188000 ctokens: 188000\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 153 bytes 3 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 180000 ctokens: 180000",
+     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 153 bytes 3 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 50 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 203 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 4 borrowed: 0 giants: 0\n tokens: 188000 ctokens: 188000\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 203 bytes 4 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 180000 ctokens: 180000",
      "ok": true
     }
    },
@@ -1384,10 +1384,10 @@
      "fifo": {
       "padre": "1:1",
       "limite_bytes": 12500,
-      "enviados_paq": 2,
+      "enviados_paq": 1,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 103 bytes 2 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 103 bytes 2 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 153 bytes 3 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 3 borrowed: 0 giants: 0\n tokens: 188000 ctokens: 188000\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 153 bytes 3 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 180000 ctokens: 180000",
+     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x1 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 153 bytes 3 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:1 limit 12500b\n Sent 50 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:1 parent 1:fffe leaf 10: prio 0 quantum 12500 rate 1Mbit ceil 1Mbit linklayer ethernet burst 1564b/1mpu 60b cburst 1564b/1mpu 60b level 0 \n Sent 256 bytes 5 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 5 borrowed: 0 giants: 0\n tokens: 188000 ctokens: 188000\n\nclass htb 1:fffe root rate 1Mbit ceil 1Mbit linklayer ethernet burst 1500b/1mpu 60b cburst 1500b/1mpu 60b level 7 \n Sent 256 bytes 5 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 180000 ctokens: 180000",
      "ok": true
     }
    },
@@ -1548,7 +1548,7 @@
     "hacia": "C1",
     "miembros": 1,
     "lectura": {
-     "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 1 ver 3.17 direct_qlen 1000",
+     "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
      "clases": [
       {
        "clase": "1:10",
@@ -1569,7 +1569,7 @@
       "enviados_paq": 0,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 1 ver 3.17 direct_qlen 1000\n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:10 limit 125000b\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:10 limit 125000b\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
      "ok": true
     }
    },
@@ -1636,10 +1636,10 @@
      "fifo": {
       "padre": "1:10",
       "limite_bytes": 125000,
-      "enviados_paq": 1,
+      "enviados_paq": 0,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:10 limit 125000b\n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 1 borrowed: 0 giants: 0\n tokens: 18975 ctokens: 18975",
+     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:10 limit 125000b\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
      "ok": true
     }
    },
@@ -1828,7 +1828,7 @@
     "hacia": "C2",
     "miembros": 1,
     "lectura": {
-     "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 1 ver 3.17 direct_qlen 1000",
+     "qdisc_raiz": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000",
      "clases": [
       {
        "clase": "1:10",
@@ -1849,7 +1849,7 @@
       "enviados_paq": 0,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 1 ver 3.17 direct_qlen 1000\n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:10 limit 125000b\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
+     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:10 limit 125000b\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
      "ok": true
     }
    },
@@ -1916,10 +1916,10 @@
      "fifo": {
       "padre": "1:10",
       "limite_bytes": 125000,
-      "enviados_paq": 1,
+      "enviados_paq": 0,
       "descartes": 0
      },
-     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:10 limit 125000b\n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 82 bytes 1 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 1 borrowed: 0 giants: 0\n tokens: 18975 ctokens: 18975",
+     "texto": "qdisc htb 1: root refcnt 2 r2q 10 default 0x10 direct_packets_stat 0 ver 3.17 direct_qlen 1000\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nqdisc bfifo 10: parent 1:10 limit 125000b\n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\nclass htb 1:10 root leaf 10: prio 0 quantum 1514 rate 10Mbit ceil 10Mbit linklayer ethernet burst 1600b/1mpu 0b cburst 1600b/1mpu 0b level 0 \n Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) \n backlog 0b 0p requeues 0\n lended: 0 borrowed: 0 giants: 0\n tokens: 20000 ctokens: 20000",
      "ok": true
     }
    },
