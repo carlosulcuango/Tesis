@@ -440,7 +440,7 @@ Antes de las mediciones definitivas se completaron las cuatro verificaciones pre
   \item \textbf{V-04.} La computadora ejecuta el modelo completo y permanece aislada de la red de la universidad; la CPU llegó como máximo al 77~\% con tráfico. La memoria, de 8~GB, queda por debajo de la recomendada y se declara como límite.
 \end{itemize}
 
-Por último, se ejecutaron cinco campañas piloto, con 31 ejecuciones en total, que recorrieron 13 combinaciones de escenario, perfil y método con una a tres repeticiones cada una. Su finalidad fue comprobar la automatización de principio a fin, no obtener resultados: permitió corregir la elección de la sonda en E2c, cuyo camino de vuelta no siempre cruzaba la falla, y confirmar que la CPU se mantiene por debajo del umbral del 85~\%.
+Por último, se ejecutaron cinco campañas piloto, con 31 ejecuciones en total, que recorrieron 13 combinaciones de escenario, perfil y método con una a tres repeticiones cada una. Su finalidad fue comprobar la automatización de principio a fin, no obtener resultados: permitió corregir la elección de la sonda en E2c, cuyo camino de vuelta no siempre cruzaba la falla, y confirmar que la CPU se mantiene por debajo del umbral del 85~\%. Las campañas piloto son anteriores al cambio de costes y de carga de fondo del 15 de diciembre; las repeticiones de control del 17 de diciembre comprobaron que ese cambio no altera los tiempos (sección~\ref{sec:resultados}).
 
 \subsection{Problemas encontrados y soluciones}
 
@@ -461,7 +461,7 @@ La Tabla~\ref{tab:problemas} resume los problemas técnicos que aparecieron dura
     \hline
     \Ri VRRP no arrancaba en los routers & \Ri AppArmor impedía a \texttt{vrrpd} abrir \textit{sockets raw} & \Ri Ampliación local del perfil de AppArmor (D-03) \tabularnewline
     \hline
-    \Ri Con VRRP activo se perdía tráfico entre bloques & \Ri El router de respaldo seguía usando la ruta de su interfaz virtual inactiva & \Ri Ignorar las rutas de interfaces sin enlace (\texttt{ignore\_routes\_with\_linkdown}) \tabularnewline
+    \Ri Con VRRP activo se perdía tráfico entre bloques & \Ri El router de respaldo seguía usando la ruta de su interfaz virtual inactiva & \Ri Ignorar las rutas de interfaces sin enlace (\texttt{ignore\_routes\_\allowbreak with\_\allowbreak linkdown}) \tabularnewline
     \hline
     \Ri C1 se detuvo solo al arrancar & \Ri Causa probable, no reproducida: archivos de identificador de proceso antiguos que GNS3 conserva al reutilizar el contenedor & \Ri Borrarlos antes de arrancar y comprobar que cada router siga activo \tabularnewline
     \hline
@@ -557,7 +557,134 @@ GNS3 no ofrece una función equivalente a la verificación automática de activi
 La validación cruzada entre los dos modelos, es decir, decidir si un resultado de GNS3 y uno de Packet Tracer coinciden, aplica los criterios de equivalencia del Capítulo~\ref{chap:metodologia} (sección~\ref{sec:equivalencia}) y la tolerancia de la decisión D-08.
 
 \section{Resultados}
-\textit{[Presentar los resultados obtenidos durante la validación, comparando la situación inicial con la posterior a la implementación. Incluir métricas, indicadores o evidencias.]}
+\label{sec:resultados}
+
+La campaña definitiva todavía no se ha ejecutado: empieza cuando el tutor firme los hitos H1 y H2 y el tema complementario entregue sus valores definitivos. Esta sección fija la estructura en la que se presentarán sus resultados e incorpora desde ya los de las campañas piloto y de las repeticiones de control, que son \textbf{preliminares}. Cada resultado indica la configuración a la que corresponde:
+
+\begin{itemize}
+  \item \textbf{Configuración anterior} (campañas piloto del 26 al 30 de noviembre de 2026): costes OSPF de 10 por enlace y carga de fondo de 0,13 y 0,09~Mbit/s por host, calculada con los datos piloto del tema complementario.
+  \item \textbf{Configuración del 15/12} (repeticiones de control del 17 de diciembre de 2026): ancho de banda de referencia de OSPF de 1~Gbit/s, coste OSPF 1 en los enlaces punto a punto y 10 en las interfaces de VLAN, y carga de fondo de 0,108 y 0,075~Mbit/s por host, con la versión 2 de los datos del tema complementario. Es la configuración de la campaña definitiva.
+\end{itemize}
+
+Todas las ejecuciones usan el factor de escala 1:1000, sin filtros de retardo. Los tiempos se expresan en milisegundos, como mediana y rango, con la resolución de 10~ms de la sonda; $n$ es el número de ejecuciones válidas.
+
+\subsection{Línea base y carga}
+
+La Tabla~\ref{tab:res_e0} resume la línea base E0 con la configuración del 15/12. La carga de fondo se sostuvo sin pérdida y sin retransmisiones TCP en las tres ejecuciones, que es el criterio de aceptación de E0. El RTT y la variación del retardo del modelo se informan junto a los del campus, sin exigirles un error máximo (sección~\ref{sec:pruebas}): los dos proceden de la emulación en espacio de usuario y son unas 15 y 40 veces los valores medidos por el tema complementario.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Línea base E0 del modelo GNS3 frente a los valores del campus (preliminar).}
+  \label{tab:res_e0}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{4.2cm}|p{3.3cm}|p{2.6cm}|p{3.0cm}|}
+    \hline
+    \Ri\textbf{Variable} & \Ri\textbf{Modelo, configuración del 15/12 ($n$ = 3)} & \Ri\textbf{Modelo, configuración anterior ($n$ = 1)} & \Ri\textbf{Campus (tema complementario, versión 2)} \tabularnewline
+    \hline
+    \Ri RTT\textsubscript{50} host--servidor (ms) & \Ri 5,27 (5,21--5,91) & \Ri 4,85 & \Ri 0,28--0,34 \tabularnewline
+    \hline
+    \Ri Variación del retardo, media de $|RTT_i - RTT_{i-1}|$ (ms) & \Ri 1,49 (0,53--3,48) & \Ri 2,71 & \Ri 0,035--0,040 \tabularnewline
+    \hline
+    \Ri Pérdida de la sonda & \Ri 0~\% & \Ri 0~\% & \Ri 0~\% \tabularnewline
+    \hline
+    \Ri Carga de fondo sostenida & \Ri Sí, sin retransmisiones & \Ri Sí, sin retransmisiones & \Ri --- \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia, a partir de \texttt{data/raw/gns3/campanas/control-2026-12-17/} y \texttt{piloto-resto/}}
+\end{table}
+
+La variación del retardo cambia mucho entre ejecuciones, de 0,53 a 3,48~ms; con tres ejecuciones no se puede atribuir esa dispersión a una causa. El escenario de carga E1a se ejecutó una vez con la configuración anterior, sin fallos de la automatización; su caracterización de la degradación queda para la campaña.
+
+\subsection{Tiempos de corte en GNS3}
+
+La Tabla~\ref{tab:res_tout} reúne los tiempos de corte $T_{out}$ medidos hasta ahora, por escenario, perfil y método de inyección. La sonda principal es H20$\rightarrow$SRV1, salvo en E2c, donde se usa la sonda cuyo camino de ida y de vuelta cruza el enlace que falla.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tiempo de corte $T_{out}$ en GNS3, en ms (preliminar).}
+  \label{tab:res_tout}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{1.1cm}|p{1.0cm}|p{1.0cm}|p{2.6cm}|p{0.6cm}|p{2.6cm}|p{3.2cm}|}
+    \hline
+    \Ri\textbf{Esc.} & \Ri\textbf{Perfil} & \Ri\textbf{Método} & \Ri\textbf{Configuración} & \Ri\textbf{$n$} & \Ri\textbf{Falla} & \Ri\textbf{Recuperación} \tabularnewline
+    \hline
+    \Ri E2b & \Ri P0 & \Ri F-P & \Ri 15/12 & \Ri 3 & \Ri 10 (10--20) & \Ri 1\,990 (1\,990--1\,990) \tabularnewline
+    \Ri E2b & \Ri P0 & \Ri F-P & \Ri Anterior & \Ri 3 & \Ri 10 (10--10) & \Ri 1\,980 (1\,980--2\,000) \tabularnewline
+    \Ri E2b & \Ri P1 & \Ri F-P & \Ri Anterior & \Ri 2 & \Ri 10 (10--10) & \Ri 1\,990 (1\,990--1\,990) \tabularnewline
+    \Ri E2b & \Ri P0 & \Ri F-S & \Ri Anterior & \Ri 2 & \Ri 4\,550 (4\,060--5\,040) & \Ri 1\,990 (1\,980--2\,000) \tabularnewline
+    \Ri E2b & \Ri P1 & \Ri F-S & \Ri Anterior & \Ri 1 & \Ri 4\,770 & \Ri 2\,000 \tabularnewline
+    \hline
+    \Ri E2c & \Ri P0 & \Ri F-P & \Ri 15/12 & \Ri 3 & \Ri 10 (10--20) & \Ri 0 (0--0) \tabularnewline
+    \Ri E2c & \Ri P0 & \Ri F-P & \Ri Anterior & \Ri 3 & \Ri 20 (10--20) & \Ri 0 (0--0) \tabularnewline
+    \Ri E2c & \Ri P1 & \Ri F-P & \Ri Anterior & \Ri 2 & \Ri 25 (20--30) & \Ri 0 (0--0) \tabularnewline
+    \Ri E2c & \Ri P0 & \Ri F-S & \Ri Anterior & \Ri 2 & \Ri 30\,615 (30\,270--30\,960) & \Ri 0 (0--0) \tabularnewline
+    \Ri E2c & \Ri P1 & \Ri F-S & \Ri Anterior & \Ri 1 & \Ri 3\,360 & \Ri 0 \tabularnewline
+    \hline
+    \Ri E3 & \Ri P0 & \Ri F-P & \Ri 15/12 & \Ri 3 & \Ri 4\,210 (4\,150--4\,610) & \Ri 1\,990 (1\,970--2\,030) \tabularnewline
+    \Ri E3 & \Ri P0 & \Ri F-P & \Ri Anterior & \Ri 3 & \Ri 4\,240 (3\,570--5\,210) & \Ri 2\,020 (1\,990--2\,020) \tabularnewline
+    \Ri E3 & \Ri P1 & \Ri F-P & \Ri Anterior & \Ri 2 & \Ri 3\,525 (3\,500--3\,550) & \Ri 1\,975 (1\,970--1\,980) \tabularnewline
+    \hline
+    \Ri E4a & \Ri P0 & \Ri F-P & \Ri Anterior & \Ri 2 & \Ri 5 (0--10) & \Ri No se analiza \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia, a partir de \texttt{data/raw/gns3/campanas/} (\texttt{control-2026-12-17}, \texttt{piloto}, \texttt{piloto-e2c-ida-vuelta}, \texttt{piloto-matriz} y \texttt{piloto-resto})}
+\end{table}
+
+Los resultados preliminares muestran tres patrones, que la campaña tendrá que confirmar con más repeticiones:
+
+\begin{itemize}
+  \item \textbf{Con pérdida de portadora (F-P),} el corte en E2b y E2c no supera 30~ms: el extremo que detecta la caída reacciona de inmediato. En E3, la pérdida completa del nodo de distribución D1A, el corte es de unos 3,5 a 5,2~s, porque intervienen la reelección de la raíz RSTP, el cambio de maestro VRRP y la reconvergencia OSPF.
+  \item \textbf{Sin pérdida de portadora (F-S),} el corte depende de temporizadores: unos 4,5~s en E2b, por la caducidad de las BPDU de RSTP, y de 3,4 a 31~s en E2c. En E2c con el perfil P0, el corte lo termina la resolución ARP del siguiente salto y no OSPF, como se documentó en la decisión sobre el efecto del ARP; este caso se analizará por separado.
+  \item \textbf{La recuperación} tras E2b y E3 interrumpe unos 2~s el tráfico hacia el servidor. En E4a no se analiza, porque toda restauración que empeora la prioridad de la raíz activa provoca un conteo a infinito en RSTP de Open vSwitch.
+\end{itemize}
+
+\subsection{Repeticiones de control con la configuración del 15/12}
+
+Las campañas piloto se ejecutaron antes del cambio de costes y de carga de fondo del 15 de diciembre. Para comprobar que ese cambio no altera los tiempos, el 17 de diciembre se repitió cada tipo de falla con la configuración nueva: E2b, E2c y E3 con el perfil P0 y pérdida de portadora, tres veces cada uno, junto con la línea base E0. Las doce ejecuciones fueron válidas, sin repeticiones, con la CPU en un máximo del 77~\% y sin bucles.
+
+En la falla, las medianas coinciden con las del piloto en E2b (10~ms) y difieren en 10~ms en E2c y en 30~ms en E3. En la recuperación, la diferencia es de 10~ms en E2b y de 30~ms en E3. Todas las diferencias están dentro de la resolución de la sonda o muy por debajo de la tolerancia de la decisión D-08, de 200~ms o el 20~\%: el cambio de configuración no altera los tiempos de corte. E4a no se repitió en el control; se medirá directamente en la campaña.
+
+\subsection{Comparación entre GNS3 y Packet Tracer}
+
+La comparación entre entornos se presentará con la estructura de la Tabla~\ref{tab:res_comparacion}, una fila por escenario, perfil y método que pueda ejecutarse en los dos entornos. Cada fila se clasifica con los criterios de la Tabla~\ref{tab:clases} y la tolerancia D-08. En Packet Tracer todavía no hay mediciones de corte: se harán con el procedimiento de la sección~\ref{sec:pruebas}, en modo simulación y con tres repeticiones por escenario.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Estructura de la comparación entre GNS3 y Packet Tracer.}
+  \label{tab:res_comparacion}
+  {\footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.1}
+  \begin{tabular}{|p{1.1cm}|p{1.0cm}|p{1.0cm}|p{2.3cm}|p{2.3cm}|p{2.0cm}|p{2.6cm}|}
+    \hline
+    \Ri\textbf{Esc.} & \Ri\textbf{Perfil} & \Ri\textbf{Método} & \Ri\textbf{GNS3, $T_{out}$ (ms)} & \Ri\textbf{Packet Tracer, $T_{out}$ (ms)} & \Ri\textbf{Diferencia} & \Ri\textbf{Clase} \tabularnewline
+    \hline
+    \Ri E2b & \Ri P0, P1 & \Ri F-P & \Ri Campaña & \Ri Campaña & \Ri --- & \Ri --- \tabularnewline
+    \hline
+    \Ri E2c & \Ri P0, P1 & \Ri F-P & \Ri Campaña & \Ri Campaña & \Ri --- & \Ri --- \tabularnewline
+    \hline
+    \Ri E3 & \Ri P0, P1 & \Ri F-P & \Ri Campaña & \Ri Campaña & \Ri --- & \Ri --- \tabularnewline
+    \hline
+    \Ri E4a & \Ri P0 & \Ri F-P & \Ri Campaña & \Ri Campaña & \Ri --- & \Ri --- \tabularnewline
+    \hline
+    \Ri E2b, E2c & \Ri P0, P1 & \Ri F-S & \Ri Campaña & \Ri No aplica & \Ri --- & \Ri NR \tabularnewline
+    \hline
+  \end{tabular}
+  }
+  \raggedright
+  \elaboradopor{Carlos Ulcuango}
+  \fuente{Elaboración propia}
+\end{table}
 
 \section{Cronograma y Presupuesto}
 

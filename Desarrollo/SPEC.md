@@ -262,7 +262,7 @@ Las mediciones de los escenarios (E0–E4), en GNS3 y en Packet Tracer, se ejecu
 - **Una sola computadora por campaña.** Toda la matriz de §9.4 se ejecuta en la misma computadora, y su identificador se registra en `meta.json`. Mezclar equipos añade una variación que no se debe a la técnica.
 - **Separación de campañas.** Packet Tracer NO DEBE estar abierto mientras se mide en GNS3, y el servidor GNS3 DEBE estar detenido mientras se mide en Packet Tracer. Ambos compiten por la misma CPU y memoria (R‑04).
 - **Escritorio remoto.** La sesión remota se cierra mientras corre una campaña GNS3, porque su codificación de vídeo consume CPU (R‑04).
-- **Tiempo de máquina.** Los escenarios obligatorios requieren del orden de 7–10 h de ejecución automatizada (10–15 h con los opcionales, §9.4). Se deja la computadora ejecutando sin supervisión (R‑09).
+- **Tiempo de máquina.** Los escenarios obligatorios requieren unas 10,8 h de ejecución automatizada, medidas el 17/12/2026 (§9.4); los opcionales no se han medido. Se deja la computadora ejecutando sin supervisión (R‑09).
 - **Respaldo.** *Push* a Git de `data/raw` al final de cada sesión (R‑08).
 
 ### 5.5 Verificaciones previas (semana 1)
@@ -474,7 +474,11 @@ Cada escenario de falla se ejecuta en **P0 y P1** (perfiles de temporizadores) �
 | E4b | Opcional | P0 | F‑P | 5 | 3 | 5 |
 | **Total con opcionales** | | | | | | **185** |
 
-Cada ejecución DEBE estar automatizada (§12.2) para que el volumen sea viable en las semanas 7–8. Los escenarios opcionales solo se ejecutan cuando los obligatorios están completos. Si el tiempo no alcanza ni para los obligatorios, sus repeticiones se reducen de 10 a 5.
+Cada ejecución DEBE estar automatizada (§12.2) para que el volumen sea viable en las semanas 7–8.
+
+**Tiempo de máquina medido y plazo (17/12/2026; quinta revisión del tutor, punto 2).** Las repeticiones de control (`data/raw/gns3/campanas/control-2026-12-17/`) y las campañas piloto midieron de 226 a 439 s por ejecución, según escenario y perfil. Con esas duraciones, la matriz obligatoria (115 ejecuciones) requiere unos 38 700 s, ≈ **10,8 h** de máquina, y ≈ 11,4 h con una repetición cada 17 ejecuciones (`piloto-resto/resultado.md`). Los opcionales no se han medido. La computadora de medición está disponible sin restricción de horario, y `run_campana.py` corre sin supervisión y se puede reanudar, así que la matriz obligatoria cabe en una sola noche y la completa, en unos dos días, **dentro de las semanas 7–8 del cronograma (§14), sin reducir la matriz.** Responsable de lanzar y vigilar la campaña: el estudiante. El checklist de Packet Tracer (n = 3 por escenario) se ejecuta en paralelo en la otra computadora. La campaña empieza cuando se cumplan dos condiciones: la firma de H1 y H2 y la entrega de los valores definitivos del Tema 1, prevista para el 26/12/2026. Si algo impide completarla, se aplica el recorte ya previsto: los obligatorios pasan de n = 10 a n = 5.
+
+**Repeticiones de control (17/12/2026; quinta revisión, A1).** Con la configuración del 15/12 y el fondo G/k de la versión 2 del Tema 1 se repitieron E0, E2b, E2c y E3 (P0, F‑P, n = 3): 12/12 ejecuciones válidas, CPU máxima del 77 %, sin bucles. T_out en la falla: E2b 10 ms (10–20), E2c 10 ms (10–20, sonda de cruce), E3 4 210 ms (4 150–4 610). En la recuperación: E2b 1 990 ms y E3 1 990 ms (1 970–2 030). Las diferencias con el piloto son de 0 a 30 ms, dentro de la resolución o muy por debajo de la tolerancia D‑08: el cambio del 15/12 no altera los tiempos. E4a no se repitió. Los escenarios opcionales solo se ejecutan cuando los obligatorios están completos. Si el tiempo no alcanza ni para los obligatorios, sus repeticiones se reducen de 10 a 5.
 
 ---
 
@@ -829,4 +833,5 @@ Desarrollo/
 | §13 (D‑07, D‑11) | D‑07 resuelta con las versiones de tshark, pandas, matplotlib y NumPy; D‑11 con la CPU con tráfico medida en V‑04 | Quinta revisión del tutor (16/12/2026), observación C2 |
 | §8.1, §8.2, D‑10 | Goodput (TCP individual, 108,1/74,7 Mbit/s; G/k 0,108/0,075), RTT, J y L de la versión 2 del Tema 1 hacia los DNS internos; RTT₅₀ y J base declarados como limitación; criterio de E0 sin J | Respuesta del Tema 1 (17/12/2026); quinta revisión del tutor, observación M1 |
 | §7 (`docs/correspondencia.md`) | Matriz H2 releída con el modelo del 15/12/2026: ítem 5 con métrica 12 en los dos modelos y en los dos sentidos; notas de los ítems 2 y 3 corregidas | Quinta revisión del tutor (16/12/2026), observación C2 |
+| §9.4 | Tiempo de máquina medido (≈ 10,8 h los obligatorios), plazo dentro de las semanas 7–8 y repeticiones de control del 17/12/2026 | Quinta revisión del tutor, punto 2 y A1 |
 | §5.5 (V‑03) | Comprobaciones de interfaz de PT: resolución del *Event List*, *PDU Information* e intervalo mínimo del PDU complejo periódico | Quinta revisión del tutor (16/12/2026), observación C2 |
