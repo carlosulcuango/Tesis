@@ -27,8 +27,6 @@ Estudiante: Carlos Alexander Ulcuango Cancino · Tutor: Ing. Franklin Marcelo Ta
 
 Con las cuatro aprobaciones empieza la campaña.
 
-**Aprobación a distancia.** Por el periodo de vacaciones, puede darse con una respuesta escrita, por ejemplo: «Apruebo los puntos 1, 2, 3 y 4». La fecha de esa respuesta se registra en H1 y en H2; la firma se recoge después.
-
 Observaciones: ______________________________________________
 
 Firma del tutor: ____________________________
