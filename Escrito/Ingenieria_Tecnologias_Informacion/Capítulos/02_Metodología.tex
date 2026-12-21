@@ -70,7 +70,7 @@ La Tabla~\ref{tab:area_estudio} delimita el área de estudio del trabajo.
     \hline
     \textbf{Objeto de estudio:} & Arquitectura de red de campus jerárquica de tres capas, de referencia para instituciones de educación superior, modelada por emulación en GNS3 y por simulación en Cisco Packet Tracer \\
     \hline
-    \textbf{Periodo de estudio:} & \textit{[Indique las fechas o el intervalo de tiempo que comprende el estudio.]} \\
+    \textbf{Periodo de estudio:} & Del 5 de octubre de 2026 al 19 de enero de 2027 \\
     \hline
   \end{tabular}
 \end{table}
@@ -778,7 +778,7 @@ Antes de ejecutar escenarios se completa la matriz de correspondencia entre los 
     \hline
     \Ri DV-09 & \Ri Packet Tracer no guarda los temporizadores HSRP en el archivo del modelo & \Ri En el perfil P1 se vuelven a aplicar y se verifican antes de cada ejecución \tabularnewline
     \hline
-    \Ri DV-10 & \Ri El Catalyst 2960-24TT de Packet Tracer solo tiene dos puertos Gigabit, que ocupa el agregado de AA1 hacia D1A, por lo que el enlace de AA1 hacia D2A es FastEthernet; Packet Tracer ignora en ese puerto el coste RSTP configurado y mantiene 19 en lugar de 4 & \Ri No cambia los roles del árbol: el puerto sigue siendo alternativo. Su velocidad, 100~Mbit/s, es la misma que la de los demás enlaces de acceso \tabularnewline
+    \Ri DV-13 & \Ri El Catalyst 2960-24TT de Packet Tracer solo tiene dos puertos Gigabit, que ocupa el agregado de AA1 hacia D1A, por lo que el enlace de AA1 hacia D2A es FastEthernet; Packet Tracer ignora en ese puerto el coste RSTP configurado y mantiene 19 en lugar de 4 & \Ri No cambia los roles del árbol: el puerto sigue siendo alternativo. Su velocidad, 100~Mbit/s, es la misma que la de los demás enlaces de acceso \tabularnewline
     \hline
   \end{tabular}
   }
@@ -798,7 +798,7 @@ La traslación al modelo GNS3 sigue cinco reglas:
   \item \textbf{Uso del \textit{goodput}.} El \textit{goodput} medido desde el cliente refleja el cuello de botella de todo el camino, que puede ser el acceso inalámbrico o el proveedor de internet, y no la capacidad de los enlaces del campus. Por eso no se usa para dimensionar enlaces, sino como carga ofrecida por cada host en el tráfico de fondo y en E0 (D-12).
   \item \textbf{Conformado de enlaces.} En los enlaces con extremo FRRouting se usa el conformador de tráfico de Linux (\texttt{tc}) en la salida, con una sola clase y cola FIFO de descarte por cola fijada de forma explícita. En los enlaces entre conmutadores se usa una cola de salida de una sola clase en Open vSwitch, con la capacidad escalada como tasa máxima. No se usa vigilancia de tráfico a la entrada, porque descarta sin encolar y no reproduciría el crecimiento de la cola ni el aumento del RTT que mide la saturación.
   \item \textbf{Retardo y pérdida.} Los filtros de enlace de GNS3 solo pueden sumar retardo, y el modelo ya presenta un RTT propio de unos 4,7~ms entre host y servidor, producido por la emulación en espacio de usuario de cada salto. Ese valor es unas 15 veces la mediana del campus, y la variación del retardo del modelo, de 1,9 a 2,2~ms, es unas 50 veces la del campus. Por eso no se añaden retardo ni variación, y el RTT y la variación base se declaran como límites de la emulación (propuesta pendiente de aprobación del tutor). La pérdida solo se aplica en la validación de E0, no en los escenarios de convergencia.
-  \item \textbf{Verificación.} Tras parametrizar, una ejecución de E0 con iperf3 y fping debe sostener la carga de cada host sin pérdida. El RTT\textsubscript{50} y la variación del retardo del modelo se informan junto a los del campus, sin exigirles un error máximo, por el límite descrito en el punto anterior.
+  \item \textbf{Verificación.} Tras parametrizar, una ejecución de E0 con iperf3 y fping debe sostener la carga de cada host sin pérdida. El RTT\textsubscript{50} y la variación del retardo del modelo se informan junto a los del campus, sin exigirles un error máximo, por el límite descrito en el punto anterior. En la campaña, E0 se ejecuta cinco veces en GNS3 y tres en Packet Tracer, y de cada métrica se informan la mediana y el rango entre ejecuciones. En las tres ejecuciones de control del 17/12/2026, la variación del retardo fue de 0,53 a 3,48~ms, mientras la CPU media de la computadora durante la ventana de medición se mantuvo entre el 35,0 y el 36,1~\%; la variación no siguió a la carga de la CPU, y su causa queda sin determinar.
 \end{enumerate}
 
 \subsection{Catálogo de escenarios}

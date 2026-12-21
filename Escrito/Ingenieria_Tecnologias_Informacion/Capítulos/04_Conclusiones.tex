@@ -1,10 +1,27 @@
 \chapter{Conclusiones y Recomendaciones}
 
+% Esquema por objetivo específico (séptima revisión, M2). Cada conclusión se
+% redacta solo con datos de la campaña; los textos entre corchetes son guías.
+
 \section{Conclusiones}
-\textit{[Redactar conclusiones basadas en los resultados obtenidos y en el cumplimiento de los objetivos planteados.]}
+
+\subsection{Arquitectura de referencia (objetivo específico 1)}
+\textit{[Concluir sobre la arquitectura definida: capas, VLAN, direccionamiento, agregación, árbol de expansión, OSPFv2 y redundancia de primer salto. Evidencia: diseño de la solución del Capítulo II y decisiones del hito H1.]}
+
+\subsection{Modelos emulado y simulado (objetivo específico 2)}
+\textit{[Concluir sobre la construcción de los dos modelos, su correspondencia funcional (matriz H2: ítems equivalentes y divergencias DV-01 a DV-12) y su parametrización con los datos del tema complementario, incluido el RTT y la variación del retardo del modelo como límite de la emulación. Evidencia: V-01 a V-04, matriz H2 y E0.]}
+
+\subsection{Catálogo de escenarios y mediciones (objetivo específico 3)}
+\textit{[Concluir, por escenario (E0, E1a, E2b, E2c, E3 y E4a) y perfil (P0 y P1), sobre los tiempos de convergencia medidos (mediana y rango), las rutas alternativas instaladas y el efecto del descarte sobre TCP en E1a. Evidencia: campaña en GNS3 y en Packet Tracer y sección de Resultados del Capítulo III.]}
+
+\subsection{Comparación entre emulación y simulación (objetivo específico 4)}
+\textit{[Concluir sobre las coincidencias y divergencias entre entornos según la tolerancia D-08, presentando T\textsubscript{out} con y sin los descartes por resolución ARP, y sobre los límites de aplicabilidad de cada herramienta. Evidencia: comparación del Capítulo III y matriz de hallazgos.]}
+
+\subsection{Conclusión general}
+\textit{[Responder al objetivo general en un párrafo: qué permite afirmar cada técnica sobre la convergencia y la congestión en la red de campus, y con qué límites.]}
 
 \section{Recomendaciones}
-\textit{[Proponer mejoras, optimizaciones o ampliaciones del proyecto, fundamentadas en el análisis realizado.]}
+\textit{[Recomendaciones de diseño derivadas de la matriz de hallazgos, ordenadas por criticidad, y recomendaciones de uso de cada herramienta según sus límites medidos.]}
 
 \section{Trabajos Futuros}
-\textit{[Plantear líneas de desarrollo o investigación que puedan derivarse del proyecto implementado.]}
+\textit{[Líneas que quedan fuera del alcance: escenarios opcionales no ejecutados, disciplinas de colas y calidad de servicio, acceso inalámbrico y validación con datos definitivos del tema complementario si difieren de los usados.]}

@@ -285,7 +285,7 @@ interface GigabitEthernet1/0/3
  channel-group 1 mode active
 \end{verbatim}
 }
-El Catalyst 2960-24TT solo tiene dos puertos Gigabit y AA1 los usa en su agregado hacia D1A, por lo que su enlace hacia D2A se conecta a un puerto FastEthernet. En ese puerto Packet Tracer ignora el coste configurado y mantiene 19 en lugar de 4, pero el puerto sigue siendo alternativo y el árbol no cambia (DV-10). Packet Tracer no acepta \texttt{lacp rate fast}, pero el \textit{Event List} muestra que envía los mensajes LACP cada segundo, igual que la tasa rápida de GNS3 (DV-08).
+El Catalyst 2960-24TT solo tiene dos puertos Gigabit y AA1 los usa en su agregado hacia D1A, por lo que su enlace hacia D2A se conecta a un puerto FastEthernet. En ese puerto Packet Tracer ignora el coste configurado y mantiene 19 en lugar de 4, pero el puerto sigue siendo alternativo y el árbol no cambia (DV-13). Packet Tracer no acepta \texttt{lacp rate fast}, pero el \textit{Event List} muestra que envía los mensajes LACP cada segundo, igual que la tasa rápida de GNS3 (DV-08).
 
 \paragraph{Puertos de acceso.} Los puertos de los hosts pertenecen a una VLAN, pasan a reenviar sin esperar a RSTP (\texttt{portfast}) y se desactivan si reciben una BPDU (\texttt{bpduguard}); los puertos sin uso están desactivados:
 {\footnotesize
