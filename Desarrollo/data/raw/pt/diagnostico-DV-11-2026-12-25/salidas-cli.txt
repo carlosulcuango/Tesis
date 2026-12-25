@@ -1,0 +1,54 @@
+# Salidas de consola del diagnóstico de DV-11 (25/12/2026)
+# Copias de pt/campus_tesis_PT.pkt abiertas en Packet Tracer 9.0.1, modo realtime.
+# Solo se transcriben las líneas relevantes de cada salida; el resto de cada tabla no cambió.
+
+## 1. Modo de STP en los ocho switches (show spanning-tree summary)
+AA1, AA2, AA3, AB1, D1A, D2A, D1B, D2B: "Switch is in rapid-pvst mode"
+En todos: "Portfast Default is disabled", "UplinkFast is disabled", "BackboneFast is disabled".
+
+## 2. Puerto de H20 en estado estable (AA2)
+AA2#show spanning-tree interface FastEthernet0/1 detail
+Port 1 (FastEthernet0/1) of VLAN0020 is designated forwarding
+  The port is in the portfast mode
+  Link type is point-to-point by default
+AA2#show spanning-tree vlan 20
+Fa0/1            Desg FWD 19        128.1    P2p
+Gi0/1            Root FWD 4         128.25   P2p
+Gi0/2            Altn BLK 4         128.26   P2p
+# En IOS real, un puerto con PortFast activo aparece como "P2p Edge"; aquí aparece como "P2p".
+AA2#show interfaces FastEthernet0/1 switchport
+Administrative Mode: static access / Operational Mode: static access / Access Mode VLAN: 20 (DOCENTES)
+# Configuración del puerto (configs/pt/AA2.txt): switchport access vlan 20, switchport mode access,
+# spanning-tree portfast, spanning-tree bpduguard enable.
+
+## 3. Al abrir el archivo
+Primera lectura tras abrir la copia: "Port 1 (FastEthernet0/1) of VLAN0020 is designated blocking",
+con "The port is in the portfast mode". 40 s después: "designated forwarding".
+
+## 4. Enlace del propio host (shutdown / no shutdown de AA2 Fa0/1)
+Inmediatamente después del no shutdown: VLAN0020 Desg FWD. PortFast actúa al subir el puerto del host.
+
+## 5. E2b: uplink Gi0/1 de AA2, shutdown y, 8 s después, no shutdown
+Con Gi0/1 caído:            Fa0/1 Desg FWD; Gi0/2 Root FWD
+Tras el no shutdown (≈ 6 s): Fa0/1 Desg BLK; Gi0/1 Root FWD; Gi0/2 Altn BLK
+≈ 25 s después:             Fa0/1 Desg FWD
+Repetición con BPDU Guard:  ≈ 6 s Fa0/1 Desg BLK; ≈ 26 s Fa0/1 Desg LRN
+
+## 6. Alternativas de configuración del puerto, mismo procedimiento que en 5
+A. PortFast sin BPDU Guard (no spanning-tree bpduguard enable):        BLK a los ≈ 6 s (1 de 1)
+B. + spanning-tree portfast default (global):                            FWD a los ≈ 6 s en la 1.ª prueba;
+   BLK a los ≈ 6 s en la 2.ª (con BPDU Guard) y en la 3.ª (sin BPDU Guard)
+C. + spanning-tree bpdufilter enable en Fa0/1:                           FWD a los ≈ 5 y ≈ 13 s (1.ª),
+   FWD a los ≈ 5 y ≈ 25 s (2.ª), BLK a los ≈ 5 s y FWD a los ≈ 25 s (3.ª)
+
+## 7. E3: apagado de D1A (copia limpia)
+Antes:      Root ID 4116 (D1A); Fa0/1 Desg FWD; Gi0/1 Root FWD; Gi0/2 Altn BLK
+Inmediato:  Root ID 4116, Port 26 (Gi0/2); Fa0/1 Desg FWD; Gi0/2 Root FWD
+≈ 10 s:     Root ID 8212 (D2A); Fa0/1 Desg BLK; Gi0/2 Root FWD
+≈ 25 s:     Fa0/1 Desg LRN
+≈ 40 s:     Fa0/1 Desg LRN
+
+## 8. E4a: D2A con spanning-tree vlan 10,20,30,40,99,999 priority 0 (copia limpia)
+Antes e inmediato: Root ID 4116; Fa0/1 Desg FWD; Gi0/1 Root FWD
+≈ 10 s:     Root ID 20 (D2A); Fa0/1 Desg BLK; Gi0/1 Altn BLK; Gi0/2 Root FWD
+≈ 28 s:     Fa0/1 Desg LRN

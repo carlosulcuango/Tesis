@@ -53,7 +53,7 @@ La campaña corre sin supervisión y se puede reanudar (`run_campana.py`). Los 7
 | E4a F‑P | P0 | 3 | 3 |
 | **Total** | | | **27** |
 
-**Duración (ensayo del 19/12, `data/raw/pt/ensayo-2026-12-19/`).** La fase de medición tardó de 12 a 39 s en las fallas sin pérdidas (E2b y E2c) y unos 4 min en los cortes de unos 31 s (E2b recuperación, E3 y E4a); E0, 28 s por segundo simulado. No se midió la ejecución completa (abrir la copia, converger, verificar y aplicar los ajustes de DV‑12), ni E1a ni P1: se miden en las primeras ejecuciones de la campaña. Procedimiento de cada ejecución (SPEC §10.3):
+**Duración (ensayo del 19/12, `data/raw/pt/ensayo-2026-12-19/`).** La fase de medición tardó de 12 a 39 s en las fallas sin pérdidas (E2b y E2c) y unos 4 min en los cortes de unos 31 s (E2b recuperación, E3 y E4a); E0, 28 s por segundo simulado. E3 con P1 (25/12): 4 min 36 s, con el mismo corte de 31,4 s. E1a: el procedimiento todavía no sirve (el búfer se llena en 155 ms; ver el ensayo), así que su duración queda sin medir. Tampoco se midió la ejecución completa (abrir la copia, converger, verificar y aplicar los ajustes de DV‑12): se mide en las primeras ejecuciones de la campaña. Procedimiento de cada ejecución (SPEC §10.3):
 
 1. Abrir una copia del `.pkt` y, en P1, volver a aplicar los temporizadores HSRP (DV‑09).
 2. Comprobar RSTP, OSPF y HSRP.

@@ -1,0 +1,117 @@
+Pilas del hilo principal de Packet Tracer congelado (25/12/2026; copia con UDP de 1 472 B cada 1 ms de H20 a SRV2:514 y sonda ICMP cada 10 ms; gdb, 6 muestras con 1 s de separación; direcciones y rutas de librerías recortadas)
+
+== muestra 1
+#0 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >::_M_replace(unsigned long, unsigned long, char const*, unsigned long) ()
+#1 std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > Util::toString<char>(char const&) ()
+#2 CMacAddress::CMacAddress(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) ()
+#3 CMacAddress::getRandomMacAddress() ()
+#4 CMacAddress::CMacAddress() ()
+#5 Ethernet::CEthernetHeader::CEthernetHeader(Ethernet::CEthernetHeader const&) ()
+#6 Switching::CDot1qHeader::CDot1qHeader(Switching::CDot1qHeader const&) ()
+#7 Switching::CDot1qHeader::clone() ()
+#8 Traffic::CFrameInstance::CFrameInstance(Traffic::CUserTraffic*, Device::CDevice*, Device::CDevice*, Traffic::CPdu*, Traffic::CPdu*, Port::CPort*, unsigned int) ()
+#9 Link::CCable::startTransmit(Port::CPort*, Traffic::CSignal*, Traffic::CFrameInstance*, unsigned int) ()
+#10 Port::CPort::processSend(Traffic::CSignal*, Port::CPort*, Param::CParam*, CProcess*, Traffic::CFrameInstance*) ()
+#11 Ethernet::CCsmaCdProcess::send() ()
+#12 Ethernet::CCsmaCdProcess::processEvent(Device::CDeviceEvent*) ()
+#13 Port::CPort::endSend(CTimerParam*) ()
+#14 Simulation::CScheduler::expireNext() ()
+#15 Simulation::CSimulation::forward() ()
+#16 Ipc::_Simulation_forward(Ipc::CParser*, Ipc::CCepInstance*, Ipc::CIpcCallMsg*, Ipc::CIpcCall&) ()
+#17 Simulation::CSimulation::parse(Ipc::CCepInstance*, Ipc::CIpcCallMsg*, Ipc::CIpcCall*) ()
+
+== muestra 2
+#0 QTextLine::layout_helper(int) () [libQt6Gui.so.6]
+#1 ?? () [libQt6Widgets.so.6]
+#2 QCommonStylePrivate::viewItemSize(QStyleOptionViewItem const*, int) const () [libQt6Widgets.so.6]
+#3 QCommonStylePrivate::viewItemLayout(QStyleOptionViewItem const*, QRect*, QRect*, QRect*, bool) const () [libQt6Widgets.so.6]
+#4 QCommonStyle::sizeFromContents(QStyle::ContentsType, QStyleOption const*, QSize const&, QWidget const*) const () [libQt6Widgets.so.6]
+#5 QFusionStyle::sizeFromContents(QStyle::ContentsType, QStyleOption const*, QSize const&, QWidget const*) const () [libQt6Widgets.so.6]
+#6 ?? () [libQt6Widgets.so.6]
+#7 QStyledItemDelegate::sizeHint(QStyleOptionViewItem const&, QModelIndex const&) const () [libQt6Widgets.so.6]
+#8 QTreeViewPrivate::widthHintForIndex(QModelIndex const&, int, QStyleOptionViewItem const&, int) const () [libQt6Widgets.so.6]
+#9 QTreeView::sizeHintForColumn(int) const () [libQt6Widgets.so.6]
+#10 QTreeView::resizeColumnToContents(int) () [libQt6Widgets.so.6]
+#11 CSimulationPanel::populateEventList() ()
+#12 CSimulationPanel::event(QEvent*) ()
+#13 QApplicationPrivate::notify_helper(QObject*, QEvent*) () [libQt6Widgets.so.6]
+#14 QCoreApplication::notifyInternal2(QObject*, QEvent*) () [libQt6Core.so.6]
+#15 QCoreApplicationPrivate::sendPostedEvents(QObject*, int, QThreadData*) () [libQt6Core.so.6]
+#16 ?? () [libQt6Core.so.6]
+#17 ?? () [libglib-2.0.so.0]
+
+== muestra 3
+#0 QDateTime::QDateTime() () [libQt6Core.so.6]
+#1 QFileInfo::QFileInfo(QString const&) () [libQt6Core.so.6]
+#2 (anonymous namespace)::is_user_image(QString) ()
+#3 CPixmapBank::getPixmap(QString, bool*) ()
+#4 CPacketAnimationManager::CPacketAnimationManager(QGraphicsScene*, Traffic::CFrameInstance*, unsigned int, unsigned int, bool) ()
+#5 CAnimationController::processAnimation(bool) ()
+#6 CSimulationPanel::populateEventList() ()
+#7 CSimulationPanel::event(QEvent*) ()
+#8 QApplicationPrivate::notify_helper(QObject*, QEvent*) () [libQt6Widgets.so.6]
+#9 QCoreApplication::notifyInternal2(QObject*, QEvent*) () [libQt6Core.so.6]
+#10 QCoreApplicationPrivate::sendPostedEvents(QObject*, int, QThreadData*) () [libQt6Core.so.6]
+#11 ?? () [libQt6Core.so.6]
+#12 ?? () [libglib-2.0.so.0]
+#13 ?? () [libglib-2.0.so.0]
+#14 g_main_context_iteration () [libglib-2.0.so.0]
+#15 QEventDispatcherGlib::processEvents(QFlags<QEventLoop::ProcessEventsFlag>) () [libQt6Core.so.6]
+#16 QEventLoop::exec(QFlags<QEventLoop::ProcessEventsFlag>) () [libQt6Core.so.6]
+#17 QCoreApplication::exec() () [libQt6Core.so.6]
+
+== muestra 4
+#0 CSimulationPanel::populateEventList() ()
+#1 CSimulationPanel::event(QEvent*) ()
+#2 QApplicationPrivate::notify_helper(QObject*, QEvent*) () [libQt6Widgets.so.6]
+#3 QCoreApplication::notifyInternal2(QObject*, QEvent*) () [libQt6Core.so.6]
+#4 QCoreApplicationPrivate::sendPostedEvents(QObject*, int, QThreadData*) () [libQt6Core.so.6]
+#5 ?? () [libQt6Core.so.6]
+#6 ?? () [libglib-2.0.so.0]
+#7 ?? () [libglib-2.0.so.0]
+#8 g_main_context_iteration () [libglib-2.0.so.0]
+#9 QEventDispatcherGlib::processEvents(QFlags<QEventLoop::ProcessEventsFlag>) () [libQt6Core.so.6]
+#10 QEventLoop::exec(QFlags<QEventLoop::ProcessEventsFlag>) () [libQt6Core.so.6]
+#11 QCoreApplication::exec() () [libQt6Core.so.6]
+#12 oldMain(int, char**) ()
+#13 main ()
+
+== muestra 5
+#0 ?? () [libharfbuzz.so.0]
+#1 ?? () [libharfbuzz.so.0]
+#2 hb_shape_plan_execute () [libharfbuzz.so.0]
+#3 hb_shape_full () [libharfbuzz.so.0]
+#4 QTextEngine::shapeTextWithHarfbuzzNG(QScriptItem const&, unsigned short const*, int, QFontEngine*, QSpan<unsigned int, 18446744073709551615ul>, bool, bool, QMap<QFont::Tag, unsigned int> const&) const () [libQt6Gui.so.6]
+#5 QTextEngine::shapeText(int) const () [libQt6Gui.so.6]
+#6 QTextLine::layout_helper(int) () [libQt6Gui.so.6]
+#7 ?? () [libQt6Widgets.so.6]
+#8 QCommonStylePrivate::viewItemSize(QStyleOptionViewItem const*, int) const () [libQt6Widgets.so.6]
+#9 QCommonStylePrivate::viewItemLayout(QStyleOptionViewItem const*, QRect*, QRect*, QRect*, bool) const () [libQt6Widgets.so.6]
+#10 QCommonStyle::sizeFromContents(QStyle::ContentsType, QStyleOption const*, QSize const&, QWidget const*) const () [libQt6Widgets.so.6]
+#11 QFusionStyle::sizeFromContents(QStyle::ContentsType, QStyleOption const*, QSize const&, QWidget const*) const () [libQt6Widgets.so.6]
+#12 ?? () [libQt6Widgets.so.6]
+#13 QStyledItemDelegate::sizeHint(QStyleOptionViewItem const&, QModelIndex const&) const () [libQt6Widgets.so.6]
+#14 QTreeViewPrivate::widthHintForIndex(QModelIndex const&, int, QStyleOptionViewItem const&, int) const () [libQt6Widgets.so.6]
+#15 QTreeView::sizeHintForColumn(int) const () [libQt6Widgets.so.6]
+#16 QTreeView::resizeColumnToContents(int) () [libQt6Widgets.so.6]
+#17 CSimulationPanel::populateEventList() ()
+
+== muestra 6
+#0 ?? () [libharfbuzz.so.0]
+#1 ?? () [libharfbuzz.so.0]
+#2 ?? () [libharfbuzz.so.0]
+#3 ?? () [libharfbuzz.so.0]
+#4 hb_shape_plan_execute () [libharfbuzz.so.0]
+#5 hb_shape_full () [libharfbuzz.so.0]
+#6 QTextEngine::shapeTextWithHarfbuzzNG(QScriptItem const&, unsigned short const*, int, QFontEngine*, QSpan<unsigned int, 18446744073709551615ul>, bool, bool, QMap<QFont::Tag, unsigned int> const&) const () [libQt6Gui.so.6]
+#7 QTextEngine::shapeText(int) const () [libQt6Gui.so.6]
+#8 QTextLine::layout_helper(int) () [libQt6Gui.so.6]
+#9 ?? () [libQt6Widgets.so.6]
+#10 QCommonStylePrivate::viewItemSize(QStyleOptionViewItem const*, int) const () [libQt6Widgets.so.6]
+#11 QCommonStylePrivate::viewItemLayout(QStyleOptionViewItem const*, QRect*, QRect*, QRect*, bool) const () [libQt6Widgets.so.6]
+#12 QCommonStyle::sizeFromContents(QStyle::ContentsType, QStyleOption const*, QSize const&, QWidget const*) const () [libQt6Widgets.so.6]
+#13 QFusionStyle::sizeFromContents(QStyle::ContentsType, QStyleOption const*, QSize const&, QWidget const*) const () [libQt6Widgets.so.6]
+#14 ?? () [libQt6Widgets.so.6]
+#15 QStyledItemDelegate::sizeHint(QStyleOptionViewItem const&, QModelIndex const&) const () [libQt6Widgets.so.6]
+#16 QTreeViewPrivate::widthHintForIndex(QModelIndex const&, int, QStyleOptionViewItem const&, int) const () [libQt6Widgets.so.6]
+#17 QTreeView::sizeHintForColumn(int) const () [libQt6Widgets.so.6]
